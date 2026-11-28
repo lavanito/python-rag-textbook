@@ -1,0 +1,17 @@
+file,label,concept,preferred_label
+book/ch06_chunking.md,spending shares,spending_components,GDP by spending component (stand-in: household consumption share)
+book/ch11_prompts.md,Irish,ireland,Ireland
+book/ch11_prompts.md,Irish,ireland,Ireland
+book/ch12_routing.md,Japanese,japan,Japan
+book/ch12_routing.md,estimated,flag_nowcast,nowcast
+book/ch13_model_tool.md,GDP per hour worked,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
+book/ch13_model_tool.md,GDP per hour worked,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
+book/ch13_model_tool.md,GDP per hour worked,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
+book/ch13_model_tool.md,USA,united_states,United States
+book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
+book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
+book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
+book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
+book/ch13_model_tool.md,household consumption share,spending_components,GDP by spending component (stand-in: household consumption share)
+book/front_matter.md,income per head,gni_per_head_ppp,GNI per head at purchasing power parities
+book/front_matter.md,real net national income per head,real_nni_per_head_ppp,real NNI per head at constant 2021 household-consumption PPPs
