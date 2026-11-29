@@ -365,7 +365,7 @@
    "term": "Data warehouse",
    "preferred_label": "Data warehouse",
    "alternative_labels": [],
-   "definition": "A database in which data from many sources are combined, current and past values are kept with the time each describes (time-variant), and values are not changed once loaded (non-volatile). Used for analysis and reporting over time, not for running daily transactions. Examples: Snowflake, Google BigQuery, Amazon Redshift, Azure Synapse Analytics, and Databricks, which combines a data warehouse with a data lake (a 'lakehouse').",
+   "definition": "A database in which data from many sources are combined, current and past values are kept with the time each describes (time-variant), and values are not changed once loaded (non-volatile). Used for analysis and reporting over time, not for running daily transactions. Examples: Snowflake, Google BigQuery, Amazon Redshift, Azure Synapse Analytics, and Databricks (a 'lakehouse': a data warehouse and a data lake in one system).",
    "cite": "",
    "link_forms": [
     "Data warehouse"
