@@ -126,7 +126,7 @@ the `related` column, and the taxonomy.
 - The vocabulary now holds 60 terms: the first set of 27; the 33 concepts that
   were only in `entities.csv`, less depreciation (2025 SNA), merged into
   consumption of fixed capital as an alternative label; and the taxonomy's top
-  concept, national accounts aggregate (a draft). Definitions are those
+  concept, national accounts aggregate. Definitions are those
   approved in the review Sheet, tab "CBox concepts", on 29 November 2026.
 - First taxonomy: gross domestic product, gross national income, gross
   national product (BEA), net domestic product and net national income are

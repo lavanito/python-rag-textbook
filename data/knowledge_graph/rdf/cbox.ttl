@@ -822,7 +822,7 @@ cb:national_accounts_aggregate a skos:Concept ;
     skos:altLabel "aggregates of the SNA"@en,
         "main aggregates"@en ;
     skos:definition "A composite value, such as value added, income, consumption or saving, that measures the result of the activity of the whole economy from one point of view. Used as a summary figure for analysis and for comparisons over time and between economies."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status draft."@en ;
+    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:narrower cb:gdp,
         cb:gni,
