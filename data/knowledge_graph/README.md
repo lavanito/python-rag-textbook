@@ -141,3 +141,22 @@ the `related` column, and the taxonomy.
   `book_compatibility.csv` lists the values kept in the generated files
   (the price level index's qualifier "(PPP)", "GNI*", "public services", the
   merged depreciation row and its two triples, and the chained dollars link).
+
+### The boxes as RDF (`rdf/`)
+
+`python tools/build_boxes_rdf.py` writes four Turtle files from the sources,
+under the base address `https://id.lavanito.com/governed-rag/`, one path per
+box (`cbox/`, `tbox/`, `abox/`). Licence: CC BY 4.0, as the book text.
+
+| File | What it holds |
+| --- | --- |
+| `rdf/cbox.ttl` | One governance record per box (title, version, licence, maker Lavan Mahadeva Limited, date, the box it builds on), the namespaces, and the 60 terms as SKOS concepts in four concept schemes, each with a title |
+| `rdf/tbox.ttl` | The schema as RDFS: six classes and twelve relations |
+| `rdf/shapes.ttl` | SHACL shapes: evidence on every fact; the kinds of subject and object each relation allows |
+| `rdf/abox.ttl` | The entities with their kinds, the passages, and the 119 facts, each also as a statement with its evidence and note |
+
+The RDF follows the sources, not the values kept for the book: there,
+depreciation (2025 SNA) is only an alternative label, and chained dollars is
+related to chain-linked volume measures. `tests/test_boxes_rdf.py` checks the
+rebuild, the shapes (and that they catch a broken fact), and the order of the
+boxes.
