@@ -60,7 +60,7 @@ def test_columns_and_line_endings():
 
 def test_first_set_is_complete():
     assert len({t["id"] for t in TERMS}) == len(TERMS)
-    assert {t["scheme"] for t in TERMS} == {"measure", "economy", "input_flag"}
+    assert {t["scheme"] for t in TERMS} == {"measure", "economy", "input_flag", "concept"}
     assert sorted(t["notation"] for t in scheme("measure")) == sorted(MEASURES)
     assert {t["id"]: t["notation"] for t in scheme("economy")} == DATA_CODES
     # Flag words in code must each name a flag, as its notation or an alternative label.

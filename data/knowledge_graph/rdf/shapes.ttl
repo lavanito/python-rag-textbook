@@ -1,0 +1,139 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://id.lavanito.com/governed-rag/tbox/shapes/> .
+@prefix tb: <https://id.lavanito.com/governed-rag/tbox/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shp:FactHasEvidence a sh:NodeShape ;
+    sh:property shp:FactHasEvidence-evidence,
+        shp:FactHasEvidence-object,
+        shp:FactHasEvidence-predicate,
+        shp:FactHasEvidence-subject ;
+    sh:targetClass rdf:Statement .
+
+shp:affected_by a sh:NodeShape ;
+    sh:class tb:Indicator ;
+    sh:property shp:affected_by-object ;
+    sh:targetSubjectsOf tb:affected_by .
+
+shp:based_on a sh:NodeShape ;
+    sh:class tb:Manual ;
+    sh:property shp:based_on-object ;
+    sh:targetSubjectsOf tb:based_on .
+
+shp:compiled_under a sh:NodeShape ;
+    sh:class tb:Economy ;
+    sh:property shp:compiled_under-object ;
+    sh:targetSubjectsOf tb:compiled_under .
+
+shp:defined_in a sh:NodeShape ;
+    sh:or shp:defined_in-subject-kinds ;
+    sh:property shp:defined_in-object ;
+    sh:targetSubjectsOf tb:defined_in .
+
+shp:differs_from a sh:NodeShape ;
+    sh:class tb:Concept ;
+    sh:property shp:differs_from-object ;
+    sh:targetSubjectsOf tb:differs_from .
+
+shp:discussed_in a sh:NodeShape ;
+    sh:or shp:discussed_in-subject-kinds ;
+    sh:property shp:discussed_in-object ;
+    sh:targetSubjectsOf tb:discussed_in .
+
+shp:from_manual a sh:NodeShape ;
+    sh:class tb:Passage ;
+    sh:property shp:from_manual-object ;
+    sh:targetSubjectsOf tb:from_manual .
+
+shp:member_of a sh:NodeShape ;
+    sh:class tb:Economy ;
+    sh:property shp:member_of-object ;
+    sh:targetSubjectsOf tb:member_of .
+
+shp:next_edition_of a sh:NodeShape ;
+    sh:class tb:Manual ;
+    sh:property shp:next_edition_of-object ;
+    sh:targetSubjectsOf tb:next_edition_of .
+
+shp:related_to a sh:NodeShape ;
+    sh:class tb:Concept ;
+    sh:property shp:related_to-object ;
+    sh:targetSubjectsOf tb:related_to .
+
+shp:requires a sh:NodeShape ;
+    sh:class tb:QuestionType ;
+    sh:property shp:requires-object ;
+    sh:targetSubjectsOf tb:requires .
+
+shp:same_as a sh:NodeShape ;
+    sh:class tb:Concept ;
+    sh:property shp:same_as-object ;
+    sh:targetSubjectsOf tb:same_as .
+
+shp:FactHasEvidence-evidence sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path tb:evidence .
+
+shp:FactHasEvidence-object sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path rdf:object .
+
+shp:FactHasEvidence-predicate sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path rdf:predicate .
+
+shp:FactHasEvidence-subject sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path rdf:subject .
+
+shp:affected_by-object sh:class tb:Concept ;
+    sh:path tb:affected_by .
+
+shp:based_on-object sh:class tb:Manual ;
+    sh:path tb:based_on .
+
+shp:compiled_under-object sh:class tb:Manual ;
+    sh:path tb:compiled_under .
+
+shp:defined_in-object sh:class tb:Passage ;
+    sh:path tb:defined_in .
+
+shp:defined_in-subject-Concept sh:class tb:Concept .
+
+shp:defined_in-subject-Indicator sh:class tb:Indicator .
+
+shp:defined_in-subject-kinds rdf:first shp:defined_in-subject-Concept ;
+    rdf:rest ( shp:defined_in-subject-Indicator ) .
+
+shp:differs_from-object sh:class tb:Concept ;
+    sh:path tb:differs_from .
+
+shp:discussed_in-object sh:class tb:Passage ;
+    sh:path tb:discussed_in .
+
+shp:discussed_in-subject-Concept sh:class tb:Concept .
+
+shp:discussed_in-subject-Indicator sh:class tb:Indicator .
+
+shp:discussed_in-subject-kinds rdf:first shp:discussed_in-subject-Concept ;
+    rdf:rest ( shp:discussed_in-subject-Indicator ) .
+
+shp:from_manual-object sh:class tb:Manual ;
+    sh:path tb:from_manual .
+
+shp:member_of-object sh:class tb:Economy ;
+    sh:path tb:member_of .
+
+shp:next_edition_of-object sh:class tb:Manual ;
+    sh:path tb:next_edition_of .
+
+shp:related_to-object sh:class tb:Concept ;
+    sh:path tb:related_to .
+
+shp:requires-object sh:class tb:Indicator ;
+    sh:path tb:requires .
+
+shp:same_as-object sh:class tb:Concept ;
+    sh:path tb:same_as .
+

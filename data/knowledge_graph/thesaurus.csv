@@ -1,0 +1,12 @@
+row,concept,relation,other,evidence,note
+9,gni,related,gnp,bea-ch2-ndp-gni,In BEA's accounts GNP and GNI are linked through the statistical discrepancy
+26,volume_measure,related,chain_linking,esa10-10.20,Volumes at previous year prices are chained over longer periods
+29,chained_dollars,related,chain_linking,bea-ch4-chained,BEA's name for chain-linked volumes in national currency
+37,price_level_index,related,ppp,ppp23-ov.13,A price level index is a PPP divided by the exchange rate
+43,labour_quality,related,hours_worked,sna25-16.95,Hours worked treat every hour alike
+46,population,related,residence,esa10-11.06,
+51,modified_gni,related,gni,cso-gnistar-1,
+78,hard_to_measure_services,related,comparison_resistant_services,author,Same services: this concept concerns output volumes (growth); that one concerns PPPs (levels)
+87,ppp_extrapolation,related,benchmark_year,wb13-mccarthy-ipd,PPPs are extrapolated from the latest benchmark year until the next benchmark replaces them
+88,ppp_extrapolation,related,gdp_deflator,wb13-mccarthy-ipd,Extrapolation uses each country's GDP deflator relative to the reference country's
+89,ppp_extrapolation,related,ppp,wb13-mccarthy-space-time,Extrapolated PPPs are estimates between measured benchmarks

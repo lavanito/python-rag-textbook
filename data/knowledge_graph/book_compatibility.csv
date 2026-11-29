@@ -1,0 +1,14 @@
+file,key,column,generated,source,reason
+entities.csv,consumption_of_fixed_capital,aliases,CFC; depreciation; wear and tear,CFC; depreciation; wear and tear; depreciation (2025 SNA),depreciation (2025 SNA) merged into consumption of fixed capital (29 Nov); its own entity row kept until the A6 rerun.
+entities.csv,depreciation_2025,label,depreciation (2025 SNA),,Merged into consumption_of_fixed_capital (29 Nov); its entity row kept so the graph stays at 67 entities until the A6 rerun.
+entities.csv,depreciation_2025,aliases,depreciation,,Merged into consumption_of_fixed_capital (29 Nov); its entity row kept so the graph stays at 67 entities until the A6 rerun.
+entities.csv,price_level_index,label,price level index,price level index (PPP),"Qualifier '(PPP)' approved 29 Nov; the old label kept until the A6 rerun, because Chapter 5 searches with labels."
+entities.csv,modified_gni,aliases,GNI star,GNI star; GNI*,'GNI*' approved 29 Nov; not searched until the A6 rerun.
+entities.csv,hard_to_measure_services,aliases,non-market output; collectively provided services; public services output,non-market output; collectively provided services; public services,'public services' approved 29 Nov in place of 'public services output'; the old name searched until the A6 rerun.
+triples.csv,17,subject,depreciation_2025,,Merged concepts (29 Nov): the CBox records 'depreciation (2025 SNA)' as an alternative label of consumption of fixed capital; the same_as triple kept until the A6 rerun.
+triples.csv,17,relation,same_as,,Merged concepts (29 Nov): the CBox records 'depreciation (2025 SNA)' as an alternative label of consumption of fixed capital; the same_as triple kept until the A6 rerun.
+triples.csv,17,object,consumption_of_fixed_capital,,Merged concepts (29 Nov): the CBox records 'depreciation (2025 SNA)' as an alternative label of consumption of fixed capital; the same_as triple kept until the A6 rerun.
+triples.csv,17,evidence,sna25-A4.10,,Merged concepts (29 Nov): the CBox records 'depreciation (2025 SNA)' as an alternative label of consumption of fixed capital; the same_as triple kept until the A6 rerun.
+triples.csv,17,note,The 2025 SNA renames consumption of fixed capital as depreciation,,Merged concepts (29 Nov): the CBox records 'depreciation (2025 SNA)' as an alternative label of consumption of fixed capital; the same_as triple kept until the A6 rerun.
+triples.csv,18,subject,depreciation_2025,consumption_of_fixed_capital,Merged concepts (29 Nov): the fact belongs to consumption_of_fixed_capital; the old subject kept until the A6 rerun.
+triples.csv,29,relation,same_as,related_to,"Chained dollars related to, not the same as, chain-linking (29 Nov); same_as kept until the A6 rerun, because Chapter 5 follows same_as."

@@ -19,6 +19,11 @@ What this tool does
     rather than the controlled term (for example "estimated" as an ordinary
     word, not the old flag): the readability edit decides each one.
 
+    Only the first set is listed (schemes measure, economy and input_flag),
+    as when the record was made. The concepts added at gate A4c (scheme
+    concept, 29 Nov 2026) have short forms the book uses hundreds of times,
+    such as GDP and GNI; whether they join this check is decided at B3s.
+
 Chapter: none (gate B3s).
 """
 
@@ -35,6 +40,7 @@ ROOT = Path(__file__).parent.parent
 VOCABULARY = ROOT / "data" / "knowledge_graph" / "controlled_vocabulary.csv"
 RECORD = ROOT / "data" / "review" / "alternative_labels_book.csv"
 ALLOWED = {"US", "UK", "GDP growth"}
+SCHEMES = {"measure", "economy", "input_flag"}
 
 
 def alternative_labels():
@@ -42,6 +48,8 @@ def alternative_labels():
     labels = []
     with open(VOCABULARY, encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
+            if row["scheme"] not in SCHEMES:
+                continue
             for label in [part.strip() for part in row["altLabel"].split("|") if part.strip()]:
                 if label not in ALLOWED:
                     labels.append((label, row["prefLabel"], row["id"]))
