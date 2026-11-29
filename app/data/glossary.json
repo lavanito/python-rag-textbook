@@ -9,7 +9,7 @@
    "alternative_labels": [
     "assertional box"
    ],
-   "definition": "The part of a knowledge graph in which the facts about individual entities are recorded, such as 'Ireland is a member of the euro area'. Kept apart from the ontology so that facts can be added or changed without changing the rules.",
+   "definition": "The third and last of the three parts of a knowledge graph, built after the CBox and the TBox: the facts about individual entities, such as 'Ireland is a member of the euro area', made in the knowledge graph stage of the pipeline. Kept apart from the ontology so that facts can be added or changed without changing the rules, and written only with the classes and properties that the TBox defines.",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "ABox",
@@ -17,7 +17,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "agreement-rate-of-a-cross-check",
@@ -200,7 +200,7 @@
    "alternative_labels": [
     "concept box"
    ],
-   "definition": "The part of a knowledge graph in which the controlled vocabularies, taxonomies and thesauri are recorded, usually in SKOS. Built first, as the governance layer, so that the terms are agreed before any class or fact is written with them.",
+   "definition": "The first of the three parts of a knowledge graph, and the first built: its administrative and governance layer. It holds the controlled vocabularies, metadata application profiles, taxonomies and thesauri, usually in SKOS, made in the first four stages of the ontology pipeline. It also holds the records that govern the whole knowledge graph: its namespaces; the URI, version and licence of each vocabulary, of the ontology and of the facts; and their provenance. Built first so that terms, names and reuse rights are agreed before any class (TBox) or fact (ABox) is written with them.",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "CBox",
@@ -208,7 +208,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "class",
@@ -1322,13 +1322,13 @@
    "approved": "2026-11-27"
   },
   {
-   "id": "price-level-index-pli",
-   "term": "Price level index (PLI)",
-   "preferred_label": "Price level index",
+   "id": "price-level-index-ppp-pli",
+   "term": "Price level index (PPP) (PLI)",
+   "preferred_label": "Price level index (PPP)",
    "alternative_labels": [
     "PLI"
    ],
-   "definition": "The ratio of a PPP to the exchange rate; shows whether an economy is expensive relative to others.",
+   "definition": "The ratio of a PPP to the market exchange rate. Used to compare price levels between economies at one time: it shows how many units of a common currency buy the same volume of goods and services in each economy. Not a consumer price index, which compares prices in one economy over time.",
    "cite": "",
    "link_forms": [
     "Price level index",
@@ -1336,7 +1336,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "property",
@@ -1875,7 +1875,7 @@
    "alternative_labels": [
     "terminological box"
    ],
-   "definition": "The part of a knowledge graph in which the ontology is recorded: classes, properties and their rules.",
+   "definition": "The second of the three parts of a knowledge graph, built after the CBox: the ontology, meaning the classes, properties and their rules, usually in RDFS or OWL, made in the ontology stage of the pipeline; the statement naming the ontology, with its URI, version and licence, is kept in the CBox. Built from the agreed terms of the CBox, so that every class and property has an agreed name before any fact (ABox) is recorded.",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "TBox",
@@ -1883,7 +1883,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "template-part-of-the-reply",
