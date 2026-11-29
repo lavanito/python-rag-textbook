@@ -100,5 +100,44 @@ seven input flags (27 terms).
 - Aliases are written only here. `tools/sync_vocabulary_aliases.py` copies
   the alternative labels into the aliases of `entities.csv`;
   `tests/test_vocabulary.py` fails if the two differ.
-- Not yet: `broader`, `related` and `exactMatch` (taxonomy, thesaurus and
-  authority links) wait for gate C8a.
+- `broader` and `related` (taxonomy and thesaurus) were added at gate A4c
+  (below); `exactMatch` (authority links) is not yet used.
+
+## Three boxes: CBox, TBox and ABox (gate A4c, added 29 November 2026)
+
+The graph's sources follow Talisman's three boxes, in their strict order: the
+CBox first, then the TBox, then the ABox (Lavan, 29 November 2026, option b2).
+`entities.csv` and `triples.csv` are no longer edited: they are generated
+from the sources, and a test checks that they are unchanged byte for byte.
+
+| Box | Source file | What it holds |
+| --- | --- | --- |
+| CBox | `controlled_vocabulary.csv` | Every concept, with its preferred, alternative and hidden labels, definition, `broader` (taxonomy) and `related` (thesaurus) |
+| CBox | `thesaurus.csv` | Each related link between two concepts, with its evidence and note |
+| TBox | `schema.json` | The kinds of entity and the relations allowed between them |
+| ABox | `abox_entities.csv` | Every entity of the graph, in order, with its kind; a label only for entities the vocabulary does not hold (manuals, question types, one indicator) |
+| ABox | `abox_facts.csv` | Every fact that is not a thesaurus link (119 of the 131 triples) |
+| — | `book_compatibility.csv` | Each value the generated files keep from before A4c, with its reason |
+
+`python tools/build_graph_files.py` writes `entities.csv` and `triples.csv`;
+`tests/test_graph_files.py` checks the rebuild, the thesaurus links against
+the `related` column, and the taxonomy.
+
+- The vocabulary now holds 60 terms: the first set of 27; the 33 concepts that
+  were only in `entities.csv`, less depreciation (2025 SNA), merged into
+  consumption of fixed capital as an alternative label; and the taxonomy's top
+  concept, national accounts aggregate (a draft). Definitions are those
+  approved in the review Sheet, tab "CBox concepts", on 29 November 2026.
+- First taxonomy: gross domestic product, gross national income, gross
+  national product (BEA), net domestic product and net national income are
+  each narrower than national accounts aggregate. The measures are to be
+  described by facets (aggregate, denominator, price basis, form), not placed
+  in the tree.
+- Thesaurus: the ten `related_to` triples, and chained dollars, now related
+  to chain-linked volume measures rather than the same concept.
+- Corrected labels and links wait for the A6 rerun where they would change
+  Chapter 5's measured results: names removed from a concept's alternative
+  labels are kept as hidden labels (searched, never shown), and
+  `book_compatibility.csv` lists the values kept in the generated files
+  (the price level index's qualifier "(PPP)", "GNI*", "public services", the
+  merged depreciation row and its two triples, and the chained dollars link).

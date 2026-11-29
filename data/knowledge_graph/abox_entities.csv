@@ -1,0 +1,68 @@
+id,type,label,aliases
+terms_of_trade,Concept,,
+trading_gain,Concept,,
+real_gdi,Concept,,
+bea_gdi,Concept,,
+gdp,Concept,,
+gni,Concept,,
+gnp,Concept,,
+nni,Concept,,
+ndp,Concept,,
+consumption_of_fixed_capital,Concept,,
+depreciation_2025,Concept,,
+depletion,Concept,,
+double_deflation,Concept,,
+chain_linking,Concept,,
+volume_measure,Concept,,
+chained_dollars,Concept,,
+ppp,Concept,,
+price_level_index,Concept,,
+comparison_resistant_services,Concept,,
+hedonic_adjustment,Concept,,
+hours_worked,Concept,,
+labour_quality,Concept,,
+population,Concept,,
+residence,Concept,,
+remittances,Concept,,
+modified_gni,Concept,,
+globalisation,Concept,,
+revisions,Concept,,
+seasonal_adjustment,Concept,,
+gdp_deflator,Concept,,
+benchmark_year,Concept,,
+ppp_extrapolation,Concept,,
+hard_to_measure_services,Concept,,
+SNA08,Manual,System of National Accounts 2008,2008 SNA
+SNA25,Manual,System of National Accounts 2025,2025 SNA
+ESA10,Manual,European System of Accounts 2010,ESA 2010
+BEA,Manual,BEA NIPA Handbook (December 2024),NIPA Handbook
+PPP23,Manual,Eurostat-OECD Methodological Manual on PPPs (2023),PPP manual
+QNA17,Manual,IMF Quarterly National Accounts Manual (2017),QNA manual
+UNA14,Manual,OECD Understanding National Accounts (2014),
+CSO,Manual,CSO Ireland: Modified GNI (web page),
+ONS,Manual,ONS blog: The hardest part of productivity measurement (2019),
+WB13,Manual,World Bank: Measuring the Real Size of the World Economy (2013),ICP 2005 book
+united_states,Economy,,
+euro_area,Economy,,
+united_kingdom,Economy,,
+china,Economy,,
+india,Economy,,
+japan,Economy,,
+ireland,Economy,,
+gni_per_head_ppp,Indicator,,
+gni_per_hour_ppp,Indicator,GNI per hour worked at PPP,GNI per hour; national income per hour worked
+real_gdp_growth,Indicator,,
+gdp_per_hour,Indicator,,
+living_standards,QuestionType,living standards,better off; richer; income
+growth,QuestionType,growth,growing faster; expansion
+productivity,QuestionType,productivity,output per hour; efficiency
+population_total,Indicator,,
+nni_growth,Indicator,,
+gdp_per_head_ppp,Indicator,,
+gni_total,Indicator,,
+average_hours,Indicator,,
+real_nni_per_head_ppp,Indicator,,
+real_nni_per_hour,Indicator,,
+employment_rate,Indicator,,
+spending_components,Indicator,,
+trend_gap,Indicator,,

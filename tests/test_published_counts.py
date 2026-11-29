@@ -66,7 +66,7 @@ CURRENT_TOTALS = [
     ("book/ch12_routing.md", r"The bank: (\d+) questions", "bank questions"),
     ("book/ch05_hybrid_search.md", r"`entities\.csv` lists (\d+) things", "things"),
     ("book/ch05_hybrid_search.md", r"With (\d+) triplets", "triplets"),
-    ("data/knowledge_graph/README.md", r"seven input flags \((\d+) terms\)", "vocabulary terms"),
+    ("data/knowledge_graph/README.md", r"The vocabulary now holds (\d+) terms", "vocabulary terms"),
 ]
 
 GRAPH_WORDS = re.compile(r"\b(\d+|six|ten|twelve) (things|triplets|relations|kinds)\b")
@@ -102,7 +102,8 @@ def test_every_graph_count_in_the_text_matches_the_data():
     assert problems == []
 
 
-def test_counts_known_on_21_november_2026():
+def test_counts_known_on_29_november_2026():
     # The counts the build spec and the handover quote; change them together.
+    # Vocabulary: 27 terms until 29 Nov; 60 since gate A4c (32 concepts, one draft top concept).
     assert recompute() == {"passages": 57, "sources": 10, "bank questions": 56, "things": 67,
-                           "triplets": 131, "relations": 12, "kinds": 6, "vocabulary terms": 27}
+                           "triplets": 131, "relations": 12, "kinds": 6, "vocabulary terms": 60}
