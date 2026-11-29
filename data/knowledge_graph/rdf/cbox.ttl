@@ -399,18 +399,19 @@ cb:real_gdi a skos:Concept ;
 
 cb:real_gdp_growth a skos:Concept ;
     dcterms:created "2026-11-21"^^xsd:date ;
-    dcterms:modified "2026-11-21"^^xsd:date ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "GDP growth"@en,
         "GDP in volume"@en,
         "economic growth"@en,
+        "growth in real GDP"@en,
         "how fast the economy grew"@en,
         "real growth"@en ;
     skos:definition "The change from the year before in GDP at constant prices, in log points (100 times the change in the natural log); close to the percentage change for small changes."@en ;
     skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "real_gdp_growth" ;
-    skos:prefLabel "growth in real GDP"@en ;
+    skos:prefLabel "growth in real GDP at constant local currency prices"@en ;
     skos:scopeNote "What it leaves out: It measures output, not income or well-being; it leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women; and growth in services whose prices are hard to measure, such as public services, is uncertain."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> .
 
