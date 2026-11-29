@@ -111,3 +111,27 @@ def test_facts_and_links_cover_every_triple_once():
             if c["file"] == "triples.csv" and c["source"] == "" and c["column"] == "subject"}
     rows = facts + links + sorted(kept)
     assert sorted(rows) == list(range(1, len(read("triples.csv")) + 1))
+
+
+def test_measure_facets_as_approved():
+    # Approved by Lavan, 29 Nov 2026 (review Sheet, tab "Facets").
+    allowed = {"denominator": {"total", "per head", "per hour worked"},
+               "priceBasis": {"current PPPs", "constant PPPs", "volume", "current US dollars"},
+               "form": {"level", "growth", "growth split into parts"}}
+    facets = read("measure_facets.csv")
+    measures = {i for i, t in VOCABULARY.items() if t["scheme"] == "measure"}
+    assert sorted(r["id"] for r in facets) == sorted(measures)
+    in_grid = [r for r in facets if r["aggregate"]]
+    assert len(in_grid) == 8
+    for row in facets:
+        if not row["aggregate"]:
+            assert not (row["denominator"] or row["priceBasis"] or row["form"]), row["id"]
+            assert row["note"].startswith("outside the grid"), row["id"]
+            continue
+        assert VOCABULARY[row["aggregate"]]["broader"] == "national_accounts_aggregate", row["id"]
+        for facet, values in allowed.items():
+            assert row[facet] in values, (row["id"], facet)
+    # The two checked on 29 Nov: GDP per head is at current PPPs; real GDP growth uses no PPPs.
+    by_id = {r["id"]: r for r in facets}
+    assert by_id["gdp_per_head_ppp"]["priceBasis"] == "current PPPs"
+    assert by_id["real_gdp_growth"]["priceBasis"] == "volume"

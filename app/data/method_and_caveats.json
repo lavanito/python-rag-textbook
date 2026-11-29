@@ -1,6 +1,6 @@
 {
  "title": "Method and caveats",
- "status": "approved by the vertical domain expert, 23 Nov 2026 (caveat 1 corrected and approved the same day)",
+ "status": "approved by the vertical domain expert, 23 Nov 2026 (caveat 1 corrected and approved the same day; the three boxes added and approved 29 Nov 2026)",
  "counts": {
   "passages": 57,
   "sources": 10,
@@ -87,7 +87,13 @@
     "agree": 1,
     "total": 1
    }
-  ]
+  ],
+  "graph": {
+   "vocabulary_terms": 60,
+   "classes": 6,
+   "relations": 12,
+   "facts": 119
+  }
  },
  "caveats": [
   {
@@ -117,6 +123,10 @@
   {
    "title": "Explanations come from a small language model and are often dropped",
    "text": "Of the 24 questions answered with figures from code, 3 are lookups and get no explanation. Of the rest, 2 showed an explanation with content (the vertical domain expert judged 1 good and 1 a fault), 9 showed only the sentence \"No explanation is available from the passages.\", and 10 were dropped because the explanation failed the checks twice. The explanations were written on a laptop by qwen3:4b-instruct (context 8,192 tokens, temperature 0)."
+  },
+  {
+   "title": "The knowledge graph is kept in three boxes",
+   "text": "The knowledge graph is kept in three boxes, in the order of Talisman's ontology pipeline. The CBox holds 60 controlled vocabulary terms in SKOS, with a first taxonomy and a thesaurus; the TBox holds six classes and twelve relations in RDFS, with SHACL shapes; and the ABox holds the entities and 119 facts, each with its evidence. In tests, the ABox is checked against the shapes, and the files used for search are checked to be rebuilt from the boxes byte for byte. The method follows Talisman (2026), Ontology Pipeline."
   }
  ]
 }

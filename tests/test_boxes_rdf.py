@@ -120,3 +120,12 @@ def test_exports_follow_the_sources_not_the_values_kept_for_the_book():
     everything = CBOX + TBOX + ABOX
     assert not any("depreciation_2025" in str(term) for triple in everything for term in triple)
     assert (tool.CB["price_level_index"], SKOS.prefLabel, Literal("price level index (PPP)", lang="en")) in CBOX
+
+
+def test_facets_of_the_measures():
+    aggregate = tool.CB["facet/aggregate"]
+    with_aggregate = set(CBOX.subjects(aggregate, None))
+    assert len(with_aggregate) == 8
+    assert CBOX.value(tool.CB["real_gdp_growth"], tool.CB["facet/priceBasis"]) == Literal("volume", lang="en")
+    assert CBOX.value(tool.CB["gdp_per_head_ppp"], aggregate) == tool.CB["gdp"]
+    assert CBOX.value(tool.CB["population_total"], aggregate) is None
