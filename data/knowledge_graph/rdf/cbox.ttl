@@ -807,9 +807,6 @@ cb:ppp a skos:Concept ;
         cb:price_level_index ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
 
-<https://id.lavanito.com/governed-rag/maker> a foaf:Organization ;
-    foaf:name "Lavan Mahadeva Limited" .
-
 cb:gdp a skos:Concept ;
     dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:modified "2026-11-29"^^xsd:date ;
@@ -880,6 +877,9 @@ cb:national_accounts_aggregate a skos:Concept ;
     skos:prefLabel "national accounts aggregate"@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
 
+<https://id.lavanito.com/governed-rag/maker> a foaf:Organization ;
+    foaf:name "Lavan Mahadeva Limited" .
+
 cb: a owl:Ontology ;
     dcterms:creator <https://id.lavanito.com/governed-rag/maker> ;
     dcterms:issued "2026-11-29"^^xsd:date ;
@@ -889,7 +889,10 @@ cb: a owl:Ontology ;
     owl:versionInfo "0.1.0" .
 
 <https://id.lavanito.com/governed-rag/cbox/scheme/economy> a skos:ConceptScheme ;
+    dcterms:created "2026-11-21"^^xsd:date ;
     dcterms:isPartOf cb: ;
+    dcterms:modified "2026-11-22"^^xsd:date ;
+    dcterms:publisher <https://id.lavanito.com/governed-rag/maker> ;
     dcterms:title "Governed RAG economies: the six economies and Ireland"@en ;
     skos:hasTopConcept cb:china,
         cb:euro_area,
@@ -900,7 +903,10 @@ cb: a owl:Ontology ;
         cb:united_states .
 
 <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> a skos:ConceptScheme ;
+    dcterms:created "2026-11-21"^^xsd:date ;
     dcterms:isPartOf cb: ;
+    dcterms:modified "2026-11-23"^^xsd:date ;
+    dcterms:publisher <https://id.lavanito.com/governed-rag/maker> ;
     dcterms:title "Governed RAG input flags: flags on the NNI model's inputs"@en ;
     skos:hasTopConcept cb:flag_break,
         cb:flag_forecast,
@@ -911,7 +917,10 @@ cb: a owl:Ontology ;
         cb:flag_published .
 
 <https://id.lavanito.com/governed-rag/cbox/scheme/measure> a skos:ConceptScheme ;
+    dcterms:created "2026-11-21"^^xsd:date ;
     dcterms:isPartOf cb: ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:publisher <https://id.lavanito.com/governed-rag/maker> ;
     dcterms:title "Governed RAG measures: the NNI model's measures"@en ;
     skos:hasTopConcept cb:average_hours,
         cb:employment_rate,
@@ -928,7 +937,10 @@ cb: a owl:Ontology ;
         cb:trend_gap .
 
 <https://id.lavanito.com/governed-rag/cbox/scheme/concept> a skos:ConceptScheme ;
+    dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:isPartOf cb: ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:publisher <https://id.lavanito.com/governed-rag/maker> ;
     dcterms:title "Governed RAG national accounts concepts"@en ;
     skos:hasTopConcept cb:bea_gdi,
         cb:benchmark_year,

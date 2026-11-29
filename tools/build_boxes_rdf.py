@@ -118,12 +118,19 @@ def cbox():
         graph.add((record, DCTERMS.source, URIRef("https://github.com/lavanito/python-rag-textbook")))
         if builds_on:
             graph.add((record, DCTERMS.requires, box(builds_on)))
+    terms = read("controlled_vocabulary.csv")
     for scheme, title in SCHEMES.items():
         uri = CB["scheme/" + scheme]
         graph.add((uri, RDF.type, SKOS.ConceptScheme))
         graph.add((uri, DCTERMS.title, Literal(title, lang="en")))
         graph.add((uri, DCTERMS.isPartOf, box("cbox")))
-    for term in read("controlled_vocabulary.csv"):
+        # Provenance, as Talisman's validator advises (info notes, 29 Nov 2026): the
+        # publisher, the first term's date and the latest change.
+        graph.add((uri, DCTERMS.publisher, MAKER))
+        in_scheme = [t for t in terms if t["scheme"] == scheme]
+        graph.add((uri, DCTERMS.created, Literal(min(t["created"] for t in in_scheme), datatype=XSD.date)))
+        graph.add((uri, DCTERMS.modified, Literal(max(t["modified"] for t in in_scheme), datatype=XSD.date)))
+    for term in terms:
         concept, scheme = CB[term["id"]], CB["scheme/" + term["scheme"]]
         graph.add((concept, RDF.type, SKOS.Concept))
         graph.add((concept, SKOS.inScheme, scheme))

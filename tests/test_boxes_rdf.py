@@ -97,7 +97,9 @@ def test_every_scheme_has_a_title_and_every_concept_one_scheme():
     schemes = set(CBOX.subjects(RDF.type, SKOS.ConceptScheme))
     assert len(schemes) == 4
     for scheme in schemes:
-        assert CBOX.value(scheme, DCTERMS.title) is not None, scheme
+        # Title (warning of 28 Nov); publisher, created and modified (info notes of 29 Nov).
+        for prop in [DCTERMS.title, DCTERMS.publisher, DCTERMS.created, DCTERMS.modified]:
+            assert CBOX.value(scheme, prop) is not None, (scheme, prop)
     concepts = set(CBOX.subjects(RDF.type, SKOS.Concept))
     assert len(concepts) == 60
     for concept in concepts:
