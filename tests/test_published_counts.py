@@ -104,6 +104,6 @@ def test_every_graph_count_in_the_text_matches_the_data():
 
 def test_counts_known_on_29_november_2026():
     # The counts the build spec and the handover quote; change them together.
-    # Vocabulary: 27 terms until 29 Nov; 60 since gate A4c (32 concepts, one draft top concept).
+    # Vocabulary: 27 terms until 29 Nov; 60 since gate A4c (32 concepts and the top concept).
     assert recompute() == {"passages": 57, "sources": 10, "bank questions": 56, "things": 67,
                            "triplets": 131, "relations": 12, "kinds": 6, "vocabulary terms": 60}

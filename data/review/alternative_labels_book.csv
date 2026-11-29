@@ -12,6 +12,7 @@ book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
+book/ch13_model_tool.md,growth in real GDP,real_gdp_growth,growth in real GDP at constant local currency prices
 book/ch13_model_tool.md,household consumption share,spending_components,GDP by spending component (stand-in: household consumption share)
 book/front_matter.md,income per head,gni_per_head_ppp,GNI per head at purchasing power parities
 book/front_matter.md,real net national income per head,real_nni_per_head_ppp,real NNI per head at constant 2021 household-consumption PPPs

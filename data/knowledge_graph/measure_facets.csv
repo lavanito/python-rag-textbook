@@ -1,0 +1,14 @@
+id,aggregate,denominator,priceBasis,form,note
+gni_per_head_ppp,gni,per head,current PPPs,level,
+gdp_per_head_ppp,gdp,per head,current PPPs,level,GDP in current local currency / PPP conversion factor for GDP (PA.NUS.PPP) / population (checked 29 Nov)
+gdp_per_hour,gdp,per hour worked,constant PPPs,level,
+real_nni_per_head_ppp,nni,per head,constant PPPs,level,"PPPs for household consumption, not for GDP"
+real_nni_per_hour,nni,per hour worked,constant PPPs,level,PPPs for household consumption
+nni_growth,nni,per head,volume,growth split into parts,
+real_gdp_growth,gdp,total,volume,growth,GDP at constant local currency prices (NY.GDP.MKTP.KN); no PPPs used (checked 29 Nov)
+gni_total,gni,total,current US dollars,level,"NY.GNP.MKTP.CD: current US dollars at exchange rates, not PPPs"
+population_total,,,,,"outside the grid: a population measure, not a national accounts aggregate"
+average_hours,,,,,"outside the grid: a labour measure, not a national accounts aggregate"
+employment_rate,,,,,outside the grid: stand-in measure
+spending_components,,,,,outside the grid: stand-in measure
+trend_gap,,,,,outside the grid: stand-in measure

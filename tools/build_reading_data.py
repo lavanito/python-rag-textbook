@@ -73,8 +73,11 @@ def catalogue():
     entities = {row["id"]: row for row in read_csv(GRAPH / "entities.csv")}
     measures = {}
     for measure, m in MEASURES.items():
-        row = vocabulary[measure]
-        vocabulary_names = [row["prefLabel"]] + names(row["altLabel"]) + names(row["hiddenLabel"])
+        row = entities[vocabulary[measure]["id"]]
+        # Names from the generated entities.csv, as Chapter 5's search reads them: the
+        # vocabulary's labels, less any kept for the book until the A6 rerun
+        # (data/knowledge_graph/book_compatibility.csv; gate A4c, 29 Nov 2026).
+        vocabulary_names = [row["label"]] + names(row["aliases"])
         by_rule = [f for n in vocabulary_names for f in short_forms(n) if f not in vocabulary_names]
         measures[measure] = {"figure": True, "description": m["description"],
                              "names": vocabulary_names + list(dict.fromkeys(by_rule)),

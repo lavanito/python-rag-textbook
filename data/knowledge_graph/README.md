@@ -126,13 +126,15 @@ the `related` column, and the taxonomy.
 - The vocabulary now holds 60 terms: the first set of 27; the 33 concepts that
   were only in `entities.csv`, less depreciation (2025 SNA), merged into
   consumption of fixed capital as an alternative label; and the taxonomy's top
-  concept, national accounts aggregate (a draft). Definitions are those
+  concept, national accounts aggregate. Definitions are those
   approved in the review Sheet, tab "CBox concepts", on 29 November 2026.
 - First taxonomy: gross domestic product, gross national income, gross
   national product (BEA), net domestic product and net national income are
-  each narrower than national accounts aggregate. The measures are to be
-  described by facets (aggregate, denominator, price basis, form), not placed
-  in the tree.
+  each narrower than national accounts aggregate. The measures are
+  described by four facets in `measure_facets.csv` (aggregate, denominator,
+  price basis, form; approved 29 November 2026), not placed in the tree. Eight
+  measures are in the grid; the population, labour and stand-in measures are
+  outside it.
 - Thesaurus: the ten `related_to` triples, and chained dollars, now related
   to chain-linked volume measures rather than the same concept.
 - Corrected labels and links wait for the A6 rerun where they would change

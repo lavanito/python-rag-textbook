@@ -2,7 +2,8 @@
 Write the knowledge graph's three boxes as RDF in Turtle (gate A4c, Appendix B).
 
 Inputs (data/knowledge_graph/)
-    controlled_vocabulary.csv, thesaurus.csv   the CBox sources
+    controlled_vocabulary.csv, thesaurus.csv,
+    measure_facets.csv                         the CBox sources
     schema.json                                the TBox source
     abox_entities.csv, abox_facts.csv          the ABox sources
     data/corpus/passages.jsonl                 the passages facts point at
@@ -10,7 +11,9 @@ Inputs (data/knowledge_graph/)
 Outputs (data/knowledge_graph/rdf/)
     cbox.ttl     the CBox: one governance record per box (URI, title, version,
                  licence, maker, date, the box it builds on), the namespaces,
-                 and every concept as SKOS, in four concept schemes
+                 every concept as SKOS, in four concept schemes, and the four
+                 facets of the measures (aggregate, denominator, price basis,
+                 form; approved by Lavan, 29 Nov 2026)
     tbox.ttl     the TBox: the schema as RDFS classes and properties
     shapes.ttl   SHACL shapes for the rules tests/test_knowledge_graph.py
                  checks: evidence on every fact, and the kinds of subject and
@@ -115,12 +118,19 @@ def cbox():
         graph.add((record, DCTERMS.source, URIRef("https://github.com/lavanito/python-rag-textbook")))
         if builds_on:
             graph.add((record, DCTERMS.requires, box(builds_on)))
+    terms = read("controlled_vocabulary.csv")
     for scheme, title in SCHEMES.items():
         uri = CB["scheme/" + scheme]
         graph.add((uri, RDF.type, SKOS.ConceptScheme))
         graph.add((uri, DCTERMS.title, Literal(title, lang="en")))
         graph.add((uri, DCTERMS.isPartOf, box("cbox")))
-    for term in read("controlled_vocabulary.csv"):
+        # Provenance, as Talisman's validator advises (info notes, 29 Nov 2026): the
+        # publisher, the first term's date and the latest change.
+        graph.add((uri, DCTERMS.publisher, MAKER))
+        in_scheme = [t for t in terms if t["scheme"] == scheme]
+        graph.add((uri, DCTERMS.created, Literal(min(t["created"] for t in in_scheme), datatype=XSD.date)))
+        graph.add((uri, DCTERMS.modified, Literal(max(t["modified"] for t in in_scheme), datatype=XSD.date)))
+    for term in terms:
         concept, scheme = CB[term["id"]], CB["scheme/" + term["scheme"]]
         graph.add((concept, RDF.type, SKOS.Concept))
         graph.add((concept, SKOS.inScheme, scheme))
@@ -148,7 +158,33 @@ def cbox():
             f"status {term['status']}.", lang="en")))
         graph.add((concept, DCTERMS.created, Literal(term["created"], datatype=XSD.date)))
         graph.add((concept, DCTERMS.modified, Literal(term["modified"], datatype=XSD.date)))
+    add_facets(graph)
     return graph
+
+
+FACETS = {
+    "aggregate": "the national accounts aggregate a measure is built from (a concept of the vocabulary)",
+    "denominator": "what the aggregate is divided by: total (nothing), per head or per hour worked",
+    "priceBasis": "the prices used: current PPPs, constant PPPs, volume or current US dollars",
+    "form": "level, growth, or growth split into parts",
+}
+
+
+def add_facets(graph):
+    """The four facets as properties, and each measure's values (none for those outside the grid)."""
+    for facet, comment in FACETS.items():
+        prop = CB["facet/" + facet]
+        graph.add((prop, RDF.type, RDF.Property))
+        graph.add((prop, RDFS.label, Literal(facet, lang="en")))
+        graph.add((prop, RDFS.comment, Literal(comment, lang="en")))
+        graph.add((prop, RDFS.isDefinedBy, box("cbox")))
+    for row in read("measure_facets.csv"):
+        measure = CB[row["id"]]
+        if row["aggregate"]:
+            graph.add((measure, CB["facet/aggregate"], CB[row["aggregate"]]))
+        for facet in ["denominator", "priceBasis", "form"]:
+            if row[facet]:
+                graph.add((measure, CB["facet/" + facet], Literal(row[facet], lang="en")))
 
 
 def tbox():

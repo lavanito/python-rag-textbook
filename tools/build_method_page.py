@@ -32,6 +32,7 @@ from ragbook.ch14_answer_checks import EXPLAIN_SETTINGS, NO_EXPLANATION, RERUN_F
 
 DATA = REPO / "data"
 OUT = REPO / "app" / "data" / "method_and_caveats.json"
+WORDS = {6: "six", 12: "twelve"}
 NAMES = {"USA": "the United States", "EA21": "the euro area", "GBR": "the United Kingdom",
          "CHN": "China", "IND": "India", "JPN": "Japan", "IRL": "Ireland"}
 
@@ -80,7 +81,17 @@ def counts():
         "raw_files_fingerprinted": len(raw_files()),
         "series_links": len(read_csv(DATA / "series" / "series_links.csv")),
         "agreement": [{"check": c, "agree": a, "total": n} for c, a, n in agreement_rates()],
+        "graph": graph_counts(),
     }
+
+
+def graph_counts():
+    """The three boxes' counts (gate A4c), from the source files."""
+    folder = DATA / "knowledge_graph"
+    schema = json.loads((folder / "schema.json").read_text(encoding="utf-8"))
+    return {"vocabulary_terms": len(read_csv(folder / "controlled_vocabulary.csv")),
+            "classes": len(schema["entity_types"]), "relations": len(schema["relations"]),
+            "facts": len(read_csv(folder / "abox_facts.csv"))}
 
 
 def last_years():
@@ -110,6 +121,7 @@ def caveats(c):
     level = next(a for a in c["agreement"] if a["check"].startswith("level"))
     growth = next(a for a in c["agreement"] if a["check"].startswith("growth, within"))
     e = c["explanations"]
+    g = c["graph"]
     other_gaps = [g for g in c["level_gaps_percent"] if g >= 0.99]
     return [
         {"title": "The last year differs by economy and by measure",
@@ -146,13 +158,22 @@ def caveats(c):
                  f"{e['dropped']} were dropped because the explanation failed the checks twice. "
                  f"The explanations were written on a laptop by qwen3:4b-instruct "
                  f"(context {EXPLAIN_SETTINGS['num_ctx']:,} tokens, temperature {EXPLAIN_SETTINGS['temperature']})."},
+        # Approved by the vertical domain expert, 29 Nov 2026 (Wording tab, row 142, id method_boxes).
+        {"title": "The knowledge graph is kept in three boxes",
+         "text": "The knowledge graph is kept in three boxes, in the order of Talisman's ontology pipeline. "
+                 f"The CBox holds {g['vocabulary_terms']} controlled vocabulary terms in SKOS, with a first "
+                 f"taxonomy and a thesaurus; the TBox holds {WORDS[g['classes']]} classes and "
+                 f"{WORDS[g['relations']]} relations in RDFS, with SHACL shapes; and the ABox holds the "
+                 f"entities and {g['facts']} facts, each with its evidence. In tests, the ABox is checked "
+                 "against the shapes, and the files used for search are checked to be rebuilt from the boxes "
+                 "byte for byte. The method follows Talisman (2026), Ontology Pipeline."},
     ]
 
 
 def build():
     c = counts()
     return {"title": "Method and caveats",
-            "status": "approved by the vertical domain expert, 23 Nov 2026 (caveat 1 corrected and approved the same day)",
+            "status": "approved by the vertical domain expert, 23 Nov 2026 (caveat 1 corrected and approved the same day; the three boxes added and approved 29 Nov 2026)",
             "counts": c, "caveats": caveats(c)}
 
 
