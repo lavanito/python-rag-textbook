@@ -99,3 +99,14 @@ def test_first_use_per_section_is_linked():
         ["passage:Passages"],
         ["ppp:PPPs"],
     ]
+
+
+def test_every_term_cites_a_published_source():
+    """Gate S2 (Lavan, 29 Nov 2026): no row keeps 'New draft by Claude' as its source."""
+    import csv
+    from pathlib import Path
+    path = Path(__file__).parent.parent / "data" / "glossary.csv"
+    with open(path, encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    assert all(row["source"].strip() for row in rows)
+    assert not [row["term"] for row in rows if row["source"].startswith("New draft by Claude")]

@@ -31,7 +31,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "alfred",
@@ -45,7 +45,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "alias",
@@ -132,7 +132,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "bm25",
@@ -234,7 +234,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "closed-world-assumption",
@@ -316,7 +316,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "corpus",
@@ -344,7 +344,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "crosswalk",
@@ -365,14 +365,14 @@
    "term": "Data warehouse",
    "preferred_label": "Data warehouse",
    "alternative_labels": [],
-   "definition": "A central database holding an organisation's data in tables, cleaned and kept for analysis.",
+   "definition": "A database in which data from many sources are combined, current and past values are kept with the time each describes (time-variant), and values are not changed once loaded (non-volatile). Used for analysis and reporting over time, not for running daily transactions. Examples: Snowflake, Google BigQuery, Amazon Redshift, Azure Synapse Analytics, and Databricks, which combines a data warehouse with a data lake (a 'lakehouse').",
    "cite": "",
    "link_forms": [
     "Data warehouse"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "datatype-property",
@@ -459,7 +459,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "dublin-core",
@@ -529,7 +529,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "entity",
@@ -647,7 +647,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "fingerprint-of-a-file",
@@ -661,7 +661,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "forecast-flag",
@@ -718,7 +718,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "genus-differentia-definition",
@@ -749,7 +749,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "gold-passage",
@@ -791,7 +791,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "graphrag",
@@ -819,7 +819,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "hidden-label",
@@ -914,7 +914,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "instance",
@@ -1071,7 +1071,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "mapping-to-another-vocabulary",
@@ -1145,7 +1145,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "nni-model",
@@ -1159,7 +1159,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "nowcast-flag",
@@ -1305,7 +1305,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "preferred-label",
@@ -1485,7 +1485,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "range-of-a-property",
@@ -1573,7 +1573,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "related-associative-relation",
@@ -1702,7 +1702,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "scope-note",
@@ -1744,7 +1744,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "semantic-search",
@@ -1826,7 +1826,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "sparql",
@@ -2041,7 +2041,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "unsupported-number",
@@ -2117,7 +2117,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-29"
   },
   {
    "id": "vertical-domain-expert",
