@@ -53,7 +53,7 @@ of facts in a graph database such as Neo4j, or as RDF with an OWL ontology,
 extract many of them from documents with a language model and have people
 check the doubtful ones, and search them with a search engine such as
 Elasticsearch or OpenSearch. The ideas are the same: kinds of thing, typed
-relations, evidence for each fact. Appendix D loads this graph into Neo4j.
+relations, evidence for each fact.
 
 ## Measures (indicators), added 16 November 2026
 

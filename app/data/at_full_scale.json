@@ -22,8 +22,8 @@
   },
   {
    "in_this_build": "57 passages from 10 sources.",
-   "at_full_scale": "Every report",
-   "agreed": " manual and note held by the organisation that could answer a question."
+   "at_full_scale": "Every report, manual and note held by the organisation that could answer a question.",
+   "agreed": "2026-11-27"
   },
   {
    "in_this_build": "Hybrid search: keyword search and search by meaning, combined.",
@@ -32,8 +32,8 @@
   },
   {
    "in_this_build": "A knowledge graph of 67 entities and 131 triples.",
-   "at_full_scale": "A graph database, in which each new triple is checked against rules on entry.",
-   "agreed": "2026-11-27"
+   "at_full_scale": "A graph database management system, such as Neo4j, or an RDF triple store queried with SPARQL, in which each new triple is checked against rules on entry.",
+   "agreed": "2026-11-30"
   },
   {
    "in_this_build": "Two use modes, non-commercial and commercial, chosen by the user.",

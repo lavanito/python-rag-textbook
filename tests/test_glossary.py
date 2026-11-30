@@ -28,7 +28,7 @@ glossary = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(glossary)
 
 # Acronyms spelled out in the definition that uses them, or names of places and labels.
-DEFINED_IN_PLACE = {"AI", "AMB", "OUT", "BM", "IRI", "PROV-O", "SQL", "US", "UK", "USA", "Q1", "Q8", "R1", "R6"}
+DEFINED_IN_PLACE = {"AI", "GQL", "AMB", "OUT", "BM", "IRI", "PROV-O", "SQL", "US", "UK", "USA", "Q1", "Q8", "R1", "R6"}
 
 
 def test_stored_file_equals_the_rebuilt_file():
@@ -38,7 +38,7 @@ def test_stored_file_equals_the_rebuilt_file():
 
 def test_every_term_is_approved_written_and_checked():
     rows = glossary.load()
-    assert len(rows) == 148
+    assert len(rows) == 151
     for row in rows:
         assert row["approved"], row["term"]
         assert row["written_by"] == "vertical domain expert", row["term"]

@@ -171,5 +171,5 @@ Fifteen chapters in four parts, then three appendices.
 | 14 | [Checking answers](ch14_answer_checks.md) | Generating answers | `ch14_answer_checks.py` | 10–13 |
 | 15 | [Monitoring token cost](ch15_token_cost.md) | Generating answers | `ch15_token_cost.py` | 12–14 |
 | A | Fine-tuning or retrieval? (not yet written) | Appendix | none (concept only) | — |
-| B | The same pipeline on Weaviate (not yet written) | Appendix | `appB_weaviate.py` | 7–9 |
+| B | From controlled vocabulary to knowledge graph including vector database retrieval (not yet written) | Appendix | `appB_weaviate.py` | 7–9 |
 | C | Glossary (not yet in this folder) | Appendix | — | — |
