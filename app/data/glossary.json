@@ -365,14 +365,31 @@
    "term": "Data warehouse",
    "preferred_label": "Data warehouse",
    "alternative_labels": [],
-   "definition": "A database in which data from many sources are combined, current and past values are kept with the time each describes (time-variant), and values are not changed once loaded (non-volatile). Used for analysis and reporting over time, not for running daily transactions. Examples: Snowflake, Google BigQuery, Amazon Redshift, Azure Synapse Analytics, and Databricks (a 'lakehouse': a data warehouse and a data lake in one system).",
+   "definition": "A database in which data from many sources are combined, current and past values are kept with the time each describes (time-variant), and values are not changed once loaded (non-volatile). Used for analysis and reporting over time, not for running daily transactions. Run on database management systems built for it, such as Snowflake, Google BigQuery, Amazon Redshift, Azure Synapse Analytics and Databricks (a 'lakehouse': a data warehouse and a data lake in one system).",
    "cite": "",
    "link_forms": [
     "Data warehouse"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-29"
+   "approved": "2026-11-30"
+  },
+  {
+   "id": "database-management-system-dbms",
+   "term": "Database management system (DBMS)",
+   "preferred_label": "Database management system",
+   "alternative_labels": [
+    "DBMS"
+   ],
+   "definition": "Software for creating, storing, querying and updating databases, and for controlling who may change them. Its purpose is to keep data consistent and available to many users and programs at once. One product serves many uses, and it holds no data until data is loaded. Vector databases and graph databases are kinds of DBMS.",
+   "cite": "",
+   "link_forms": [
+    "Database management system",
+    "DBMS"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-11-30"
   },
   {
    "id": "datatype-property",
@@ -594,6 +611,20 @@
    "approved": "2026-11-27"
   },
   {
+   "id": "fact",
+   "term": "Fact",
+   "preferred_label": "Fact",
+   "alternative_labels": [],
+   "definition": "A statement taken as true. In a knowledge graph, each fact is stated as one triple in the ABox, with its evidence. Recorded so that a question is answered from statements checked against the TBox's rules, not from a language model's memory.",
+   "cite": "",
+   "link_forms": [
+    "Fact"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-11-30"
+  },
+  {
    "id": "fair-score",
    "term": "Fair score",
    "preferred_label": "Fair score",
@@ -784,14 +815,14 @@
    "term": "Graph database",
    "preferred_label": "Graph database",
    "alternative_labels": [],
-   "definition": "A database in which entities and the relations between them are recorded, built for following chains of relations quickly. A triple store is one kind, holding RDF triples.",
+   "definition": "A database management system in which entities and the relations between them are recorded, built for following chains of relations quickly. There are two kinds: a triple store holds RDF triples and is queried with SPARQL; a property graph database, such as Neo4j, holds a property graph and is queried with Cypher or GQL (Graph Query Language).",
    "cite": "",
    "link_forms": [
     "Graph database"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-29"
+   "approved": "2026-11-30"
   },
   {
    "id": "graphrag",
@@ -1351,6 +1382,20 @@
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
    "approved": "2026-11-27"
+  },
+  {
+   "id": "property-graph",
+   "term": "Property graph",
+   "preferred_label": "Property graph",
+   "alternative_labels": [],
+   "definition": "A graph model in which each entity and each relation can carry its own datatype properties, such as a date or a source. Its purpose is to record values about a relation on the relation itself. In RDF, values about a relation need an extra statement about its triple: in our ABox, each triple's evidence and note. Property graph systems call entities nodes and relations edges. Used by property graph database management systems such as Neo4j, Memgraph and Amazon Neptune.",
+   "cite": "",
+   "link_forms": [
+    "Property graph"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-11-30"
   },
   {
    "id": "provenance",
@@ -2096,14 +2141,14 @@
    "term": "Vector database",
    "preferred_label": "Vector database",
    "alternative_labels": [],
-   "definition": "A store of embeddings with their text and metadata, in which the closest embeddings can be found without comparing every one. Used for search by meaning over large collections.",
+   "definition": "A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. Used for search by meaning over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus.",
    "cite": "",
    "link_forms": [
     "Vector database"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-30"
   },
   {
    "id": "vector-index",
