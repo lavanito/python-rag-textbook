@@ -1,0 +1,19 @@
+element,label,rdf_property,standard,applies_to,required,max_count,allowed,checked_in
+id,Identifier,(the concept's URI),RDF,all,yes,1,"lower-case letters, digits and _; no two the same",profile.ttl; test_vocabulary.py
+scheme,Concept scheme,skos:inScheme,SKOS,all,yes,1,measure | economy | input_flag | concept,profile.ttl
+prefLabel,Preferred label,skos:prefLabel,SKOS,all,yes,1,English text; never used as any other label,profile.ttl; test_vocabulary.py
+altLabel,Alternative labels,skos:altLabel,SKOS,all,no,any,English text; never used as any other label,profile.ttl; test_vocabulary.py
+hiddenLabel,Hidden labels,skos:hiddenLabel,SKOS,all,no,any,"English text, with a scope note saying why it is hidden",profile.ttl
+definition,Definition,skos:definition,SKOS,all,yes,1,at least one full sentence,profile.ttl
+scopeNote,Scope note,skos:scopeNote,SKOS,all,no,1,text,profile.ttl
+notation,Code used in the data,skos:notation,SKOS,measure | economy | input_flag,yes,1,the code in the data files,profile.ttl
+broader,Broader term,skos:broader,SKOS,all,no,1,"another term's identifier, with no loops",profile.ttl; test_vocabulary.py
+related,Related terms,skos:related,SKOS,all,no,any,"another term's identifier, each link also in thesaurus.csv with its evidence",profile.ttl; test_vocabulary.py
+exactMatch,Links to other vocabularies,skos:exactMatch,SKOS,all,no,any,a web address in another vocabulary,profile.ttl
+series,Series codes,(not in the RDF; decision P2),own column,measure,yes,any,World Bank or Penn World Table series codes,test_metadata_profile.py
+definitionSource,Source of the definition,dcterms:source,DCMI Terms,all,yes,1,a citation or a public page,profile.ttl
+writtenBy,Written by,dcterms:creator,DCMI Terms,all,yes,1,vertical domain expert,profile.ttl
+checkedBy,Checked by,dcterms:contributor,DCMI Terms,all,yes,1,horizontal domain expert,profile.ttl
+status,Status,adms:status,W3C ADMS,all,yes,1,approved (ADMS Completed) | draft (ADMS UnderDevelopment),profile.ttl
+created,Created,dcterms:created,DCMI Terms,all,yes,1,a date,profile.ttl
+modified,Last changed,dcterms:modified,DCMI Terms,all,yes,1,"a date, not before Created",profile.ttl

@@ -3,7 +3,7 @@ Write the knowledge graph's three boxes as RDF in Turtle (gate A4c, Appendix B).
 
 Inputs (data/knowledge_graph/)
     controlled_vocabulary.csv, thesaurus.csv,
-    measure_facets.csv                         the CBox sources
+    measure_facets.csv, metadata_profile.csv   the CBox sources
     schema.json                                the TBox source
     abox_entities.csv, abox_facts.csv          the ABox sources
     data/corpus/passages.jsonl                 the passages facts point at
@@ -14,6 +14,10 @@ Outputs (data/knowledge_graph/rdf/)
                  every concept as SKOS, in four concept schemes, and the four
                  facets of the measures (aggregate, denominator, price basis,
                  form; approved by Lavan, 29 Nov 2026)
+    profile.ttl  the CBox's metadata application profile (stage 2) as SHACL
+                 shapes, built from metadata_profile.csv (approved by Lavan,
+                 30 Nov 2026): the facts every concept must carry, how many,
+                 and which values are allowed
     tbox.ttl     the TBox: the schema as RDFS classes and properties
     shapes.ttl   SHACL shapes for the rules tests/test_knowledge_graph.py
                  checks: evidence on every fact, and the kinds of subject and
@@ -40,7 +44,7 @@ import csv
 import json
 from pathlib import Path
 
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import DCTERMS, FOAF, OWL, RDF, RDFS, SH, SKOS, XSD
 
@@ -55,6 +59,14 @@ AB = Namespace(BASE + "abox/")
 SHP = Namespace(BASE + "tbox/shapes/")
 MAKER = URIRef(BASE + "maker")
 LICENCE = URIRef("https://creativecommons.org/licenses/by/4.0/")
+PRF = Namespace(BASE + "cbox/profile/")
+ADMS = Namespace("http://www.w3.org/ns/adms#")
+# Who wrote and who checked each term, as agents (decision P1, Lavan, 30 Nov 2026).
+ROLES = {"vertical domain expert": URIRef(BASE + "role/vertical-domain-expert"),
+         "horizontal domain expert": URIRef(BASE + "role/horizontal-domain-expert")}
+# Status values from the ADMS status vocabulary (http://purl.org/adms/status/).
+STATUS = {"approved": URIRef("http://purl.org/adms/status/Completed"),
+          "draft": URIRef("http://purl.org/adms/status/UnderDevelopment")}
 VERSION = "0.1.0"
 ISSUED = "2026-11-29"
 
@@ -71,7 +83,7 @@ SCHEMES = {
     "concept": "Governed RAG national accounts concepts",
 }
 PREFIXES = {"cb": CB, "tb": TB, "ab": AB, "shp": SHP, "skos": SKOS, "dcterms": DCTERMS,
-            "owl": OWL, "foaf": FOAF, "sh": SH}
+            "owl": OWL, "foaf": FOAF, "sh": SH, "adms": ADMS, "prf": PRF}
 
 
 def read(name):
@@ -107,6 +119,9 @@ def cbox():
     graph = new_graph()
     graph.add((MAKER, RDF.type, FOAF.Organization))
     graph.add((MAKER, FOAF.name, Literal("Lavan Mahadeva Limited")))
+    for name, role in ROLES.items():
+        graph.add((role, RDF.type, DCTERMS.Agent))
+        graph.add((role, RDFS.label, Literal(name, lang="en")))
     for name, title, builds_on in BOXES:
         record = box(name)
         graph.add((record, RDF.type, OWL.Ontology))
@@ -153,9 +168,9 @@ def cbox():
         for other in split(term["related"]):
             graph.add((concept, SKOS.related, CB[other]))
         graph.add((concept, DCTERMS.source, Literal(term["definitionSource"])))
-        graph.add((concept, SKOS.editorialNote, Literal(
-            f"Written by the {term['writtenBy']}; checked by the {term['checkedBy']}; "
-            f"status {term['status']}.", lang="en")))
+        graph.add((concept, DCTERMS.creator, ROLES[term["writtenBy"]]))
+        graph.add((concept, DCTERMS.contributor, ROLES[term["checkedBy"]]))
+        graph.add((concept, ADMS.status, STATUS[term["status"]]))
         graph.add((concept, DCTERMS.created, Literal(term["created"], datatype=XSD.date)))
         graph.add((concept, DCTERMS.modified, Literal(term["modified"], datatype=XSD.date)))
     add_facets(graph)
@@ -185,6 +200,96 @@ def add_facets(graph):
         for facet in ["denominator", "priceBasis", "form"]:
             if row[facet]:
                 graph.add((measure, CB["facet/" + facet], Literal(row[facet], lang="en")))
+
+
+# The values each element of the profile allows, as SHACL constraints. The
+# element names and the rules (required, how many) come from metadata_profile.csv.
+TEXT = [(SH.datatype, RDF.langString)]
+ALLOWED = {
+    "scheme": "in-schemes", "prefLabel": TEXT, "altLabel": TEXT, "hiddenLabel": TEXT,
+    "definition": TEXT + [(SH.pattern, Literal("\\.$"))],     # at least one full sentence
+    "scopeNote": TEXT, "notation": [(SH.datatype, XSD.string)],
+    "broader": [(SH["class"], SKOS.Concept)], "related": [(SH["class"], SKOS.Concept)],
+    "exactMatch": [(SH.nodeKind, SH.IRI)], "definitionSource": [(SH.minLength, Literal(1))],
+    "writtenBy": [(SH.hasValue, ROLES["vertical domain expert"])],
+    "checkedBy": [(SH.hasValue, ROLES["horizontal domain expert"])],
+    "status": "in-status",
+    "created": [(SH.datatype, XSD.date), (SH.lessThanOrEquals, DCTERMS.modified)],
+    "modified": [(SH.datatype, XSD.date)],
+}
+NOT_IN_RDF = {"id", "series"}   # id is the URI (checked by a pattern); series: decision P2 (a)
+
+
+def curie(name):
+    prefix, local = name.split(":")
+    return PREFIXES[prefix][local]
+
+
+def add_list(graph, head, items):
+    Collection(graph, head, list(items))
+    return head
+
+
+def profile():
+    """The metadata application profile as SHACL shapes (stage 2 of the CBox)."""
+    graph = new_graph()
+    graph.add((PRF[""], RDFS.isDefinedBy, box("cbox")))
+    concept = PRF["Concept"]
+    graph.add((concept, RDF.type, SH.NodeShape))
+    graph.add((concept, SH.targetClass, SKOS.Concept))
+    graph.add((concept, SH.nodeKind, SH.IRI))
+    graph.add((concept, SH.pattern, Literal("^" + str(CB).replace(".", "\\.") + "[a-z0-9_]+$")))
+    for rule in read("metadata_profile.csv"):
+        element = rule["element"]
+        if element in NOT_IN_RDF:
+            continue
+        path = curie(rule["rdf_property"])
+        prop = PRF["Concept-" + element]
+        graph.add((concept, SH.property, prop))
+        graph.add((prop, SH.path, path))
+        graph.add((prop, SH.name, Literal(rule["label"], lang="en")))
+        if rule["required"] == "yes" and rule["applies_to"] == "all":
+            graph.add((prop, SH.minCount, Literal(1)))
+        if rule["max_count"] == "1":
+            graph.add((prop, SH.maxCount, Literal(1)))
+        allowed = ALLOWED[element]
+        if allowed == "in-schemes":
+            graph.add((prop, SH["in"], add_list(graph, PRF["schemes"],
+                                               [CB["scheme/" + s] for s in SCHEMES])))
+        elif allowed == "in-status":
+            graph.add((prop, SH["in"], add_list(graph, PRF["statuses"], STATUS.values())))
+        else:
+            for constraint, value in allowed:
+                graph.add((prop, constraint, value))
+        if rule["required"] == "yes" and rule["applies_to"] != "all":
+            # Required only in some concept schemes: a shape on each scheme asks
+            # every concept in it (the inverse of skos:inScheme) for the element.
+            needs = PRF["Has-" + element]
+            graph.add((needs, RDF.type, SH.NodeShape))
+            needs_prop = PRF["Has-" + element + "-value"]
+            graph.add((needs, SH.property, needs_prop))
+            graph.add((needs_prop, SH.path, path))
+            graph.add((needs_prop, SH.minCount, Literal(1)))
+            for scheme in split(rule["applies_to"]):
+                shape = PRF[f"Scheme-{scheme}-{element}"]
+                members = PRF[f"Scheme-{scheme}-{element}-members"]
+                inverse = BNode()          # SHACL: an inverse path is a blank node
+                graph.add((shape, RDF.type, SH.NodeShape))
+                graph.add((shape, SH.targetNode, CB["scheme/" + scheme]))
+                graph.add((shape, SH.property, members))
+                graph.add((members, SH.path, inverse))
+                graph.add((inverse, SH.inversePath, SKOS.inScheme))
+                graph.add((members, SH.node, needs))
+        if element == "hiddenLabel":
+            # A hidden label needs a scope note saying why it is hidden.
+            why = PRF["HiddenLabelHasScopeNote"]
+            why_prop = PRF["HiddenLabelHasScopeNote-scopeNote"]
+            graph.add((why, RDF.type, SH.NodeShape))
+            graph.add((why, SH.targetSubjectsOf, SKOS.hiddenLabel))
+            graph.add((why, SH.property, why_prop))
+            graph.add((why_prop, SH.path, SKOS.scopeNote))
+            graph.add((why_prop, SH.minCount, Literal(1)))
+    return graph
 
 
 def tbox():
@@ -287,7 +392,7 @@ def abox():
     return graph
 
 
-BUILDERS = {"cbox.ttl": cbox, "tbox.ttl": tbox, "shapes.ttl": shapes, "abox.ttl": abox}
+BUILDERS = {"cbox.ttl": cbox, "profile.ttl": profile, "tbox.ttl": tbox, "shapes.ttl": shapes, "abox.ttl": abox}
 
 
 def main(out=OUT):

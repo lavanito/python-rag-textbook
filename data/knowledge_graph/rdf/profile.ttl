@@ -1,0 +1,160 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix cb: <https://id.lavanito.com/governed-rag/cbox/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prf: <https://id.lavanito.com/governed-rag/cbox/profile/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+prf: rdfs:isDefinedBy cb: .
+
+prf:Concept a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://id\\.lavanito\\.com/governed-rag/cbox/[a-z0-9_]+$" ;
+    sh:property prf:Concept-altLabel,
+        prf:Concept-broader,
+        prf:Concept-checkedBy,
+        prf:Concept-created,
+        prf:Concept-definition,
+        prf:Concept-definitionSource,
+        prf:Concept-exactMatch,
+        prf:Concept-hiddenLabel,
+        prf:Concept-modified,
+        prf:Concept-notation,
+        prf:Concept-prefLabel,
+        prf:Concept-related,
+        prf:Concept-scheme,
+        prf:Concept-scopeNote,
+        prf:Concept-status,
+        prf:Concept-writtenBy ;
+    sh:targetClass skos:Concept .
+
+prf:HiddenLabelHasScopeNote a sh:NodeShape ;
+    sh:property prf:HiddenLabelHasScopeNote-scopeNote ;
+    sh:targetSubjectsOf skos:hiddenLabel .
+
+prf:Scheme-economy-notation a sh:NodeShape ;
+    sh:property prf:Scheme-economy-notation-members ;
+    sh:targetNode <https://id.lavanito.com/governed-rag/cbox/scheme/economy> .
+
+prf:Scheme-input_flag-notation a sh:NodeShape ;
+    sh:property prf:Scheme-input_flag-notation-members ;
+    sh:targetNode <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> .
+
+prf:Scheme-measure-notation a sh:NodeShape ;
+    sh:property prf:Scheme-measure-notation-members ;
+    sh:targetNode <https://id.lavanito.com/governed-rag/cbox/scheme/measure> .
+
+prf:Concept-altLabel sh:datatype rdf:langString ;
+    sh:name "Alternative labels"@en ;
+    sh:path skos:altLabel .
+
+prf:Concept-broader sh:class skos:Concept ;
+    sh:maxCount 1 ;
+    sh:name "Broader term"@en ;
+    sh:path skos:broader .
+
+prf:Concept-checkedBy sh:hasValue <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Checked by"@en ;
+    sh:path dcterms:contributor .
+
+prf:Concept-created sh:datatype xsd:date ;
+    sh:lessThanOrEquals dcterms:modified ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Created"@en ;
+    sh:path dcterms:created .
+
+prf:Concept-definition sh:datatype rdf:langString ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Definition"@en ;
+    sh:path skos:definition ;
+    sh:pattern "\\.$" .
+
+prf:Concept-definitionSource sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:minLength 1 ;
+    sh:name "Source of the definition"@en ;
+    sh:path dcterms:source .
+
+prf:Concept-exactMatch sh:name "Links to other vocabularies"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path skos:exactMatch .
+
+prf:Concept-hiddenLabel sh:datatype rdf:langString ;
+    sh:name "Hidden labels"@en ;
+    sh:path skos:hiddenLabel .
+
+prf:Concept-modified sh:datatype xsd:date ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Last changed"@en ;
+    sh:path dcterms:modified .
+
+prf:Concept-notation sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "Code used in the data"@en ;
+    sh:path skos:notation .
+
+prf:Concept-prefLabel sh:datatype rdf:langString ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Preferred label"@en ;
+    sh:path skos:prefLabel .
+
+prf:Concept-related sh:class skos:Concept ;
+    sh:name "Related terms"@en ;
+    sh:path skos:related .
+
+prf:Concept-scheme sh:in prf:schemes ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Concept scheme"@en ;
+    sh:path skos:inScheme .
+
+prf:Concept-scopeNote sh:datatype rdf:langString ;
+    sh:maxCount 1 ;
+    sh:name "Scope note"@en ;
+    sh:path skos:scopeNote .
+
+prf:Concept-status sh:in prf:statuses ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Status"@en ;
+    sh:path adms:status .
+
+prf:Concept-writtenBy sh:hasValue <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Written by"@en ;
+    sh:path dcterms:creator .
+
+prf:Has-notation-value sh:minCount 1 ;
+    sh:path skos:notation .
+
+prf:HiddenLabelHasScopeNote-scopeNote sh:minCount 1 ;
+    sh:path skos:scopeNote .
+
+prf:Scheme-economy-notation-members sh:node prf:Has-notation ;
+    sh:path [ sh:inversePath skos:inScheme ] .
+
+prf:Scheme-input_flag-notation-members sh:node prf:Has-notation ;
+    sh:path [ sh:inversePath skos:inScheme ] .
+
+prf:Scheme-measure-notation-members sh:node prf:Has-notation ;
+    sh:path [ sh:inversePath skos:inScheme ] .
+
+prf:schemes rdf:first <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    rdf:rest ( <https://id.lavanito.com/governed-rag/cbox/scheme/economy> <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ) .
+
+prf:statuses rdf:first <http://purl.org/adms/status/Completed> ;
+    rdf:rest ( <http://purl.org/adms/status/UnderDevelopment> ) .
+
+prf:Has-notation a sh:NodeShape ;
+    sh:property prf:Has-notation-value .
+

@@ -146,13 +146,14 @@ the `related` column, and the taxonomy.
 
 ### The boxes as RDF (`rdf/`)
 
-`python tools/build_boxes_rdf.py` writes four Turtle files from the sources,
+`python tools/build_boxes_rdf.py` writes five Turtle files from the sources,
 under the base address `https://id.lavanito.com/governed-rag/`, one path per
 box (`cbox/`, `tbox/`, `abox/`). Licence: CC BY 4.0, as the book text.
 
 | File | What it holds |
 | --- | --- |
 | `rdf/cbox.ttl` | One governance record per box (title, version, licence, maker Lavan Mahadeva Limited, date, the box it builds on), the namespaces, and the 60 terms as SKOS concepts in four concept schemes, each with a title |
+| `rdf/profile.ttl` | The metadata application profile as SHACL shapes, built from `metadata_profile.csv`: the facts every concept must carry, how many, and which values are allowed |
 | `rdf/tbox.ttl` | The schema as RDFS: six classes and twelve relations |
 | `rdf/shapes.ttl` | SHACL shapes: evidence on every fact; the kinds of subject and object each relation allows |
 | `rdf/abox.ttl` | The entities with their kinds, the passages, and the 119 facts, each also as a statement with its evidence and note |
@@ -162,3 +163,18 @@ depreciation (2025 SNA) is only an alternative label, and chained dollars is
 related to chain-linked volume measures. `tests/test_boxes_rdf.py` checks the
 rebuild, the shapes (and that they catch a broken fact), and the order of the
 boxes.
+
+### Metadata application profile (`metadata_profile.csv`)
+
+Stage 2 of Talisman's sequence: one rule for each column of
+`controlled_vocabulary.csv` (element, RDF property, standard, which concept
+schemes it applies to, required or not, how many values, allowed values).
+Approved by Lavan on 30 November 2026 (review Sheet, tab "Profile (B.3)").
+Every element is a published standard term: SKOS, DCMI Terms, and the W3C
+ADMS vocabulary for status. Who wrote and who checked a term are
+`dcterms:creator` and `dcterms:contributor`, and its status is `adms:status`
+(approved is ADMS Completed; draft is UnderDevelopment), not a sentence
+(decision P1). Series codes are checked in the CSV only and are not in the RDF
+(decision P2). `tests/test_metadata_profile.py` checks the vocabulary against
+the profile in the CSV and, through `rdf/profile.ttl`, in `cbox.ttl`, and that
+the shapes catch eight kinds of broken term.
