@@ -295,14 +295,14 @@
    "term": "Concept scheme",
    "preferred_label": "Concept scheme",
    "alternative_labels": [],
-   "definition": "One named vocabulary or taxonomy: the container for a set of concepts (skos:ConceptScheme).",
+   "definition": "One named vocabulary or taxonomy: the container for a set of concepts (skos:ConceptScheme). Used to keep lists with different rules apart, so that each can be searched and checked on its own. The demonstration version has four concept schemes: measures (13 terms), economies (7), input flags (7) and concepts (33).",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "Concept scheme"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-11-30"
   },
   {
    "id": "controlled-vocabulary",

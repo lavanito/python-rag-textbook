@@ -1,4 +1,5 @@
 @prefix ab: <https://id.lavanito.com/governed-rag/abox/> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix cb: <https://id.lavanito.com/governed-rag/cbox/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
@@ -40,46 +41,54 @@ ns1:priceBasis a rdf:Property ;
     rdfs:isDefinedBy cb: .
 
 cb:average_hours a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "annual hours"@en,
         "hours per worker"@en,
         "working hours"@en ;
     skos:definition "The average number of hours worked in a year by each person in work (Penn World Table's \"persons engaged\"), employees and self-employed together."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "average_hours" ;
     skos:prefLabel "average annual hours worked per person in work"@en ;
     skos:scopeNote "What it leaves out: It counts paid work and self-employment, not unpaid work at home, such as caring, cooking and cleaning, most of it done by women; and it averages full-time and part-time workers together."@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:bea_gdi a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "BEA, NIPA Handbook, Chapter 2 (passage bea-ch2-ndp-gni)" ;
     skos:altLabel "GDI"@en,
         "income-side GDP"@en ;
     skos:definition "In US practice (BEA), the sum of the incomes earned in producing GDP: the same output measured from the income side. The gap between GDI and GDP is the statistical discrepancy. Not the same as real gross domestic income in the SNA."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "gross domestic income (BEA)"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:china a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:altLabel "Chinese"@en ;
     skos:definition "China as in the World Bank's World Development Indicators, which leaves out Hong Kong SAR, Macao SAR and Taiwan."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
     skos:notation "CHN" ;
     skos:prefLabel "China"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:consumption_of_fixed_capital a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, para. 3.139 (passage esa10-3.139)" ;
     skos:altLabel "CFC"@en,
@@ -87,165 +96,191 @@ cb:consumption_of_fixed_capital a skos:Concept ;
         "depreciation (2025 SNA)"@en,
         "wear and tear"@en ;
     skos:definition "The fall in value of fixed assets, such as buildings and machines, through normal wear and tear and obsolescence, including expected losses from accidental damage that can be insured against. Deducted from gross measures to give net measures."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "consumption of fixed capital"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:depletion a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "SNA 2008, para. 12.26; SNA 2025, para. 11.238" ;
     skos:altLabel "depletion"@en ;
     skos:definition "The fall in the value of natural resources, such as deposits of minerals and oil, as they are physically removed and used up. The 2025 SNA deducts it, with depreciation, to give net measures."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "depletion of natural resources"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:double_deflation a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, paras 10.32 and 10.33 (passages esa10-10.32, esa10-10.33)" ;
     skos:definition "A method of estimating value added in volume terms: output is deflated by its own price index, and intermediate consumption (the inputs) separately by its own, so that value added in volume terms is the volume of output minus the volume of inputs. It assumes that each price index measures the price change of its own flow; where reliable price indexes are missing, compilers use a single indicator instead."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:hiddenLabel "real value added"@en,
         "value added in volume terms"@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "double deflation"@en ;
     skos:scopeNote "Hidden labels are search names only, never shown: kept so that Chapter 5's measured results stay as printed; to be removed at the A6 rerun (Lavan, 29 Nov 2026)."@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:employment_rate a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "persons in work per head"@en,
         "share of people in work"@en ;
     skos:definition "A stand-in for the employment rate: persons in work divided by the total population, in per cent. The usual rate divides by the population aged 15 to 64."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "employment_rate" ;
     skos:prefLabel "employment rate (stand-in: persons in work over total population)"@en ;
     skos:scopeNote "What it leaves out: Because it divides by the whole population, children and retired people included, it is lower than the usual rate; and it counts paid work and self-employment, not unpaid work at home, such as caring, cooking and cleaning, most of it done by women."@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:euro_area a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:altLabel "euro zone"@en,
         "euroarea"@en,
         "eurozone"@en ;
     skos:definition "The 21 economies that use the euro in 2026, added together as one economy with the same members in every year. The NNI model builds it from the members, because the World Bank's euro area total has no local-currency series."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
     skos:notation "EA21" ;
     skos:prefLabel "euro area"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:flag_break a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:definition "A value after a change of source or base year, so it cannot be compared directly with the period before, such as India's GDP in 2022. Rated at most Low."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
     skos:notation "break" ;
     skos:prefLabel "break"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:flag_forecast a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:definition "A value for a period after the current time (positive horizon). In this version neither the NNI model nor the producers supply forecasts. Rated at most Medium."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
     skos:notation "forecast" ;
     skos:prefLabel "forecast"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:flag_nowcast a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:altLabel "backfilled"@en,
         "estimated"@en ;
     skos:definition "A value for the current period or a past period (zero or negative horizon) that the producer has not measured, filled in from other data by a stated method. The NNI model makes some: it fills in adjusted NNI after its last published year because we cannot find the producer's data. A producer may make others, for example by linking an older series to a newer one. Rated at most Medium."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
     skos:notation "nowcast" ;
     skos:prefLabel "nowcast"@en ;
     skos:scopeNote "Replaces the flags 'estimated' and 'backfilled' (Lavan, 22 Nov 2026). The NNI model writes 'nowcast' since 22 Nov 2026 (nni-model PR #6); runs saved before then say 'estimated'."@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:flag_outlier_suspect a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:definition "A value whose change from the period before lies outside the range expected from past changes (Validity: Values in Specified Range). Rated at most Low."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
     skos:notation "outlier-suspect" ;
     skos:prefLabel "outlier-suspect"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:flag_provisional a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-23"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:definition "The producer's first release for a past period, which later releases may revise. Rated one band below the settled rating."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
     skos:notation "provisional" ;
     skos:prefLabel "provisional"@en ;
     skos:scopeNote "WDI republishes producers' figures, so comparing two WDI editions does not tell us which values are first releases. We can only mark a value as provisional if we know the producer's own release dates."@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:flag_proxy a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:definition "A near figure given in place of the measure asked for, with how it differs and where the best data are. Rated at most Low."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
     skos:notation "proxy" ;
     skos:prefLabel "proxy"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:flag_published a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:definition "A value the producer has measured for a past period (negative horizon), as published and unchanged by us. No change to the rating."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
     skos:notation "published" ;
     skos:prefLabel "published"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:gdp_per_head_ppp a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "GDP per capita at PPP"@en,
         "GDP per person"@en,
         "output per person"@en ;
     skos:definition "Gross domestic product (the value of what is produced in the economy) converted to international dollars with purchasing power parities, divided by the resident population."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "gdp_per_head_ppp" ;
     skos:prefLabel "GDP per head at purchasing power parities"@en ;
     skos:scopeNote "What it leaves out: It measures what is produced inside the economy, not residents' income: in Ireland the two differ widely because of multinationals' profits; it leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women; and price comparisons for some services, such as government health and education, are weak."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
     ns1:aggregate cb:gdp ;
     ns1:denominator "per head"@en ;
     ns1:form "level"@en ;
     ns1:priceBasis "current PPPs"@en .
 
 cb:gdp_per_hour a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "GDP per hour worked"@en,
@@ -253,31 +288,35 @@ cb:gdp_per_hour a skos:Concept ;
         "output per hour"@en,
         "productivity per hour"@en ;
     skos:definition "GDP at 2021 prices, converted with 2021 purchasing power parities, divided by the total hours worked in the year (persons in work times their average annual hours)."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "gdp_per_hour" ;
     skos:prefLabel "real GDP per hour worked at constant 2021 PPPs"@en ;
     skos:scopeNote "What it leaves out: Hours count paid work and self-employment, not unpaid work at home, such as caring, cooking and cleaning, most of it done by women; total hours are built from Penn World Table estimates; and the output of public services is often measured by what goes in, so output per hour there says little about productivity."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
     ns1:aggregate cb:gdp ;
     ns1:denominator "per hour worked"@en ;
     ns1:form "level"@en ;
     ns1:priceBasis "constant PPPs"@en .
 
 cb:globalisation a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "SNA 2025, para. 23.68 (passage sna25-23.68)" ;
     skos:altLabel "MNE"@en,
         "multinational enterprises"@en ;
     skos:definition "Production, income and ownership spread across economies through multinational enterprises, which can move profits and assets between economies. One reason the 2025 SNA gives more weight to measures such as NNI alongside GDP."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "globalisation and multinationals"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:gni_per_head_ppp a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "GNI per capita at PPP"@en,
@@ -285,140 +324,160 @@ cb:gni_per_head_ppp a skos:Concept ;
         "income per head"@en,
         "national income per person"@en ;
     skos:definition "Gross national income (the income earned by an economy's residents, at home and abroad) converted to international dollars with purchasing power parities, which allow for differences in price levels between economies, divided by the resident population. It compares income per head in terms of what it would buy at the same prices in every economy."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "gni_per_head_ppp" ;
     skos:prefLabel "GNI per head at purchasing power parities"@en ;
     skos:scopeNote "What it leaves out: It counts the income of firms and government as well as households, before depreciation; it is an average, so it says nothing about how income is shared; it leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women; and price comparisons for some services, such as government health and education, are weak."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
     ns1:aggregate cb:gni ;
     ns1:denominator "per head"@en ;
     ns1:form "level"@en ;
     ns1:priceBasis "current PPPs"@en .
 
 cb:gni_total a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "total national income"@en ;
     skos:definition "Gross national income (the total income earned by all residents of an economy, at home and abroad) in current US dollars."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "gni" ;
     skos:prefLabel "GNI, total"@en ;
     skos:scopeNote "What it leaves out: A total in US dollars moves with exchange rates as well as with income, so it is no guide to living standards; the World Bank's note does not say which exchange rate converts it; and it leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
     ns1:aggregate cb:gni ;
     ns1:denominator "total"@en ;
     ns1:form "level"@en ;
     ns1:priceBasis "current US dollars"@en .
 
 cb:hedonic_adjustment a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "BEA, NIPA Handbook, Chapter 4 (passage bea-ch4-quality)" ;
     skos:altLabel "quality adjustment"@en ;
     skos:definition "An adjustment to a price index that removes the part of a price change due to a change in quality, estimated from the product's characteristics, such as a computer's speed and memory. Used so that the index measures price change for the same quality."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "hedonic adjustment"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:india a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:altLabel "Indian"@en ;
     skos:definition "India as in the World Bank's World Development Indicators."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
     skos:notation "IND" ;
     skos:prefLabel "India"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:ireland a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:altLabel "Irish"@en ;
     skos:definition "Ireland, one of the 21 euro area members, named on its own because the profits of multinational firms make its GNI an interesting case for a demo."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
     skos:notation "IRL" ;
     skos:prefLabel "Ireland"@en ;
     skos:scopeNote "Member of the euro area (knowledge graph: ireland member_of euro_area)."@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:japan a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:altLabel "Japanese"@en ;
     skos:definition "Japan as in the World Bank's World Development Indicators."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
     skos:notation "JPN" ;
     skos:prefLabel "Japan"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:ndp a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "SNA 2025, para. A4.10 (passage sna25-A4.10)" ;
     skos:altLabel "NDP"@en ;
     skos:broader cb:national_accounts_aggregate ;
     skos:definition "GDP less depreciation and depletion of natural resources (2025 SNA). The 2025 SNA treats the volume change of NDP as the preferred measure of economic growth, to be used alongside the volume change of GDP."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
-    skos:prefLabel "net domestic product"@en .
+    skos:prefLabel "net domestic product"@en ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:nni_growth a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "contributions to income growth"@en,
         "decomposition of income growth"@en,
         "what drove income growth"@en ;
     skos:definition "The change from the year before in real NNI (net national income) per head, in log points, in five parts that add up exactly: income gap, deflator mix, output per hour worked, hours per worker and workers per person."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "nni_growth" ;
     skos:prefLabel "growth in real NNI per head, split into parts"@en ;
     skos:scopeNote "What it leaves out: It leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women. After the last year with published NNI (2021; United Kingdom 2018), the income gap is estimated, not measured."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
     ns1:aggregate cb:nni ;
     ns1:denominator "per head"@en ;
     ns1:form "growth split into parts"@en ;
     ns1:priceBasis "volume"@en .
 
 cb:population_total a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "inhabitants"@en,
         "number of people"@en ;
     skos:definition "The number of people living in the economy at mid-year, counting all residents whatever their legal status or citizenship."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "population" ;
     skos:prefLabel "population, total"@en ;
     skos:scopeNote "What it leaves out: Between censuses the figures are estimates; India's last census was in 2011."@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:real_gdi a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, para. 10.47 (passage esa10-10.47)" ;
     skos:altLabel "command-basis GDP"@en,
         "real GDI"@en ;
     skos:definition "GDP in volume terms plus the trading gain or loss: the real income that residents receive from domestic production, after changes in the terms of trade. Not the same as gross domestic income in US practice (BEA)."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "real gross domestic income (SNA)"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:real_gdp_growth a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "GDP growth"@en,
@@ -428,143 +487,163 @@ cb:real_gdp_growth a skos:Concept ;
         "how fast the economy grew"@en,
         "real growth"@en ;
     skos:definition "The change from the year before in GDP at constant prices, in log points (100 times the change in the natural log); close to the percentage change for small changes."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "real_gdp_growth" ;
     skos:prefLabel "growth in real GDP at constant local currency prices"@en ;
     skos:scopeNote "What it leaves out: It measures output, not income or well-being; it leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women; and growth in services whose prices are hard to measure, such as public services, is uncertain."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
     ns1:aggregate cb:gdp ;
     ns1:denominator "total"@en ;
     ns1:form "growth"@en ;
     ns1:priceBasis "volume"@en .
 
 cb:real_nni_per_head_ppp a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "real national income per person"@en,
         "real net national income per head"@en ;
     skos:definition "Net national income (gross national income less depreciation and natural resource depletion) per head, deflated by the household consumption deflator, and expressed in 2021 international dollars using the 2021 purchasing power parity for household consumption."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "real_nni_per_head_ppp" ;
     skos:prefLabel "real NNI per head at constant 2021 household-consumption PPPs"@en ;
     skos:scopeNote "What it leaves out: It is an average, so it says nothing about how income is shared; it leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women; after the last year with published NNI (2021; United Kingdom 2018), the deduction for depreciation and depletion is estimated; and the 2021 purchasing power parity is itself an estimate."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
     ns1:aggregate cb:nni ;
     ns1:denominator "per head"@en ;
     ns1:form "level"@en ;
     ns1:priceBasis "constant PPPs"@en .
 
 cb:real_nni_per_hour a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "income per hour worked"@en,
         "net national income per hour"@en ;
     skos:definition "Net national income (gross national income less depreciation and natural resource depletion), deflated by the household consumption deflator and expressed in 2021 international dollars using the 2021 purchasing power parity for household consumption, then divided by the total hours worked in the economy in the year. It shows national income per hour worked."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "real_nni_per_hour" ;
     skos:prefLabel "real NNI per hour worked"@en ;
     skos:scopeNote "What it leaves out: NNI counts residents' income wherever it is earned, but hours count work done inside the economy, so the two do not match where many people work across a border (Luxembourg, for example); and hours leave out unpaid work at home, such as caring, cooking and cleaning, most of it done by women."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
     ns1:aggregate cb:nni ;
     ns1:denominator "per hour worked"@en ;
     ns1:form "level"@en ;
     ns1:priceBasis "constant PPPs"@en .
 
 cb:remittances a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, para. 4.129 (passage esa10-4.129)" ;
     skos:altLabel "personal remittances"@en,
         "personal transfers"@en ;
     skos:definition "Current transfers in cash or in kind from households in one economy to households in another, mainly from workers living abroad to their families at home. Part of current transfers between households (ESA code D.752), which also include transfers between households in the same economy."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:hiddenLabel "current transfers between households"@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "remittances"@en ;
     skos:scopeNote "Hidden labels are search names only, never shown: kept so that Chapter 5's measured results stay as printed; to be removed at the A6 rerun (Lavan, 29 Nov 2026)."@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:revisions a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "IMF, Quarterly National Accounts Manual (2017), para. 12.1 (passage qna17-12.1)" ;
     skos:altLabel "provisional estimates"@en,
         "vintages"@en ;
     skos:definition "Changes to published figures when better source data, methods, standards or classifications become available. Used so that figures can be published early and made more accurate later."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "revisions"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:seasonal_adjustment a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "IMF, Quarterly National Accounts Manual (2017), para. 7.2 (passage qna17-7.2)" ;
     skos:altLabel "seasonally adjusted"@en ;
     skos:definition "The removal of seasonal and calendar effects from a time series, such as higher spending every December, so that changes from one quarter to the next can be compared."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "seasonal adjustment"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:spending_components a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "GDP by expenditure"@en,
         "household consumption share"@en,
         "spending shares"@en ;
     skos:definition "A stand-in for the split of GDP by spending: household consumption as a per cent of GDP only. Government consumption, investment and net trade are not in the data."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "spending_components" ;
     skos:prefLabel "GDP by spending component (stand-in: household consumption share)"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:terms_of_trade a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "SNA 2008, para. 15.187 (passage sna08-15.187)" ;
     skos:altLabel "export prices relative to import prices"@en ;
     skos:definition "The price of an economy's exports divided by the price of its imports both in the same currency. Used to see how many imports a given quantity of exports can pay for."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "terms of trade"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:trading_gain a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, para. 10.47 (passage esa10-10.47)" ;
     skos:altLabel "trading loss"@en ;
     skos:definition "The change in residents' real income that comes from a change in the terms of trade: a gain when the same exports pay for more imports, a loss (a negative trading gain) when they pay for fewer. Measured as T = (X − M)/P − (X/Px − M/Pm), where X and M are exports and imports at current prices, Px and Pm their own price indexes, and P one price index for the trade balance. The choice of P is left to each country's statistical office; where it is unclear, an average of the export and import price indexes is suggested. Used to explain why real income can grow faster or slower than the volume of production."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "trading gain"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:trend_gap a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-21"^^xsd:date ;
     dcterms:source "data/definitions.csv (approved by the vertical domain expert, 13 Nov 2026)" ;
     skos:altLabel "gap to trend"@en,
         "lost output since 2008"@en,
         "shortfall from the pre-2008 trend"@en ;
     skos:definition "How far real GDP per head is above or below the level it would have reached had it kept growing at its average rate from 2000 to 2007, in per cent."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     skos:notation "trend_gap" ;
     skos:prefLabel "real GDP per head against its 2000 to 2007 trend (stand-in)"@en ;
     skos:scopeNote "What it leaves out: The gap depends on the years chosen for the trend: a different period or method gives a different gap."@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:united_kingdom a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:altLabel "Britain"@en,
@@ -572,14 +651,16 @@ cb:united_kingdom a skos:Concept ;
         "Great Britain"@en,
         "UK"@en ;
     skos:definition "The United Kingdom of Great Britain and Northern Ireland as in the World Bank's World Development Indicators."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
     skos:notation "GBR" ;
     skos:prefLabel "United Kingdom"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:united_states a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-21"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-22"^^xsd:date ;
     dcterms:source "written or approved by the vertical domain expert, 22 Nov 2026" ;
     skos:altLabel "American"@en,
@@ -587,11 +668,11 @@ cb:united_states a skos:Concept ;
         "USA"@en,
         "United States of America"@en ;
     skos:definition "The United States of America as in the World Bank's World Development Indicators."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
     skos:notation "USA" ;
     skos:prefLabel "United States"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 tb: a owl:Ontology ;
     dcterms:creator <https://id.lavanito.com/governed-rag/maker> ;
@@ -603,165 +684,191 @@ tb: a owl:Ontology ;
     owl:versionInfo "0.1.0" .
 
 cb:benchmark_year a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "World Bank (2013) (passage wb13-deaton-benchmark); glossary row 'Benchmark year'" ;
     skos:altLabel "ICP benchmark"@en,
         "ICP round"@en,
         "benchmark"@en ;
     skos:definition "A year in which the International Comparison Program (ICP) collects prices and measures PPPs directly. PPPs are estimated by extrapolation between benchmark years."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "benchmark year"@en ;
     skos:related cb:ppp_extrapolation ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:chained_dollars a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "BEA, NIPA Handbook, Chapter 4 (passage bea-ch4-chained)" ;
     skos:altLabel "chain-type indexes"@en,
         "chained-dollar"@en ;
     skos:definition "In US practice (BEA), real values in the dollars of a reference year, found by applying chain-type quantity indexes to that year's current-dollar value. Unlike constant dollars, chained-dollar parts do not add up to the total."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "chained dollars (BEA)"@en ;
     skos:related cb:chain_linking ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:comparison_resistant_services a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "World Bank, ICP 2021, para. 4.16 (passage ppp23-4.16)" ;
     skos:altLabel "input-price approach"@en,
         "non-market services"@en ;
     skos:definition "Services, such as many public services, that are not sold at economically significant prices, so their PPPs cannot be found from market prices; they are estimated from the prices of inputs, such as wages, instead."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "comparison-resistant services"@en ;
     skos:related cb:hard_to_measure_services ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:gdp_deflator a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "OECD, Understanding National Accounts (2014), Chapter 1 (passage una14-ch1-deflator)" ;
     skos:altLabel "implicit price deflator"@en ;
     skos:definition "The ratio of GDP at current prices to GDP in volume terms. Used to split the growth of GDP at current prices into growth in prices and growth in quantities."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "GDP deflator"@en ;
     skos:related cb:ppp_extrapolation ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:gnp a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "BEA, NIPA Handbook, Chapter 2 (passages bea-ch2-gnp, bea-ch2-ndp-gni)" ;
     skos:altLabel "GNP"@en ;
     skos:broader cb:national_accounts_aggregate ;
     skos:definition "In US practice (BEA), GDP minus net income payments to the rest of the world. In BEA's accounts, GNI equals GNP minus the statistical discrepancy."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "gross national product (BEA)"@en ;
-    skos:related cb:gni .
+    skos:related cb:gni ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:hard_to_measure_services a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ONS, public service productivity (passage ons-psp-1)" ;
     skos:altLabel "collectively provided services"@en,
         "non-market output"@en,
         "public services"@en ;
     skos:definition "Services that are not sold, such as most public services, so that their output, and with it their productivity, is much harder to measure than for goods and services that are sold."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "hard-to-measure services output"@en ;
     skos:related cb:comparison_resistant_services ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:hours_worked a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, para. 11.27 (passage esa10-11.27)" ;
     skos:altLabel "hours actually worked"@en,
         "labour input"@en ;
     skos:definition "The total number of hours actually worked by employees and the self-employed in the period, for work within the production boundary. Used as the measure of labour input for productivity, in place of a head count."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "total hours worked"@en ;
     skos:related cb:labour_quality ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:labour_quality a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "SNA 2025, para. 16.95 (passage sna25-16.95)" ;
     skos:altLabel "quality-adjusted labour input"@en,
         "skills"@en ;
     skos:definition "Differences in the skills and qualifications of the people who work, which make some hours worked produce more than others. Labour input measured in hours alone treats every hour as being of the same quality."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "quality of labour input"@en ;
     skos:related cb:hours_worked ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:modified_gni a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "CSO Ireland (passage cso-gnistar-1)" ;
     skos:altLabel "GNI star"@en,
         "GNI*"@en ;
     skos:definition "An indicator of Ireland's Central Statistics Office, designed to measure the size of the Irish economy by excluding globalisation effects."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "modified GNI (Ireland)"@en ;
     skos:related cb:gni ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:population a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, para. 11.05 (passage esa10-11.05)" ;
     skos:altLabel "head count"@en,
         "residents"@en ;
     skos:definition "All persons, national or foreign, permanently settled in a country's economic territory, even if temporarily absent. Its annual average is used to turn national accounts figures into figures per head."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "population for national accounts"@en ;
     skos:related cb:residence ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:price_level_index a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, Overview, para. 13 (passage ppp23-ov.13)" ;
     skos:altLabel "PLI"@en ;
     skos:definition "The ratio of a PPP to the market exchange rate. Used to compare price levels between economies at one time: it shows how many units of a common currency buy the same volume of goods and services in each economy. Not a consumer price index, which compares prices in one economy over time."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:hiddenLabel "Penn effect"@en,
         "price level"@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "price level index (PPP)"@en ;
     skos:related cb:ppp ;
     skos:scopeNote "Hidden labels are search names only, never shown: kept so that Chapter 5's measured results stay as printed; to be removed at the A6 rerun (Lavan, 29 Nov 2026)."@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:residence a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, para. 2.10 (passage esa10-2.10)" ;
     skos:altLabel "centre of predominant economic interest"@en,
         "resident"@en ;
     skos:definition "The economy to which a person or business belongs, decided by where its centre of predominant economic interest is; a household stays resident even when abroad for less than a year. Used to decide which incomes count in national measures such as GNI."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "residence"@en ;
     skos:related cb:population ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:volume_measure a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, para. 10.20 (passage esa10-10.20)" ;
     skos:altLabel "constant prices"@en,
@@ -769,105 +876,118 @@ cb:volume_measure a skos:Concept ;
         "real terms"@en,
         "volume terms"@en ;
     skos:definition "A measure of change in quantities, with the effect of price changes removed, such as GDP at the previous year's prices. Used to show real growth rather than growth from rising prices."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:hiddenLabel "in volume"@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "volume measures"@en ;
     skos:related cb:chain_linking ;
     skos:scopeNote "Hidden labels are search names only, never shown: kept so that Chapter 5's measured results stay as printed; to be removed at the A6 rerun (Lavan, 29 Nov 2026)."@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:chain_linking a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, para. 10.20 (passage esa10-10.20)" ;
     skos:altLabel "chain indices"@en,
         "chain-linked"@en,
         "chained"@en ;
     skos:definition "Volumes over many years measured by calculating each year's change at the prices of the year before, and multiplying the year-to-year changes together. Used so that the price weights stay close to the current year's."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "chain-linked volume measures"@en ;
     skos:related cb:chained_dollars,
         cb:volume_measure ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:ppp a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "World Bank, ICP 2021 (passage ppp23-1.13); glossary row 'PPP'" ;
     skos:altLabel "PPP"@en,
         "PPPs"@en,
         "purchasing power parity"@en ;
     skos:definition "A rate that converts one currency into another so that the same amount buys the same goods and services in both. Used to compare incomes across economies without the swings of exchange rates."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "purchasing power parities"@en ;
     skos:related cb:ppp_extrapolation,
         cb:price_level_index ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:gdp a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, para. 8.89 (passage esa10-8.89); glossary row 'GDP'" ;
     skos:altLabel "GDP"@en,
         "domestic product"@en ;
     skos:broader cb:national_accounts_aggregate ;
     skos:definition "The value added by all production in an economy in a year."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
-    skos:prefLabel "gross domestic product"@en .
+    skos:prefLabel "gross domestic product"@en ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:nni a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "SNA 2008, para. 2.144; SNA 2025, para. 3.145; glossary row 'NNI'" ;
     skos:altLabel "NNI"@en ;
     skos:broader cb:national_accounts_aggregate ;
     skos:definition "GNI less the wear and tear of buildings and machinery. The World Bank's adjusted NNI also takes off the using-up of natural resources."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
-    skos:prefLabel "net national income"@en .
+    skos:prefLabel "net national income"@en ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:ppp_extrapolation a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "World Bank (2013) (passage wb13-mccarthy-ipd); glossary row 'Extrapolation of PPPs'" ;
     skos:altLabel "annual PPPs"@en,
         "extrapolated PPPs"@en,
         "updating PPPs"@en ;
     skos:definition "Estimating PPPs for years between benchmark years: the benchmark PPP is moved by the country's GDP deflator relative to the reference country's."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "extrapolation of PPPs"@en ;
     skos:related cb:benchmark_year,
         cb:gdp_deflator,
         cb:ppp ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:gni a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "ESA 2010, para. 8.94 (passage esa10-8.94); glossary row 'GNI'" ;
     skos:altLabel "GNI"@en,
         "national income"@en ;
     skos:broader cb:national_accounts_aggregate ;
     skos:definition "GDP plus the income residents earn from abroad, less the income paid to people and firms abroad."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "gross national income"@en ;
     skos:related cb:gnp,
-        cb:modified_gni .
+        cb:modified_gni ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:national_accounts_aggregate a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-11-29"^^xsd:date ;
     dcterms:source "UN Statistics Division, Glossary of the 1993 SNA, 'Aggregates of the SNA' (https://unstats.un.org/Unsd/nationalaccount/glossresults.asp?gID=609); 1993 SNA, paras 2.169 and 2.170" ;
     skos:altLabel "aggregates of the SNA"@en,
         "main aggregates"@en ;
     skos:definition "A composite value, such as value added, income, consumption or saving, that measures the result of the activity of the whole economy from one point of view. Used as a summary figure for analysis and for comparisons over time and between economies."@en ;
-    skos:editorialNote "Written by the vertical domain expert; checked by the horizontal domain expert; status approved."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:narrower cb:gdp,
         cb:gni,
@@ -875,7 +995,8 @@ cb:national_accounts_aggregate a skos:Concept ;
         cb:ndp,
         cb:nni ;
     skos:prefLabel "national accounts aggregate"@en ;
-    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> .
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    adms:status <http://purl.org/adms/status/Completed> .
 
 <https://id.lavanito.com/governed-rag/maker> a foaf:Organization ;
     foaf:name "Lavan Mahadeva Limited" .
@@ -935,6 +1056,12 @@ cb: a owl:Ontology ;
         cb:real_nni_per_hour,
         cb:spending_components,
         cb:trend_gap .
+
+<https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> a dcterms:Agent ;
+    rdfs:label "horizontal domain expert"@en .
+
+<https://id.lavanito.com/governed-rag/role/vertical-domain-expert> a dcterms:Agent ;
+    rdfs:label "vertical domain expert"@en .
 
 <https://id.lavanito.com/governed-rag/cbox/scheme/concept> a skos:ConceptScheme ;
     dcterms:created "2026-11-29"^^xsd:date ;
