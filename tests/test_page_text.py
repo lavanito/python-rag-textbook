@@ -12,6 +12,7 @@ What this checks
 Chapter: none (demonstrator, gate A5). Runs on every change.
 """
 
+import csv
 import importlib.util
 import json
 import re
@@ -131,3 +132,12 @@ def test_process_sentences_name_code_as_the_means():
     """No personification of code (Lavan, 24 Nov): code is named only as the means ("using code")."""
     for step in page.walkthrough()["steps"]:
         assert not re.match(r"^(The )?code\b", step["process"], re.I)
+
+def test_every_at_full_scale_row_has_its_four_fields():
+    # A comma left outside quotes splits a cell in two: the page then shows
+    # half a sentence and the rest as the date (row 4, found 30 Nov 2026).
+    with open(page.DATA / "at_full_scale.csv", newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            assert None not in row, row["order"]
+            assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["agreed"]), row["order"]
+            assert row["at_full_scale"].endswith("."), row["order"]
