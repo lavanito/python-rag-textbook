@@ -1,0 +1,62 @@
+# Appendix B, section B.8: the tests that need a Weaviate server.
+# GitHub's machine starts Weaviate in a container beside the tests, so no
+# laptop with Docker is needed (Lavan, 1 Dec 2026). Runs when the Weaviate
+# code or tests change, or by hand (GitHub, Actions, "Weaviate", Run workflow).
+# A skipped test counts as a failure here: every test must run against the server.
+
+name: Weaviate
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ragbook/appB_weaviate.py
+      - tests/test_appB_weaviate.py
+      - .github/workflows/weaviate.yml
+
+jobs:
+  weaviate:
+    runs-on: ubuntu-latest
+    services:
+      weaviate:
+        image: cr.weaviate.io/semitechnologies/weaviate:1.40.0
+        ports:
+          - 8080:8080
+          - 50051:50051
+        env:
+          AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+          PERSISTENCE_DATA_PATH: /var/lib/weaviate
+          DEFAULT_VECTORIZER_MODULE: none
+          CLUSTER_HOSTNAME: node1
+    steps:
+      - name: Get the repository
+        uses: actions/checkout@v4
+
+      - name: Install Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the CPU-only build of torch (smaller; no graphics card needed)
+        run: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install the packages listed in requirements.txt
+        run: pip install -r requirements.txt
+
+      - name: The Weaviate server is ready, and its version is recorded
+        run: |
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:8080/v1/.well-known/ready; then break; fi
+            sleep 2
+          done
+          curl -sf http://localhost:8080/v1/meta | python -c "import json, sys; print('Weaviate server version:', json.load(sys.stdin)['version'])" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: All Weaviate tests run against the server and pass (none skipped)
+        run: |
+          set -o pipefail
+          python -m pytest tests/test_appB_weaviate.py -v -rs | tee result.txt
+          if grep -q SKIPPED result.txt; then echo "A test was skipped: the server was not reached"; exit 1; fi
+          tail -1 result.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: The worked example's printed results
+        run: python -m ragbook.appB_weaviate | tee -a "$GITHUB_STEP_SUMMARY"
