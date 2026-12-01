@@ -831,4 +831,4 @@ The file `tests/test_ch12_routing.py` has 29 tests. None needs the language mode
 - Lavan Mahadeva, *Making Data AI-Ready: A Layered Framework*, section 20.2, "The Six-Tier Routing Ladder"
 - [World Bank Indicators API](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation): the source of the 17 series titles
 - [Ollama API: chat](https://github.com/ollama/ollama/blob/main/docs/api.md#generate-a-chat-completion): the request the language model router sends
-- Chapter 11 (settings and saving replies); Chapter 14 (checking answers); Appendix A (fine-tuning a router)
+- Chapter 11 (settings and saving replies); Chapter 14 (checking answers); Front matter, "Lessons for a production version" (fine-tuning a router)

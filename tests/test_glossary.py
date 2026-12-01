@@ -36,6 +36,10 @@ def test_stored_file_equals_the_rebuilt_file():
     assert stored == json.loads(json.dumps(glossary.build(), ensure_ascii=False))
 
 
+def test_appendix_c_equals_the_rebuilt_file():
+    assert glossary.BOOK.read_text(encoding="utf-8") == glossary.appendix(glossary.build())
+
+
 def test_every_term_is_approved_written_and_checked():
     rows = glossary.load()
     assert len(rows) == 156

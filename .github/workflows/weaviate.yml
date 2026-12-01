@@ -1,4 +1,4 @@
-# Appendix B, section B.8: the tests that need a Weaviate server.
+# Appendix A, section A.8: the tests that need a Weaviate server.
 # GitHub's machine starts Weaviate in a container beside the tests, so no
 # laptop with Docker is needed (Lavan, 1 Dec 2026). Runs when the Weaviate
 # code or tests change, or by hand (GitHub, Actions, "Weaviate", Run workflow).
@@ -10,8 +10,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - ragbook/appB_weaviate.py
-      - tests/test_appB_weaviate.py
+      - ragbook/appA_weaviate.py
+      - tests/test_appA_weaviate.py
       - .github/workflows/weaviate.yml
 
 jobs:
@@ -54,9 +54,9 @@ jobs:
       - name: All Weaviate tests run against the server and pass (none skipped)
         run: |
           set -o pipefail
-          python -m pytest tests/test_appB_weaviate.py -v -rs | tee result.txt
+          python -m pytest tests/test_appA_weaviate.py -v -rs | tee result.txt
           if grep -q SKIPPED result.txt; then echo "A test was skipped: the server was not reached"; exit 1; fi
           tail -1 result.txt >> "$GITHUB_STEP_SUMMARY"
 
       - name: The worked example's printed results
-        run: python -m ragbook.appB_weaviate | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python -m ragbook.appA_weaviate | tee -a "$GITHUB_STEP_SUMMARY"

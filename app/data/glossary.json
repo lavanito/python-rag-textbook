@@ -269,7 +269,7 @@
    "term": "Collection",
    "preferred_label": "Collection",
    "alternative_labels": [],
-   "definition": "In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Appendix B) both use the term; in Appendix B the collections are Passage and Concept.",
+   "definition": "In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Appendix A) both use the term; in Appendix A the collections are Passage and Concept.",
    "cite": "",
    "link_forms": [],
    "written_by": "vertical domain expert",
@@ -617,7 +617,7 @@
     "exact search",
     "brute-force search"
    ],
-   "definition": "Search by meaning in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in B.8.",
+   "definition": "Search by meaning in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in A.8.",
    "cite": "",
    "link_forms": [
     "Exact nearest-neighbour search",
@@ -729,18 +729,19 @@
    "approved": "2026-11-27"
   },
   {
-   "id": "fine-tuned-language-model",
-   "term": "Fine-tuned (language model)",
-   "preferred_label": "Fine-tuned",
+   "id": "fine-tuning",
+   "term": "Fine-tuning",
+   "preferred_label": "Fine-tuning",
    "alternative_labels": [],
-   "definition": "A language model trained further on examples of one task, for better results on that task.",
+   "definition": "The further training of a language model on examples of one task, for better results on that task.",
    "cite": "",
    "link_forms": [
-    "Fine-tuned"
+    "Fine-tuning",
+    "fine-tuned"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-29"
+   "approved": "2026-12-01"
   },
   {
    "id": "fingerprint-of-a-file",

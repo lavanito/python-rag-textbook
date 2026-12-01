@@ -1,5 +1,5 @@
 """
-Test: the three boxes as RDF (gate A4c, Appendix B).
+Test: the three boxes as RDF (gate A4c, Appendix A).
 
 What this checks
     - data/knowledge_graph/rdf/*.ttl are exactly what tools/build_boxes_rdf.py
@@ -19,7 +19,7 @@ Why it matters
     must say what the sources say, and the rules our tests check must hold
     in it too.
 
-Chapter: Appendix B (planned). Runs on every change.
+Chapter: Appendix A (planned). Runs on every change.
 """
 
 import importlib.util

@@ -1,5 +1,5 @@
 """
-Test: passage retrieval with Weaviate (Appendix B, section B.8).
+Test: passage retrieval with Weaviate (Appendix A, section A.8).
 
 What this checks
     Without a server:
@@ -8,7 +8,7 @@ What this checks
     - the Weaviate filter has the same conditions as Chapter 8's Chroma
       filter;
     - each concept record links the same passages as competency question 1
-      (B.6) finds in the RDF;
+      (A.6) finds in the RDF;
     - object ids are fixed, so the same passage always gets the same id.
     With a Weaviate server at localhost (skipped where none is running):
     - all 57 passages and 60 concepts are stored;
@@ -22,7 +22,7 @@ Why it matters
     A second vector database must give the same passages as the first, or
     the book's measured results would depend on the database chosen.
 
-Chapter: Appendix B (planned), section B.8. Runs on every change; the
+Chapter: Appendix A (planned), section A.8. Runs on every change; the
 server tests run only where a Weaviate server is running (Docker).
 """
 
@@ -30,8 +30,8 @@ import pytest
 
 pytest.importorskip("weaviate")
 
-from ragbook.appB_competency_questions import defining_and_discussing, load_boxes  # noqa: E402
-from ragbook.appB_weaviate import (  # noqa: E402
+from ragbook.appA_competency_questions import defining_and_discussing, load_boxes  # noqa: E402
+from ragbook.appA_weaviate import (  # noqa: E402
     PASSAGE_FIELDS, build_store, compare_with_exact, compare_with_filtered_exact, concept_passages,
     concept_records, connect, object_id, passage_properties, search_store, weaviate_filter)
 from ragbook.ch02_minimal_pipeline import load_corpus  # noqa: E402

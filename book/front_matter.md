@@ -129,6 +129,8 @@ Some will see this choice as controversial. Rules alone do not deliver it: it al
 
 What worked and what a production version needs are listed once, at the end of Chapter 15 (15.7), and on the demonstrator's page.
 
+Fine-tuning is not used in this book, the demonstration version or the full-scale production version. It is possible, and far cheaper than in 2021: a run on a rented chip can now cost tens of dollars. It would suit a narrow task such as the router of Chapter 12, but not the answer step, because what a language model was trained on cannot be cited or checked against the licence filter.
+
 ## Chapter template
 
 Every chapter has the same shape, so the reader always knows where they are.
@@ -151,7 +153,7 @@ Every chapter has the same shape, so the reader always knows where they are.
 
 ## Contents
 
-Fifteen chapters in four parts, then three appendices.
+Fifteen chapters in four parts, then two appendices.
 
 | Ch. | Title | Part | Code file | Uses chapters |
 | --- | --- | --- | --- | --- |
@@ -170,6 +172,5 @@ Fifteen chapters in four parts, then three appendices.
 | 13 | [Calling a language model instead of writing numbers](ch13_model_tool.md) | Generating answers | `ch13_model_tool.py` | 11, 12 |
 | 14 | [Checking answers](ch14_answer_checks.md) | Generating answers | `ch14_answer_checks.py` | 10–13 |
 | 15 | [Monitoring token cost](ch15_token_cost.md) | Generating answers | `ch15_token_cost.py` | 12–14 |
-| A | Fine-tuning or retrieval? (not yet written) | Appendix | none (concept only) | — |
-| B | From controlled vocabulary to knowledge graph including vector database retrieval (not yet written) | Appendix | `appB_weaviate.py` | 7–9 |
-| C | Glossary (not yet in this folder) | Appendix | — | — |
+| A | [From controlled vocabulary to knowledge graph including vector database retrieval](appA_knowledge_graph.md) | Appendix | `appA_competency_questions.py`, `appA_weaviate.py` | 2–5, 7, 8 |
+| B | [Glossary](appB_glossary.md) | Appendix | — (built from `data/glossary.csv`) | — |
