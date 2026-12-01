@@ -83,6 +83,8 @@ def block(element, depth=0):
             for rest in parts[1:]:
                 lines.append(rest)
         return "\n".join(lines)
+    if tag == "blockquote":
+        return "\n".join("> " + block(child, depth) for child in element)
     if tag == "embed":
         # A diagram: link an image saved as book/images/<widget id>.png
         # (from the docs tool's screenshot of the widget).
@@ -106,6 +108,9 @@ def main(saved, output, stop_before=None):
     blocks = [block(child) for child in root]
     # drop the status line (second block), where a tab still has one
     if blocks[1].startswith("Status:"):
+        del blocks[1]
+    # the "Working copy" note under the title is for the shared doc only
+    if len(blocks) > 1 and blocks[1].startswith("> **Working copy.**"):
         del blocks[1]
     # working notes after the text (an outline, decisions) stay in the doc
     if stop_before:
