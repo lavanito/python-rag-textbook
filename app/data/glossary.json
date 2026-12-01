@@ -265,6 +265,18 @@
    "approved": "2026-11-27"
   },
   {
+   "id": "collection",
+   "term": "Collection",
+   "preferred_label": "Collection",
+   "alternative_labels": [],
+   "definition": "In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Appendix B) both use the term; in Appendix B the collections are Passage and Concept.",
+   "cite": "",
+   "link_forms": [],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-01"
+  },
+  {
    "id": "competency-question",
    "term": "Competency question",
    "preferred_label": "Competency question",
@@ -303,6 +315,21 @@
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
    "approved": "2026-11-30"
+  },
+  {
+   "id": "container",
+   "term": "Container",
+   "preferred_label": "Container",
+   "alternative_labels": [],
+   "definition": "A program run as a separate process on a computer, with its own files and settings, started from an image, which is itself a read-only package holding the program and everything it needs to run. Used so that the same server, such as Weaviate, runs in the same way on any computer without being installed by hand. Containers follow an open standard (the Open Container Initiative), so one image can be run with different software, such as Docker or Podman. Docker Desktop is free for a company of under 250 employees and under $10 million revenue.",
+   "cite": "",
+   "link_forms": [
+    "Docker",
+    "Podman"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-01"
   },
   {
    "id": "controlled-vocabulary",
@@ -583,6 +610,25 @@
    "approved": "2026-11-27"
   },
   {
+   "id": "exact-nearest-neighbour-search",
+   "term": "Exact nearest-neighbour search",
+   "preferred_label": "Exact nearest-neighbour search",
+   "alternative_labels": [
+    "exact search",
+    "brute-force search"
+   ],
+   "definition": "Search by meaning in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in B.8.",
+   "cite": "",
+   "link_forms": [
+    "Exact nearest-neighbour search",
+    "exact search",
+    "brute-force search"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-01"
+  },
+  {
    "id": "explanation",
    "term": "Explanation",
    "preferred_label": "Explanation",
@@ -611,18 +657,34 @@
    "approved": "2026-11-27"
   },
   {
+   "id": "facet",
+   "term": "Facet",
+   "preferred_label": "Facet",
+   "alternative_labels": [],
+   "definition": "One property by which concepts are described, with its own fixed list of values, separate from the other facets. A concept takes one value from each facet, in place of a single place in a tree. Used where the is-a test fails, so that concepts can be grouped and filtered by each property on its own. In the demonstration version: aggregate, denominator, price basis and form, for eight measures.",
+   "cite": "",
+   "link_forms": [
+    "Facet"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-01"
+  },
+  {
    "id": "fact",
    "term": "Fact",
    "preferred_label": "Fact",
    "alternative_labels": [],
-   "definition": "A statement taken as true. In a knowledge graph, each fact is stated as one triple in the ABox, with its evidence. Recorded so that a question is answered from statements checked against the TBox's rules, not from a language model's memory.",
+   "definition": "A statement taken as true. In a knowledge graph, each fact is stated as one triple in the ABox, with its evidence. The evidence is attached by reification: the triple is also written as an RDF statement (rdf:Statement), a resource of its own, so that facts about the triple, such as its evidence and a note, can be recorded. Recorded so that a question is answered from statements checked against the TBox's rules, not from a language model's memory.",
    "cite": "",
    "link_forms": [
-    "Fact"
+    "Fact",
+    "Reification",
+    "RDF statement"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-30"
+   "approved": "2026-12-01"
   },
   {
    "id": "fair-score",
@@ -1597,14 +1659,14 @@
    "term": "Reasoner",
    "preferred_label": "Reasoner",
    "alternative_labels": [],
-   "definition": "A program with which an ontology's rules are applied to the facts, to draw new facts that must also be true and to flag facts that break the rules. This demonstration version has none: the 'requires' relations are followed with code instead.",
+   "definition": "A program with which an ontology's rules are applied to the facts, to draw the new facts that follow from them and to flag facts that break them. Its purpose is that facts implied by the rules need not be written by hand, and that contradictions are found. For example, with the RDFS rule that the subject of member_of is an economy, the fact 'Ireland member_of euro area' gives the new fact 'Ireland is an economy'. In a full-scale production version, with rules such as 'a measure built from a revised measure is also revised', a reasoner would be used to find every published figure that changes when GNI is revised. The demonstration version does not need one: its 119 facts are written by hand, each with its evidence, and its TBox has no rule from which a new fact follows, apart from the kind of each entity, which is already written for every entity. Instead, the facts are checked against SHACL shapes (closed world assumption), and questions are answered from the facts as written, with SPARQL queries and Python code.",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "Reasoner"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-01"
   },
   {
    "id": "rebase",
@@ -1815,15 +1877,16 @@
    "alternative_labels": [
     "Shapes Constraint Language"
    ],
-   "definition": "The W3C standard for checking that RDF data has the expected structure, such as a required field being present. Errors are reported; no facts are added.",
+   "definition": "The W3C standard for checking that RDF data has the expected structure. Its rules are written as shapes: each shape names the data it applies to and the conditions on that data, such as 'every concept has exactly one definition' or 'the subject of member_of is an economy'. Each piece of data that breaks a condition is reported; no facts are added. In the demonstration version, the shapes are in profile.ttl (the metadata application profile) and shapes.ttl (the TBox's rules).",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "SHACL",
-    "Shapes Constraint Language"
+    "Shapes Constraint Language",
+    "SHACL shape"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-01"
   },
   {
    "id": "size-band",
@@ -2002,6 +2065,20 @@
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
    "approved": "2026-11-27"
+  },
+  {
+   "id": "top-concept",
+   "term": "Top concept",
+   "preferred_label": "Top concept",
+   "alternative_labels": [],
+   "definition": "A concept at the top of a hierarchy in a concept scheme, with no broader concept (skos:topConceptOf). Used as the entry point to the hierarchy. In SKOS, every concept with no broader concept is recorded as a top concept of its concept scheme, so each of the 13 measures is a top concept of the measures concept scheme.",
+   "cite": "",
+   "link_forms": [
+    "Top concept"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-01"
   },
   {
    "id": "trace",
