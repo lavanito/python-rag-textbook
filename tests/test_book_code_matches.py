@@ -86,3 +86,72 @@ def test_the_check_catches_an_edited_block(tmp_path):
         "Edited:\n```python\ndef add(a, b):\n    return a - b\n```\n"
     )
     assert blocks_missing_from_code(book, code) == ["ch01_demo.md: block 2 not found in ch01_demo.py"]
+
+
+REPOSITORY = Path(__file__).parent.parent
+
+
+def appendix_blocks_missing(book_folder, repository):
+    """
+    List every Python or Turtle block in an appendix (book/app*.md) that is
+    not copied from the file named before it.
+
+    An appendix shows code from several files (code, tests, generated Turtle
+    files), so each block follows a paragraph that starts with the file's
+    path in backticks, such as `ragbook/appB_weaviate.py` (a paragraph may
+    name several files for the blocks after it). A block may join
+    several functions (or Turtle statements) from that file, so each piece,
+    split at the blank lines between them, must be found in the file.
+    Each problem is described as "<appendix file>: block <n> ...".
+    """
+    problems = []
+    for appendix_file in sorted(book_folder.glob("app*.md")):
+        lines = appendix_file.read_text(encoding="utf-8").splitlines()
+        source = None
+        block_number = 0
+        language = None
+        current_lines = []
+        for line in lines:
+            if language is None:
+                if line.startswith("`") and "`" in line[1:]:
+                    named = [repository / n for n in line.split("`")[1::2]]
+                    named = [n for n in named if n.is_file()]
+                    if named:
+                        source = named
+                if line.strip() in ("```python", "```turtle"):
+                    language = line.strip()[3:]
+                    current_lines = []
+            elif line.strip() == "```":
+                block_number = block_number + 1
+                label = f"{appendix_file.name}: block {block_number}"
+                if source is None:
+                    problems.append(f"{label} has no file named before it")
+                else:
+                    texts = [s.read_text(encoding="utf-8") for s in source]
+                    gap = "\n\n\n" if language == "python" else "\n\n"
+                    pieces = "\n".join(current_lines).split(gap)
+                    if any(p.strip() and not any(p in t for t in texts) for p in pieces):
+                        problems.append(f"{label} not found in {', '.join(s.name for s in source)}")
+                language = None
+            else:
+                current_lines.append(line)
+    return problems
+
+
+def test_every_appendix_code_block_is_in_the_file_named_before_it():
+    problems = appendix_blocks_missing(BOOK_FOLDER, REPOSITORY)
+    assert problems == [], "Book and code differ:\n" + "\n".join(problems)
+
+
+def test_the_appendix_check_catches_an_edited_block(tmp_path):
+    """Check the checker: a changed line and a missing file name are caught."""
+    book = tmp_path / "book"
+    book.mkdir()
+    (tmp_path / "code.py").write_text("def f():\n    return 1\n\n\ndef g():\n    return 2\n", encoding="utf-8")
+    (book / "appZ_demo.md").write_text(
+        "`code.py`, the functions f and g\n\n```python\ndef f():\n    return 1\n\n\ndef g():\n    return 2\n```\n\n"
+        "```python\ndef g():\n    return 3\n```\n",
+        encoding="utf-8")
+    assert appendix_blocks_missing(book, tmp_path) == ["appZ_demo.md: block 2 not found in code.py"]
+    (book / "appZ_demo.md").write_text("Text\n\n```python\nx = 1\n```\n", encoding="utf-8")
+    assert appendix_blocks_missing(book, tmp_path) == ["appZ_demo.md: block 1 has no file named before it"]

@@ -68,7 +68,7 @@ def found():
     labels = alternative_labels()
     uses = Counter()
     for path in sorted((ROOT / "book").glob("*.md")):
-        if path.name == "README.md":
+        if path.name in ("README.md", "appC_glossary.md"):  # Appendix C shows the labels on purpose
             continue
         for line in prose_lines(path.read_text(encoding="utf-8")):
             line = without_quotations(line)

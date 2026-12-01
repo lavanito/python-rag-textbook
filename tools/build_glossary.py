@@ -2,7 +2,8 @@
 
 Run from the repository folder:
     python tools/build_glossary.py
-It writes app/data/glossary.json from data/glossary.csv: one entry per term,
+It writes app/data/glossary.json and book/appC_glossary.md (Appendix C,
+1 December 2026) from data/glossary.csv. The JSON file has one entry per term,
 in alphabetical order, with its id, preferred label, alternative labels,
 definition, the citation shown on the page, who wrote and who checked it,
 and the forms of the term that are linked where they first appear in each
@@ -33,6 +34,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 GLOSSARY = REPO / "data" / "glossary.csv"
 OUT = REPO / "app" / "data" / "glossary.json"
+BOOK = REPO / "book" / "appC_glossary.md"
 TALISMAN = ("Talisman, J. (2026). Ontology Pipeline: A Framework for Knowledge Engineering. "
             "Technics Publications.")
 
@@ -66,11 +68,33 @@ def build():
             "reference": TALISMAN, "terms": terms}
 
 
+def cell(text):
+    return text.replace("|", "\\|").replace("\n", " ")
+
+
+def appendix(data):
+    """Appendix C: one row per term, in the order of the page's glossary."""
+    lines = ["# Appendix C — Glossary", "",
+             f"One entry per term, {len(data['terms'])} terms in alphabetical order. The same entries appear in the "
+             "page's glossary; both come from `data/glossary.csv` through `tools/build_glossary.py`. Where a term has "
+             "other names, they follow the term as alternative labels.", "",
+             "| Term | Meaning | Source |", "| --- | --- | --- |"]
+    sources = {row["term"]: row["source"] for row in load()}
+    for t in data["terms"]:
+        name = f"**{cell(t['preferred_label'])}**"
+        if t["alternative_labels"]:
+            name += " (also: " + cell(", ".join(t["alternative_labels"])) + ")"
+        lines.append(f"| {name} | {cell(t['definition'])} | {cell(sources[t['term']])} |")
+    return "\n".join(lines) + "\n"
+
+
 def main():
     data = build()
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    BOOK.write_text(appendix(data), encoding="utf-8")
     linked = sum(1 for t in data["terms"] if t["link_forms"])
     print(f"Wrote {OUT.relative_to(REPO)}: {len(data['terms'])} terms, {linked} linked in the page text")
+    print(f"Wrote {BOOK.relative_to(REPO)}")
 
 
 if __name__ == "__main__":

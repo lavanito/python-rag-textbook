@@ -62,7 +62,7 @@ def found():
     """Every use in the book: (file, term, words found) with a count."""
     uses = Counter()
     for path in sorted((ROOT / "book").glob("*.md")):
-        if path.name == "README.md":
+        if path.name in ("README.md", "appC_glossary.md"):  # Appendix C is built from data/glossary.csv
             continue
         for line in prose_lines(path.read_text(encoding="utf-8")):
             for term, pattern, _, _ in TERMS:

@@ -26,6 +26,8 @@ RECORD = ROOT / "data" / "review" / "means_as_actor_book.csv"
 def found_in_book():
     found = Counter()
     for path in sorted((ROOT / "book").glob("*.md")):
+        if path.name == "appC_glossary.md":  # built from data/glossary.csv
+            continue
         for line in path.read_text(encoding="utf-8").splitlines():
             for phrase in means_as_actor(line):
                 found[(f"book/{path.name}", phrase)] += 1

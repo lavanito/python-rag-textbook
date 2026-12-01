@@ -1,4 +1,9 @@
-"""Convert a Claude Docs prose read (saved JSON) to Markdown for book/."""
+"""Convert a Claude Docs prose read (saved JSON) to Markdown for book/.
+
+Appendix B (1 December 2026) was converted with
+    python tools/doc_to_md.py <saved read> book/appB_knowledge_graph.md "**Outline for Lavan"
+so that the working notes kept at the end of its tab are left out.
+"""
 
 import json
 import sys
@@ -93,18 +98,24 @@ def block(element, depth=0):
     raise ValueError(tag)
 
 
-def main(saved, output):
+def main(saved, output, stop_before=None):
     # The read may end with a note after the JSON; keep only the JSON.
     text = json.load(open(saved))[1]["text"]
     data = json.JSONDecoder().raw_decode(text)[0]["data"]
     root = ET.fromstring(data["xml"])
     blocks = [block(child) for child in root]
-    # drop the status line (second block)
-    assert blocks[1].startswith("Status:"), blocks[1][:40]
-    del blocks[1]
+    # drop the status line (second block), where a tab still has one
+    if blocks[1].startswith("Status:"):
+        del blocks[1]
+    # working notes after the text (an outline, decisions) stay in the doc
+    if stop_before:
+        ends = [i for i, b in enumerate(blocks) if b.startswith(stop_before)]
+        assert ends, f"no block starts with {stop_before!r}"
+        blocks = blocks[: ends[0]]
     open(output, "w", encoding="utf-8").write("\n\n".join(blocks) + "\n")
     print(f"rev {data['rev']}: {len(blocks)} blocks written")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    # python tools/doc_to_md.py <saved read> <book file> [<start of the first block to leave out>]
+    main(*sys.argv[1:4])
