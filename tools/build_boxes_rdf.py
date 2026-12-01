@@ -60,6 +60,9 @@ SHP = Namespace(BASE + "tbox/shapes/")
 MAKER = URIRef(BASE + "maker")
 LICENCE = URIRef("https://creativecommons.org/licenses/by/4.0/")
 PRF = Namespace(BASE + "cbox/profile/")
+# The four facets of the measures (B.4), with their own prefix so the Turtle reads
+# facet:aggregate, not ns1:aggregate (Lavan, 1 Dec 2026).
+FACET = Namespace(BASE + "cbox/facet/")
 ADMS = Namespace("http://www.w3.org/ns/adms#")
 # Who wrote and who checked each term, as agents (decision P1, Lavan, 30 Nov 2026).
 ROLES = {"vertical domain expert": URIRef(BASE + "role/vertical-domain-expert"),
@@ -83,7 +86,8 @@ SCHEMES = {
     "concept": "Governed RAG national accounts concepts",
 }
 PREFIXES = {"cb": CB, "tb": TB, "ab": AB, "shp": SHP, "skos": SKOS, "dcterms": DCTERMS,
-            "owl": OWL, "foaf": FOAF, "sh": SH, "adms": ADMS, "prf": PRF}
+            "owl": OWL, "foaf": FOAF, "sh": SH, "adms": ADMS, "prf": PRF,
+            "facet": FACET}
 
 
 def read(name):

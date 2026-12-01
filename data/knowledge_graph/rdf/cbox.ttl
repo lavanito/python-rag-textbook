@@ -2,8 +2,8 @@
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix cb: <https://id.lavanito.com/governed-rag/cbox/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix facet: <https://id.lavanito.com/governed-rag/cbox/facet/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix ns1: <https://id.lavanito.com/governed-rag/cbox/facet/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -20,22 +20,22 @@ ab: a owl:Ontology ;
     dcterms:title "Governed RAG ABox: entities and facts of the knowledge graph"@en ;
     owl:versionInfo "0.1.0" .
 
-ns1:aggregate a rdf:Property ;
+facet:aggregate a rdf:Property ;
     rdfs:label "aggregate"@en ;
     rdfs:comment "the national accounts aggregate a measure is built from (a concept of the vocabulary)"@en ;
     rdfs:isDefinedBy cb: .
 
-ns1:denominator a rdf:Property ;
+facet:denominator a rdf:Property ;
     rdfs:label "denominator"@en ;
     rdfs:comment "what the aggregate is divided by: total (nothing), per head or per hour worked"@en ;
     rdfs:isDefinedBy cb: .
 
-ns1:form a rdf:Property ;
+facet:form a rdf:Property ;
     rdfs:label "form"@en ;
     rdfs:comment "level, growth, or growth split into parts"@en ;
     rdfs:isDefinedBy cb: .
 
-ns1:priceBasis a rdf:Property ;
+facet:priceBasis a rdf:Property ;
     rdfs:label "priceBasis"@en ;
     rdfs:comment "the prices used: current PPPs, constant PPPs, volume or current US dollars"@en ;
     rdfs:isDefinedBy cb: .
@@ -272,10 +272,10 @@ cb:gdp_per_head_ppp a skos:Concept ;
     skos:scopeNote "What it leaves out: It measures what is produced inside the economy, not residents' income: in Ireland the two differ widely because of multinationals' profits; it leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women; and price comparisons for some services, such as government health and education, are weak."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     adms:status <http://purl.org/adms/status/Completed> ;
-    ns1:aggregate cb:gdp ;
-    ns1:denominator "per head"@en ;
-    ns1:form "level"@en ;
-    ns1:priceBasis "current PPPs"@en .
+    facet:aggregate cb:gdp ;
+    facet:denominator "per head"@en ;
+    facet:form "level"@en ;
+    facet:priceBasis "current PPPs"@en .
 
 cb:gdp_per_hour a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -294,10 +294,10 @@ cb:gdp_per_hour a skos:Concept ;
     skos:scopeNote "What it leaves out: Hours count paid work and self-employment, not unpaid work at home, such as caring, cooking and cleaning, most of it done by women; total hours are built from Penn World Table estimates; and the output of public services is often measured by what goes in, so output per hour there says little about productivity."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     adms:status <http://purl.org/adms/status/Completed> ;
-    ns1:aggregate cb:gdp ;
-    ns1:denominator "per hour worked"@en ;
-    ns1:form "level"@en ;
-    ns1:priceBasis "constant PPPs"@en .
+    facet:aggregate cb:gdp ;
+    facet:denominator "per hour worked"@en ;
+    facet:form "level"@en ;
+    facet:priceBasis "constant PPPs"@en .
 
 cb:globalisation a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -330,10 +330,10 @@ cb:gni_per_head_ppp a skos:Concept ;
     skos:scopeNote "What it leaves out: It counts the income of firms and government as well as households, before depreciation; it is an average, so it says nothing about how income is shared; it leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women; and price comparisons for some services, such as government health and education, are weak."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     adms:status <http://purl.org/adms/status/Completed> ;
-    ns1:aggregate cb:gni ;
-    ns1:denominator "per head"@en ;
-    ns1:form "level"@en ;
-    ns1:priceBasis "current PPPs"@en .
+    facet:aggregate cb:gni ;
+    facet:denominator "per head"@en ;
+    facet:form "level"@en ;
+    facet:priceBasis "current PPPs"@en .
 
 cb:gni_total a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -349,10 +349,10 @@ cb:gni_total a skos:Concept ;
     skos:scopeNote "What it leaves out: A total in US dollars moves with exchange rates as well as with income, so it is no guide to living standards; the World Bank's note does not say which exchange rate converts it; and it leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     adms:status <http://purl.org/adms/status/Completed> ;
-    ns1:aggregate cb:gni ;
-    ns1:denominator "total"@en ;
-    ns1:form "level"@en ;
-    ns1:priceBasis "current US dollars"@en .
+    facet:aggregate cb:gni ;
+    facet:denominator "total"@en ;
+    facet:form "level"@en ;
+    facet:priceBasis "current US dollars"@en .
 
 cb:hedonic_adjustment a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -439,10 +439,10 @@ cb:nni_growth a skos:Concept ;
     skos:scopeNote "What it leaves out: It leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women. After the last year with published NNI (2021; United Kingdom 2018), the income gap is estimated, not measured."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     adms:status <http://purl.org/adms/status/Completed> ;
-    ns1:aggregate cb:nni ;
-    ns1:denominator "per head"@en ;
-    ns1:form "growth split into parts"@en ;
-    ns1:priceBasis "volume"@en .
+    facet:aggregate cb:nni ;
+    facet:denominator "per head"@en ;
+    facet:form "growth split into parts"@en ;
+    facet:priceBasis "volume"@en .
 
 cb:population_total a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -493,10 +493,10 @@ cb:real_gdp_growth a skos:Concept ;
     skos:scopeNote "What it leaves out: It measures output, not income or well-being; it leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women; and growth in services whose prices are hard to measure, such as public services, is uncertain."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     adms:status <http://purl.org/adms/status/Completed> ;
-    ns1:aggregate cb:gdp ;
-    ns1:denominator "total"@en ;
-    ns1:form "growth"@en ;
-    ns1:priceBasis "volume"@en .
+    facet:aggregate cb:gdp ;
+    facet:denominator "total"@en ;
+    facet:form "growth"@en ;
+    facet:priceBasis "volume"@en .
 
 cb:real_nni_per_head_ppp a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -513,10 +513,10 @@ cb:real_nni_per_head_ppp a skos:Concept ;
     skos:scopeNote "What it leaves out: It is an average, so it says nothing about how income is shared; it leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women; after the last year with published NNI (2021; United Kingdom 2018), the deduction for depreciation and depletion is estimated; and the 2021 purchasing power parity is itself an estimate."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     adms:status <http://purl.org/adms/status/Completed> ;
-    ns1:aggregate cb:nni ;
-    ns1:denominator "per head"@en ;
-    ns1:form "level"@en ;
-    ns1:priceBasis "constant PPPs"@en .
+    facet:aggregate cb:nni ;
+    facet:denominator "per head"@en ;
+    facet:form "level"@en ;
+    facet:priceBasis "constant PPPs"@en .
 
 cb:real_nni_per_hour a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -533,10 +533,10 @@ cb:real_nni_per_hour a skos:Concept ;
     skos:scopeNote "What it leaves out: NNI counts residents' income wherever it is earned, but hours count work done inside the economy, so the two do not match where many people work across a border (Luxembourg, for example); and hours leave out unpaid work at home, such as caring, cooking and cleaning, most of it done by women."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     adms:status <http://purl.org/adms/status/Completed> ;
-    ns1:aggregate cb:nni ;
-    ns1:denominator "per hour worked"@en ;
-    ns1:form "level"@en ;
-    ns1:priceBasis "constant PPPs"@en .
+    facet:aggregate cb:nni ;
+    facet:denominator "per hour worked"@en ;
+    facet:form "level"@en ;
+    facet:priceBasis "constant PPPs"@en .
 
 cb:remittances a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
