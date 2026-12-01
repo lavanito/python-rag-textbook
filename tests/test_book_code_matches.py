@@ -98,7 +98,7 @@ def appendix_blocks_missing(book_folder, repository):
 
     An appendix shows code from several files (code, tests, generated Turtle
     files), so each block follows a paragraph that starts with the file's
-    path in backticks, such as `ragbook/appB_weaviate.py` (a paragraph may
+    path in backticks, such as `ragbook/appA_weaviate.py` (a paragraph may
     name several files for the blocks after it). A block may join
     several functions (or Turtle statements) from that file, so each piece,
     split at the blank lines between them, must be found in the file.

@@ -69,7 +69,7 @@ CURRENT_TOTALS = [
     ("data/knowledge_graph/README.md", r"The vocabulary now holds (\d+) terms", "vocabulary terms"),
 ]
 
-# "twelve kinds of relation" (Appendix C, Relation) counts relations, not kinds
+# "twelve kinds of relation" (Appendix B, Relation) counts relations, not kinds
 GRAPH_WORDS = re.compile(r"\b(\d+|six|ten|twelve) (things|triplets|relations|kinds)\b(?! of relation)")
 
 

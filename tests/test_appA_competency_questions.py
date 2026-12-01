@@ -1,5 +1,5 @@
 """
-Test: the competency questions of Appendix B (sections B.6 and B.7).
+Test: the competency questions of Appendix A (sections A.6 and A.7).
 
 What this checks
     - Each of the four competency questions, asked in SPARQL of the RDF
@@ -8,7 +8,7 @@ What this checks
     - Where the two differ, the difference is one that book_compatibility.csv
       lists: values kept for the book until the A6 rerun (the merged
       depreciation entity, and the two same_as links).
-    - The three B.7 queries on facts the code never reads give the answers
+    - The three A.7 queries on facts the code never reads give the answers
       shown in the review Sheet (tab "Questions (B.6-B.7)", 30 Nov 2026).
 
 Why it matters
@@ -17,7 +17,7 @@ Why it matters
     disagreed outside the listed values, the boxes would no longer describe
     the graph the pipeline uses.
 
-Chapter: Appendix B (planned). Runs on every change.
+Chapter: Appendix A (planned). Runs on every change.
 """
 
 import csv
@@ -25,7 +25,7 @@ from pathlib import Path
 
 import pytest
 
-from ragbook.appB_competency_questions import (
+from ragbook.appA_competency_questions import (
     defining_and_discussing, framework_and_successor, load_boxes, measures_and_problems,
     members, must_not_mix, other_names, problems_with_evidence, same_idea)
 from ragbook.ch02_minimal_pipeline import load_corpus

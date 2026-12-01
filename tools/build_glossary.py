@@ -2,7 +2,7 @@
 
 Run from the repository folder:
     python tools/build_glossary.py
-It writes app/data/glossary.json and book/appC_glossary.md (Appendix C,
+It writes app/data/glossary.json and book/appB_glossary.md (Appendix B,
 1 December 2026) from data/glossary.csv. The JSON file has one entry per term,
 in alphabetical order, with its id, preferred label, alternative labels,
 definition, the citation shown on the page, who wrote and who checked it,
@@ -18,7 +18,7 @@ Glossary tab of the review Sheet: 144 on 27 November 2026; on 28 November,
 five added, "Document estate" removed and "routing" added to "Router" (148);
 on 30 November, Fact, Property graph and Database management system added,
 and Vector database, Graph database and Data warehouse reworded (151).
-On 1 December, for Appendix B: Facet, Top concept, Container, Collection and
+On 1 December, for Appendix A: Facet, Top concept, Container, Collection and
 Exact nearest-neighbour search added; SHACL (shapes), Fact (reification) and
 Reasoner reworded (156).
 
@@ -34,7 +34,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 GLOSSARY = REPO / "data" / "glossary.csv"
 OUT = REPO / "app" / "data" / "glossary.json"
-BOOK = REPO / "book" / "appC_glossary.md"
+BOOK = REPO / "book" / "appB_glossary.md"
 TALISMAN = ("Talisman, J. (2026). Ontology Pipeline: A Framework for Knowledge Engineering. "
             "Technics Publications.")
 
@@ -73,8 +73,8 @@ def cell(text):
 
 
 def appendix(data):
-    """Appendix C: one row per term, in the order of the page's glossary."""
-    lines = ["# Appendix C — Glossary", "",
+    """Appendix B: one row per term, in the order of the page's glossary."""
+    lines = ["# Appendix B — Glossary", "",
              f"One entry per term, {len(data['terms'])} terms in alphabetical order. The same entries appear in the "
              "page's glossary; both come from `data/glossary.csv` through `tools/build_glossary.py`. Where a term has "
              "other names, they follow the term as alternative labels.", "",

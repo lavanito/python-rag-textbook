@@ -682,7 +682,7 @@ The first eleven tests check the code on hand-worked cases and the gold-list rec
 | Sign test | A test of whether the split of questions on which each of two searches scores higher could be chance |
 | Pooling | Judging the top passages of several searches together, so no search's choices are checked more than another's |
 
-"Recall (of a near-neighbour search)" in Appendix C, from Chapter 7, is a different measure. The twelve rows are also in Appendix C.
+"Recall (of a near-neighbour search)" in Appendix B, from Chapter 7, is a different measure. The twelve rows are also in Appendix B.
 
 ### 10.9.3 Links
 

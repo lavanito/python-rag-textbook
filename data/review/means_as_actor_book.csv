@@ -30,4 +30,4 @@ book/ch15_token_cost.md,The language model uses,- The language model uses every 
 book/ch15_token_cost.md,Code calculates,"| R2, lookup (class Q1) | Code calculates the figure; no explanation | 3 | 0 | 0 | 0 |"
 book/ch15_token_cost.md,Code fills,"| clarify, escalate | Code fills in the message | — | 0 | 0 | 0 |"
 book/ch15_token_cost.md,the language model uses,"- the trace has one line per step, the steps with no language model reproduce the saved template parts and evidence, and only the language model uses tokens;"
-book/appB_knowledge_graph.md,code reads,"Facts that no code reads are outside the competency questions, so the book's results do not test them."
+book/appA_knowledge_graph.md,code reads,"Facts that no code reads are outside the competency questions, so the book's results do not test them."

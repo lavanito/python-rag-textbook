@@ -16,7 +16,7 @@ How it works
     3. List every import that points at another ragbook file.
     4. Compare chapter numbers and record any import that goes the wrong way.
 
-Appendix files (named like appB_weaviate.py) may import any chapter,
+Appendix files (named like appA_weaviate.py) may import any chapter,
 because appendices come after all chapters. No chapter may import an
 appendix.
 
@@ -35,7 +35,7 @@ CODE_FOLDER = Path(__file__).parent.parent / "ragbook"
 # The two digits after "ch" are the chapter number.
 CHAPTER_NAME = re.compile(r"^ch(\d\d)_")
 
-# Appendix files look like "appB_weaviate.py".
+# Appendix files look like "appA_weaviate.py".
 APPENDIX_NAME = re.compile(r"^app[A-Z]_")
 
 
@@ -45,7 +45,7 @@ def chapter_number(module_name):
 
     Example:
         chapter_number("ch03_keyword_search")  ->  3
-        chapter_number("appB_weaviate")        ->  None
+        chapter_number("appA_weaviate")        ->  None
         chapter_number("helpers")              ->  None
     """
     match = CHAPTER_NAME.match(module_name)
@@ -136,7 +136,7 @@ def test_the_check_catches_a_backward_import(tmp_path):
     (tmp_path / "ch03_search.py").write_text(
         "from ragbook.ch01_basics import x\n"
         "from ragbook.ch05_hybrid import y\n"
-        "import ragbook.appB_weaviate\n"
+        "import ragbook.appA_weaviate\n"
     )
     (tmp_path / "ch05_hybrid.py").write_text("from ragbook.ch03_search import z\n")
 
@@ -144,7 +144,7 @@ def test_the_check_catches_a_backward_import(tmp_path):
 
     assert found == [
         "ch03_search imports ch05_hybrid",
-        "ch03_search imports appendix appB_weaviate",
+        "ch03_search imports appendix appA_weaviate",
     ]
 
 

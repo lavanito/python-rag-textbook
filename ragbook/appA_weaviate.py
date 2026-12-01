@@ -1,5 +1,5 @@
 """
-Appendix B, section B.8: passage retrieval with Weaviate.
+Appendix A, section A.8: passage retrieval with Weaviate.
 
 What this file does
     Stores the 57 passages in Weaviate, a vector database that runs as a
@@ -22,7 +22,7 @@ Outputs
     the passages linked to a concept.
 
 Used by
-    Nothing yet. Appendix B, section B.8.
+    Nothing yet. Appendix A, section A.8.
 
 Uses
     Chapter 2 (load_corpus); Chapter 3 (load_questions); Chapter 4
@@ -31,8 +31,8 @@ Uses
     weaviate-client, the Python client for Weaviate; Python's csv module.
 
 Run the worked example
-    Start the server first (B.8 gives the Docker command), then
-        python -m ragbook.appB_weaviate
+    Start the server first (A.8 gives the Docker command), then
+        python -m ragbook.appA_weaviate
     It reads the saved embeddings, so it needs no model and no internet.
 """
 
@@ -64,7 +64,7 @@ LINKS = ["defined_in", "discussed_in"]
 
 
 # ---------------------------------------------------------------------------
-# B.8  Connecting to the server
+# A.8  Connecting to the server
 # ---------------------------------------------------------------------------
 
 def connect(host="localhost", port=8080, grpc_port=50051):
@@ -100,7 +100,7 @@ def object_id(item_id):
 
 
 # ---------------------------------------------------------------------------
-# B.8  The passages, with their embeddings and metadata
+# A.8  The passages, with their embeddings and metadata
 # ---------------------------------------------------------------------------
 
 def passage_properties(passage):
@@ -211,7 +211,7 @@ def compare_with_exact(collection, semantic_index, questions, how_many=3):
 
 
 # ---------------------------------------------------------------------------
-# B.8  Chapter 8's filters inside Weaviate
+# A.8  Chapter 8's filters inside Weaviate
 # ---------------------------------------------------------------------------
 
 def weaviate_filter(use_mode, withheld):
@@ -263,7 +263,7 @@ def compare_with_filtered_exact(collection, passages, saved, questions, use_mode
 
 
 # ---------------------------------------------------------------------------
-# B.8  The concepts, linked to their passages
+# A.8  The concepts, linked to their passages
 # ---------------------------------------------------------------------------
 
 def read_csv(name, folder=GRAPH_FOLDER):
@@ -345,7 +345,7 @@ def store_concepts(client, records, name=CONCEPTS, passages_name=PASSAGES):
 def concept_passages(collection, concept_id):
     """
     The passages that define a concept, and those that only discuss it,
-    read from the concept's links in Weaviate (competency question 1, B.6).
+    read from the concept's links in Weaviate (competency question 1, A.6).
 
     Example:
         concept_passages(concepts, "nni")

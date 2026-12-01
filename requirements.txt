@@ -9,6 +9,6 @@ sentence-transformers==6.1.0   # embedding models (Chapter 4); installs torch
 pypdf==5.9.0         # reads text from PDF files (Chapter 6)
 chromadb==1.5.9      # vector database, runs inside Python (Chapter 7)
 nni-model @ git+https://github.com/lavanito/nni-model@7aa67ca068fc95f65ece7e6dbe70c6cd4f29efe0  # the NNI model, called as a tool (Chapter 13)
-rdflib==7.6.0        # the three boxes as RDF in Turtle (Appendix B); same version as the laptop's SKOS validator
-pyshacl==0.40.1      # checks the ABox against the SHACL shapes (Appendix B)
-weaviate-client==4.25.1  # client for Weaviate, a vector database run as a server in Docker (Appendix B, B.8)
+rdflib==7.6.0        # the three boxes as RDF in Turtle (Appendix A); same version as the laptop's SKOS validator
+pyshacl==0.40.1      # checks the ABox against the SHACL shapes (Appendix A)
+weaviate-client==4.25.1  # client for Weaviate, a vector database run as a server in Docker (Appendix A, A.8)

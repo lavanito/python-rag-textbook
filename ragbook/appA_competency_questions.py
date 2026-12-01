@@ -1,5 +1,5 @@
 """
-Appendix B, sections B.6 and B.7: competency questions on the three boxes.
+Appendix A, sections A.6 and A.7: competency questions on the three boxes.
 
 A competency question is a question with a definite answer that the knowledge
 graph must be able to return. Ours are the four questions the pipeline's code
@@ -17,10 +17,10 @@ asks the graph (decision 1 (a), Lavan, 30 Nov 2026; review Sheet, tab
 
 Each is written here as a SPARQL query on the RDF files in
 data/knowledge_graph/rdf/ (the CBox, TBox and ABox), run with rdflib.
-tests/test_appB_competency_questions.py checks that each answer equals what
+tests/test_appA_competency_questions.py checks that each answer equals what
 the Python code of Chapters 5, 12 and 14 gets from the CSV files.
 
-Section B.7 adds three queries on facts the code never reads (affected_by,
+Section A.7 adds three queries on facts the code never reads (affected_by,
 requires, based_on and next_edition_of). They are outside the competency
 questions: the book's results do not test them.
 """
@@ -74,7 +74,7 @@ def ask(graph, query):
 
 
 # ---------------------------------------------------------------------------
-# B.6  The four competency questions
+# A.6  The four competency questions
 # ---------------------------------------------------------------------------
 
 def defining_and_discussing(graph, concept_id):
@@ -170,7 +170,7 @@ def members(graph):
 
 
 # ---------------------------------------------------------------------------
-# B.7  Facts the code never reads: outside the competency questions
+# A.7  Facts the code never reads: outside the competency questions
 # ---------------------------------------------------------------------------
 
 def problems_with_evidence(graph, measure_id):

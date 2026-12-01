@@ -1,5 +1,5 @@
 """
-Test: the CBox's metadata application profile (stage 2; Appendix B, section B.3).
+Test: the CBox's metadata application profile (stage 2; Appendix A, section A.3).
 
 What this checks
     - data/knowledge_graph/metadata_profile.csv has one rule for each column
@@ -20,7 +20,7 @@ Why it matters
     term could lose its definition, gain a second parent or carry a status
     nobody approved, and nothing would say so.
 
-Chapter: Appendix B (planned), section B.3. Runs on every change.
+Chapter: Appendix A (planned), section A.3. Runs on every change.
 """
 
 import csv

@@ -1,30 +1,30 @@
-# Appendix B — From controlled vocabulary to knowledge graph including vector database retrieval
+# Appendix A — From controlled vocabulary to knowledge graph including vector database retrieval
 
-## B.1 What this appendix builds
+## A.1 What this appendix builds
 
 In Chapter 5, the passages were searched with a knowledge graph of 67 entities and 131 triples. This appendix shows the same graph built in the six stages of Talisman's ontology pipeline (Talisman, 2026), then stores the passages in a second vector database, Weaviate.
 
 The first four stages make up the CBox, the ontology is the TBox, and the facts are the ABox. Each stage uses the one before, and each is a file in `data/knowledge_graph/` with a test.
 
-1. **Controlled vocabulary** (B.2): 60 terms in four concept schemes (measures 13, economies 7, input flags 7, concepts 33), each with one preferred label, a definition and the definition's source.
-2. **Metadata application profile** (B.3): 18 rules, one per column of the controlled vocabulary, written as a file and as SHACL shapes, with a test that every term meets them.
-3. **Taxonomy** (B.4): one top concept, national accounts aggregate, with five narrower concepts (GDP, GNI, GNP (BEA), NDP and NNI); the measures are described by four facets, not placed in the tree.
-4. **Thesaurus** (B.5): alternative labels, hidden labels and 11 related links, each with its evidence. These labels are added to the keyword search in Chapter 5's query expansion.
-5. **Ontology** (B.6): six kinds of entity and twelve relations, written in RDFS with SHACL shapes; the four competency questions, written as SPARQL queries.
-6. **Knowledge graph** (B.7): 67 entities and 119 facts, from which the 131 triples of Chapter 5 are generated. Relations outside the competency questions are shown with their own queries.
-7. **Passage retrieval** (B.8): the 57 passages with Chapter 4's saved embeddings and their metadata, and the 60 concepts linked to their passages.
+1. **Controlled vocabulary** (A.2): 60 terms in four concept schemes (measures 13, economies 7, input flags 7, concepts 33), each with one preferred label, a definition and the definition's source.
+2. **Metadata application profile** (A.3): 18 rules, one per column of the controlled vocabulary, written as a file and as SHACL shapes, with a test that every term meets them.
+3. **Taxonomy** (A.4): one top concept, national accounts aggregate, with five narrower concepts (GDP, GNI, GNP (BEA), NDP and NNI); the measures are described by four facets, not placed in the tree.
+4. **Thesaurus** (A.5): alternative labels, hidden labels and 11 related links, each with its evidence. These labels are added to the keyword search in Chapter 5's query expansion.
+5. **Ontology** (A.6): six kinds of entity and twelve relations, written in RDFS with SHACL shapes; the four competency questions, written as SPARQL queries.
+6. **Knowledge graph** (A.7): 67 entities and 119 facts, from which the 131 triples of Chapter 5 are generated. Relations outside the competency questions are shown with their own queries.
+7. **Passage retrieval** (A.8): the 57 passages with Chapter 4's saved embeddings and their metadata, and the 60 concepts linked to their passages.
 
 Questions about relations, such as which passages define GNI, are answered from the knowledge graph with SPARQL. In Weaviate, the vector database used for passage retrieval, passages are searched by meaning and filtered by source, edition, scope and licence, as in Chapter 8.
 
-In Chapter 7, the same passages were stored in Chroma, a vector database that runs inside Python. Weaviate, also a vector database, runs as a separate server, as it would in a production version; in B.8, Weaviate's ranking for the 32 definition questions is tested against Chroma's, and the test is skipped on a computer without a Weaviate server.
+In Chapter 7, the same passages were stored in Chroma, a vector database that runs inside Python. Weaviate, also a vector database, runs as a separate server, as it would in a production version; in A.8, Weaviate's ranking for the 32 definition questions is tested against Chroma's, and the test is skipped on a computer without a Weaviate server.
 
-**Code files:** `ragbook/appB_competency_questions.py` (B.6 and B.7) and `ragbook/appB_weaviate.py` (B.8). The RDF files are written by `tools/build_boxes_rdf.py`, and `entities.csv` and `triples.csv` by `tools/build_graph_files.py`.
+**Code files:** `ragbook/appA_competency_questions.py` (A.6 and A.7) and `ragbook/appA_weaviate.py` (A.8). The RDF files are written by `tools/build_boxes_rdf.py`, and `entities.csv` and `triples.csv` by `tools/build_graph_files.py`.
 
-**Uses:** rdflib 7.6.0, a Python library for RDF files in Turtle and for SPARQL queries (BSD 3-Clause); pySHACL 0.40.1, a Python library for checking RDF against SHACL shapes (Apache 2.0); Python's `csv` module. In B.8: the Weaviate Python client and a Weaviate server in Docker. From earlier chapters: Chapter 4's saved embeddings (`load_embeddings`), Chapter 5's knowledge graph and `expand_question`, and Chapter 8's filters.
+**Uses:** rdflib 7.6.0, a Python library for RDF files in Turtle and for SPARQL queries (BSD 3-Clause); pySHACL 0.40.1, a Python library for checking RDF against SHACL shapes (Apache 2.0); Python's `csv` module. In A.8: the Weaviate Python client and a Weaviate server in Docker. From earlier chapters: Chapter 4's saved embeddings (`load_embeddings`), Chapter 5's knowledge graph and `expand_question`, and Chapter 8's filters.
 
-## B.2 Controlled vocabulary
+## A.2 Controlled vocabulary
 
-### B.2.1 Principles
+### A.2.1 Principles
 
 A **controlled vocabulary** gives each concept one approved name, its **preferred label**, with a definition and a stable identifier. The other names people use are recorded as **alternative labels** of the same concept.
 
@@ -45,7 +45,7 @@ A concept, the series that measures it and a figure are kept apart. Series codes
 
 The CSV file is converted to **SKOS**, the W3C standard for controlled vocabularies, by `tools/build_boxes_rdf.py`. The result is `data/knowledge_graph/rdf/cbox.ttl`, written in **Turtle**.
 
-### B.2.2 Code
+### A.2.2 Code
 
 `tests/test_vocabulary.py`, the function `labels` and the tests `test_no_label_is_used_twice` and `test_concept_series_and_figure_are_kept_apart`
 
@@ -99,19 +99,19 @@ cb:gni a skos:Concept ;
     adms:status <http://purl.org/adms/status/Completed> .
 ```
 
-### B.2.3 Annotations
+### A.2.3 Annotations
 
 - `labels` is the list of the preferred label, the alternative labels and the hidden labels of one term. In the CSV file, alternative and hidden labels are written in one cell, separated by `|`.
 - `test_no_label_is_used_twice` compares names in lower case, so "GNI" and "gni" count as one name. On a shared name, the test fails and reports the ids of both terms.
 - `known_series` is the set of series codes in the NNI model's raw data (`raw_rows` in `nni_model.contracts`). Each measure has at least one code from that set, and no term in the other three concept schemes has one.
 - `SERIES_CODE` matches codes such as `NY.GNP.PCAP.PP.CD`; a label of that form fails the test.
 - In the Turtle, `skos:prefLabel`, `skos:altLabel` and `skos:definition` come from the CSV columns of the same names. `cb:gni` is the identifier, short for `https://id.lavanito.com/governed-rag/cbox/gni`.
-- The lines starting `dcterms:` and `adms:status` are the metadata of B.3; `skos:broader` belongs to the taxonomy (B.4) and `skos:related` to the thesaurus (B.5).
+- The lines starting `dcterms:` and `adms:status` are the metadata of A.3; `skos:broader` belongs to the taxonomy (A.4) and `skos:related` to the thesaurus (A.5).
 - In two more tests in the same file, the vocabulary is compared with the code: the measures' notations equal the measure names in Chapter 13, and the economies' notations equal the data codes in Chapter 12.
 
-## B.3 Metadata application profile
+## A.3 Metadata application profile
 
-### B.3.1 Principles
+### A.3.1 Principles
 
 A **metadata application profile** is a written list of the facts each concept must have and may have, how many of each, and which values are allowed. Its purpose is a rule that a program can check, so that a term with no definition, or with a status nobody approved, is found before it is used.
 
@@ -130,7 +130,7 @@ Our profile, `data/knowledge_graph/metadata_profile.csv`, has 18 rules, one for 
 
 The rules are checked twice: on the CSV file by a test, and on `cbox.ttl` by **SHACL** shapes written from the profile into `data/knowledge_graph/rdf/profile.ttl`. Series codes are checked in the CSV file only, because a series belongs to the data, not to the concept.
 
-### B.3.2 Code
+### A.3.2 Code
 
 `data/knowledge_graph/rdf/profile.ttl`, the shapes for the definition and the status (generated by `tools/build_boxes_rdf.py`)
 
@@ -193,7 +193,7 @@ def test_the_shapes_catch_each_kind_of_break(name):
     assert not ok, name
 ```
 
-### B.3.3 Annotations
+### A.3.3 Annotations
 
 - In `profile.ttl`, `sh:minCount 1` and `sh:maxCount 1` mean exactly one definition. `sh:pattern "\\.$"` means the definition ends with a full stop, a simple check that it is written as a sentence.
 - `sh:in prf:statuses` limits the status to the two ADMS values listed at the end of the excerpt.
@@ -202,9 +202,9 @@ def test_the_shapes_catch_each_kind_of_break(name):
 - In `test_every_term_follows_the_profile_in_the_csv`, in the same file, the same 18 rules are applied to the CSV file, series codes included.
 - Before the profile, the roles and status were one sentence in a `skos:editorialNote`. As three fields with standard names, each can be checked on its own.
 
-## B.4 Taxonomy
+## A.4 Taxonomy
 
-### B.4.1 Principles
+### A.4.1 Principles
 
 A **taxonomy** arranges concepts from broader to narrower. Each step down must pass the **is-a test**: the narrower concept is a type of the broader one.
 
@@ -225,7 +225,7 @@ Instead, eight measures are described by four **facets**, each a separate proper
 
 For example, real NNI per head at constant 2021 household-consumption PPPs is NNI, per head, at constant PPPs, as a level. The other five measures (population, average hours and three stand-in measures) are outside the grid, because none is built from a national accounts aggregate.
 
-### B.4.2 Code
+### A.4.2 Code
 
 `tests/test_graph_files.py`, the test `test_first_taxonomy_has_one_parent_and_no_loops`
 
@@ -266,7 +266,7 @@ def test_facets_of_the_measures():
     assert CBOX.value(tool.CB["population_total"], aggregate) is None
 ```
 
-### B.4.3 Annotations
+### A.4.3 Annotations
 
 - `parents` is the list of broader concepts of one term; the first `assert` allows at most one.
 - In the `while` loop, the chain of broader concepts is followed upward to the top. `seen` is the set of concepts already passed, so a concept met twice means a loop, and the test fails.
@@ -276,9 +276,9 @@ def test_facets_of_the_measures():
 - In `test_facets_of_the_measures`, eight measures have an aggregate and population has none. Real GDP growth is at volume prices, with no PPPs, as checked in the code on 29 November 2026.
 - In `test_measure_facets_as_approved`, in `tests/test_graph_files.py`, every value is checked against the approved lists in the table above.
 
-## B.5 Thesaurus
+## A.5 Thesaurus
 
-### B.5.1 Principles
+### A.5.1 Principles
 
 A **thesaurus** adds to a taxonomy what a tree cannot record: which concepts are related, notes on the scope of each, and mappings to concepts in other vocabularies. Related concepts are in different branches, or in no branch, and neither is a type of the other.
 
@@ -296,7 +296,7 @@ With query expansion, hybrid search finds a gold passage in the top three for 31
 
 The CBox file was checked with Talisman's SKOS validator on 30 November 2026: 0 violations, 0 warnings, 0 information notes.
 
-### B.5.2 Code
+### A.5.2 Code
 
 `tests/test_graph_files.py`, the tests `test_thesaurus_links_and_related_column_agree` and `test_hidden_labels_say_why`
 
@@ -341,7 +341,7 @@ cb:price_level_index a skos:Concept ;
     adms:status <http://purl.org/adms/status/Completed> .
 ```
 
-### B.5.3 Annotations
+### A.5.3 Annotations
 
 - In `test_thesaurus_links_and_related_column_agree`, each link is added to `pairs` in both directions. The test fails unless the `related` columns of the vocabulary hold exactly the same pairs.
 - Evidence must be a passage id in the corpus or `author`; one of the 11 links uses `author` (hard-to-measure services and comparison-resistant services).
@@ -349,9 +349,9 @@ cb:price_level_index a skos:Concept ;
 - In the Turtle, the preferred label carries the qualifier "(PPP)", approved on 29 November 2026. The graph used by Chapter 5 keeps the old label, "price level index", until the A6 rerun (`book_compatibility.csv`).
 - `skos:related cb:ppp` is the related link from `thesaurus.csv`; the same file has `skos:related cb:price_level_index` on the concept PPP.
 
-## B.6 Ontology
+## A.6 Ontology
 
-### B.6.1 Principles
+### A.6.1 Principles
 
 An **ontology** states the kinds of entity in a subject, the relations allowed between them, and the rules for both. Here it is the TBox: six kinds and twelve relations in `data/knowledge_graph/schema.json`, written in **RDFS** as `rdf/tbox.ttl`.
 
@@ -389,7 +389,7 @@ A **competency question** is a question with a definite answer that the knowledg
 
 For each question, the SPARQL answer is tested against what the Python code of Chapters 5, 12 and 14 gets from the CSV files, for every concept or economy the facts name.
 
-### B.6.2 Code
+### A.6.2 Code
 
 `data/knowledge_graph/rdf/tbox.ttl`, the relation `member_of` (generated by `tools/build_boxes_rdf.py`)
 
@@ -418,7 +418,7 @@ def test_shapes_catch_a_wrong_kind_and_a_missing_evidence():
     assert "member_of" in report and "evidence" in report
 ```
 
-`ragbook/appB_competency_questions.py`, the functions `defining_and_discussing` and `must_not_mix`
+`ragbook/appA_competency_questions.py`, the functions `defining_and_discussing` and `must_not_mix`
 
 ```python
 def defining_and_discussing(graph, concept_id):
@@ -462,7 +462,7 @@ def must_not_mix(graph, concept_id):
     return sorted(rows)
 ```
 
-### B.6.3 Annotations
+### A.6.3 Annotations
 
 - `rdfs:domain tb:Economy` and `rdfs:range tb:Economy` state the kinds of subject and object of `member_of`. In the test, the fact "SNA08 member_of euro area" breaks that rule, and the check fails on it.
 - The second break in the test is a fact with no `tb:evidence`. Each fact in the ABox is an `rdf:Statement` with its subject, relation, object and evidence, so evidence can be required by a shape.
@@ -470,11 +470,11 @@ def must_not_mix(graph, concept_id):
 - In `defining_and_discussing`, `VALUES` lists the two relations, so one query finds both kinds of passage.
 - In `must_not_mix`, the fact is read as an `rdf:Statement`, so that its evidence is returned with it. With `UNION`, the relation is read both ways: "BEA's gross domestic income differs from real gross domestic income" is also the answer for real gross domestic income.
 - Question 2 returns no concept on main. The RDF follows the corrected sources: depreciation (2025 SNA) is an alternative label of consumption of fixed capital, and chained dollars is related to chain-linking. The book's files keep both `same_as` links until the A6 rerun, when the question becomes "Which other names, in any manual, does a concept have?", answered from the CBox labels.
-- `tests/test_appB_competency_questions.py` has one test case per concept or economy named in the facts. Where the RDF and the CSV files differ, the difference must be listed in `book_compatibility.csv`.
+- `tests/test_appA_competency_questions.py` has one test case per concept or economy named in the facts. Where the RDF and the CSV files differ, the difference must be listed in `book_compatibility.csv`.
 
-## B.7 Knowledge graph
+## A.7 Knowledge graph
 
-### B.7.1 Principles
+### A.7.1 Principles
 
 The **knowledge graph** is the CBox and the TBox together with the facts, which is the ABox. Each fact is a triple that follows the TBox's rules, with its evidence.
 
@@ -496,7 +496,7 @@ The files read in Chapter 5, `entities.csv` (67 entities) and `triples.csv` (131
 | based_on | 1 | none |
 | next_edition_of | 1 | none |
 
-The related links are in the CBox as `skos:related`, and the RDF holds no `same_as` facts (B.6). No passage has a `from_manual` fact: the manual of each passage is its `source_code` field in `data/corpus/passages.jsonl`.
+The related links are in the CBox as `skos:related`, and the RDF holds no `same_as` facts (A.6). No passage has a `from_manual` fact: the manual of each passage is its `source_code` field in `data/corpus/passages.jsonl`.
 
 Facts that no code reads are outside the competency questions, so the book's results do not test them. Three queries on them are shown here, each tested against the answer approved on 30 November 2026.
 
@@ -512,7 +512,7 @@ A new kind of fact shows the difference between a graph and tables. To record th
 
 In a relational database, the same fact would need a new table, or new columns, and changed queries. This change is described here only; the TBox is unchanged. This is the advantage of an ontology.
 
-### B.7.2 Code
+### A.7.2 Code
 
 `data/knowledge_graph/rdf/abox.ttl`, fact 90 (generated by `tools/build_boxes_rdf.py`)
 
@@ -525,7 +525,7 @@ In a relational database, the same fact would need a new table, or new columns, 
     tb:note "A new benchmark can revise levels at PPP by large factors; P4 revisions"@en .
 ```
 
-`ragbook/appB_competency_questions.py`, the functions `problems_with_evidence` and `measures_and_problems`
+`ragbook/appA_competency_questions.py`, the functions `problems_with_evidence` and `measures_and_problems`
 
 ```python
 def problems_with_evidence(graph, measure_id):
@@ -580,7 +580,7 @@ def test_counts_in_the_abox():
     assert len(list(ABOX.subjects(RDF.type, tool.TB["Passage"]))) == 57
 ```
 
-### B.7.3 Annotations
+### A.7.3 Annotations
 
 - Fact 90 is row 90 of `abox_facts.csv`. As an `rdf:Statement`, it has its subject, relation and object, and also its evidence and a note, which a plain triple cannot have.
 - In `problems_with_evidence`, the fact is read as a statement, so that each problem comes with its passage.
@@ -588,11 +588,11 @@ def test_counts_in_the_abox():
 - In `test_generated_files_are_identical`, the two files are rebuilt in a temporary folder and compared byte for byte with the files Chapter 5 reads.
 - In `test_counts_in_the_abox`, 66 entities have a kind in the RDF: the 67 of `entities.csv` less depreciation (2025 SNA), which is merged into consumption of fixed capital and kept in the CSV file until the A6 rerun.
 
-## B.8 Passage retrieval
+## A.8 Passage retrieval
 
-### B.8.1 Principles
+### A.8.1 Principles
 
-Questions about relations are answered from the knowledge graph (B.6, B.7). Passages are found by meaning in a **vector database**: in Chapter 7, Chroma, which runs inside the Python program; here, Weaviate, which runs as a separate server, as it would in a production version, with many programs connected to it.
+Questions about relations are answered from the knowledge graph (A.6, A.7). Passages are found by meaning in a **vector database**: in Chapter 7, Chroma, which runs inside the Python program; here, Weaviate, which runs as a separate server, as it would in a production version, with many programs connected to it.
 
 The Weaviate server runs in a **container**, here with Docker. The Weaviate Python client used here, version 4.25.1, needs Weaviate 1.27 or later.
 
@@ -602,7 +602,7 @@ docker run -p 8080:8080 -p 50051:50051 cr.weaviate.io/semitechnologies/weaviate:
 
 Two **collections** are stored. `Passage` holds the 57 passages, each with Chapter 4's saved embedding, Chapter 7's metadata (source, reference, edition, scope, licence) and Chapter 8's licence class.
 
-`Concept` holds the 60 terms of the controlled vocabulary, each linked to the passages that define or discuss it, from the ABox facts. These links are Weaviate cross-references; the passages linked are the answer to competency question 1 (B.6), and this is tested.
+`Concept` holds the 60 terms of the controlled vocabulary, each linked to the passages that define or discuss it, from the ABox facts. These links are Weaviate cross-references; the passages linked are the answer to competency question 1 (A.6), and this is tested.
 
 The embeddings are given, not made by Weaviate, and similarity is cosine, as in Chapter 4. So Weaviate's ranking can be tested against Chapter 4's exact search on the 32 definition questions, as Chroma's is in Chapter 7.
 
@@ -610,9 +610,9 @@ Chapter 8's licence and edition filters are written as Weaviate filters and appl
 
 The tests that need a server are skipped on a computer that does not yet have a server. They were run on 1 December 2026 on GitHub's machines, with Weaviate 1.40.0 in a container (workflow `.github/workflows/weaviate.yml`), and all nine passed. All 57 passages and 60 concepts were stored; Weaviate's top three were the same as exact nearest-neighbour search for all 32 definition questions, and with Chapter 8's filters for all 32 in both use modes; and each concept's links gave the passages of competency question 1.
 
-### B.8.2 Code
+### A.8.2 Code
 
-`ragbook/appB_weaviate.py`, the functions `store_passages`, `weaviate_filter` and `concept_passages`
+`ragbook/appA_weaviate.py`, the functions `store_passages`, `weaviate_filter` and `concept_passages`
 
 ```python
 def store_passages(client, passages, embeddings, name=PASSAGES):
@@ -683,7 +683,7 @@ def weaviate_filter(use_mode, withheld):
 def concept_passages(collection, concept_id):
     """
     The passages that define a concept, and those that only discuss it,
-    read from the concept's links in Weaviate (competency question 1, B.6).
+    read from the concept's links in Weaviate (competency question 1, A.6).
 
     Example:
         concept_passages(concepts, "nni")
@@ -704,7 +704,7 @@ def concept_passages(collection, concept_id):
     return found
 ```
 
-### B.8.3 Annotations
+### A.8.3 Annotations
 
 - In the Docker command, `-p 8080:8080` opens the server's HTTP port and `-p 50051:50051` its gRPC port, the two that `connect` uses. `1.40.0` is the version used in the run of 1 December 2026.
 - In `store_passages`, any collection with the same name is deleted first, so the stored passages always match the corpus. `self_provided` means the embeddings come with the passages; Weaviate has no model of its own here.
@@ -712,25 +712,25 @@ def concept_passages(collection, concept_id):
 - `object_id` is a fixed id made from each passage id, so the same passage always has the same object in Weaviate, and links to it can be written before a search.
 - `weaviate_filter` has the same conditions as `chroma_filter` in Chapter 8: `any_of` for the licence classes a use mode allows, and `all_of` with one `not_equal` for each passage the edition filter withholds.
 - In `concept_passages`, the concept's two kinds of link are read with `QueryReference`, and only each linked passage's id is returned.
-- `tests/test_appB_weaviate.py` has four tests that run without a server and five that run only with one: 57 passages and 60 concepts stored; the search example of Chapter 7; the same top three as exact search for all 32 questions; the same with Chapter 8's filters in both use modes; and each concept's links equal to competency question 1.
+- `tests/test_appA_weaviate.py` has four tests that run without a server and five that run only with one: 57 passages and 60 concepts stored; the search example of Chapter 7; the same top three as exact search for all 32 questions; the same with Chapter 8's filters in both use modes; and each concept's links equal to competency question 1.
 
-## B.9 Tests, glossary and links
+## A.9 Tests, glossary and links
 
-### B.9.1 Tests
+### A.9.1 Tests
 
-Seven test files cover Appendix B: 105 tests, of which 5 run only where a Weaviate server is running. Run them with `python -m pytest tests/test_vocabulary.py tests/test_metadata_profile.py tests/test_graph_files.py tests/test_boxes_rdf.py tests/test_knowledge_graph.py tests/test_appB_competency_questions.py tests/test_appB_weaviate.py -v`.
+Seven test files cover Appendix A: 105 tests, of which 5 run only where a Weaviate server is running. Run them with `python -m pytest tests/test_vocabulary.py tests/test_metadata_profile.py tests/test_graph_files.py tests/test_boxes_rdf.py tests/test_knowledge_graph.py tests/test_appA_competency_questions.py tests/test_appA_weaviate.py -v`.
 
 | Test file | Tests | Section | What the tests prove |
 | --- | --- | --- | --- |
-| `test_vocabulary.py` | 7 | B.2 | Every term has one preferred label, a definition with its source, roles and status; no name is used twice; concepts, series and figures are kept apart; the vocabulary agrees with the code of Chapters 12 and 13 |
-| `test_metadata_profile.py` | 14 | B.3 | One rule per column; every term follows the rules in the CSV file and in the RDF; the shapes catch eight kinds of break |
-| `test_graph_files.py` | 8 | B.4, B.5, B.7 | One parent per concept and no loops; facet values as approved; thesaurus links agree both ways; hidden labels say why; `entities.csv` and `triples.csv` generated byte for byte |
-| `test_boxes_rdf.py` | 8 | B.4, B.6, B.7 | One record per box, in order; the ABox passes the shapes; a wrong kind and a missing evidence are caught; counts in the ABox; facets of the measures |
-| `test_knowledge_graph.py` | 8 | B.6 | Every triple uses a declared relation, with subject and object of the right kinds and evidence that exists |
-| `test_appB_competency_questions.py` | 51 | B.6, B.7 | Each competency question gives, in SPARQL, what the code of Chapters 5, 12 and 14 gets from the CSV files; the three queries outside them give the approved answers |
-| `test_appB_weaviate.py` | 9 | B.8 | Without a server: fields, filter conditions, concept links equal to question 1, fixed ids. With a server: 57 passages and 60 concepts stored; the same top three as exact search; the same with Chapter 8's filters; concept links equal to question 1 |
+| `test_vocabulary.py` | 7 | A.2 | Every term has one preferred label, a definition with its source, roles and status; no name is used twice; concepts, series and figures are kept apart; the vocabulary agrees with the code of Chapters 12 and 13 |
+| `test_metadata_profile.py` | 14 | A.3 | One rule per column; every term follows the rules in the CSV file and in the RDF; the shapes catch eight kinds of break |
+| `test_graph_files.py` | 8 | A.4, A.5, A.7 | One parent per concept and no loops; facet values as approved; thesaurus links agree both ways; hidden labels say why; `entities.csv` and `triples.csv` generated byte for byte |
+| `test_boxes_rdf.py` | 8 | A.4, A.6, A.7 | One record per box, in order; the ABox passes the shapes; a wrong kind and a missing evidence are caught; counts in the ABox; facets of the measures |
+| `test_knowledge_graph.py` | 8 | A.6 | Every triple uses a declared relation, with subject and object of the right kinds and evidence that exists |
+| `test_appA_competency_questions.py` | 51 | A.6, A.7 | Each competency question gives, in SPARQL, what the code of Chapters 5, 12 and 14 gets from the CSV files; the three queries outside them give the approved answers |
+| `test_appA_weaviate.py` | 9 | A.8 | Without a server: fields, filter conditions, concept links equal to question 1, fixed ids. With a server: 57 passages and 60 concepts stored; the same top three as exact search; the same with Chapter 8's filters; concept links equal to question 1 |
 
-### B.9.2 Glossary additions
+### A.9.2 Glossary additions
 
 The meanings are copied from the book's glossary (`data/glossary.csv`).
 
@@ -765,11 +765,11 @@ The meanings are copied from the book's glossary (`data/glossary.csv`).
 | Fact | A statement taken as true. In a knowledge graph, each fact is stated as one triple in the ABox, with its evidence. The evidence is attached by reification: the triple is also written as an RDF statement (rdf:Statement), a resource of its own, so that facts about the triple, such as its evidence and a note, can be recorded. Recorded so that a question is answered from statements checked against the TBox's rules, not from a language model's memory. |
 | SPARQL | The standard language for asking questions of RDF data, as SQL (structured query language) is for database tables. The name is a recursive acronym: SPARQL Protocol and RDF Query Language. |
 | Vector database | A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. Used for search by meaning over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus. |
-| Collection | In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Appendix B) both use the term; in Appendix B the collections are Passage and Concept. |
-| Exact nearest-neighbour search | Search by meaning in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in B.8. |
+| Collection | In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Appendix A) both use the term; in Appendix A the collections are Passage and Concept. |
+| Exact nearest-neighbour search | Search by meaning in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in A.8. |
 | Container | A program run as a separate process on a computer, with its own files and settings, started from an image, which is itself a read-only package holding the program and everything it needs to run. Used so that the same server, such as Weaviate, runs in the same way on any computer without being installed by hand. Containers follow an open standard (the Open Container Initiative), so one image can be run with different software, such as Docker or Podman. Docker Desktop is free for a company of under 250 employees and under $10 million revenue. |
 
-### B.9.3 Links
+### A.9.3 Links
 
 - Talisman, J. (2026), *Ontology Pipeline: A Framework for Knowledge Engineering*, Technics Publications
 - [W3C, SKOS Simple Knowledge Organization System Reference](https://www.w3.org/TR/skos-reference/)
@@ -786,5 +786,5 @@ The meanings are copied from the book's glossary (`data/glossary.csv`).
 - [Weaviate Python client](https://docs.weaviate.io/weaviate/client-libraries/python)
 - [Docker, "What is Docker?"](https://docs.docker.com/get-started/docker-overview/)
 - [Knowledge graph files on GitHub](https://github.com/lavanito/python-rag-textbook/tree/main/data/knowledge_graph)
-- [Appendix B code on GitHub: competency questions](https://github.com/lavanito/python-rag-textbook/blob/main/ragbook/appB_competency_questions.py)
-- [Appendix B code on GitHub: Weaviate](https://github.com/lavanito/python-rag-textbook/blob/main/ragbook/appB_weaviate.py)
+- [Appendix A code on GitHub: competency questions](https://github.com/lavanito/python-rag-textbook/blob/main/ragbook/appA_competency_questions.py)
+- [Appendix A code on GitHub: Weaviate](https://github.com/lavanito/python-rag-textbook/blob/main/ragbook/appA_weaviate.py)

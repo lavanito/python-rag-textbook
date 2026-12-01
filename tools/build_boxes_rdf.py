@@ -1,5 +1,5 @@
 """
-Write the knowledge graph's three boxes as RDF in Turtle (gate A4c, Appendix B).
+Write the knowledge graph's three boxes as RDF in Turtle (gate A4c, Appendix A).
 
 Inputs (data/knowledge_graph/)
     controlled_vocabulary.csv, thesaurus.csv,
@@ -60,7 +60,7 @@ SHP = Namespace(BASE + "tbox/shapes/")
 MAKER = URIRef(BASE + "maker")
 LICENCE = URIRef("https://creativecommons.org/licenses/by/4.0/")
 PRF = Namespace(BASE + "cbox/profile/")
-# The four facets of the measures (B.4), with their own prefix so the Turtle reads
+# The four facets of the measures (A.4), with their own prefix so the Turtle reads
 # facet:aggregate, not ns1:aggregate (Lavan, 1 Dec 2026).
 FACET = Namespace(BASE + "cbox/facet/")
 ADMS = Namespace("http://www.w3.org/ns/adms#")
