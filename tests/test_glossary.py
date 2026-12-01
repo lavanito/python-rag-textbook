@@ -38,7 +38,7 @@ def test_stored_file_equals_the_rebuilt_file():
 
 def test_every_term_is_approved_written_and_checked():
     rows = glossary.load()
-    assert len(rows) == 151
+    assert len(rows) == 156
     for row in rows:
         assert row["approved"], row["term"]
         assert row["written_by"] == "vertical domain expert", row["term"]
