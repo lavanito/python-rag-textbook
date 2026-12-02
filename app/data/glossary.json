@@ -617,7 +617,7 @@
     "exact search",
     "brute-force search"
    ],
-   "definition": "Search by meaning in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in A.8.",
+   "definition": "Semantic search in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in A.8.",
    "cite": "",
    "link_forms": [
     "Exact nearest-neighbour search",
@@ -626,7 +626,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-01"
+   "approved": "2026-12-02"
   },
   {
    "id": "explanation",
@@ -2219,14 +2219,14 @@
    "term": "Vector database",
    "preferred_label": "Vector database",
    "alternative_labels": [],
-   "definition": "A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. Used for search by meaning over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus.",
+   "definition": "A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. Used for semantic search over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus.",
    "cite": "",
    "link_forms": [
     "Vector database"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-30"
+   "approved": "2026-12-02"
   },
   {
    "id": "vector-index",
