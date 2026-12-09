@@ -74,6 +74,21 @@
    "in_this_build": "Two editions, each stored in full.",
    "at_full_scale": "Every edition kept, storing only the values that changed, as in ALFRED and the UK Real-Time Data archive.",
    "agreed": "2026-11-27"
+  },
+  {
+   "in_this_build": "Concepts defined from the manuals' own paragraphs; no mapping to outside vocabularies.",
+   "at_full_scale": "Each concept mapped to the matching concept in published vocabularies, such as the SDMX code lists and the UN's glossary of the System of National Accounts, with SKOS mapping relations (exact, close, broad or related match).",
+   "agreed": "2026-12-09"
+  },
+  {
+   "in_this_build": "Productivity measured per hour worked and per head of population.",
+   "at_full_scale": "Productivity also measured per person in work, with employment from a labour force survey, so the three measures of productivity can be compared.",
+   "agreed": "2026-12-09"
+  },
+  {
+   "in_this_build": "Known measurement problems of each measure recorded in the knowledge graph, each with the passage that states it, but not shown with the answer.",
+   "at_full_scale": "Its data quality metadata is shown with each answer: the data quality rating of each figure, the known measurement problems of each measure, and how closely each measure captures the concept asked about, also written in W3C's Data Quality Vocabulary (DQV).",
+   "agreed": "2026-12-09"
   }
  ]
 }
