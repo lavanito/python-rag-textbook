@@ -307,7 +307,7 @@
    "term": "Concept scheme",
    "preferred_label": "Concept scheme",
    "alternative_labels": [],
-   "definition": "One named vocabulary or taxonomy: the container for a set of concepts (skos:ConceptScheme). Used to keep lists with different rules apart, so that each can be searched and checked on its own. The demonstration version has four concept schemes: measures (13 terms), economies (7), input flags (7) and concepts (33).",
+   "definition": "One named vocabulary or taxonomy: the container for a set of concepts (skos:ConceptScheme). Used to keep lists with different rules apart, so that each can be searched and checked on its own. The demonstration version has five concept schemes: measures (13 terms), economies (7), input flags (7), concepts (33) and vague comparison choices (3).",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "Concept scheme"
@@ -1069,7 +1069,7 @@
    "term": "Knowledge graph",
    "preferred_label": "Knowledge graph",
    "alternative_labels": [],
-   "definition": "Facts stored as triples about entities, following an ontology. In Talisman's terms it is made of the controlled vocabularies and taxonomies (CBox), the ontology (TBox) and the facts (ABox), with a reasoner for drawing new facts. Used to answer questions about how entities are connected. This demonstration version has 67 entities, 131 triples and no reasoner.",
+   "definition": "Facts stored as triples about entities, following an ontology. In Talisman's terms it is made of the controlled vocabularies and taxonomies (CBox), the ontology (TBox) and the facts (ABox), with a reasoner for drawing new facts. Used to answer questions about how entities are connected. This demonstration version has 66 entities, 130 triples and no reasoner.",
    "cite": "",
    "link_forms": [
     "Knowledge graph"
@@ -1660,7 +1660,7 @@
    "term": "Reasoner",
    "preferred_label": "Reasoner",
    "alternative_labels": [],
-   "definition": "A program with which an ontology's rules are applied to the facts, to draw the new facts that follow from them and to flag facts that break them. Its purpose is that facts implied by the rules need not be written by hand, and that contradictions are found. For example, with the RDFS rule that the subject of member_of is an economy, the fact 'Ireland member_of euro area' gives the new fact 'Ireland is an economy'. In a full-scale production version, with rules such as 'a measure built from a revised measure is also revised', a reasoner would be used to find every published figure that changes when GNI is revised. The demonstration version does not need one: its 119 facts are written by hand, each with its evidence, and its TBox has no rule from which a new fact follows, apart from the kind of each entity, which is already written for every entity. Instead, the facts are checked against SHACL shapes (closed world assumption), and questions are answered from the facts as written, with SPARQL queries and Python code.",
+   "definition": "A program with which an ontology's rules are applied to the facts, to draw the new facts that follow from them and to flag facts that break them. Its purpose is that facts implied by the rules need not be written by hand, and that contradictions are found. For example, with the RDFS rule that the subject of member_of is an economy, the fact 'Ireland member_of euro area' gives the new fact 'Ireland is an economy'. In a full-scale production version, with rules such as 'a measure built from a revised measure is also revised', a reasoner would be used to find every published figure that changes when GNI is revised. The demonstration version does not need one: its 119 facts are written by hand, each with its evidence, and 70 more are generated from the passage file and the formulas file, and its TBox has no rule from which a new fact follows, apart from the kind of each entity, which is already written for every entity. Instead, the facts are checked against SHACL shapes (closed world assumption), and questions are answered from the facts as written, with SPARQL queries and Python code.",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "Reasoner"
@@ -1700,7 +1700,7 @@
    "term": "Relation",
    "preferred_label": "Relation",
    "alternative_labels": [],
-   "definition": "A connection between two entities, stated as a property in a triple. Our knowledge graph has twelve kinds of relation. Questions that follow chains of relations can be answered from tables of structured data, one join per step, but the query grows with every step and becomes hard to write and maintain: one reason for GraphRAG.",
+   "definition": "A connection between two entities, stated as a property in a triple. Our knowledge graph has thirteen kinds of relation. Questions that follow chains of relations can be answered from tables of structured data, one join per step, but the query grows with every step and becomes hard to write and maintain: one reason for GraphRAG.",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "Relation"

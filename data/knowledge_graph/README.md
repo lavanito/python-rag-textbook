@@ -18,7 +18,7 @@ question types and indicators to split a vague question.
 
 | File | What it holds |
 | --- | --- |
-| `schema.json` | The ontology: six kinds of thing and twelve relations, each with the kind of its subject and object |
+| `schema.json` | The ontology: five kinds of thing and thirteen relations, each with the kind of its subject and object |
 | `entities.csv` | Every thing in the graph: id, kind, label, and other names (aliases) separated by semicolons |
 | `triples.csv` | Triplets as subject, relation, object, with the evidence for each: a passage id, or `author` for the author's own framing |
 
@@ -47,7 +47,7 @@ to check. The hand-built graph is the answer key.
 
 ## Where a larger system would differ
 
-This graph has 67 things and 131 triplets, typed in by hand and read by plain
+This graph has 66 things and 130 triplets, typed in by hand and read by plain
 Python. A commercial system with millions of series would store the same kind
 of facts in a graph database such as Neo4j, or as RDF with an OWL ontology,
 extract many of them from documents with a language model and have people
@@ -75,7 +75,8 @@ rather than matched to a whole banked question.
   built from parts, so every passage in their definition line
   (`data/definitions.csv`) is `discussed_in`: their definition line is
   assembled from passages (the horizontal domain expert, 16 November 2026).
-- `requires` links each question type to the measures that answer it;
+- `measured_by` links each vague comparison choice to the measures by which it is measured (read the other way: `measure_of`);
+- `built_from` links a measure to the measures it is calculated from, with the formula (`measure_formulas.csv`, checked in `tests/test_measure_formulas.py`);
   `affected_by` links measures to known measurement problems.
 
 ## Controlled vocabulary, first set (added 21 November 2026)
@@ -116,17 +117,18 @@ from the sources, and a test checks that they are unchanged byte for byte.
 | CBox | `thesaurus.csv` | Each related link between two concepts, with its evidence and note |
 | TBox | `schema.json` | The kinds of entity and the relations allowed between them |
 | ABox | `abox_entities.csv` | Every entity of the graph, in order, with its kind; a label only for entities the vocabulary does not hold (manuals, question types, one indicator) |
-| ABox | `abox_facts.csv` | Every fact that is not a thesaurus link (119 of the 131 triples) |
+| ABox | `abox_facts.csv` | Every fact that is not a thesaurus link (119 of the 130 triples) |
 | — | `book_compatibility.csv` | Each value the generated files keep from before A4c, with its reason |
 
 `python tools/build_graph_files.py` writes `entities.csv` and `triples.csv`;
 `tests/test_graph_files.py` checks the rebuild, the thesaurus links against
 the `related` column, and the taxonomy.
 
-- The vocabulary now holds 60 terms: the first set of 27; the 33 concepts that
+- The vocabulary now holds 63 terms: the first set of 27; the 33 concepts that
   were only in `entities.csv`, less depreciation (2025 SNA), merged into
   consumption of fixed capital as an alternative label; and the taxonomy's top
-  concept, national accounts aggregate. Definitions are those
+  concept, national accounts aggregate; and, since A6, the three vague
+  comparison choices (living standards, growth, productivity). Definitions are those
   approved in the review Sheet, tab "CBox concepts", on 29 November 2026.
 - First taxonomy: gross domestic product, gross national income, gross
   national product (BEA), net domestic product and net national income are
@@ -154,9 +156,9 @@ box (`cbox/`, `tbox/`, `abox/`). Licence: CC BY 4.0, as the book text.
 | --- | --- |
 | `rdf/cbox.ttl` | One governance record per box (title, version, licence, maker Lavan Mahadeva Limited, date, the box it builds on), the namespaces, and the 60 terms as SKOS concepts in four concept schemes, each with a title |
 | `rdf/profile.ttl` | The metadata application profile as SHACL shapes, built from `metadata_profile.csv`: the facts every concept must carry, how many, and which values are allowed |
-| `rdf/tbox.ttl` | The schema as RDFS: six classes and twelve relations |
+| `rdf/tbox.ttl` | The schema as RDFS: five classes and thirteen relations |
 | `rdf/shapes.ttl` | SHACL shapes: evidence on every fact; the kinds of subject and object each relation allows |
-| `rdf/abox.ttl` | The entities with their kinds, the passages, and the 119 facts, each also as a statement with its evidence and note |
+| `rdf/abox.ttl` | The entities with their kinds, the passages, the 119 facts, and 70 facts generated from the passage file (from_manual) and `measure_formulas.csv` (built_from, each with its formula), each also as a statement with its evidence and note |
 
 The RDF follows the sources, not the values kept for the book: there,
 depreciation (2025 SNA) is only an alternative label, and chained dollars is

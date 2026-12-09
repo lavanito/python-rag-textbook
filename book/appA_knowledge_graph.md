@@ -2,17 +2,17 @@
 
 ## A.1 What this appendix builds
 
-In Chapter 5, the passages were searched with a knowledge graph of 67 entities and 131 triples. This appendix shows the same graph built in the six stages of Talisman's ontology pipeline (Talisman, 2026), then stores the passages in a second vector database, Weaviate.
+In Chapter 5, the passages were searched with a knowledge graph of 66 entities and 130 triples. This appendix shows the same graph built in the six stages of Talisman's ontology pipeline (Talisman, 2026), then stores the passages in a second vector database, Weaviate.
 
 The first four stages make up the CBox, the ontology is the TBox, and the facts are the ABox. Each stage uses the one before, and each is a file in `data/knowledge_graph/` with a test.
 
-1. **Controlled vocabulary** (A.2): 60 terms in four concept schemes (measures 13, economies 7, input flags 7, concepts 33), each with one preferred label, a definition and the definition's source.
+1. **Controlled vocabulary** (A.2): 63 terms in five concept schemes (measures 13, economies 7, input flags 7, concepts 33, vague comparison choices 3), each with one preferred label, a definition and the definition's source.
 2. **Metadata application profile** (A.3): 18 rules, one per column of the controlled vocabulary, written as a file and as SHACL shapes, with a test that every term meets them.
 3. **Taxonomy** (A.4): one top concept, national accounts aggregate, with five narrower concepts (GDP, GNI, GNP (BEA), NDP and NNI); the measures are described by four facets, not placed in the tree.
 4. **Thesaurus** (A.5): alternative labels, hidden labels and 11 related links, each with its evidence. These labels are added to the keyword search in Chapter 5's query expansion.
-5. **Ontology** (A.6): six kinds of entity and twelve relations, written in RDFS with SHACL shapes; the four competency questions, written as SPARQL queries.
-6. **Knowledge graph** (A.7): 67 entities and 119 facts, from which the 131 triples of Chapter 5 are generated. Relations outside the competency questions are shown with their own queries.
-7. **Passage retrieval** (A.8): the 57 passages with Chapter 4's saved embeddings and their metadata, and the 60 concepts linked to their passages.
+5. **Ontology** (A.6): five kinds of entity and thirteen relations, written in RDFS with SHACL shapes; the four competency questions, written as SPARQL queries.
+6. **Knowledge graph** (A.7): 66 entities and 119 facts, from which the 130 triples of Chapter 5 are generated, and 70 more facts generated from the passage file and the formulas file. Relations outside the competency questions are shown with their own queries.
+7. **Passage retrieval** (A.8): the 57 passages with Chapter 4's saved embeddings and their metadata, and the 63 concepts linked to their passages.
 
 Questions about relations, such as which passages define GNI, are answered from the knowledge graph with SPARQL. In Weaviate, the vector database used for passage retrieval, passages are searched by meaning and filtered by source, edition, scope and licence, as in Chapter 8.
 
@@ -30,7 +30,7 @@ A **controlled vocabulary** gives each concept one approved name, its **preferre
 
 Every name used in search, routing and the answer checks comes from one file, `data/knowledge_graph/controlled_vocabulary.csv`. A name changed there is changed everywhere, so two copies of a name cannot disagree.
 
-The 60 terms are in four **concept schemes**, each a list with its own rules.
+The 63 terms are in five **concept schemes**, each a list with its own rules.
 
 | Concept scheme | Terms | Example | Also recorded for each term |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ The 60 terms are in four **concept schemes**, each a list with its own rules.
 | input flags | 7 | nowcast | the flag word written by the NNI model |
 | concepts | 33 | gross national income | the manual paragraph that defines it: ESA 2010, para. 8.94 |
 
-No name is used twice, in any of the four concept schemes. A name shared by two concepts would make a search for that name find both.
+No name is used twice, in any of the five concept schemes. A name shared by two concepts would make a search for that name find both.
 
 A concept, the series that measures it and a figure are kept apart. Series codes are in the `series` column, never in a label, and no figure is stored in the vocabulary.
 
@@ -353,16 +353,16 @@ cb:price_level_index a skos:Concept ;
 
 ### A.6.1 Principles
 
-An **ontology** states the kinds of entity in a subject, the relations allowed between them, and the rules for both. Here it is the TBox: six kinds and twelve relations in `data/knowledge_graph/schema.json`, written in **RDFS** as `rdf/tbox.ttl`.
+An **ontology** states the kinds of entity in a subject, the relations allowed between them, and the rules for both. Here it is the TBox: five kinds and thirteen relations in `data/knowledge_graph/schema.json`, written in **RDFS** as `rdf/tbox.ttl`.
 
-The six kinds are Concept, Passage, Manual, Economy, Indicator and QuestionType. QuestionType (living standards, growth, productivity) shares a name with the glossary's question type (Q1 to Q8), so it is to be renamed at the A6 rerun.
+The five kinds are Concept, Passage, Manual, Economy and Measure. Until the A6 rerun there was a sixth, QuestionType, for living standards, growth and productivity; it shared a name with the glossary's question type (Q1 to Q8). They are now concepts in their own concept scheme, "vague comparison choices", because each is an idea that a vague comparison is split into. Measure was called Indicator until A6; the book and the controlled vocabulary already called these measures.
 
 Each relation names the kind of its subject and the kind of its object.
 
 | Relation | Subject | Object | Meaning |
 | --- | --- | --- | --- |
-| defined_in | Concept or Indicator | Passage | the passage gives a definition |
-| discussed_in | Concept or Indicator | Passage | the passage explains or uses it without defining it |
+| defined_in | Concept or Measure | Passage | the passage gives a definition |
+| discussed_in | Concept or Measure | Passage | the passage explains or uses it without defining it |
 | same_as | Concept | Concept | two names for one concept, usually in different manuals |
 | differs_from | Concept | Concept | similar names for different concepts; an answer must not mix them |
 | related_to | Concept | Concept | closely linked concepts that are not the same |
@@ -371,8 +371,9 @@ Each relation names the kind of its subject and the kind of its object.
 | based_on | Manual | Manual | the subject applies the object's framework for one region or country |
 | compiled_under | Economy | Manual | the economy's national accounts follow this manual |
 | member_of | Economy | Economy | the subject is a member of a currency union whose figures include it |
-| requires | QuestionType | Indicator | answering the question needs this indicator |
-| affected_by | Indicator | Concept | a known measurement problem limits comparisons with this indicator |
+| measured_by | Concept | Measure | the measure is one way of measuring the concept; a concept can have several measures and a measure can measure several concepts. Read the other way it is measure_of |
+| built_from | Measure | Measure | the subject measure is calculated from the object measure; each fact carries its formula |
+| affected_by | Measure | Concept | a known measurement problem limits comparisons with this measure |
 
 In RDFS, a wrong kind is not rejected: under the **open world assumption**, the only new fact drawn with a **reasoner** from "2008 SNA member_of euro area" would be that the 2008 SNA is an economy. So each rule is also written as a **SHACL** shape in `rdf/shapes.ttl`, and the facts are checked against the shapes as they stand, under the **closed world assumption**.
 
@@ -478,11 +479,11 @@ def must_not_mix(graph, concept_id):
 
 The **knowledge graph** is the CBox and the TBox together with the facts, which is the ABox. Each fact is a triple that follows the TBox's rules, with its evidence.
 
-The ABox has two source files. `abox_entities.csv` lists 67 entities with their kind (33 concepts, 14 indicators, 10 manuals, 7 economies, 3 question types); `abox_facts.csv` holds 119 facts.
+The ABox has two source files. `abox_entities.csv` lists 66 entities with their kind (35 concepts, 14 measures, 10 manuals, 7 economies); `abox_facts.csv` holds 119 facts.
 
 Concepts and economies take their names from the controlled vocabulary only, so no name is written twice. The facts are written in RDF as `rdf/abox.ttl`, together with the 57 passages of the corpus.
 
-The files read in Chapter 5, `entities.csv` (67 entities) and `triples.csv` (131 triples), are generated from the three boxes by `tools/build_graph_files.py`, byte for byte as printed in the book. The 131 triples are the 119 facts, the 11 related links of the thesaurus and one value kept until the A6 rerun.
+The files read in Chapter 5, `entities.csv` (66 entities) and `triples.csv` (130 triples), are generated from the three boxes by `tools/build_graph_files.py`. The 130 triples are the 119 facts and the 11 related links of the thesaurus.
 
 | Relation | Facts | Read by the code in |
 | --- | --- | --- |
@@ -491,22 +492,25 @@ The files read in Chapter 5, `entities.csv` (67 entities) and `triples.csv` (131
 | differs_from | 1 | Chapter 5 (competency question 3) |
 | member_of | 1 | Chapter 12 (competency question 4) |
 | affected_by | 23 | none |
-| requires | 7 | none |
+| measured_by | 7 | none |
+| built_from | 13 | none (generated from `measure_formulas.csv`) |
+| from_manual | 57 | none (generated from `data/corpus/passages.jsonl`) |
 | compiled_under | 2 | none |
 | based_on | 1 | none |
 | next_edition_of | 1 | none |
 
-The related links are in the CBox as `skos:related`, and the RDF holds no `same_as` facts (A.6). No passage has a `from_manual` fact: the manual of each passage is its `source_code` field in `data/corpus/passages.jsonl`.
+The related links are in the CBox as `skos:related`, and no `same_as` facts remain (A.6). The 57 `from_manual` facts are generated from the `source_code` field of `data/corpus/passages.jsonl` each time the boxes are built, so they cannot disagree with the passage file.
 
-Facts that no code reads are outside the competency questions, so the book's results do not test them. Three queries on them are shown here, each tested against the answer approved on 30 November 2026.
+Facts that no code reads are outside the competency questions, so the book's results do not test them. Four queries on them are shown here, each tested against an approved answer.
 
 - Which measurement problems limit comparisons with GNI per head at PPP, and which passage says so? Five: benchmark year, comparison-resistant services, globalisation, PPP and PPP extrapolation.
-- Which measures does the growth part of a vague comparison require, and which problems limit each? Real GDP growth, with five problems, and NNI growth, with none recorded.
+- By which measures is growth measured, and which problems limit each? Growth in real GDP at constant local currency prices, with five problems, and NNI growth, with none recorded.
+- From which measures is real NNI per hour worked calculated, and by what formula? From real NNI per head, the employment rate and average hours: real NNI per hour worked = real NNI per head / (employment rate / 100 x average hours), an identity.
 - Which framework does ESA 2010 apply, and which edition has replaced it? The 2008 SNA, replaced by the 2025 SNA.
 
 Under the **open world assumption**, "none recorded" for NNI growth means no fact is held, not that NNI growth has no measurement problem.
 
-The graph cannot yet answer which measures each measure is built from, because the seven `requires` facts link question types to measures, not measures to measures. Measure-to-measure facts are to be proposed at the A6 rerun.
+**Formulas in the graph.** Each `built_from` fact carries the formula by which one measure is calculated from another, in the notation measure[economy e, year t, edition r], and says whether the formula is an identity (true by definition), an identity with stated exceptions, or the publisher's definition. The formulas are kept in `data/knowledge_graph/measure_formulas.csv` and the facts are generated from it. `tests/test_measure_formulas.py` checks every identity on every stored figure, for each economy, year and edition. Growth in real NNI per head equals the change in real NNI per head, and two of its five parts equal the changes in average hours and the employment rate, to within rounding. One part, C4a, equals the change in the measure `gdp_per_hour` for six economies, but for the euro area differs by up to 0.19 log points: the reason is not yet checked. A formula that cannot be checked from the stored figures says why.
 
 A new kind of fact shows the difference between a graph and tables. To record that real NNI per head is deflated by the household consumption deflator, one relation, `deflated_by`, would be added to the TBox with the kinds of its subject and object, and one fact to the ABox; the queries above would stay as they are.
 
@@ -514,15 +518,26 @@ In a relational database, the same fact would need a new table, or new columns, 
 
 ### A.7.2 Code
 
-`data/knowledge_graph/rdf/abox.ttl`, fact 90 (generated by `tools/build_boxes_rdf.py`)
+`data/knowledge_graph/rdf/abox.ttl`, fact 89 and the first `built_from` fact, with its formula (generated by `tools/build_boxes_rdf.py`)
 
 ```turtle
-<https://id.lavanito.com/governed-rag/abox/fact/90> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/89> a rdf:Statement ;
     rdf:object cb:benchmark_year ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-revision> ;
     tb:note "A new benchmark can revise levels at PPP by large factors; P4 revisions"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/built-from/1/average_hours> a rdf:Statement ;
+    rdf:object cb:average_hours ;
+    rdf:predicate tb:built_from ;
+    rdf:subject cb:real_nni_per_hour ;
+    tb:check "tests/test_measure_formulas.py"@en ;
+    tb:evidence "ragbook/ch13_model_tool.py real_nni_per_hour" ;
+    tb:formula "real NNI per hour worked[e, t, r] = real NNI per head[e, t, r] / (employment rate[e, t, r] / 100 x average hours[e, t, r])"@en ;
+    tb:formula_kind "identity"@en ;
+    tb:holds_for "every economy and edition"@en ;
+    tb:note "Hours worked per person in the population = employment rate / 100 x average hours"@en .
 ```
 
 `ragbook/appA_competency_questions.py`, the functions `problems_with_evidence` and `measures_and_problems`
@@ -544,12 +559,11 @@ def problems_with_evidence(graph, measure_id):
         }}"""))
 
 
-def measures_and_problems(graph, question_type_id):
+def measures_and_problems(graph, concept_id):
     """
-    Two steps: the measures a part of a vague comparison requires, then the
-    problems that limit each. A measure with no problem recorded gets None:
-    no fact is held, which is not the same as no problem (open world
-    assumption).
+    Two steps: the measures by which a concept is measured, then the problems
+    that limit each. A measure with no problem recorded gets None: no fact is
+    held, which is not the same as no problem (open world assumption).
 
     Example:
         measures_and_problems(load_boxes(), "growth")
@@ -557,9 +571,26 @@ def measures_and_problems(graph, question_type_id):
     """
     return sorted(ask(graph, f"""
         SELECT ?measure ?problem WHERE {{
-            ab:{question_type_id} tb:requires ?measure .
+            cb:{concept_id} tb:measured_by ?measure .
             OPTIONAL {{ ?measure tb:affected_by ?problem }}
         }}"""), key=lambda row: (row[0], row[1] or ""))
+
+
+def built_from(graph, measure_id):
+    """
+    The measures a measure is calculated from, each with its formula and
+    whether the formula is an identity (relation built_from; the formulas
+    are in measure_formulas.csv and checked in tests/test_measure_formulas.py).
+
+    Example:
+        built_from(load_boxes(), "real_nni_per_hour")[0]
+        returns ("average_hours", "real NNI per hour worked[e, t, r] = ...", "identity")
+    """
+    return sorted(ask(graph, f"""
+        SELECT ?source ?formula ?kind WHERE {{
+            ?fact rdf:subject cb:{measure_id} ; rdf:predicate tb:built_from ;
+                  rdf:object ?source ; tb:formula ?formula ; tb:formula_kind ?kind .
+        }}"""))
 ```
 
 `tests/test_graph_files.py`, the test `test_generated_files_are_identical`; `tests/test_boxes_rdf.py`, the test `test_counts_in_the_abox`
@@ -573,10 +604,12 @@ def test_generated_files_are_identical(tmp_path):
 
 ```python
 def test_counts_in_the_abox():
-    assert len(list(ABOX.subjects(RDF.type, RDF.Statement))) == 119
-    kinds = {"Concept", "Indicator", "Manual", "Economy", "QuestionType"}
+    # 119 typed facts, 57 generated from_manual facts (decision 3), 13 generated
+    # built_from facts (decision 15), all as of 9 Dec 2026
+    assert len(list(ABOX.subjects(RDF.type, RDF.Statement))) == 119 + 57 + 13
+    kinds = {"Concept", "Measure", "Manual", "Economy"}
     typed = {s for k in kinds for s in ABOX.subjects(RDF.type, tool.TB[k])}
-    assert len(typed) == 66            # 67 entities in entities.csv less the merged depreciation row
+    assert len(typed) == 66            # the merged depreciation entity removed at A6
     assert len(list(ABOX.subjects(RDF.type, tool.TB["Passage"]))) == 57
 ```
 
@@ -602,7 +635,7 @@ docker run -p 8080:8080 -p 50051:50051 cr.weaviate.io/semitechnologies/weaviate:
 
 Two **collections** are stored. `Passage` holds the 57 passages, each with Chapter 4's saved embedding, Chapter 7's metadata (source, reference, edition, scope, licence) and Chapter 8's licence class.
 
-`Concept` holds the 60 terms of the controlled vocabulary, each linked to the passages that define or discuss it, from the ABox facts. These links are Weaviate cross-references; the passages linked are the answer to competency question 1 (A.6), and this is tested.
+`Concept` holds the 63 terms of the controlled vocabulary, each linked to the passages that define or discuss it, from the ABox facts. These links are Weaviate cross-references; the passages linked are the answer to competency question 1 (A.6), and this is tested.
 
 The embeddings are given, not made by Weaviate, and similarity is cosine, as in Chapter 4. So Weaviate's ranking can be tested against Chapter 4's exact search on the 32 definition questions, as Chroma's is in Chapter 7.
 
@@ -737,7 +770,7 @@ The meanings are copied from the book's glossary (`data/glossary.csv`).
 | Term | Meaning |
 | --- | --- |
 | Controlled vocabulary | A governed list of approved terms. Each concept gets one preferred label, with a definition, a stable identifier and guidance on how to write it; the other words people use are kept as alternative labels pointing to it, and can only be changed by the owner of the list. Its purpose is that the same word is used for the same concept by people, in search and in code. The first stage of Talisman's ontology pipeline: deliberately small and pragmatic. |
-| Concept scheme | One named vocabulary or taxonomy: the container for a set of concepts (skos:ConceptScheme). Used to keep lists with different rules apart, so that each can be searched and checked on its own. The demonstration version has four concept schemes: measures (13 terms), economies (7), input flags (7) and concepts (33). |
+| Concept scheme | One named vocabulary or taxonomy: the container for a set of concepts (skos:ConceptScheme). Used to keep lists with different rules apart, so that each can be searched and checked on its own. The demonstration version has five concept schemes: measures (13 terms), economies (7), input flags (7), concepts (33) and vague comparison choices (3). |
 | Preferred label | The one approved name of a concept (skos:prefLabel). Used wherever the concept is shown, so that readers see one name. |
 | Alternative label | The field in a controlled vocabulary in which an alias is recorded (skos:altLabel). The alias is the name itself, such as "USA"; the alternative label is the record that ties that name to the entity it names, the United States. In our controlled vocabulary, each entry has one preferred label and any number of alternative labels, whether the entry is a concept, such as a measure, or another kind of entity, such as an economy. |
 | Hidden label | A name kept only so that searches find the concept, such as a common misspelling; never shown (skos:hiddenLabel). |
@@ -756,9 +789,9 @@ The meanings are copied from the book's glossary (`data/glossary.csv`).
 | RDFS | The basic W3C vocabulary for describing classes and properties in RDF, including domain and range. |
 | Open world assumption | The rule that a fact not found in the data is unknown, not false, because the data may exist elsewhere. Used by OWL and SKOS. |
 | Closed world assumption | The rule that a fact not found in the data is false. Used by databases and by SHACL, and by our checks on explanations. |
-| Reasoner | A program with which an ontology's rules are applied to the facts, to draw the new facts that follow from them and to flag facts that break them. Its purpose is that facts implied by the rules need not be written by hand, and that contradictions are found. For example, with the RDFS rule that the subject of member_of is an economy, the fact 'Ireland member_of euro area' gives the new fact 'Ireland is an economy'. In a full-scale production version, with rules such as 'a measure built from a revised measure is also revised', a reasoner would be used to find every published figure that changes when GNI is revised. The demonstration version does not need one: its 119 facts are written by hand, each with its evidence, and its TBox has no rule from which a new fact follows, apart from the kind of each entity, which is already written for every entity. Instead, the facts are checked against SHACL shapes (closed world assumption), and questions are answered from the facts as written, with SPARQL queries and Python code. |
+| Reasoner | A program with which an ontology's rules are applied to the facts, to draw the new facts that follow from them and to flag facts that break them. Its purpose is that facts implied by the rules need not be written by hand, and that contradictions are found. For example, with the RDFS rule that the subject of member_of is an economy, the fact 'Ireland member_of euro area' gives the new fact 'Ireland is an economy'. In a full-scale production version, with rules such as 'a measure built from a revised measure is also revised', a reasoner would be used to find every published figure that changes when GNI is revised. The demonstration version does not need one: its 119 facts are written by hand, each with its evidence, and 70 more are generated from the passage file and the formulas file, and its TBox has no rule from which a new fact follows, apart from the kind of each entity, which is already written for every entity. Instead, the facts are checked against SHACL shapes (closed world assumption), and questions are answered from the facts as written, with SPARQL queries and Python code. |
 | Competency question | A question in plain language with a definite answer that the knowledge graph must be able to return; used to test the ontology. Not a business objective or a target. |
-| Knowledge graph | Facts stored as triples about entities, following an ontology. In Talisman's terms it is made of the controlled vocabularies and taxonomies (CBox), the ontology (TBox) and the facts (ABox), with a reasoner for drawing new facts. Used to answer questions about how entities are connected. This demonstration version has 67 entities, 131 triples and no reasoner. |
+| Knowledge graph | Facts stored as triples about entities, following an ontology. In Talisman's terms it is made of the controlled vocabularies and taxonomies (CBox), the ontology (TBox) and the facts (ABox), with a reasoner for drawing new facts. Used to answer questions about how entities are connected. This demonstration version has 66 entities, 130 triples and no reasoner. |
 | CBox | The first of the three parts of a knowledge graph, and the first built: its administrative and governance layer. It holds the controlled vocabularies, metadata application profiles, taxonomies and thesauri, usually in SKOS, made in the first four stages of the ontology pipeline. It also holds the records that govern the whole knowledge graph: its namespaces; the URI, version and licence of each vocabulary, of the ontology and of the facts; and their provenance. Built first so that terms, names and reuse rights are agreed before any class (TBox) or fact (ABox) is written with them. |
 | TBox | The second of the three parts of a knowledge graph, built after the CBox: the ontology, meaning the classes, properties and their rules, usually in RDFS or OWL, made in the ontology stage of the pipeline; the statement naming the ontology, with its URI, version and licence, is kept in the CBox. Built from the agreed terms of the CBox, so that every class and property has an agreed name before any fact (ABox) is recorded. |
 | ABox | The third and last of the three parts of a knowledge graph, built after the CBox and the TBox: the facts about individual entities, such as 'Ireland is a member of the euro area', made in the knowledge graph stage of the pipeline. Kept apart from the ontology so that facts can be added or changed without changing the rules, and written only with the classes and properties that the TBox defines. |

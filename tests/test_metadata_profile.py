@@ -149,9 +149,10 @@ def test_the_shapes_catch_each_kind_of_break(name):
 
 
 def test_glossary_counts_of_the_concept_schemes():
-    """The glossary's Concept scheme entry names the four and their sizes (Lavan, 30 Nov 2026)."""
+    """The glossary's Concept scheme entry names the schemes and their sizes (Lavan, 30 Nov 2026; five since A6)."""
     with open(ROOT / "data" / "glossary.csv", encoding="utf-8", newline="") as file:
         entry = next(row for row in csv.DictReader(file) if row["term"] == "Concept scheme")
     count = {scheme: sum(t["scheme"] == scheme for t in TERMS) for scheme in tool.SCHEMES}
-    assert (f"four concept schemes: measures ({count['measure']} terms), economies ({count['economy']}), "
-            f"input flags ({count['input_flag']}) and concepts ({count['concept']})") in entry["definition"]
+    assert (f"five concept schemes: measures ({count['measure']} terms), economies ({count['economy']}), "
+            f"input flags ({count['input_flag']}), concepts ({count['concept']}) and vague comparison "
+            f"choices ({count['comparison_choice']})") in entry["definition"]

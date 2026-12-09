@@ -4,7 +4,7 @@ Appendix A, section A.8: passage retrieval with Weaviate.
 What this file does
     Stores the 57 passages in Weaviate, a vector database that runs as a
     separate server, with Chapter 4's saved embeddings and the metadata
-    Chapter 7 stored in Chroma. Stores the 60 terms of the controlled
+    Chapter 7 stored in Chroma. Stores the 63 terms of the controlled
     vocabulary as a second collection, each linked to the passages that
     define or discuss it (the ABox facts defined_in and discussed_in).
     Checks that Weaviate ranks passages as Chapter 4's exact search does,

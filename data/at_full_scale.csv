@@ -4,7 +4,7 @@ order,in_this_build,at_full_scale,agreed
 3,One method for calculating the figures (the NNI model).,"A library of approved calculation methods, and a semantic layer: one shared set of definitions used by every query.",2026-11-27
 4,57 passages from 10 sources.,"Every report, manual and note held by the organisation that could answer a question.",2026-11-27
 5,"Hybrid search: keyword search and search by meaning, combined.","Hybrid search over a vector index, with reranking within a set time limit.",2026-11-27
-6,A knowledge graph of 67 entities and 131 triples.,"A graph database management system, such as Neo4j, or an RDF triple store queried with SPARQL, in which each new triple is checked against rules on entry.",2026-11-30
+6,A knowledge graph of 66 entities and 130 triples.,"A graph database management system, such as Neo4j, or an RDF triple store queried with SPARQL, in which each new triple is checked against rules on entry.",2026-11-30
 7,"Two use modes, non-commercial and commercial, chosen by the user.","Entitlements: access rights set by each customer's contract, checked at retrieval.",2026-11-27
 8,A question bank of 56 questions.,"A governed bank of hundreds of test questions, run again after every change to the data or the code.",2026-11-27
 9,"Questions sorted into question types by keyword rules; a typed question read in parts, with each part open to correction by the user.","Questions sorted into question types by a small or fine-tuned language model, with routing accuracy measured all the time; the catalogue of measures kept by the vertical domain expert for each subject.",2026-11-27

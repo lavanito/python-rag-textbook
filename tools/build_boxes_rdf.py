@@ -11,7 +11,7 @@ Inputs (data/knowledge_graph/)
 Outputs (data/knowledge_graph/rdf/)
     cbox.ttl     the CBox: one governance record per box (URI, title, version,
                  licence, maker, date, the box it builds on), the namespaces,
-                 every concept as SKOS, in four concept schemes, and the four
+                 every concept as SKOS, in five concept schemes, and the four
                  facets of the measures (aggregate, denominator, price basis,
                  form; approved by Lavan, 29 Nov 2026)
     profile.ttl  the CBox's metadata application profile (stage 2) as SHACL

@@ -101,7 +101,7 @@ def test_every_scheme_has_a_title_and_every_concept_one_scheme():
         for prop in [DCTERMS.title, DCTERMS.publisher, DCTERMS.created, DCTERMS.modified]:
             assert CBOX.value(scheme, prop) is not None, (scheme, prop)
     concepts = set(CBOX.subjects(RDF.type, SKOS.Concept))
-    assert len(concepts) == 60
+    assert len(concepts) == 63          # 60 terms plus the three vague comparison choices (A6)
     for concept in concepts:
         assert len(list(CBOX.objects(concept, SKOS.inScheme))) == 1, concept
         assert len(list(CBOX.objects(concept, SKOS.prefLabel))) == 1, concept
