@@ -166,6 +166,10 @@ class KnowledgeGraph:
         place, only the longer one counts: "net national income" is NNI, not
         also "national income" (GNI).
 
+        A name with an asterisk, such as "GNI*", counts only where the
+        question writes the asterisk: cleaning drops it, and "GNI*" would
+        otherwise read as "GNI".
+
         Example:
             concepts_in("How do you get from GNI to net national income?")
             returns ["gni", "nni"]
@@ -177,6 +181,8 @@ class KnowledgeGraph:
                 continue
             places = []
             for name in self.names(concept_id):
+                if "*" in name and name.lower() not in question.lower():
+                    continue
                 places.extend(phrase_positions(name, words))
             if places != []:
                 matches[concept_id] = places

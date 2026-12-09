@@ -108,7 +108,9 @@ function conceptsIn(search, question) {
   const words = searchWords(search, question);
   const matches = [];
   for (const id of search.concepts) {
-    const places = search.names[id].flatMap((name) => phrasePositions(search, name, words));
+    const places = search.names[id]
+      .filter((name) => !name.includes("*") || question.toLowerCase().includes(name.toLowerCase()))
+      .flatMap((name) => phrasePositions(search, name, words));
     if (places.length) matches.push([id, places]);
   }
   return matches.filter(([id, places]) => !alwaysInsideLongerName(id, places, matches)).map(([id]) => id);
