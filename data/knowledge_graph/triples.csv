@@ -15,8 +15,7 @@ nni,discussed_in,esa10-8.94,esa10-8.94,
 ndp,discussed_in,sna25-A4.10,sna25-A4.10,
 consumption_of_fixed_capital,defined_in,esa10-3.139,esa10-3.139,
 consumption_of_fixed_capital,discussed_in,sna08-2.144,sna08-2.144,
-depreciation_2025,same_as,consumption_of_fixed_capital,sna25-A4.10,The 2025 SNA renames consumption of fixed capital as depreciation
-depreciation_2025,discussed_in,sna25-3.145,sna25-3.145,
+consumption_of_fixed_capital,discussed_in,sna25-3.145,sna25-3.145,
 depletion,defined_in,sna08-12.26,sna08-12.26,2008 SNA: outside production (other changes in volume of assets)
 depletion,discussed_in,sna25-A4.59,sna25-A4.59,2025 SNA: a cost of production
 depletion,defined_in,sna25-11.238,sna25-11.238,2025 SNA: also non-cultivated biological resources when extraction exceeds growth
@@ -27,7 +26,7 @@ volume_measure,discussed_in,esa10-10.20,esa10-10.20,
 volume_measure,related_to,chain_linking,esa10-10.20,Volumes at previous year prices are chained over longer periods
 chain_linking,discussed_in,esa10-10.22,esa10-10.22,
 chain_linking,discussed_in,bea-ch4-fisher,bea-ch4-fisher,
-chained_dollars,same_as,chain_linking,bea-ch4-chained,BEA's name for chain-linked volumes in national currency
+chained_dollars,related_to,chain_linking,bea-ch4-chained,BEA's name for chain-linked volumes in national currency
 chained_dollars,discussed_in,bea-ch4-chained,bea-ch4-chained,
 ppp,discussed_in,ppp23-1.13,ppp23-1.13,
 ppp,discussed_in,ppp23-1.14,ppp23-1.14,

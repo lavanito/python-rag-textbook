@@ -150,7 +150,7 @@ prf:Scheme-measure-notation-members sh:node prf:Has-notation ;
     sh:path [ sh:inversePath skos:inScheme ] .
 
 prf:schemes rdf:first <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
-    rdf:rest ( <https://id.lavanito.com/governed-rag/cbox/scheme/economy> <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ) .
+    rdf:rest ( <https://id.lavanito.com/governed-rag/cbox/scheme/economy> <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> <https://id.lavanito.com/governed-rag/cbox/scheme/concept> <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ) .
 
 prf:statuses rdf:first <http://purl.org/adms/status/Completed> ;
     rdf:rest ( <http://purl.org/adms/status/UnderDevelopment> ) .

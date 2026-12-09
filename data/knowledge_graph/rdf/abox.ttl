@@ -7,27 +7,6 @@
 
 ab: rdfs:isDefinedBy cb: .
 
-ab:CSO a tb:Manual ;
-    rdfs:label "CSO Ireland: Modified GNI (web page)"@en .
-
-ab:ONS a tb:Manual ;
-    rdfs:label "ONS blog: The hardest part of productivity measurement (2019)"@en .
-
-ab:PPP23 a tb:Manual ;
-    rdfs:label "Eurostat-OECD Methodological Manual on PPPs (2023)"@en ;
-    skos:altLabel "PPP manual"@en .
-
-ab:QNA17 a tb:Manual ;
-    rdfs:label "IMF Quarterly National Accounts Manual (2017)"@en ;
-    skos:altLabel "QNA manual"@en .
-
-ab:UNA14 a tb:Manual ;
-    rdfs:label "OECD Understanding National Accounts (2014)"@en .
-
-ab:WB13 a tb:Manual ;
-    rdfs:label "World Bank: Measuring the Real Size of the World Economy (2013)"@en ;
-    skos:altLabel "ICP 2005 book"@en .
-
 <https://id.lavanito.com/governed-rag/abox/fact/1> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna08-15.187> ;
     rdf:predicate tb:defined_in ;
@@ -41,73 +20,73 @@ ab:WB13 a tb:Manual ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-gnp> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/100> a rdf:Statement ;
-    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
-    rdf:predicate tb:discussed_in ;
-    rdf:subject cb:gdp_per_hour ;
-    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
-    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
-
-<https://id.lavanito.com/governed-rag/abox/fact/101> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gdp_per_hour ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/102> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/101> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:nni_growth ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/103> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/102> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:nni_growth ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/104> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/103> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:real_gdp_growth ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/105> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/104> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:real_gdp_growth ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/106> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/105> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:real_gdp_growth ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/107> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/106> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gdp_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/108> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/107> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gdp_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/109> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/108> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gdp_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> ;
+    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/109> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:gdp_per_head_ppp ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/11> a rdf:Statement ;
@@ -118,73 +97,73 @@ ab:WB13 a tb:Manual ;
     tb:note "2008 SNA: GNI less consumption of fixed capital"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/110> a rdf:Statement ;
-    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> ;
-    rdf:predicate tb:discussed_in ;
-    rdf:subject cb:gdp_per_head_ppp ;
-    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> ;
-    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
-
-<https://id.lavanito.com/governed-rag/abox/fact/111> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gdp_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/112> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/111> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:gni_total ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> ;
     tb:note "passage defines the whole measure"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/113> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/112> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:average_hours ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> ;
     tb:note "passage defines the whole measure"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/114> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/113> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:real_nni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/115> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/114> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:real_nni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/116> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/115> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:real_nni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/117> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/116> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:real_nni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/118> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/117> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:real_nni_per_hour ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/119> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/118> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:real_nni_per_hour ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> ;
+    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/119> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:spending_components ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/12> a rdf:Statement ;
@@ -195,71 +174,70 @@ ab:WB13 a tb:Manual ;
     tb:note "2025 SNA: GNI less depreciation and depletion"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/120> a rdf:Statement ;
-    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
-    rdf:predicate tb:discussed_in ;
-    rdf:subject cb:spending_components ;
-    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
-    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
-
-<https://id.lavanito.com/governed-rag/abox/fact/121> a rdf:Statement ;
     rdf:object cb:real_nni_per_head_ppp ;
     rdf:predicate tb:requires ;
-    rdf:subject ab:living_standards ;
+    rdf:subject cb:living_standards ;
+    tb:evidence "author" ;
+    tb:note "the domain expert's framing, 16 November 2026"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/121> a rdf:Statement ;
+    rdf:object cb:nni_growth ;
+    rdf:predicate tb:requires ;
+    rdf:subject cb:growth ;
     tb:evidence "author" ;
     tb:note "the domain expert's framing, 16 November 2026"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/122> a rdf:Statement ;
-    rdf:object cb:nni_growth ;
+    rdf:object cb:average_hours ;
     rdf:predicate tb:requires ;
-    rdf:subject ab:growth ;
+    rdf:subject cb:productivity ;
     tb:evidence "author" ;
     tb:note "the domain expert's framing, 16 November 2026"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/123> a rdf:Statement ;
-    rdf:object cb:average_hours ;
-    rdf:predicate tb:requires ;
-    rdf:subject ab:productivity ;
-    tb:evidence "author" ;
-    tb:note "the domain expert's framing, 16 November 2026"@en .
-
-<https://id.lavanito.com/governed-rag/abox/fact/124> a rdf:Statement ;
     rdf:object cb:ppp ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gdp_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> ;
     tb:note "PPPs are statistical estimates with error margins"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/125> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/124> a rdf:Statement ;
     rdf:object cb:globalisation ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gdp_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-23.68> ;
     tb:note "Multinational profits inflate GDP in Ireland"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/126> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/125> a rdf:Statement ;
     rdf:object cb:benchmark_year ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gdp_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-revision> ;
     tb:note "A new benchmark can revise levels at PPP by large factors"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/127> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/126> a rdf:Statement ;
     rdf:object cb:ppp_extrapolation ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gdp_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/128> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/127> a rdf:Statement ;
     rdf:object cb:ppp ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:real_nni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/129> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/128> a rdf:Statement ;
     rdf:object cb:ppp_extrapolation ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:real_nni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> .
+
+<https://id.lavanito.com/governed-rag/abox/fact/129> a rdf:Statement ;
+    rdf:object cb:hours_worked ;
+    rdf:predicate tb:affected_by ;
+    rdf:subject cb:real_nni_per_hour ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/13> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> ;
@@ -268,12 +246,6 @@ ab:WB13 a tb:Manual ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/130> a rdf:Statement ;
-    rdf:object cb:hours_worked ;
-    rdf:predicate tb:affected_by ;
-    rdf:subject cb:real_nni_per_hour ;
-    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> .
-
-<https://id.lavanito.com/governed-rag/abox/fact/131> a rdf:Statement ;
     rdf:object cb:hours_worked ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:average_hours ;
@@ -297,18 +269,25 @@ ab:WB13 a tb:Manual ;
     rdf:subject cb:consumption_of_fixed_capital ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/18> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/17> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:consumption_of_fixed_capital ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/19> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/18> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna08-12.26> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:depletion ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna08-12.26> ;
     tb:note "2008 SNA: outside production (other changes in volume of assets)"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/19> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.59> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:depletion ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.59> ;
+    tb:note "2025 SNA: a cost of production"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/2> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> ;
@@ -317,54 +296,53 @@ ab:WB13 a tb:Manual ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/20> a rdf:Statement ;
-    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.59> ;
-    rdf:predicate tb:discussed_in ;
-    rdf:subject cb:depletion ;
-    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.59> ;
-    tb:note "2025 SNA: a cost of production"@en .
-
-<https://id.lavanito.com/governed-rag/abox/fact/21> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna25-11.238> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:depletion ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-11.238> ;
     tb:note "2025 SNA: also non-cultivated biological resources when extraction exceeds growth"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/22> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/21> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.32> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:double_deflation ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.32> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/23> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/22> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.33> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:double_deflation ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.33> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/24> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/23> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:chain_linking ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/25> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/24> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:volume_measure ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/27> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/26> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.22> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:chain_linking ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.22> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/28> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/27> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-fisher> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:chain_linking ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-fisher> .
+
+<https://id.lavanito.com/governed-rag/abox/fact/29> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-chained> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:chained_dollars ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-chained> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/3> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> ;
@@ -374,58 +352,58 @@ ab:WB13 a tb:Manual ;
     tb:note "The formula is in the book text (2008 SNA 15.188 equation 19); the corpus quotes the ESA 2010 words"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/30> a rdf:Statement ;
-    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-chained> ;
-    rdf:predicate tb:discussed_in ;
-    rdf:subject cb:chained_dollars ;
-    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-chained> .
-
-<https://id.lavanito.com/governed-rag/abox/fact/31> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/32> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/31> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.14> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.14> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/33> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/32> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.17> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.17> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/34> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/33> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/35> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/34> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/una14-ch2-ppp> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/una14-ch2-ppp> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/36> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/35> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-ov.13> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:price_level_index ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-ov.13> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/38> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/37> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:comparison_resistant_services ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/39> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/38> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.2> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:comparison_resistant_services ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.2> .
+
+<https://id.lavanito.com/governed-rag/abox/fact/39> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.4> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:comparison_resistant_services ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.4> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/4> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> ;
@@ -434,52 +412,52 @@ ab:WB13 a tb:Manual ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/40> a rdf:Statement ;
-    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.4> ;
-    rdf:predicate tb:discussed_in ;
-    rdf:subject cb:comparison_resistant_services ;
-    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.4> .
-
-<https://id.lavanito.com/governed-rag/abox/fact/41> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:hours_worked ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/42> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/41> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna25-16.95> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:labour_quality ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-16.95> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/44> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/43> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:population ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/45> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/44> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.06> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:population ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.06> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/47> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/46> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-2.10> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:residence ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-2.10> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/48> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/47> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-4.129> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:remittances ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-4.129> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/49> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/48> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-18.53> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:remittances ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-18.53> .
+
+<https://id.lavanito.com/governed-rag/abox/fact/49> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> ;
+    rdf:predicate tb:defined_in ;
+    rdf:subject cb:modified_gni ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/5> a rdf:Statement ;
     rdf:object cb:bea_gdi ;
@@ -488,60 +466,60 @@ ab:WB13 a tb:Manual ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-ndp-gni> ;
     tb:note "Same letters: the SNA measure adds the trading gain; BEA's GDI is GDP measured from incomes"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/50> a rdf:Statement ;
-    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> ;
-    rdf:predicate tb:defined_in ;
-    rdf:subject cb:modified_gni ;
-    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> .
-
-<https://id.lavanito.com/governed-rag/abox/fact/52> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/51> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna25-23.68> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:globalisation ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-23.68> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/53> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/52> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/qna17-12.1> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:revisions ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/qna17-12.1> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/54> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/53> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/bea-ch1-revisions> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:revisions ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch1-revisions> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/55> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/54> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/qna17-7.2> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:seasonal_adjustment ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/qna17-7.2> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/56> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/55> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/una14-ch1-deflator> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gdp_deflator ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/una14-ch1-deflator> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/57> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/56> a rdf:Statement ;
     rdf:object ab:SNA08 ;
     rdf:predicate tb:next_edition_of ;
     rdf:subject ab:SNA25 ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.10> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/58> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/57> a rdf:Statement ;
     rdf:object ab:SNA08 ;
     rdf:predicate tb:based_on ;
     rdf:subject ab:ESA10 ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> ;
     tb:note "ESA 2010 is the EU's legally binding version of the SNA (scope note)"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/59> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/58> a rdf:Statement ;
     rdf:object ab:BEA ;
     rdf:predicate tb:compiled_under ;
     rdf:subject cb:united_states ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-gnp> .
+
+<https://id.lavanito.com/governed-rag/abox/fact/59> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:compiled_under ;
+    rdf:subject cb:euro_area ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/6> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-ndp-gni> ;
@@ -550,71 +528,71 @@ ab:WB13 a tb:Manual ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-ndp-gni> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/60> a rdf:Statement ;
-    rdf:object ab:ESA10 ;
-    rdf:predicate tb:compiled_under ;
-    rdf:subject cb:euro_area ;
-    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> .
-
-<https://id.lavanito.com/governed-rag/abox/fact/61> a rdf:Statement ;
     rdf:object cb:euro_area ;
     rdf:predicate tb:member_of ;
     rdf:subject cb:ireland ;
     tb:evidence "author" ;
     tb:note "Ireland uses the euro and compiles its accounts under ESA 2010"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/62> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/61> a rdf:Statement ;
     rdf:object cb:gni_per_head_ppp ;
     rdf:predicate tb:requires ;
-    rdf:subject ab:living_standards ;
+    rdf:subject cb:living_standards ;
+    tb:evidence "author" ;
+    tb:note "the domain expert's framing of 13 October 2026"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/62> a rdf:Statement ;
+    rdf:object ab:gni_per_hour_ppp ;
+    rdf:predicate tb:requires ;
+    rdf:subject cb:living_standards ;
     tb:evidence "author" ;
     tb:note "the domain expert's framing of 13 October 2026"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/63> a rdf:Statement ;
-    rdf:object ab:gni_per_hour_ppp ;
+    rdf:object cb:real_gdp_growth ;
     rdf:predicate tb:requires ;
-    rdf:subject ab:living_standards ;
+    rdf:subject cb:growth ;
     tb:evidence "author" ;
     tb:note "the domain expert's framing of 13 October 2026"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/64> a rdf:Statement ;
-    rdf:object cb:real_gdp_growth ;
+    rdf:object cb:gdp_per_hour ;
     rdf:predicate tb:requires ;
-    rdf:subject ab:growth ;
+    rdf:subject cb:productivity ;
     tb:evidence "author" ;
     tb:note "the domain expert's framing of 13 October 2026"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/65> a rdf:Statement ;
-    rdf:object cb:gdp_per_hour ;
-    rdf:predicate tb:requires ;
-    rdf:subject ab:productivity ;
-    tb:evidence "author" ;
-    tb:note "the domain expert's framing of 13 October 2026"@en .
-
-<https://id.lavanito.com/governed-rag/abox/fact/66> a rdf:Statement ;
     rdf:object cb:ppp ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> ;
     tb:note "PPPs are statistical estimates with error margins"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/67> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/66> a rdf:Statement ;
     rdf:object cb:comparison_resistant_services ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.2> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/68> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/67> a rdf:Statement ;
     rdf:object cb:globalisation ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-23.68> ;
     tb:note "Multinational profits; Ireland inside the euro area"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/69> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/68> a rdf:Statement ;
     rdf:object cb:double_deflation ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:real_gdp_growth ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.33> .
+
+<https://id.lavanito.com/governed-rag/abox/fact/69> a rdf:Statement ;
+    rdf:object cb:chain_linking ;
+    rdf:predicate tb:affected_by ;
+    rdf:subject cb:real_gdp_growth ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.22> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/7> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
@@ -624,63 +602,63 @@ ab:WB13 a tb:Manual ;
     tb:note "Three approaches: production; expenditure; income"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/70> a rdf:Statement ;
-    rdf:object cb:chain_linking ;
-    rdf:predicate tb:affected_by ;
-    rdf:subject cb:real_gdp_growth ;
-    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.22> .
-
-<https://id.lavanito.com/governed-rag/abox/fact/71> a rdf:Statement ;
     rdf:object cb:hedonic_adjustment ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:real_gdp_growth ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-quality> ;
     tb:note "Price indexes that hold quality constant show lower inflation for fast-improving products; methods differ between countries"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/72> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/71> a rdf:Statement ;
     rdf:object cb:terms_of_trade ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:real_gdp_growth ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> ;
     tb:note "Volume growth and purchasing power can diverge"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/73> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/72> a rdf:Statement ;
     rdf:object cb:hours_worked ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gdp_per_hour ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/74> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/73> a rdf:Statement ;
     rdf:object cb:labour_quality ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gdp_per_hour ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-16.95> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/75> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/74> a rdf:Statement ;
     rdf:object cb:ppp ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gdp_per_hour ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/76> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/75> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:hard_to_measure_services ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> ;
     tb:note "UK practice: public sector about a fifth of the economy"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/77> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/76> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-2> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:hard_to_measure_services ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-2> ;
     tb:note "Collectively provided services measured by what they cost to deliver"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/79> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/78> a rdf:Statement ;
     rdf:object cb:hard_to_measure_services ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:real_gdp_growth ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-2> ;
     tb:note "Output measured by its cost shows no productivity growth; growth answers carry a caveat"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/79> a rdf:Statement ;
+    rdf:object cb:hard_to_measure_services ;
+    rdf:predicate tb:affected_by ;
+    rdf:subject cb:gdp_per_hour ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/8> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> ;
@@ -689,162 +667,533 @@ ab:WB13 a tb:Manual ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> .
 
 <https://id.lavanito.com/governed-rag/abox/fact/80> a rdf:Statement ;
-    rdf:object cb:hard_to_measure_services ;
-    rdf:predicate tb:affected_by ;
-    rdf:subject cb:gdp_per_hour ;
-    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> .
-
-<https://id.lavanito.com/governed-rag/abox/fact/81> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-quality> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:hedonic_adjustment ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-quality> ;
     tb:note "US practice: BLS and Census Bureau price indexes"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/82> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/81> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-benchmark> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:benchmark_year ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-benchmark> ;
     tb:note "Countries never benchmarked had PPPs that were little more than guesses"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/83> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/82> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-revision> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:benchmark_year ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-revision> ;
     tb:note "The 2005 benchmark raised China's PPP by a factor of 1.65 and India's by 1.55"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/84> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/83> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-ipd> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:ppp_extrapolation ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-ipd> ;
     tb:note "PPP moved from the benchmark year by the ratio of the country's GDP deflator to the US deflator"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/85> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/84> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:ppp_extrapolation ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> ;
     tb:note "PPPs compare across space; national accounts across time; both cannot be consistent at once"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/86> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/85> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-updating> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:ppp_extrapolation ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-updating> ;
     tb:note "Updating an old benchmark with relative inflation is a rough substitute for collecting prices"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/90> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/89> a rdf:Statement ;
     rdf:object cb:benchmark_year ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-revision> ;
     tb:note "A new benchmark can revise levels at PPP by large factors; P4 revisions"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/91> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/90> a rdf:Statement ;
     rdf:object cb:ppp_extrapolation ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> ;
     tb:note "Growth at PPP between benchmarks differs from growth in the national accounts"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/92> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/91> a rdf:Statement ;
     rdf:object cb:ppp_extrapolation ;
     rdf:predicate tb:affected_by ;
     rdf:subject cb:gdp_per_hour ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> .
 
-<https://id.lavanito.com/governed-rag/abox/fact/93> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/92> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/94> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/93> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/95> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/94> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/96> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/95> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gni_per_head_ppp ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/97> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/96> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> ;
     rdf:predicate tb:defined_in ;
     rdf:subject cb:population_total ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> ;
     tb:note "passage defines the whole measure"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/98> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/97> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gdp_per_hour ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/fact/99> a rdf:Statement ;
+<https://id.lavanito.com/governed-rag/abox/fact/98> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> ;
     rdf:predicate tb:discussed_in ;
     rdf:subject cb:gdp_per_hour ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> ;
     tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-2> a tb:Passage ;
-    rdfs:label "Central Statistics Office Ireland, Modified GNI, paragraph 2"@en .
+<https://id.lavanito.com/governed-rag/abox/fact/99> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:gdp_per_hour ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
+    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-3> a tb:Passage ;
-    rdfs:label "Central Statistics Office Ireland, Modified GNI, paragraph 3"@en .
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/bea-ch1-revisions> a rdf:Statement ;
+    rdf:object ab:BEA ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/bea-ch1-revisions> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch1-revisions> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-4> a tb:Passage ;
-    rdfs:label "Central Statistics Office Ireland, Modified GNI, paragraph 4"@en .
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/bea-ch2-gnp> a rdf:Statement ;
+    rdf:object ab:BEA ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-gnp> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-gnp> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-6> a tb:Passage ;
-    rdfs:label "Central Statistics Office Ireland, Modified GNI, paragraph 6"@en .
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/bea-ch2-ndp-gni> a rdf:Statement ;
+    rdf:object ab:BEA ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-ndp-gni> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-ndp-gni> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/ppp23-ov.12> a tb:Passage ;
-    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, Overview, para. 12"@en .
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/bea-ch4-chained> a rdf:Statement ;
+    rdf:object ab:BEA ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-chained> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-chained> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/qna17-10.48> a tb:Passage ;
-    rdfs:label "IMF, Quarterly National Accounts Manual, para. 10.48"@en .
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/bea-ch4-fisher> a rdf:Statement ;
+    rdf:object ab:BEA ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-fisher> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-fisher> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/qna17-12.2> a tb:Passage ;
-    rdfs:label "IMF, Quarterly National Accounts Manual, para. 12.2"@en .
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/bea-ch4-quality> a rdf:Statement ;
+    rdf:object ab:BEA ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-quality> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-quality> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/qna17-12.4> a tb:Passage ;
-    rdfs:label "IMF, Quarterly National Accounts Manual, para. 12.4"@en .
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/cso-gnistar-1> a rdf:Statement ;
+    rdf:object ab:CSO ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/cso-gnistar-2> a rdf:Statement ;
+    rdf:object ab:CSO ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-2> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-2> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/cso-gnistar-3> a rdf:Statement ;
+    rdf:object ab:CSO ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-3> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-3> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/cso-gnistar-4> a rdf:Statement ;
+    rdf:object ab:CSO ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-4> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-4> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/cso-gnistar-6> a rdf:Statement ;
+    rdf:object ab:CSO ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-6> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-6> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-10.20> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-10.22> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.22> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.22> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-10.32> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.32> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.32> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-10.33> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.33> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.33> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-10.47> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-11.05> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-11.06> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.06> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.06> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-11.27> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-18.53> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-18.53> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-18.53> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-2.10> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-2.10> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-2.10> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-3.139> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-3.139> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-3.139> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-4.129> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-4.129> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-4.129> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-8.89> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/esa10-8.94> a rdf:Statement ;
+    rdf:object ab:ESA10 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/ons-psp-1> a rdf:Statement ;
+    rdf:object ab:ONS ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/ons-psp-2> a rdf:Statement ;
+    rdf:object ab:ONS ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-2> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-2> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/ppp23-1.13> a rdf:Statement ;
+    rdf:object ab:PPP23 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/ppp23-1.14> a rdf:Statement ;
+    rdf:object ab:PPP23 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.14> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.14> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/ppp23-1.17> a rdf:Statement ;
+    rdf:object ab:PPP23 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.17> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.17> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/ppp23-1.31> a rdf:Statement ;
+    rdf:object ab:PPP23 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/ppp23-4.16> a rdf:Statement ;
+    rdf:object ab:PPP23 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/ppp23-8.2> a rdf:Statement ;
+    rdf:object ab:PPP23 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.2> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.2> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/ppp23-8.4> a rdf:Statement ;
+    rdf:object ab:PPP23 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.4> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.4> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/ppp23-ov.12> a rdf:Statement ;
+    rdf:object ab:PPP23 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/ppp23-ov.12> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-ov.12> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/ppp23-ov.13> a rdf:Statement ;
+    rdf:object ab:PPP23 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/ppp23-ov.13> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ppp23-ov.13> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/qna17-10.48> a rdf:Statement ;
+    rdf:object ab:QNA17 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/qna17-10.48> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/qna17-10.48> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/qna17-12.1> a rdf:Statement ;
+    rdf:object ab:QNA17 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/qna17-12.1> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/qna17-12.1> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/qna17-12.2> a rdf:Statement ;
+    rdf:object ab:QNA17 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/qna17-12.2> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/qna17-12.2> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/qna17-12.4> a rdf:Statement ;
+    rdf:object ab:QNA17 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/qna17-12.4> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/qna17-12.4> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/qna17-7.2> a rdf:Statement ;
+    rdf:object ab:QNA17 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/qna17-7.2> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/qna17-7.2> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/sna08-12.26> a rdf:Statement ;
+    rdf:object ab:SNA08 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/sna08-12.26> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna08-12.26> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/sna08-15.187> a rdf:Statement ;
+    rdf:object ab:SNA08 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/sna08-15.187> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna08-15.187> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/sna08-2.144> a rdf:Statement ;
+    rdf:object ab:SNA08 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/sna25-11.238> a rdf:Statement ;
+    rdf:object ab:SNA25 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/sna25-11.238> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-11.238> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/sna25-16.95> a rdf:Statement ;
+    rdf:object ab:SNA25 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/sna25-16.95> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-16.95> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/sna25-23.68> a rdf:Statement ;
+    rdf:object ab:SNA25 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/sna25-23.68> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-23.68> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/sna25-3.145> a rdf:Statement ;
+    rdf:object ab:SNA25 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/sna25-A4.10> a rdf:Statement ;
+    rdf:object ab:SNA25 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.10> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.10> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/sna25-A4.59> a rdf:Statement ;
+    rdf:object ab:SNA25 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.59> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.59> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/una14-ch1-deflator> a rdf:Statement ;
+    rdf:object ab:UNA14 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/una14-ch1-deflator> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/una14-ch1-deflator> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/una14-ch2-ppp> a rdf:Statement ;
+    rdf:object ab:UNA14 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/una14-ch2-ppp> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/una14-ch2-ppp> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/wb13-deaton-benchmark> a rdf:Statement ;
+    rdf:object ab:WB13 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-benchmark> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-benchmark> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/wb13-deaton-revision> a rdf:Statement ;
+    rdf:object ab:WB13 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-revision> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-revision> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/wb13-deaton-updating> a rdf:Statement ;
+    rdf:object ab:WB13 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-updating> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-updating> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/wb13-mccarthy-ipd> a rdf:Statement ;
+    rdf:object ab:WB13 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-ipd> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-ipd> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/from-manual/wb13-mccarthy-space-time> a rdf:Statement ;
+    rdf:object ab:WB13 ;
+    rdf:predicate tb:from_manual ;
+    rdf:subject <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> ;
+    tb:note "Generated from the source_code field of data/corpus/passages.jsonl"@en .
 
 cb:china a tb:Economy .
 
-cb:employment_rate a tb:Indicator .
+cb:employment_rate a tb:Measure .
 
 cb:india a tb:Economy .
 
 cb:japan a tb:Economy .
 
-cb:trend_gap a tb:Indicator .
+cb:trend_gap a tb:Measure .
 
 cb:united_kingdom a tb:Economy .
-
-ab:SNA25 a tb:Manual ;
-    rdfs:label "System of National Accounts 2025"@en ;
-    skos:altLabel "2025 SNA"@en ;
-    tb:next_edition_of ab:SNA08 .
 
 cb:chained_dollars a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-chained> .
@@ -858,7 +1207,7 @@ cb:gdp_deflator a tb:Concept ;
 cb:gni a tb:Concept ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> .
 
-cb:gni_total a tb:Indicator ;
+cb:gni_total a tb:Measure ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> .
 
 cb:gnp a tb:Concept ;
@@ -873,7 +1222,7 @@ cb:modified_gni a tb:Concept ;
 cb:ndp a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.10> .
 
-cb:population_total a tb:Indicator ;
+cb:population_total a tb:Measure ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> .
 
 cb:price_level_index a tb:Concept ;
@@ -885,7 +1234,7 @@ cb:residence a tb:Concept ;
 cb:seasonal_adjustment a tb:Concept ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/qna17-7.2> .
 
-cb:spending_components a tb:Indicator ;
+cb:spending_components a tb:Measure ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> .
 
 cb:trading_gain a tb:Concept ;
@@ -897,32 +1246,54 @@ cb:united_states a tb:Economy ;
 cb:volume_measure a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> .
 
-ab:BEA a tb:Manual ;
-    rdfs:label "BEA NIPA Handbook (December 2024)"@en ;
-    skos:altLabel "NIPA Handbook"@en .
-
-ab:gni_per_hour_ppp a tb:Indicator ;
+ab:gni_per_hour_ppp a tb:Measure ;
     rdfs:label "GNI per hour worked at PPP"@en ;
     skos:altLabel "GNI per hour"@en,
         "national income per hour worked"@en .
 
-ab:growth a tb:QuestionType ;
-    rdfs:label "growth"@en ;
-    skos:altLabel "expansion"@en,
-        "growing faster"@en ;
+<https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-2> a tb:Passage ;
+    rdfs:label "Central Statistics Office Ireland, Modified GNI, paragraph 2"@en ;
+    tb:from_manual ab:CSO .
+
+<https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-3> a tb:Passage ;
+    rdfs:label "Central Statistics Office Ireland, Modified GNI, paragraph 3"@en ;
+    tb:from_manual ab:CSO .
+
+<https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-4> a tb:Passage ;
+    rdfs:label "Central Statistics Office Ireland, Modified GNI, paragraph 4"@en ;
+    tb:from_manual ab:CSO .
+
+<https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-6> a tb:Passage ;
+    rdfs:label "Central Statistics Office Ireland, Modified GNI, paragraph 6"@en ;
+    tb:from_manual ab:CSO .
+
+<https://id.lavanito.com/governed-rag/abox/passage/ppp23-ov.12> a tb:Passage ;
+    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, Overview, para. 12"@en ;
+    tb:from_manual ab:PPP23 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/qna17-10.48> a tb:Passage ;
+    rdfs:label "IMF, Quarterly National Accounts Manual, para. 10.48"@en ;
+    tb:from_manual ab:QNA17 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/qna17-12.2> a tb:Passage ;
+    rdfs:label "IMF, Quarterly National Accounts Manual, para. 12.2"@en ;
+    tb:from_manual ab:QNA17 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/qna17-12.4> a tb:Passage ;
+    rdfs:label "IMF, Quarterly National Accounts Manual, para. 12.4"@en ;
+    tb:from_manual ab:QNA17 .
+
+cb:growth a tb:Concept ;
     tb:requires cb:nni_growth,
         cb:real_gdp_growth .
-
-ab:productivity a tb:QuestionType ;
-    rdfs:label "productivity"@en ;
-    skos:altLabel "efficiency"@en,
-        "output per hour"@en ;
-    tb:requires cb:average_hours,
-        cb:gdp_per_hour .
 
 cb:population a tb:Concept ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.06> .
+
+cb:productivity a tb:Concept ;
+    tb:requires cb:average_hours,
+        cb:gdp_per_hour .
 
 cb:real_gdi a tb:Concept ;
     tb:differs_from cb:bea_gdi ;
@@ -935,92 +1306,6 @@ cb:remittances a tb:Concept ;
 cb:revisions a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/bea-ch1-revisions>,
         <https://id.lavanito.com/governed-rag/abox/passage/qna17-12.1> .
-
-ab:ESA10 a tb:Manual ;
-    rdfs:label "European System of Accounts 2010"@en ;
-    skos:altLabel "ESA 2010"@en ;
-    tb:based_on ab:SNA08 .
-
-ab:living_standards a tb:QuestionType ;
-    rdfs:label "living standards"@en ;
-    skos:altLabel "better off"@en,
-        "income"@en,
-        "richer"@en ;
-    tb:requires ab:gni_per_hour_ppp,
-        cb:gni_per_head_ppp,
-        cb:real_nni_per_head_ppp .
-
-<https://id.lavanito.com/governed-rag/abox/passage/bea-ch1-revisions> a tb:Passage ;
-    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 1: Introduction, “Why are the NIPA estimates revised?”"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-chained> a tb:Passage ;
-    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 4: Estimating Methods, “Chained-dollar measures”"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-fisher> a tb:Passage ;
-    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 4: Estimating Methods, “Estimates for NIPA aggregates”"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.32> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.32 (part)"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-11.06> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 11.06"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-18.53> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 18.53"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-2.10> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 2.10 (part)"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-3.139> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 3.139 (first part)"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-4.129> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 4.129"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.14> a tb:Passage ;
-    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 1.14"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.17> a tb:Passage ;
-    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 1.17"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.4> a tb:Passage ;
-    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 8.4 (first part)"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/ppp23-ov.13> a tb:Passage ;
-    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, Overview, para. 13"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/qna17-12.1> a tb:Passage ;
-    rdfs:label "IMF, Quarterly National Accounts Manual, para. 12.1"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/qna17-7.2> a tb:Passage ;
-    rdfs:label "IMF, Quarterly National Accounts Manual, para. 7.2"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/sna08-12.26> a tb:Passage ;
-    rdfs:label "System of National Accounts 2008, para. 12.26"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/sna08-15.187> a tb:Passage ;
-    rdfs:label "System of National Accounts 2008, para. 15.187 (first sentence)"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/sna25-11.238> a tb:Passage ;
-    rdfs:label "System of National Accounts 2025, para. 11.238 (parts)"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.59> a tb:Passage ;
-    rdfs:label "System of National Accounts 2025, Annex 4, para. A4.59"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/una14-ch1-deflator> a tb:Passage ;
-    rdfs:label "OECD, Understanding National Accounts, Chapter 1, p. 22, partial"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/una14-ch2-ppp> a tb:Passage ;
-    rdfs:label "OECD, Understanding National Accounts, Chapter 2, pp. 50–51"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-benchmark> a tb:Passage ;
-    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Introduction (Angus Deaton), section “Key Findings: Inequality”"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-updating> a tb:Passage ;
-    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Introduction (Angus Deaton), section on countries missing from earlier rounds"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-ipd> a tb:Passage ;
-    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Chapter 18 (Paul McCarthy), section “Consistency between Time and Space”"@en .
 
 cb:bea_gdi a tb:Concept ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-ndp-gni> .
@@ -1044,48 +1329,28 @@ cb:hedonic_adjustment a tb:Concept ;
 cb:labour_quality a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/sna25-16.95> .
 
+cb:living_standards a tb:Concept ;
+    tb:requires ab:gni_per_hour_ppp,
+        cb:gni_per_head_ppp,
+        cb:real_nni_per_head_ppp .
+
 cb:nni a tb:Concept ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144>,
         <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> .
 
-cb:real_nni_per_hour a tb:Indicator ;
+cb:real_nni_per_hour a tb:Measure ;
     tb:affected_by cb:hours_worked ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27>,
         <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> .
 
-ab:SNA08 a tb:Manual ;
-    rdfs:label "System of National Accounts 2008"@en ;
-    skos:altLabel "2008 SNA"@en .
+ab:ONS a tb:Manual ;
+    rdfs:label "ONS blog: The hardest part of productivity measurement (2019)"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-gnp> a tb:Passage ;
-    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 2: Fundamental Concepts"@en .
+ab:UNA14 a tb:Manual ;
+    rdfs:label "OECD Understanding National Accounts (2014)"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-ndp-gni> a tb:Passage ;
-    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 2: Fundamental Concepts"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-quality> a tb:Passage ;
-    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 4: Estimating Methods, “Adjusting for quality change”"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.22> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.22"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.33> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.33 (part)"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/ons-psp-2> a tb:Passage ;
-    rdfs:label "Office for National Statistics, blog: The hardest part of productivity measurement (Josh Martin), paragraph 8"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.2> a tb:Passage ;
-    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 8.2"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/sna25-16.95> a tb:Passage ;
-    rdfs:label "System of National Accounts 2025, para. 16.95 (first part)"@en .
-
-<https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.10> a tb:Passage ;
-    rdfs:label "System of National Accounts 2025, para. A4.10 (first part)"@en .
-
-cb:average_hours a tb:Indicator ;
+cb:average_hours a tb:Measure ;
     tb:affected_by cb:hours_worked ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> .
 
@@ -1093,7 +1358,7 @@ cb:double_deflation a tb:Concept ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.32> ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.33> .
 
-cb:nni_growth a tb:Indicator ;
+cb:nni_growth a tb:Measure ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144>,
         <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> .
 
@@ -1101,11 +1366,101 @@ cb:terms_of_trade a tb:Concept ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/sna08-15.187> ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> .
 
-<https://id.lavanito.com/governed-rag/abox/passage/sna25-23.68> a tb:Passage ;
-    rdfs:label "System of National Accounts 2025, para. 23.68 (first part)"@en .
+<https://id.lavanito.com/governed-rag/abox/passage/bea-ch1-revisions> a tb:Passage ;
+    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 1: Introduction, “Why are the NIPA estimates revised?”"@en ;
+    tb:from_manual ab:BEA .
 
-<https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-revision> a tb:Passage ;
-    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Introduction (Angus Deaton), section “Key Findings: Inequality”"@en .
+<https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-chained> a tb:Passage ;
+    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 4: Estimating Methods, “Chained-dollar measures”"@en ;
+    tb:from_manual ab:BEA .
+
+<https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-fisher> a tb:Passage ;
+    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 4: Estimating Methods, “Estimates for NIPA aggregates”"@en ;
+    tb:from_manual ab:BEA .
+
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.32> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.32 (part)"@en ;
+    tb:from_manual ab:ESA10 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-11.06> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 11.06"@en ;
+    tb:from_manual ab:ESA10 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-18.53> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 18.53"@en ;
+    tb:from_manual ab:ESA10 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-2.10> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 2.10 (part)"@en ;
+    tb:from_manual ab:ESA10 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-3.139> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 3.139 (first part)"@en ;
+    tb:from_manual ab:ESA10 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-4.129> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 4.129"@en ;
+    tb:from_manual ab:ESA10 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.14> a tb:Passage ;
+    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 1.14"@en ;
+    tb:from_manual ab:PPP23 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.17> a tb:Passage ;
+    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 1.17"@en ;
+    tb:from_manual ab:PPP23 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.4> a tb:Passage ;
+    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 8.4 (first part)"@en ;
+    tb:from_manual ab:PPP23 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/ppp23-ov.13> a tb:Passage ;
+    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, Overview, para. 13"@en ;
+    tb:from_manual ab:PPP23 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/qna17-12.1> a tb:Passage ;
+    rdfs:label "IMF, Quarterly National Accounts Manual, para. 12.1"@en ;
+    tb:from_manual ab:QNA17 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/qna17-7.2> a tb:Passage ;
+    rdfs:label "IMF, Quarterly National Accounts Manual, para. 7.2"@en ;
+    tb:from_manual ab:QNA17 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/sna08-12.26> a tb:Passage ;
+    rdfs:label "System of National Accounts 2008, para. 12.26"@en ;
+    tb:from_manual ab:SNA08 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/sna08-15.187> a tb:Passage ;
+    rdfs:label "System of National Accounts 2008, para. 15.187 (first sentence)"@en ;
+    tb:from_manual ab:SNA08 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/sna25-11.238> a tb:Passage ;
+    rdfs:label "System of National Accounts 2025, para. 11.238 (parts)"@en ;
+    tb:from_manual ab:SNA25 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.59> a tb:Passage ;
+    rdfs:label "System of National Accounts 2025, Annex 4, para. A4.59"@en ;
+    tb:from_manual ab:SNA25 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/una14-ch1-deflator> a tb:Passage ;
+    rdfs:label "OECD, Understanding National Accounts, Chapter 1, p. 22, partial"@en ;
+    tb:from_manual ab:UNA14 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/una14-ch2-ppp> a tb:Passage ;
+    rdfs:label "OECD, Understanding National Accounts, Chapter 2, pp. 50–51"@en ;
+    tb:from_manual ab:UNA14 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-benchmark> a tb:Passage ;
+    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Introduction (Angus Deaton), section “Key Findings: Inequality”"@en ;
+    tb:from_manual ab:WB13 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-updating> a tb:Passage ;
+    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Introduction (Angus Deaton), section on countries missing from earlier rounds"@en ;
+    tb:from_manual ab:WB13 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-ipd> a tb:Passage ;
+    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Chapter 18 (Paul McCarthy), section “Consistency between Time and Space”"@en ;
+    tb:from_manual ab:WB13 .
 
 cb:chain_linking a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-fisher>,
@@ -1120,8 +1475,41 @@ cb:comparison_resistant_services a tb:Concept ;
 cb:globalisation a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/sna25-23.68> .
 
-<https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> a tb:Passage ;
-    rdfs:label "Central Statistics Office Ireland, Modified GNI, paragraph 1"@en .
+<https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-gnp> a tb:Passage ;
+    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 2: Fundamental Concepts"@en ;
+    tb:from_manual ab:BEA .
+
+<https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-ndp-gni> a tb:Passage ;
+    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 2: Fundamental Concepts"@en ;
+    tb:from_manual ab:BEA .
+
+<https://id.lavanito.com/governed-rag/abox/passage/bea-ch4-quality> a tb:Passage ;
+    rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 4: Estimating Methods, “Adjusting for quality change”"@en ;
+    tb:from_manual ab:BEA .
+
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.22> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.22"@en ;
+    tb:from_manual ab:ESA10 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.33> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.33 (part)"@en ;
+    tb:from_manual ab:ESA10 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/ons-psp-2> a tb:Passage ;
+    rdfs:label "Office for National Statistics, blog: The hardest part of productivity measurement (Josh Martin), paragraph 8"@en ;
+    tb:from_manual ab:ONS .
+
+<https://id.lavanito.com/governed-rag/abox/passage/ppp23-8.2> a tb:Passage ;
+    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 8.2"@en ;
+    tb:from_manual ab:PPP23 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/sna25-16.95> a tb:Passage ;
+    rdfs:label "System of National Accounts 2025, para. 16.95 (first part)"@en ;
+    tb:from_manual ab:SNA25 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.10> a tb:Passage ;
+    rdfs:label "System of National Accounts 2025, para. A4.10 (first part)"@en ;
+    tb:from_manual ab:SNA25 .
 
 cb:benchmark_year a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-benchmark>,
@@ -1131,13 +1519,22 @@ cb:hard_to_measure_services a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1>,
         <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-2> .
 
-<https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> a tb:Passage ;
-    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Chapter 18 (Paul McCarthy), introduction"@en .
+<https://id.lavanito.com/governed-rag/abox/passage/sna25-23.68> a tb:Passage ;
+    rdfs:label "System of National Accounts 2025, para. 23.68 (first part)"@en ;
+    tb:from_manual ab:SNA25 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-revision> a tb:Passage ;
+    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Introduction (Angus Deaton), section “Key Findings: Inequality”"@en ;
+    tb:from_manual ab:WB13 .
 
 cb:hours_worked a tb:Concept ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> .
 
-cb:real_nni_per_head_ppp a tb:Indicator ;
+<https://id.lavanito.com/governed-rag/abox/passage/cso-gnistar-1> a tb:Passage ;
+    rdfs:label "Central Statistics Office Ireland, Modified GNI, paragraph 1"@en ;
+    tb:from_manual ab:CSO .
+
+cb:real_nni_per_head_ppp a tb:Measure ;
     tb:affected_by cb:ppp,
         cb:ppp_extrapolation ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13>,
@@ -1145,13 +1542,11 @@ cb:real_nni_per_head_ppp a tb:Indicator ;
         <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144>,
         <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> .
 
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.20 (last part)"@en .
+<https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> a tb:Passage ;
+    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Chapter 18 (Paul McCarthy), introduction"@en ;
+    tb:from_manual ab:WB13 .
 
-<https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> a tb:Passage ;
-    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 4.16"@en .
-
-cb:gdp_per_head_ppp a tb:Indicator ;
+cb:gdp_per_head_ppp a tb:Measure ;
     tb:affected_by cb:benchmark_year,
         cb:globalisation,
         cb:ppp,
@@ -1162,16 +1557,22 @@ cb:gdp_per_head_ppp a tb:Indicator ;
         <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13>,
         <https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> .
 
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.47 (part)"@en .
+ab:CSO a tb:Manual ;
+    rdfs:label "CSO Ireland: Modified GNI (web page)"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> a tb:Passage ;
-    rdfs:label "Office for National Statistics, blog: The hardest part of productivity measurement (Josh Martin), paragraph 5"@en .
+ab:QNA17 a tb:Manual ;
+    rdfs:label "IMF Quarterly National Accounts Manual (2017)"@en ;
+    skos:altLabel "QNA manual"@en .
 
-<https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> a tb:Passage ;
-    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 1.31"@en .
+ab:SNA08 a tb:Manual ;
+    rdfs:label "System of National Accounts 2008"@en ;
+    skos:altLabel "2008 SNA"@en .
 
-cb:real_gdp_growth a tb:Indicator ;
+ab:WB13 a tb:Manual ;
+    rdfs:label "World Bank: Measuring the Real Size of the World Economy (2013)"@en ;
+    skos:altLabel "ICP 2005 book"@en .
+
+cb:real_gdp_growth a tb:Measure ;
     tb:affected_by cb:chain_linking,
         cb:double_deflation,
         cb:hard_to_measure_services,
@@ -1181,7 +1582,15 @@ cb:real_gdp_growth a tb:Indicator ;
         <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89>,
         <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> .
 
-cb:gdp_per_hour a tb:Indicator ;
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.20 (last part)"@en ;
+    tb:from_manual ab:ESA10 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> a tb:Passage ;
+    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 4.16"@en ;
+    tb:from_manual ab:PPP23 .
+
+cb:gdp_per_hour a tb:Measure ;
     tb:affected_by cb:hard_to_measure_services,
         cb:hours_worked,
         cb:labour_quality,
@@ -1192,7 +1601,7 @@ cb:gdp_per_hour a tb:Indicator ;
         <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1>,
         <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> .
 
-cb:gni_per_head_ppp a tb:Indicator ;
+cb:gni_per_head_ppp a tb:Measure ;
     tb:affected_by cb:benchmark_year,
         cb:comparison_resistant_services,
         cb:globalisation,
@@ -1208,11 +1617,22 @@ cb:ppp_extrapolation a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/wb13-deaton-updating>,
         <https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> .
 
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 11.05"@en .
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.47 (part)"@en ;
+    tb:from_manual ab:ESA10 .
 
-<https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> a tb:Passage ;
-    rdfs:label "System of National Accounts 2025, para. 3.145"@en .
+<https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> a tb:Passage ;
+    rdfs:label "Office for National Statistics, blog: The hardest part of productivity measurement (Josh Martin), paragraph 5"@en ;
+    tb:from_manual ab:ONS .
+
+<https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> a tb:Passage ;
+    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 1.31"@en ;
+    tb:from_manual ab:PPP23 .
+
+ab:SNA25 a tb:Manual ;
+    rdfs:label "System of National Accounts 2025"@en ;
+    skos:altLabel "2025 SNA"@en ;
+    tb:next_edition_of ab:SNA08 .
 
 cb:ppp a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13>,
@@ -1221,18 +1641,44 @@ cb:ppp a tb:Concept ;
         <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31>,
         <https://id.lavanito.com/governed-rag/abox/passage/una14-ch2-ppp> .
 
+ab:BEA a tb:Manual ;
+    rdfs:label "BEA NIPA Handbook (December 2024)"@en ;
+    skos:altLabel "NIPA Handbook"@en .
+
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 11.05"@en ;
+    tb:from_manual ab:ESA10 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> a tb:Passage ;
+    rdfs:label "System of National Accounts 2025, para. 3.145"@en ;
+    tb:from_manual ab:SNA25 .
+
 <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 8.94"@en .
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 8.94"@en ;
+    tb:from_manual ab:ESA10 .
 
 <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 11.27 (first part)"@en .
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 11.27 (first part)"@en ;
+    tb:from_manual ab:ESA10 .
 
 <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 8.89"@en .
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 8.89"@en ;
+    tb:from_manual ab:ESA10 .
 
 <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> a tb:Passage ;
-    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 1.13"@en .
+    rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 1.13"@en ;
+    tb:from_manual ab:PPP23 .
 
 <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> a tb:Passage ;
-    rdfs:label "System of National Accounts 2008, para. 2.144"@en .
+    rdfs:label "System of National Accounts 2008, para. 2.144"@en ;
+    tb:from_manual ab:SNA08 .
+
+ab:PPP23 a tb:Manual ;
+    rdfs:label "Eurostat-OECD Methodological Manual on PPPs (2023)"@en ;
+    skos:altLabel "PPP manual"@en .
+
+ab:ESA10 a tb:Manual ;
+    rdfs:label "European System of Accounts 2010"@en ;
+    skos:altLabel "ESA 2010"@en ;
+    tb:based_on ab:SNA08 .
 

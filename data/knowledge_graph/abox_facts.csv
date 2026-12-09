@@ -14,107 +14,107 @@ row,subject,relation,object,evidence,note
 14,ndp,discussed_in,sna25-A4.10,sna25-A4.10,
 15,consumption_of_fixed_capital,defined_in,esa10-3.139,esa10-3.139,
 16,consumption_of_fixed_capital,discussed_in,sna08-2.144,sna08-2.144,
-18,consumption_of_fixed_capital,discussed_in,sna25-3.145,sna25-3.145,
-19,depletion,defined_in,sna08-12.26,sna08-12.26,2008 SNA: outside production (other changes in volume of assets)
-20,depletion,discussed_in,sna25-A4.59,sna25-A4.59,2025 SNA: a cost of production
-21,depletion,defined_in,sna25-11.238,sna25-11.238,2025 SNA: also non-cultivated biological resources when extraction exceeds growth
-22,double_deflation,defined_in,esa10-10.32,esa10-10.32,
-23,double_deflation,discussed_in,esa10-10.33,esa10-10.33,
-24,chain_linking,discussed_in,esa10-10.20,esa10-10.20,
-25,volume_measure,discussed_in,esa10-10.20,esa10-10.20,
-27,chain_linking,discussed_in,esa10-10.22,esa10-10.22,
-28,chain_linking,discussed_in,bea-ch4-fisher,bea-ch4-fisher,
-30,chained_dollars,discussed_in,bea-ch4-chained,bea-ch4-chained,
-31,ppp,discussed_in,ppp23-1.13,ppp23-1.13,
-32,ppp,discussed_in,ppp23-1.14,ppp23-1.14,
-33,ppp,discussed_in,ppp23-1.17,ppp23-1.17,
-34,ppp,discussed_in,ppp23-1.31,ppp23-1.31,
-35,ppp,discussed_in,una14-ch2-ppp,una14-ch2-ppp,
-36,price_level_index,defined_in,ppp23-ov.13,ppp23-ov.13,
-38,comparison_resistant_services,discussed_in,ppp23-4.16,ppp23-4.16,
-39,comparison_resistant_services,discussed_in,ppp23-8.2,ppp23-8.2,
-40,comparison_resistant_services,discussed_in,ppp23-8.4,ppp23-8.4,
-41,hours_worked,defined_in,esa10-11.27,esa10-11.27,
-42,labour_quality,discussed_in,sna25-16.95,sna25-16.95,
-44,population,defined_in,esa10-11.05,esa10-11.05,
-45,population,discussed_in,esa10-11.06,esa10-11.06,
-47,residence,discussed_in,esa10-2.10,esa10-2.10,
-48,remittances,defined_in,esa10-4.129,esa10-4.129,
-49,remittances,discussed_in,esa10-18.53,esa10-18.53,
-50,modified_gni,defined_in,cso-gnistar-1,cso-gnistar-1,
-52,globalisation,discussed_in,sna25-23.68,sna25-23.68,
-53,revisions,discussed_in,qna17-12.1,qna17-12.1,
-54,revisions,discussed_in,bea-ch1-revisions,bea-ch1-revisions,
-55,seasonal_adjustment,defined_in,qna17-7.2,qna17-7.2,
-56,gdp_deflator,discussed_in,una14-ch1-deflator,una14-ch1-deflator,
-57,SNA25,next_edition_of,SNA08,sna25-A4.10,
-58,ESA10,based_on,SNA08,esa10-8.94,ESA 2010 is the EU's legally binding version of the SNA (scope note)
-59,united_states,compiled_under,BEA,bea-ch2-gnp,
-60,euro_area,compiled_under,ESA10,esa10-8.94,
-61,ireland,member_of,euro_area,author,Ireland uses the euro and compiles its accounts under ESA 2010
-62,living_standards,requires,gni_per_head_ppp,author,the domain expert's framing of 13 October 2026
-63,living_standards,requires,gni_per_hour_ppp,author,the domain expert's framing of 13 October 2026
-64,growth,requires,real_gdp_growth,author,the domain expert's framing of 13 October 2026
-65,productivity,requires,gdp_per_hour,author,the domain expert's framing of 13 October 2026
-66,gni_per_head_ppp,affected_by,ppp,ppp23-1.31,PPPs are statistical estimates with error margins
-67,gni_per_head_ppp,affected_by,comparison_resistant_services,ppp23-8.2,
-68,gni_per_head_ppp,affected_by,globalisation,sna25-23.68,Multinational profits; Ireland inside the euro area
-69,real_gdp_growth,affected_by,double_deflation,esa10-10.33,
-70,real_gdp_growth,affected_by,chain_linking,esa10-10.22,
-71,real_gdp_growth,affected_by,hedonic_adjustment,bea-ch4-quality,Price indexes that hold quality constant show lower inflation for fast-improving products; methods differ between countries
-72,real_gdp_growth,affected_by,terms_of_trade,esa10-10.47,Volume growth and purchasing power can diverge
-73,gdp_per_hour,affected_by,hours_worked,esa10-11.27,
-74,gdp_per_hour,affected_by,labour_quality,sna25-16.95,
-75,gdp_per_hour,affected_by,ppp,ppp23-1.31,
-76,hard_to_measure_services,discussed_in,ons-psp-1,ons-psp-1,UK practice: public sector about a fifth of the economy
-77,hard_to_measure_services,discussed_in,ons-psp-2,ons-psp-2,Collectively provided services measured by what they cost to deliver
-79,real_gdp_growth,affected_by,hard_to_measure_services,ons-psp-2,Output measured by its cost shows no productivity growth; growth answers carry a caveat
-80,gdp_per_hour,affected_by,hard_to_measure_services,ons-psp-1,
-81,hedonic_adjustment,discussed_in,bea-ch4-quality,bea-ch4-quality,US practice: BLS and Census Bureau price indexes
-82,benchmark_year,discussed_in,wb13-deaton-benchmark,wb13-deaton-benchmark,Countries never benchmarked had PPPs that were little more than guesses
-83,benchmark_year,discussed_in,wb13-deaton-revision,wb13-deaton-revision,The 2005 benchmark raised China's PPP by a factor of 1.65 and India's by 1.55
-84,ppp_extrapolation,defined_in,wb13-mccarthy-ipd,wb13-mccarthy-ipd,PPP moved from the benchmark year by the ratio of the country's GDP deflator to the US deflator
-85,ppp_extrapolation,discussed_in,wb13-mccarthy-space-time,wb13-mccarthy-space-time,PPPs compare across space; national accounts across time; both cannot be consistent at once
-86,ppp_extrapolation,discussed_in,wb13-deaton-updating,wb13-deaton-updating,Updating an old benchmark with relative inflation is a rough substitute for collecting prices
-90,gni_per_head_ppp,affected_by,benchmark_year,wb13-deaton-revision,A new benchmark can revise levels at PPP by large factors; P4 revisions
-91,gni_per_head_ppp,affected_by,ppp_extrapolation,wb13-mccarthy-space-time,Growth at PPP between benchmarks differs from growth in the national accounts
-92,gdp_per_hour,affected_by,ppp_extrapolation,wb13-mccarthy-space-time,
-93,gni_per_head_ppp,discussed_in,esa10-8.94,esa10-8.94,passage defines or explains a part of the measure; the definition line is assembled from passages
-94,gni_per_head_ppp,discussed_in,ppp23-1.13,ppp23-1.13,passage defines or explains a part of the measure; the definition line is assembled from passages
-95,gni_per_head_ppp,discussed_in,esa10-11.05,esa10-11.05,passage defines or explains a part of the measure; the definition line is assembled from passages
-96,gni_per_head_ppp,discussed_in,ppp23-4.16,ppp23-4.16,passage defines or explains a part of the measure; the definition line is assembled from passages
-97,population_total,defined_in,esa10-11.05,esa10-11.05,passage defines the whole measure
-98,gdp_per_hour,discussed_in,esa10-8.89,esa10-8.89,passage defines or explains a part of the measure; the definition line is assembled from passages
-99,gdp_per_hour,discussed_in,esa10-11.27,esa10-11.27,passage defines or explains a part of the measure; the definition line is assembled from passages
-100,gdp_per_hour,discussed_in,ppp23-1.13,ppp23-1.13,passage defines or explains a part of the measure; the definition line is assembled from passages
-101,gdp_per_hour,discussed_in,ons-psp-1,ons-psp-1,passage defines or explains a part of the measure; the definition line is assembled from passages
-102,nni_growth,discussed_in,sna08-2.144,sna08-2.144,passage defines or explains a part of the measure; the definition line is assembled from passages
-103,nni_growth,discussed_in,sna25-3.145,sna25-3.145,passage defines or explains a part of the measure; the definition line is assembled from passages
-104,real_gdp_growth,discussed_in,esa10-8.89,esa10-8.89,passage defines or explains a part of the measure; the definition line is assembled from passages
-105,real_gdp_growth,discussed_in,esa10-10.20,esa10-10.20,passage defines or explains a part of the measure; the definition line is assembled from passages
-106,real_gdp_growth,discussed_in,ons-psp-1,ons-psp-1,passage defines or explains a part of the measure; the definition line is assembled from passages
-107,gdp_per_head_ppp,discussed_in,esa10-8.89,esa10-8.89,passage defines or explains a part of the measure; the definition line is assembled from passages
-108,gdp_per_head_ppp,discussed_in,ppp23-1.13,ppp23-1.13,passage defines or explains a part of the measure; the definition line is assembled from passages
-109,gdp_per_head_ppp,discussed_in,esa10-11.05,esa10-11.05,passage defines or explains a part of the measure; the definition line is assembled from passages
-110,gdp_per_head_ppp,discussed_in,cso-gnistar-1,cso-gnistar-1,passage defines or explains a part of the measure; the definition line is assembled from passages
-111,gdp_per_head_ppp,discussed_in,ppp23-4.16,ppp23-4.16,passage defines or explains a part of the measure; the definition line is assembled from passages
-112,gni_total,defined_in,esa10-8.94,esa10-8.94,passage defines the whole measure
-113,average_hours,defined_in,esa10-11.27,esa10-11.27,passage defines the whole measure
-114,real_nni_per_head_ppp,discussed_in,sna08-2.144,sna08-2.144,passage defines or explains a part of the measure; the definition line is assembled from passages
-115,real_nni_per_head_ppp,discussed_in,sna25-3.145,sna25-3.145,passage defines or explains a part of the measure; the definition line is assembled from passages
-116,real_nni_per_head_ppp,discussed_in,ppp23-1.13,ppp23-1.13,passage defines or explains a part of the measure; the definition line is assembled from passages
-117,real_nni_per_head_ppp,discussed_in,ppp23-1.31,ppp23-1.31,passage defines or explains a part of the measure; the definition line is assembled from passages
-118,real_nni_per_hour,discussed_in,sna08-2.144,sna08-2.144,passage defines or explains a part of the measure; the definition line is assembled from passages
-119,real_nni_per_hour,discussed_in,esa10-11.27,esa10-11.27,passage defines or explains a part of the measure; the definition line is assembled from passages
-120,spending_components,discussed_in,esa10-8.89,esa10-8.89,passage defines or explains a part of the measure; the definition line is assembled from passages
-121,living_standards,requires,real_nni_per_head_ppp,author,"the domain expert's framing, 16 November 2026"
-122,growth,requires,nni_growth,author,"the domain expert's framing, 16 November 2026"
-123,productivity,requires,average_hours,author,"the domain expert's framing, 16 November 2026"
-124,gdp_per_head_ppp,affected_by,ppp,ppp23-1.31,PPPs are statistical estimates with error margins
-125,gdp_per_head_ppp,affected_by,globalisation,sna25-23.68,Multinational profits inflate GDP in Ireland
-126,gdp_per_head_ppp,affected_by,benchmark_year,wb13-deaton-revision,A new benchmark can revise levels at PPP by large factors
-127,gdp_per_head_ppp,affected_by,ppp_extrapolation,wb13-mccarthy-space-time,
-128,real_nni_per_head_ppp,affected_by,ppp,ppp23-1.31,
-129,real_nni_per_head_ppp,affected_by,ppp_extrapolation,wb13-mccarthy-space-time,
-130,real_nni_per_hour,affected_by,hours_worked,esa10-11.27,
-131,average_hours,affected_by,hours_worked,esa10-11.27,
+17,consumption_of_fixed_capital,discussed_in,sna25-3.145,sna25-3.145,
+18,depletion,defined_in,sna08-12.26,sna08-12.26,2008 SNA: outside production (other changes in volume of assets)
+19,depletion,discussed_in,sna25-A4.59,sna25-A4.59,2025 SNA: a cost of production
+20,depletion,defined_in,sna25-11.238,sna25-11.238,2025 SNA: also non-cultivated biological resources when extraction exceeds growth
+21,double_deflation,defined_in,esa10-10.32,esa10-10.32,
+22,double_deflation,discussed_in,esa10-10.33,esa10-10.33,
+23,chain_linking,discussed_in,esa10-10.20,esa10-10.20,
+24,volume_measure,discussed_in,esa10-10.20,esa10-10.20,
+26,chain_linking,discussed_in,esa10-10.22,esa10-10.22,
+27,chain_linking,discussed_in,bea-ch4-fisher,bea-ch4-fisher,
+29,chained_dollars,discussed_in,bea-ch4-chained,bea-ch4-chained,
+30,ppp,discussed_in,ppp23-1.13,ppp23-1.13,
+31,ppp,discussed_in,ppp23-1.14,ppp23-1.14,
+32,ppp,discussed_in,ppp23-1.17,ppp23-1.17,
+33,ppp,discussed_in,ppp23-1.31,ppp23-1.31,
+34,ppp,discussed_in,una14-ch2-ppp,una14-ch2-ppp,
+35,price_level_index,defined_in,ppp23-ov.13,ppp23-ov.13,
+37,comparison_resistant_services,discussed_in,ppp23-4.16,ppp23-4.16,
+38,comparison_resistant_services,discussed_in,ppp23-8.2,ppp23-8.2,
+39,comparison_resistant_services,discussed_in,ppp23-8.4,ppp23-8.4,
+40,hours_worked,defined_in,esa10-11.27,esa10-11.27,
+41,labour_quality,discussed_in,sna25-16.95,sna25-16.95,
+43,population,defined_in,esa10-11.05,esa10-11.05,
+44,population,discussed_in,esa10-11.06,esa10-11.06,
+46,residence,discussed_in,esa10-2.10,esa10-2.10,
+47,remittances,defined_in,esa10-4.129,esa10-4.129,
+48,remittances,discussed_in,esa10-18.53,esa10-18.53,
+49,modified_gni,defined_in,cso-gnistar-1,cso-gnistar-1,
+51,globalisation,discussed_in,sna25-23.68,sna25-23.68,
+52,revisions,discussed_in,qna17-12.1,qna17-12.1,
+53,revisions,discussed_in,bea-ch1-revisions,bea-ch1-revisions,
+54,seasonal_adjustment,defined_in,qna17-7.2,qna17-7.2,
+55,gdp_deflator,discussed_in,una14-ch1-deflator,una14-ch1-deflator,
+56,SNA25,next_edition_of,SNA08,sna25-A4.10,
+57,ESA10,based_on,SNA08,esa10-8.94,ESA 2010 is the EU's legally binding version of the SNA (scope note)
+58,united_states,compiled_under,BEA,bea-ch2-gnp,
+59,euro_area,compiled_under,ESA10,esa10-8.94,
+60,ireland,member_of,euro_area,author,Ireland uses the euro and compiles its accounts under ESA 2010
+61,living_standards,requires,gni_per_head_ppp,author,the domain expert's framing of 13 October 2026
+62,living_standards,requires,gni_per_hour_ppp,author,the domain expert's framing of 13 October 2026
+63,growth,requires,real_gdp_growth,author,the domain expert's framing of 13 October 2026
+64,productivity,requires,gdp_per_hour,author,the domain expert's framing of 13 October 2026
+65,gni_per_head_ppp,affected_by,ppp,ppp23-1.31,PPPs are statistical estimates with error margins
+66,gni_per_head_ppp,affected_by,comparison_resistant_services,ppp23-8.2,
+67,gni_per_head_ppp,affected_by,globalisation,sna25-23.68,Multinational profits; Ireland inside the euro area
+68,real_gdp_growth,affected_by,double_deflation,esa10-10.33,
+69,real_gdp_growth,affected_by,chain_linking,esa10-10.22,
+70,real_gdp_growth,affected_by,hedonic_adjustment,bea-ch4-quality,Price indexes that hold quality constant show lower inflation for fast-improving products; methods differ between countries
+71,real_gdp_growth,affected_by,terms_of_trade,esa10-10.47,Volume growth and purchasing power can diverge
+72,gdp_per_hour,affected_by,hours_worked,esa10-11.27,
+73,gdp_per_hour,affected_by,labour_quality,sna25-16.95,
+74,gdp_per_hour,affected_by,ppp,ppp23-1.31,
+75,hard_to_measure_services,discussed_in,ons-psp-1,ons-psp-1,UK practice: public sector about a fifth of the economy
+76,hard_to_measure_services,discussed_in,ons-psp-2,ons-psp-2,Collectively provided services measured by what they cost to deliver
+78,real_gdp_growth,affected_by,hard_to_measure_services,ons-psp-2,Output measured by its cost shows no productivity growth; growth answers carry a caveat
+79,gdp_per_hour,affected_by,hard_to_measure_services,ons-psp-1,
+80,hedonic_adjustment,discussed_in,bea-ch4-quality,bea-ch4-quality,US practice: BLS and Census Bureau price indexes
+81,benchmark_year,discussed_in,wb13-deaton-benchmark,wb13-deaton-benchmark,Countries never benchmarked had PPPs that were little more than guesses
+82,benchmark_year,discussed_in,wb13-deaton-revision,wb13-deaton-revision,The 2005 benchmark raised China's PPP by a factor of 1.65 and India's by 1.55
+83,ppp_extrapolation,defined_in,wb13-mccarthy-ipd,wb13-mccarthy-ipd,PPP moved from the benchmark year by the ratio of the country's GDP deflator to the US deflator
+84,ppp_extrapolation,discussed_in,wb13-mccarthy-space-time,wb13-mccarthy-space-time,PPPs compare across space; national accounts across time; both cannot be consistent at once
+85,ppp_extrapolation,discussed_in,wb13-deaton-updating,wb13-deaton-updating,Updating an old benchmark with relative inflation is a rough substitute for collecting prices
+89,gni_per_head_ppp,affected_by,benchmark_year,wb13-deaton-revision,A new benchmark can revise levels at PPP by large factors; P4 revisions
+90,gni_per_head_ppp,affected_by,ppp_extrapolation,wb13-mccarthy-space-time,Growth at PPP between benchmarks differs from growth in the national accounts
+91,gdp_per_hour,affected_by,ppp_extrapolation,wb13-mccarthy-space-time,
+92,gni_per_head_ppp,discussed_in,esa10-8.94,esa10-8.94,passage defines or explains a part of the measure; the definition line is assembled from passages
+93,gni_per_head_ppp,discussed_in,ppp23-1.13,ppp23-1.13,passage defines or explains a part of the measure; the definition line is assembled from passages
+94,gni_per_head_ppp,discussed_in,esa10-11.05,esa10-11.05,passage defines or explains a part of the measure; the definition line is assembled from passages
+95,gni_per_head_ppp,discussed_in,ppp23-4.16,ppp23-4.16,passage defines or explains a part of the measure; the definition line is assembled from passages
+96,population_total,defined_in,esa10-11.05,esa10-11.05,passage defines the whole measure
+97,gdp_per_hour,discussed_in,esa10-8.89,esa10-8.89,passage defines or explains a part of the measure; the definition line is assembled from passages
+98,gdp_per_hour,discussed_in,esa10-11.27,esa10-11.27,passage defines or explains a part of the measure; the definition line is assembled from passages
+99,gdp_per_hour,discussed_in,ppp23-1.13,ppp23-1.13,passage defines or explains a part of the measure; the definition line is assembled from passages
+100,gdp_per_hour,discussed_in,ons-psp-1,ons-psp-1,passage defines or explains a part of the measure; the definition line is assembled from passages
+101,nni_growth,discussed_in,sna08-2.144,sna08-2.144,passage defines or explains a part of the measure; the definition line is assembled from passages
+102,nni_growth,discussed_in,sna25-3.145,sna25-3.145,passage defines or explains a part of the measure; the definition line is assembled from passages
+103,real_gdp_growth,discussed_in,esa10-8.89,esa10-8.89,passage defines or explains a part of the measure; the definition line is assembled from passages
+104,real_gdp_growth,discussed_in,esa10-10.20,esa10-10.20,passage defines or explains a part of the measure; the definition line is assembled from passages
+105,real_gdp_growth,discussed_in,ons-psp-1,ons-psp-1,passage defines or explains a part of the measure; the definition line is assembled from passages
+106,gdp_per_head_ppp,discussed_in,esa10-8.89,esa10-8.89,passage defines or explains a part of the measure; the definition line is assembled from passages
+107,gdp_per_head_ppp,discussed_in,ppp23-1.13,ppp23-1.13,passage defines or explains a part of the measure; the definition line is assembled from passages
+108,gdp_per_head_ppp,discussed_in,esa10-11.05,esa10-11.05,passage defines or explains a part of the measure; the definition line is assembled from passages
+109,gdp_per_head_ppp,discussed_in,cso-gnistar-1,cso-gnistar-1,passage defines or explains a part of the measure; the definition line is assembled from passages
+110,gdp_per_head_ppp,discussed_in,ppp23-4.16,ppp23-4.16,passage defines or explains a part of the measure; the definition line is assembled from passages
+111,gni_total,defined_in,esa10-8.94,esa10-8.94,passage defines the whole measure
+112,average_hours,defined_in,esa10-11.27,esa10-11.27,passage defines the whole measure
+113,real_nni_per_head_ppp,discussed_in,sna08-2.144,sna08-2.144,passage defines or explains a part of the measure; the definition line is assembled from passages
+114,real_nni_per_head_ppp,discussed_in,sna25-3.145,sna25-3.145,passage defines or explains a part of the measure; the definition line is assembled from passages
+115,real_nni_per_head_ppp,discussed_in,ppp23-1.13,ppp23-1.13,passage defines or explains a part of the measure; the definition line is assembled from passages
+116,real_nni_per_head_ppp,discussed_in,ppp23-1.31,ppp23-1.31,passage defines or explains a part of the measure; the definition line is assembled from passages
+117,real_nni_per_hour,discussed_in,sna08-2.144,sna08-2.144,passage defines or explains a part of the measure; the definition line is assembled from passages
+118,real_nni_per_hour,discussed_in,esa10-11.27,esa10-11.27,passage defines or explains a part of the measure; the definition line is assembled from passages
+119,spending_components,discussed_in,esa10-8.89,esa10-8.89,passage defines or explains a part of the measure; the definition line is assembled from passages
+120,living_standards,requires,real_nni_per_head_ppp,author,"the domain expert's framing, 16 November 2026"
+121,growth,requires,nni_growth,author,"the domain expert's framing, 16 November 2026"
+122,productivity,requires,average_hours,author,"the domain expert's framing, 16 November 2026"
+123,gdp_per_head_ppp,affected_by,ppp,ppp23-1.31,PPPs are statistical estimates with error margins
+124,gdp_per_head_ppp,affected_by,globalisation,sna25-23.68,Multinational profits inflate GDP in Ireland
+125,gdp_per_head_ppp,affected_by,benchmark_year,wb13-deaton-revision,A new benchmark can revise levels at PPP by large factors
+126,gdp_per_head_ppp,affected_by,ppp_extrapolation,wb13-mccarthy-space-time,
+127,real_nni_per_head_ppp,affected_by,ppp,ppp23-1.31,
+128,real_nni_per_head_ppp,affected_by,ppp_extrapolation,wb13-mccarthy-space-time,
+129,real_nni_per_hour,affected_by,hours_worked,esa10-11.27,
+130,average_hours,affected_by,hours_worked,esa10-11.27,

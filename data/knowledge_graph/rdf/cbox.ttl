@@ -354,6 +354,21 @@ cb:gni_total a skos:Concept ;
     facet:form "level"@en ;
     facet:priceBasis "current US dollars"@en .
 
+cb:growth a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
+    dcterms:created "2026-12-09"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
+    dcterms:modified "2026-12-09"^^xsd:date ;
+    dcterms:source "Claude's draft, 9 Dec 2026, for the vertical domain expert to rewrite" ;
+    skos:altLabel "expansion"@en,
+        "growing faster"@en ;
+    skos:definition "The rise in the volume of what an economy produces, or the income it earns, from one year to the next. It describes a change, although faster growth is usually read as better."@en ;
+    skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
+    skos:prefLabel "growth"@en ;
+    skos:scopeNote "Thinner than a vague comparison; still partly thick, because the measures it requires are built from the national accounts (Coyle 2025)."@en ;
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
+    adms:status <http://purl.org/adms/status/UnderDevelopment> .
+
 cb:hedonic_adjustment a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
@@ -410,6 +425,22 @@ cb:japan a skos:Concept ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/economy> ;
     adms:status <http://purl.org/adms/status/Completed> .
 
+cb:living_standards a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
+    dcterms:created "2026-12-09"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
+    dcterms:modified "2026-12-09"^^xsd:date ;
+    dcterms:source "Claude's draft, 9 Dec 2026, for the vertical domain expert to rewrite" ;
+    skos:altLabel "better off"@en,
+        "income"@en,
+        "richer"@en ;
+    skos:definition "How well off the people of an economy are: the goods and services they can obtain. Saying one economy's living standards are higher both describes it and judges it better."@en ;
+    skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
+    skos:prefLabel "living standards"@en ;
+    skos:scopeNote "Thinner than a vague comparison; still partly thick, because the measures it requires are built from the national accounts (Coyle 2025)."@en ;
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
+    adms:status <http://purl.org/adms/status/UnderDevelopment> .
+
 cb:ndp a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
@@ -459,6 +490,21 @@ cb:population_total a skos:Concept ;
     skos:scopeNote "What it leaves out: Between censuses the figures are estimates; India's last census was in 2011."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
     adms:status <http://purl.org/adms/status/Completed> .
+
+cb:productivity a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
+    dcterms:created "2026-12-09"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
+    dcterms:modified "2026-12-09"^^xsd:date ;
+    dcterms:source "Claude's draft, 9 Dec 2026, for the vertical domain expert to rewrite" ;
+    skos:altLabel "efficiency"@en,
+        "output per hour"@en ;
+    skos:definition "Output for each hour worked. Higher productivity is usually read as more efficient, and so better."@en ;
+    skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
+    skos:prefLabel "productivity"@en ;
+    skos:scopeNote "Thinner than a vague comparison; still partly thick, because the measures it requires are built from the national accounts (Coyle 2025)."@en ;
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
+    adms:status <http://purl.org/adms/status/UnderDevelopment> .
 
 cb:real_gdi a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -998,6 +1044,16 @@ cb:national_accounts_aggregate a skos:Concept ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     adms:status <http://purl.org/adms/status/Completed> .
 
+<https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> a skos:ConceptScheme ;
+    dcterms:created "2026-12-09"^^xsd:date ;
+    dcterms:isPartOf cb: ;
+    dcterms:modified "2026-12-09"^^xsd:date ;
+    dcterms:publisher <https://id.lavanito.com/governed-rag/maker> ;
+    dcterms:title "Governed RAG vague comparison choices: the concepts a vague comparison is split into"@en ;
+    skos:hasTopConcept cb:growth,
+        cb:living_standards,
+        cb:productivity .
+
 <https://id.lavanito.com/governed-rag/maker> a foaf:Organization ;
     foaf:name "Lavan Mahadeva Limited" .
 
@@ -1057,12 +1113,6 @@ cb: a owl:Ontology ;
         cb:spending_components,
         cb:trend_gap .
 
-<https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> a dcterms:Agent ;
-    rdfs:label "horizontal domain expert"@en .
-
-<https://id.lavanito.com/governed-rag/role/vertical-domain-expert> a dcterms:Agent ;
-    rdfs:label "vertical domain expert"@en .
-
 <https://id.lavanito.com/governed-rag/cbox/scheme/concept> a skos:ConceptScheme ;
     dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:isPartOf cb: ;
@@ -1097,4 +1147,10 @@ cb: a owl:Ontology ;
         cb:terms_of_trade,
         cb:trading_gain,
         cb:volume_measure .
+
+<https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> a dcterms:Agent ;
+    rdfs:label "horizontal domain expert"@en .
+
+<https://id.lavanito.com/governed-rag/role/vertical-domain-expert> a dcterms:Agent ;
+    rdfs:label "vertical domain expert"@en .
 

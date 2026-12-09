@@ -817,7 +817,6 @@
   "nni",
   "ndp",
   "consumption_of_fixed_capital",
-  "depreciation_2025",
   "depletion",
   "double_deflation",
   "chain_linking",
@@ -839,7 +838,10 @@
   "gdp_deflator",
   "benchmark_year",
   "ppp_extrapolation",
-  "hard_to_measure_services"
+  "hard_to_measure_services",
+  "living_standards",
+  "growth",
+  "productivity"
  ],
  "names": {
   "bea_gdi": [
@@ -873,15 +875,12 @@
    "consumption of fixed capital",
    "CFC",
    "depreciation",
-   "wear and tear"
+   "wear and tear",
+   "depreciation (2025 SNA)"
   ],
   "depletion": [
    "depletion of natural resources",
    "depletion"
-  ],
-  "depreciation_2025": [
-   "depreciation",
-   "depreciation"
   ],
   "double_deflation": [
    "double deflation",
@@ -911,11 +910,16 @@
    "gross national product",
    "GNP"
   ],
+  "growth": [
+   "growth",
+   "growing faster",
+   "expansion"
+  ],
   "hard_to_measure_services": [
    "hard-to-measure services output",
    "non-market output",
    "collectively provided services",
-   "public services output"
+   "public services"
   ],
   "hedonic_adjustment": [
    "hedonic adjustment",
@@ -931,9 +935,16 @@
    "quality-adjusted labour input",
    "skills"
   ],
+  "living_standards": [
+   "living standards",
+   "better off",
+   "richer",
+   "income"
+  ],
   "modified_gni": [
    "modified GNI",
-   "GNI star"
+   "GNI star",
+   "GNI*"
   ],
   "ndp": [
    "net domestic product",
@@ -965,6 +976,11 @@
    "PLI",
    "price level",
    "Penn effect"
+  ],
+  "productivity": [
+   "productivity",
+   "output per hour",
+   "efficiency"
   ],
   "real_gdi": [
    "real gross domestic income",
@@ -1018,21 +1034,12 @@
   "gnp": [],
   "nni": [],
   "ndp": [],
-  "consumption_of_fixed_capital": [
-   "depreciation_2025"
-  ],
-  "depreciation_2025": [
-   "consumption_of_fixed_capital"
-  ],
+  "consumption_of_fixed_capital": [],
   "depletion": [],
   "double_deflation": [],
-  "chain_linking": [
-   "chained_dollars"
-  ],
+  "chain_linking": [],
   "volume_measure": [],
-  "chained_dollars": [
-   "chain_linking"
-  ],
+  "chained_dollars": [],
   "ppp": [],
   "price_level_index": [],
   "comparison_resistant_services": [],
@@ -1049,6 +1056,9 @@
   "gdp_deflator": [],
   "benchmark_year": [],
   "ppp_extrapolation": [],
-  "hard_to_measure_services": []
+  "hard_to_measure_services": [],
+  "living_standards": [],
+  "growth": [],
+  "productivity": []
  }
 }

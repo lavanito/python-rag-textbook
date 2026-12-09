@@ -32,7 +32,7 @@ from ragbook.ch14_answer_checks import EXPLAIN_SETTINGS, NO_EXPLANATION, RERUN_F
 
 DATA = REPO / "data"
 OUT = REPO / "app" / "data" / "method_and_caveats.json"
-WORDS = {6: "six", 12: "twelve"}
+WORDS = {5: "five", 6: "six", 12: "twelve"}
 NAMES = {"USA": "the United States", "EA21": "the euro area", "GBR": "the United Kingdom",
          "CHN": "China", "IND": "India", "JPN": "Japan", "IRL": "Ireland"}
 

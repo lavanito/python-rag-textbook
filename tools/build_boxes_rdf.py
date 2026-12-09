@@ -84,6 +84,7 @@ SCHEMES = {
     "economy": "Governed RAG economies: the six economies and Ireland",
     "input_flag": "Governed RAG input flags: flags on the NNI model's inputs",
     "concept": "Governed RAG national accounts concepts",
+    "comparison_choice": "Governed RAG vague comparison choices: the concepts a vague comparison is split into",
 }
 PREFIXES = {"cb": CB, "tb": TB, "ab": AB, "shp": SHP, "skos": SKOS, "dcterms": DCTERMS,
             "owl": OWL, "foaf": FOAF, "sh": SH, "adms": ADMS, "prf": PRF,
@@ -364,8 +365,6 @@ def abox():
     graph = new_graph()
     graph.add((box("abox"), RDFS.isDefinedBy, box("cbox")))
     for entity in read("abox_entities.csv"):
-        if entity["id"] not in in_vocabulary and not entity["label"]:
-            continue          # kept only for the book (book_compatibility.csv): merged depreciation
         uri = entity_uri(entity["id"], in_vocabulary)
         graph.add((uri, RDF.type, TB[entity["type"]]))
         if entity["label"]:
@@ -378,6 +377,18 @@ def abox():
             uri = AB["passage/" + passage["id"]]
             graph.add((uri, RDF.type, TB.Passage))
             graph.add((uri, RDFS.label, Literal(f"{passage['source']}, {passage['reference']}", lang="en")))
+            # from_manual facts are generated from the passage file, never typed
+            # (Lavan, 9 Dec 2026, option (a)): one source, rebuilt each time.
+            manual = entity_uri(passage["source_code"], in_vocabulary)
+            graph.add((uri, TB.from_manual, manual))
+            statement = AB["fact/from-manual/" + passage["id"]]
+            graph.add((statement, RDF.type, RDF.Statement))
+            graph.add((statement, RDF.subject, uri))
+            graph.add((statement, RDF.predicate, TB.from_manual))
+            graph.add((statement, RDF.object, manual))
+            graph.add((statement, TB.evidence, uri))
+            graph.add((statement, TB.note, Literal("Generated from the source_code field of "
+                                                   "data/corpus/passages.jsonl", lang="en")))
     for fact in read("abox_facts.csv"):
         subject = entity_uri(fact["subject"], in_vocabulary)
         obj = (AB["passage/" + fact["object"]] if fact["relation"] in {"defined_in", "discussed_in"}

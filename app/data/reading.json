@@ -137,6 +137,7 @@
    "figure": true,
    "description": "Growth in real GDP (total, not per head) from the year before",
    "names": [
+    "growth in real GDP at constant local currency prices",
     "growth in real GDP",
     "GDP growth",
     "economic growth",
@@ -328,11 +329,8 @@
    "consumption of fixed capital",
    "CFC",
    "depreciation",
-   "wear and tear"
-  ],
-  "depreciation_2025": [
-   "depreciation (2025 SNA)",
-   "depreciation"
+   "wear and tear",
+   "depreciation (2025 SNA)"
   ],
   "depletion": [
    "depletion of natural resources",
@@ -369,7 +367,7 @@
    "purchasing power parity"
   ],
   "price_level_index": [
-   "price level index",
+   "price level index (PPP)",
    "PLI",
    "price level",
    "Penn effect"
@@ -406,7 +404,8 @@
   ],
   "modified_gni": [
    "modified GNI (Ireland)",
-   "GNI star"
+   "GNI star",
+   "GNI*"
   ],
   "globalisation": [
    "globalisation and multinationals",
@@ -442,7 +441,22 @@
    "hard-to-measure services output",
    "non-market output",
    "collectively provided services",
-   "public services output"
+   "public services"
+  ],
+  "living_standards": [
+   "living standards",
+   "better off",
+   "richer",
+   "income"
+  ],
+  "growth": [
+   "growth",
+   "growing faster",
+   "expansion"
+  ],
+  "productivity": [
+   "productivity",
+   "efficiency"
   ]
  },
  "revision_words": [

@@ -109,7 +109,7 @@ def test_every_scheme_has_a_title_and_every_concept_one_scheme():
 
 def test_counts_in_the_abox():
     assert len(list(ABOX.subjects(RDF.type, RDF.Statement))) == 119
-    kinds = {"Concept", "Indicator", "Manual", "Economy", "QuestionType"}
+    kinds = {"Concept", "Measure", "Manual", "Economy"}
     typed = {s for k in kinds for s in ABOX.subjects(RDF.type, tool.TB[k])}
     assert len(typed) == 66            # 67 entities in entities.csv less the merged depreciation row
     assert len(list(ABOX.subjects(RDF.type, tool.TB["Passage"]))) == 57
