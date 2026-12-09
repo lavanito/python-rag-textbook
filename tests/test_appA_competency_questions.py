@@ -5,11 +5,9 @@ What this checks
     - Each of the four competency questions, asked in SPARQL of the RDF
       files, gives what the code of Chapters 5, 12 and 14 gets from the CSV
       files, for every concept or economy the facts name.
-    - Where the two differ, the difference is one that book_compatibility.csv
-      lists: values kept for the book until the A6 rerun (the merged
-      depreciation entity, and the two same_as links).
-    - The three A.7 queries on facts the code never reads give the answers
-      shown in the review Sheet (tab "Questions (B.6-B.7)", 30 Nov 2026).
+    - Since the A6 rerun (9 Dec 2026) the two agree everywhere: no values are
+      kept for the book, and no same_as facts remain.
+    - The A.7 queries on facts the code never reads give the approved answers.
 
 Why it matters
     The competency questions are what the graph must answer for the book's

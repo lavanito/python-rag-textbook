@@ -216,8 +216,8 @@ class KnowledgeGraph:
         followed from either end.
 
         Example:
-            linked("consumption_of_fixed_capital", "same_as")
-            returns [("depreciation_2025", "The 2025 SNA renames ...")]
+            linked("chained_dollars", "related_to")
+            returns [("chain_linking", "BEA's name for chain-linked volumes ...")]
         """
         found = []
         for triple in self.triples:
