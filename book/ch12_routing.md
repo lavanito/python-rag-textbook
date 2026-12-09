@@ -13,6 +13,8 @@ This chapter builds two routers and scores them on the same questions: keyword r
 
 Each question is routed alone. The demonstrator keeps no memory of earlier questions, so a follow-up such as "what does that mean?" cannot be answered, and a user cannot narrow a question in steps. The one exchange it supports is "clarify": a vague question gets three sharper questions, each complete in itself, and the user picks one (the horizontal domain expert, 6 November 2026).
 
+A question is too vague when it holds a judgement that no single measure settles, as in "Is the UK doing better than France?". "Better" is a **thick concept**: it describes and judges at once (Williams 1985; Coyle 2025, p. 261). With the clarify route the question is split into three thinner concepts, living standards, growth and productivity, kept in the controlled vocabulary as the concept scheme "vague comparison choices" (Appendix A). Each is measured by named measures, so the judgement is made explicit before any figure is given, and the user, not the router, chooses the concept. The three are thinner, not thin: their measures are built from the national accounts, and GDP itself is a thick concept (Coyle 2025).
+
 ## 12.2 Classes and routes
 
 ### 12.2.1 Principles
@@ -825,10 +827,14 @@ The file `tests/test_ch12_routing.py` has 29 tests. None needs the language mode
 | Test set | Questions written after the router and kept unchanged, used only to score it |
 | Training score | A score on the questions a router was built from; it overstates the score on new questions |
 | Fall-back rule | A rule that decides only because no other rule matched |
+| Thick concept | A concept that both describes and judges, such as wellbeing; a thin concept only describes, such as population, or only judges, such as good (Appendix B) |
 
 ### 12.6.3 Links
 
 - Lavan Mahadeva, *Making Data AI-Ready: A Layered Framework*, section 20.2, "The Six-Tier Routing Ladder"
 - [World Bank Indicators API](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation): the source of the 17 series titles
 - [Ollama API: chat](https://github.com/ollama/ollama/blob/main/docs/api.md#generate-a-chat-completion): the request the language model router sends
+- Bernard Williams, *Ethics and the Limits of Philosophy* (Harvard University Press, 1985): the term "thick concept"
+- Diane Coyle, *The Measure of Progress: Counting What Really Matters* (Princeton University Press, 2025), chapter 9, p. 261: economic measures, GDP included, as thick concepts
+- Anna Alexandrova and Mark Fabian, ["Democratising Measurement: Or Why Thick Concepts Call for Coproduction"](https://doi.org/10.1007/s13194-021-00437-7), *European Journal for Philosophy of Science* 12, 7 (2022)
 - Chapter 11 (settings and saving replies); Chapter 14 (checking answers); Front matter, "Lessons for a production version" (fine-tuning a router)

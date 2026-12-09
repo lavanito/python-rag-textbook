@@ -118,7 +118,6 @@ from the sources, and a test checks that they are unchanged byte for byte.
 | TBox | `schema.json` | The kinds of entity and the relations allowed between them |
 | ABox | `abox_entities.csv` | Every entity of the graph, in order, with its kind; a label only for entities the vocabulary does not hold (manuals, question types, one indicator) |
 | ABox | `abox_facts.csv` | Every fact that is not a thesaurus link (119 of the 130 triples) |
-| — | `book_compatibility.csv` | Each value the generated files keep from before A4c, with its reason |
 
 `python tools/build_graph_files.py` writes `entities.csv` and `triples.csv`;
 `tests/test_graph_files.py` checks the rebuild, the thesaurus links against
@@ -139,12 +138,13 @@ the `related` column, and the taxonomy.
   outside it.
 - Thesaurus: the ten `related_to` triples, and chained dollars, now related
   to chain-linked volume measures rather than the same concept.
-- Corrected labels and links wait for the A6 rerun where they would change
+- Corrected labels and links waited for the A6 rerun where they would change
   Chapter 5's measured results: names removed from a concept's alternative
-  labels are kept as hidden labels (searched, never shown), and
-  `book_compatibility.csv` lists the values kept in the generated files
-  (the price level index's qualifier "(PPP)", "GNI*", "public services", the
-  merged depreciation row and its two triples, and the chained dollars link).
+  labels are kept as hidden labels (searched, never shown). The values kept in
+  the generated files (the price level index's qualifier "(PPP)", "GNI*",
+  "public services", the merged depreciation row and its two triples, and the
+  chained dollars link) were applied at the A6 rerun on 9 December 2026, and
+  `book_compatibility.csv` was removed.
 
 ### The boxes as RDF (`rdf/`)
 

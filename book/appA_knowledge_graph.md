@@ -346,7 +346,7 @@ cb:price_level_index a skos:Concept ;
 - In `test_thesaurus_links_and_related_column_agree`, each link is added to `pairs` in both directions. The test fails unless the `related` columns of the vocabulary hold exactly the same pairs.
 - Evidence must be a passage id in the corpus or `author`; one of the 11 links uses `author` (hard-to-measure services and comparison-resistant services).
 - In `test_hidden_labels_say_why`, every term with a hidden label must have a scope note that says the names are for search only and names the A6 rerun.
-- In the Turtle, the preferred label carries the qualifier "(PPP)", approved on 29 November 2026. The graph used by Chapter 5 keeps the old label, "price level index", until the A6 rerun (`book_compatibility.csv`).
+- In the Turtle, the preferred label carries the qualifier "(PPP)", approved on 29 November 2026. The graph used by Chapter 5 has used it since the A6 rerun on 9 December 2026.
 - `skos:related cb:ppp` is the related link from `thesaurus.csv`; the same file has `skos:related cb:price_level_index` on the concept PPP.
 
 ## A.6 Ontology
@@ -357,23 +357,23 @@ An **ontology** states the kinds of entity in a subject, the relations allowed b
 
 The five kinds are Concept, Passage, Manual, Economy and Measure. Until the A6 rerun there was a sixth, QuestionType, for living standards, growth and productivity; it shared a name with the glossary's question type (Q1 to Q8). They are now concepts in their own concept scheme, "vague comparison choices", because each is an idea that a vague comparison is split into. Measure was called Indicator until A6; the book and the controlled vocabulary already called these measures.
 
-Each relation names the kind of its subject and the kind of its object.
+Each relation names the kind of its subject and the kind of its object. The last column gives the published relation with the same meaning, where one was found; a relation with none is our own and is defined here only. `same_as` has no facts since the A6 rerun, and is kept for a concept named differently in a later manual. `related_to` is written in the RDF as `skos:related`, in the CBox, and as `related_to` only in Chapter 5's `triples.csv`.
 
-| Relation | Subject | Object | Meaning |
-| --- | --- | --- | --- |
-| defined_in | Concept or Measure | Passage | the passage gives a definition |
-| discussed_in | Concept or Measure | Passage | the passage explains or uses it without defining it |
-| same_as | Concept | Concept | two names for one concept, usually in different manuals |
-| differs_from | Concept | Concept | similar names for different concepts; an answer must not mix them |
-| related_to | Concept | Concept | closely linked concepts that are not the same |
-| from_manual | Passage | Manual | the passage is quoted from this manual edition |
-| next_edition_of | Manual | Manual | the subject replaces the object as the current edition |
-| based_on | Manual | Manual | the subject applies the object's framework for one region or country |
-| compiled_under | Economy | Manual | the economy's national accounts follow this manual |
-| member_of | Economy | Economy | the subject is a member of a currency union whose figures include it |
-| measured_by | Concept | Measure | the measure is one way of measuring the concept; a concept can have several measures and a measure can measure several concepts. Read the other way it is measure_of |
-| built_from | Measure | Measure | the subject measure is calculated from the object measure; each fact carries its formula |
-| affected_by | Measure | Concept | a known measurement problem limits comparisons with this measure |
+| Relation | Subject | Object | Meaning | Published equivalent |
+| --- | --- | --- | --- | --- |
+| defined_in | Concept or Measure | Passage | the passage gives a definition | `rdfs:isDefinedBy` (RDF Schema) |
+| discussed_in | Concept or Measure | Passage | the passage explains or uses it without defining it | `dcterms:isReferencedBy` (Dublin Core) |
+| same_as | Concept | Concept | two names for one concept, usually in different manuals | `owl:sameAs` (OWL) |
+| differs_from | Concept | Concept | similar names for different concepts; an answer must not mix them | none found |
+| related_to | Concept | Concept | closely linked concepts that are not the same | `skos:related` (SKOS), the form used in the RDF |
+| from_manual | Passage | Manual | the passage is quoted from this manual edition | `dcterms:isPartOf` (Dublin Core) |
+| next_edition_of | Manual | Manual | the subject replaces the object as the current edition | `dcterms:replaces` (Dublin Core) |
+| based_on | Manual | Manual | the subject applies the object's framework for one region or country | `dcterms:isVersionOf` (Dublin Core) |
+| compiled_under | Economy | Manual | the economy's national accounts follow this manual | `dcterms:conformsTo` (Dublin Core) |
+| member_of | Economy | Economy | the subject is a member of a currency union whose figures include it | `org:memberOf` (W3C Organization Ontology, written for people in organisations) |
+| measured_by | Concept | Measure | the measure is one way of measuring the concept; a concept can have several measures and a measure can measure several concepts. Read the other way it is measure_of | none found |
+| built_from | Measure | Measure | the subject measure is calculated from the object measure; each fact carries its formula | `dcterms:source` (Dublin Core) |
+| affected_by | Measure | Concept | a known measurement problem limits comparisons with this measure | none found |
 
 In RDFS, a wrong kind is not rejected: under the **open world assumption**, the only new fact drawn with a **reasoner** from "2008 SNA member_of euro area" would be that the 2008 SNA is an economy. So each rule is also written as a **SHACL** shape in `rdf/shapes.ttl`, and the facts are checked against the shapes as they stand, under the **closed world assumption**.
 
@@ -471,7 +471,7 @@ def must_not_mix(graph, concept_id):
 - In `defining_and_discussing`, `VALUES` lists the two relations, so one query finds both kinds of passage.
 - In `must_not_mix`, the fact is read as an `rdf:Statement`, so that its evidence is returned with it. With `UNION`, the relation is read both ways: "BEA's gross domestic income differs from real gross domestic income" is also the answer for real gross domestic income.
 - Question 2 returns no concept on main. The RDF follows the corrected sources: depreciation (2025 SNA) is an alternative label of consumption of fixed capital, and chained dollars is related to chain-linking. The book's files keep both `same_as` links until the A6 rerun, when the question becomes "Which other names, in any manual, does a concept have?", answered from the CBox labels.
-- `tests/test_appA_competency_questions.py` has one test case per concept or economy named in the facts. Where the RDF and the CSV files differ, the difference must be listed in `book_compatibility.csv`.
+- `tests/test_appA_competency_questions.py` has one test case per concept or economy named in the facts. Since the A6 rerun the RDF and the CSV files agree everywhere.
 
 ## A.7 Knowledge graph
 

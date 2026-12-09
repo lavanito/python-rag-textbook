@@ -42,7 +42,7 @@ def test_appendix_c_equals_the_rebuilt_file():
 
 def test_every_term_is_approved_written_and_checked():
     rows = glossary.load()
-    assert len(rows) == 156
+    assert len(rows) == 157            # Thick concept added at A6 (9 Dec 2026)
     for row in rows:
         assert row["approved"], row["term"]
         assert row["written_by"] == "vertical domain expert", row["term"]

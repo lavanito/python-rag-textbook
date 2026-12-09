@@ -16,8 +16,7 @@ Outputs
     data/knowledge_graph/entities.csv and triples.csv, rewritten by
     tools/build_graph_files.py: for every entity whose id is in the
     vocabulary, the aliases are its alternative labels then its hidden
-    labels, separated by "; ", except where data/knowledge_graph/
-    book_compatibility.csv keeps an older value until the A6 rerun.
+    labels, separated by "; ".
 
 Run
     python tools/sync_vocabulary_aliases.py

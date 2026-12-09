@@ -2040,6 +2040,21 @@
    "approved": "2026-11-27"
   },
   {
+   "id": "thick-concept",
+   "term": "Thick concept",
+   "preferred_label": "Thick concept",
+   "alternative_labels": [],
+   "definition": "A concept that both describes and judges, such as wellbeing: saying an economy's wellbeing is higher states a fact and also judges the economy better. A thin concept either only describes, such as population, or only judges, such as good. Used to show when the ambiguity of a vague question comes from a judgement: the question is then split into thinner concepts, each tied to measures. Thin concepts alone are not enough, and measures have measurement errors of their own, such as weak price comparisons for government services. With Governed RAG, the judgement is not removed but made explicit before any figure is given: the user picks a thinner concept, and each figure is tied to a named measure and its definition. GDP itself is a thick concept (Coyle 2025).",
+   "cite": "",
+   "link_forms": [
+    "Thick concept",
+    "thick concepts"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-09"
+  },
+  {
    "id": "token",
    "term": "Token",
    "preferred_label": "Token",

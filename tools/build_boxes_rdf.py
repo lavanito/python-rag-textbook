@@ -25,11 +25,10 @@ Outputs (data/knowledge_graph/rdf/)
     abox.ttl     the ABox: the entities with their kinds, and each fact both
                  as a triple and as a statement with its evidence and note
 
-    The exports follow the sources, not the generated entities.csv and
-    triples.csv: values kept there for the book (book_compatibility.csv) do
-    not appear. So "depreciation (2025 SNA)" is an alternative label of
-    consumption of fixed capital, and chained dollars is skos:related to
-    chain-linked volume measures.
+    The exports follow the sources. "depreciation (2025 SNA)" is an
+    alternative label of consumption of fixed capital, and chained dollars is
+    skos:related to chain-linked volume measures; since the A6 rerun
+    (9 Dec 2026) entities.csv and triples.csv say the same.
 
 Run
     python tools/build_boxes_rdf.py

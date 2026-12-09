@@ -111,14 +111,10 @@ def test_graph_aliases_are_a_copy_of_the_vocabulary():
     tool = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tool)
     aliases = tool.vocabulary_aliases(FOLDER)
-    with open(FOLDER / "book_compatibility.csv", encoding="utf-8", newline="") as file:
-        kept = {(row["key"], row["column"]) for row in csv.DictReader(file) if row["file"] == "entities.csv"}
     for t in scheme("measure") + scheme("economy"):
         assert t["id"] in THINGS, t["id"]
-        if (t["id"], "label") not in kept:          # kept values are tested in test_graph_files.py
-            assert THINGS[t["id"]]["label"] == t["prefLabel"], t["id"]
-        if (t["id"], "aliases") not in kept:
-            assert THINGS[t["id"]]["aliases"] == aliases[t["id"]], t["id"]
+        assert THINGS[t["id"]]["label"] == t["prefLabel"], t["id"]
+        assert THINGS[t["id"]]["aliases"] == aliases[t["id"]], t["id"]
 
 
 def test_measure_definitions_match_the_definition_lines():
