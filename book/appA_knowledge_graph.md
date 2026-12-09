@@ -641,7 +641,7 @@ The embeddings are given, not made by Weaviate, and similarity is cosine, as in 
 
 Chapter 8's licence and edition filters are written as Weaviate filters and applied before the ranking. The fields that filters read are compared whole, so a filter on the licence class "quotation only" matches that value and no other.
 
-The tests that need a server are skipped on a computer that does not yet have a server. They were run on 1 December 2026 on GitHub's machines, with Weaviate 1.40.0 in a container (workflow `.github/workflows/weaviate.yml`), and all nine passed. All 57 passages and 60 concepts were stored; Weaviate's top three were the same as exact nearest-neighbour search for all 32 definition questions, and with Chapter 8's filters for all 32 in both use modes; and each concept's links gave the passages of competency question 1.
+The tests that need a server are skipped on a computer that does not yet have a server. They were run again on 9 December 2026, after the A6 rerun, on GitHub's machines, with Weaviate 1.40.0 in a container (workflow `.github/workflows/weaviate.yml`), and all nine passed. All 57 passages and 63 concepts were stored; Weaviate's top three were the same as exact nearest-neighbour search for all 32 definition questions, and with Chapter 8's filters for all 32 in both use modes; and each concept's links gave the passages of competency question 1.
 
 ### A.8.2 Code
 
@@ -745,7 +745,7 @@ def concept_passages(collection, concept_id):
 - `object_id` is a fixed id made from each passage id, so the same passage always has the same object in Weaviate, and links to it can be written before a search.
 - `weaviate_filter` has the same conditions as `chroma_filter` in Chapter 8: `any_of` for the licence classes a use mode allows, and `all_of` with one `not_equal` for each passage the edition filter withholds.
 - In `concept_passages`, the concept's two kinds of link are read with `QueryReference`, and only each linked passage's id is returned.
-- `tests/test_appA_weaviate.py` has four tests that run without a server and five that run only with one: 57 passages and 60 concepts stored; the search example of Chapter 7; the same top three as exact search for all 32 questions; the same with Chapter 8's filters in both use modes; and each concept's links equal to competency question 1.
+- `tests/test_appA_weaviate.py` has four tests that run without a server and five that run only with one: 57 passages and 63 concepts stored; the search example of Chapter 7; the same top three as exact search for all 32 questions; the same with Chapter 8's filters in both use modes; and each concept's links equal to competency question 1.
 
 ## A.9 Tests, glossary and links
 
@@ -761,7 +761,7 @@ Seven test files cover Appendix A: 105 tests, of which 5 run only where a Weavia
 | `test_boxes_rdf.py` | 8 | A.4, A.6, A.7 | One record per box, in order; the ABox passes the shapes; a wrong kind and a missing evidence are caught; counts in the ABox; facets of the measures |
 | `test_knowledge_graph.py` | 8 | A.6 | Every triple uses a declared relation, with subject and object of the right kinds and evidence that exists |
 | `test_appA_competency_questions.py` | 51 | A.6, A.7 | Each competency question gives, in SPARQL, what the code of Chapters 5, 12 and 14 gets from the CSV files; the three queries outside them give the approved answers |
-| `test_appA_weaviate.py` | 9 | A.8 | Without a server: fields, filter conditions, concept links equal to question 1, fixed ids. With a server: 57 passages and 60 concepts stored; the same top three as exact search; the same with Chapter 8's filters; concept links equal to question 1 |
+| `test_appA_weaviate.py` | 9 | A.8 | Without a server: fields, filter conditions, concept links equal to question 1, fixed ids. With a server: 57 passages and 63 concepts stored; the same top three as exact search; the same with Chapter 8's filters; concept links equal to question 1 |
 
 ### A.9.2 Glossary additions
 
