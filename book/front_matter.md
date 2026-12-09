@@ -46,7 +46,7 @@ In agentic RAG, the language model's output sets which search or tool to call ne
 
 In Governed RAG, figures are fetched and calculated with fixed rules before the language model is called. Its output is used only for an explanation, which is checked; vectors are used in one step, the embedding search.
 
-**Governed RAG and GraphRAG.** GraphRAG is RAG in which the material for an answer is found by following relations in a knowledge graph (Peng et al., 2024, https://arxiv.org/abs/2408.08921). The demonstration version has three elements of it: the alternative labels and exact matches added to a question come from the knowledge graph; the passage that defines each concept is found through its defined_in relation; and the inputs of each measure are found through its requires relations. The figures themselves are read from the NNI model's stored results. The design can be extended to a full GraphRAG, in which figures and the parts they are built from are found by following relations in a graph database: for example, every published figure affected by a revision to India's GNI.
+**Governed RAG and GraphRAG.** GraphRAG is RAG in which the material for an answer is found by following relations in a knowledge graph (Peng et al., 2024, https://arxiv.org/abs/2408.08921). The demonstration version has three elements of it: the alternative labels and exact matches added to a question come from the knowledge graph; the passage that defines each concept is found through its defined_in relation; the measures of each vague comparison choice are found through its measured_by relations, and the inputs of each measure through its built_from relations. The figures themselves are read from the NNI model's stored results. The design can be extended to a full GraphRAG, in which figures and the parts they are built from are found by following relations in a graph database: for example, every published figure affected by a revision to India's GNI.
 
 ### Every figure has its lineage
 
@@ -158,7 +158,7 @@ Fifteen chapters in four parts, then two appendices.
 | Ch. | Title | Part | Code file | Uses chapters |
 | --- | --- | --- | --- | --- |
 | 1 | [The Python you need](ch01_python_basics.md) | Foundations | `ch01_python_basics.py` | — |
-| 2 | [A minimal RAG pipeline in five functions](ch02_minimal_pipeline.md) | Foundations | `ch02_minimal_pipeline.py` | 1 |
+| 2 | [A minimal RAG pipeline](ch02_minimal_pipeline.md) | Foundations | `ch02_minimal_pipeline.py` | 1 |
 | 3 | [Keyword search: word counts, TF-IDF and BM25](ch03_keyword_search.md) | Finding passages | `ch03_keyword_search.py` | 1, 2 |
 | 4 | [Embeddings and semantic search](ch04_semantic_search.md) | Finding passages | `ch04_semantic_search.py` | 1–3 |
 | 5 | [Hybrid search and the knowledge graph](ch05_hybrid_search.md) | Finding passages | `ch05_hybrid_search.py` | 3, 4 |
