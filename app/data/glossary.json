@@ -1180,6 +1180,23 @@
    "approved": "2026-11-27"
   },
   {
+   "id": "measure",
+   "term": "Measure",
+   "preferred_label": "Measure",
+   "alternative_labels": [
+    "indicator"
+   ],
+   "definition": "A number used to capture a concept but with a formula linking it to data. For example as GNI per head at PPPs or growth in real GDP at constant local currency prices. A concept is measured by one or more measures, and a measure can be a measure of several concepts; a measure can be built from other measures by a stated formula. Used so that every figure in an answer relates to a concept. The World Bank calls these indicators. In SDMX (Statistical Data and Metadata eXchange), the statistical data exchange standard, \"measure\" has a narrower meaning: the recorded value itself.",
+   "cite": "",
+   "link_forms": [
+    "Measure",
+    "measures"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-09"
+  },
+  {
    "id": "metadata",
    "term": "Metadata",
    "preferred_label": "Metadata",
