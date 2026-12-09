@@ -315,8 +315,21 @@ def tbox():
         if len(subjects) == 1:
             graph.add((TB[name], RDFS.domain, TB[subjects[0]]))
         graph.add((TB[name], RDFS.range, TB[rule["object"]]))
+        if "inverse" in rule:           # the same facts read from the object: stored once
+            inverse = TB[rule["inverse"]]
+            graph.add((inverse, RDF.type, RDF.Property))
+            graph.add((inverse, RDFS.label, Literal(rule["inverse"], lang="en")))
+            graph.add((inverse, RDFS.comment, Literal(rule["inverse_meaning"], lang="en")))
+            graph.add((inverse, OWL.inverseOf, TB[name]))
+            graph.add((inverse, RDFS.isDefinedBy, box("tbox")))
     for name, comment in [("evidence", "the passage that supports a fact, or 'author' for the author's own framing"),
-                          ("note", "how the fact is to be read")]:
+                          ("note", "how the fact is to be read"),
+                          ("formula", "the formula by which a measure is built from another, in the notation "
+                                      "measure[economy e, year t, edition r]"),
+                          ("formula_kind", "identity (true by definition), identity with stated exceptions, "
+                                           "or the publisher's definition"),
+                          ("holds_for", "the economies, years and editions for which the formula holds"),
+                          ("check", "the test that checks the formula on the stored figures, or why none can")]:
         graph.add((TB[name], RDF.type, RDF.Property))
         graph.add((TB[name], RDFS.domain, RDF.Statement))
         graph.add((TB[name], RDFS.comment, Literal(comment, lang="en")))
@@ -389,6 +402,25 @@ def abox():
             graph.add((statement, TB.evidence, uri))
             graph.add((statement, TB.note, Literal("Generated from the source_code field of "
                                                    "data/corpus/passages.jsonl", lang="en")))
+    # built_from facts are generated from measure_formulas.csv (decision 15, 9 Dec 2026):
+    # each carries its formula, so the mathematical logic sits in the graph with the fact.
+    for formula in read("measure_formulas.csv"):
+        subject = entity_uri(formula["measure"], in_vocabulary)
+        for source in [s.strip() for s in formula["built_from"].split("|")]:
+            obj = entity_uri(source, in_vocabulary)
+            graph.add((subject, TB.built_from, obj))
+            statement = AB[f"fact/built-from/{formula['row']}/{source}"]
+            graph.add((statement, RDF.type, RDF.Statement))
+            graph.add((statement, RDF.subject, subject))
+            graph.add((statement, RDF.predicate, TB.built_from))
+            graph.add((statement, RDF.object, obj))
+            graph.add((statement, TB.evidence, Literal(formula["evidence"])))
+            graph.add((statement, TB.formula, Literal(formula["formula"], lang="en")))
+            graph.add((statement, TB.formula_kind, Literal(formula["kind"], lang="en")))
+            graph.add((statement, TB.holds_for, Literal(formula["holds_for"], lang="en")))
+            graph.add((statement, TB.check, Literal(formula["check"], lang="en")))
+            if formula["note"]:
+                graph.add((statement, TB.note, Literal(formula["note"], lang="en")))
     for fact in read("abox_facts.csv"):
         subject = entity_uri(fact["subject"], in_vocabulary)
         obj = (AB["passage/" + fact["object"]] if fact["relation"] in {"defined_in", "discussed_in"}

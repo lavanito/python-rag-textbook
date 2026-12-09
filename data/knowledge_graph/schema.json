@@ -64,15 +64,22 @@
       "object": "Economy",
       "meaning": "the subject is a member of the object, a currency union whose figures include it"
     },
-    "requires": {
+    "measured_by": {
       "subject": "Concept",
       "object": "Measure",
-      "meaning": "answering a question about the concept needs this measure"
+      "meaning": "the measure is one way of measuring the concept; a concept can have several measures and a measure can measure several concepts",
+      "inverse": "measure_of",
+      "inverse_meaning": "the measure is one way of measuring the concept, read from the measure"
+    },
+    "built_from": {
+      "subject": "Measure",
+      "object": "Measure",
+      "meaning": "the subject measure is calculated from the object measure; the formula and whether it holds exactly are in measure_formulas.csv"
     },
     "affected_by": {
       "subject": "Measure",
       "object": "Concept",
-      "meaning": "a known measurement problem that limits comparisons with this indicator"
+      "meaning": "a known measurement problem that limits comparisons with this measure"
     }
   }
 }

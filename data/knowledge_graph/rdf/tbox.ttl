@@ -1,4 +1,5 @@
 @prefix cb: <https://id.lavanito.com/governed-rag/cbox/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix tb: <https://id.lavanito.com/governed-rag/tbox/> .
@@ -30,7 +31,7 @@ tb:Passage a rdfs:Class ;
 
 tb:affected_by a rdf:Property ;
     rdfs:label "affected_by"@en ;
-    rdfs:comment "a known measurement problem that limits comparisons with this indicator"@en ;
+    rdfs:comment "a known measurement problem that limits comparisons with this measure"@en ;
     rdfs:domain tb:Measure ;
     rdfs:isDefinedBy tb: ;
     rdfs:range tb:Concept .
@@ -41,6 +42,18 @@ tb:based_on a rdf:Property ;
     rdfs:domain tb:Manual ;
     rdfs:isDefinedBy tb: ;
     rdfs:range tb:Manual .
+
+tb:built_from a rdf:Property ;
+    rdfs:label "built_from"@en ;
+    rdfs:comment "the subject measure is calculated from the object measure; the formula and whether it holds exactly are in measure_formulas.csv"@en ;
+    rdfs:domain tb:Measure ;
+    rdfs:isDefinedBy tb: ;
+    rdfs:range tb:Measure .
+
+tb:check a rdf:Property ;
+    rdfs:comment "the test that checks the formula on the stored figures, or why none can"@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:isDefinedBy tb: .
 
 tb:compiled_under a rdf:Property ;
     rdfs:label "compiled_under"@en ;
@@ -73,12 +86,33 @@ tb:evidence a rdf:Property ;
     rdfs:domain rdf:Statement ;
     rdfs:isDefinedBy tb: .
 
+tb:formula a rdf:Property ;
+    rdfs:comment "the formula by which a measure is built from another, in the notation measure[economy e, year t, edition r]"@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:isDefinedBy tb: .
+
+tb:formula_kind a rdf:Property ;
+    rdfs:comment "identity (true by definition), identity with stated exceptions, or the publisher's definition"@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:isDefinedBy tb: .
+
 tb:from_manual a rdf:Property ;
     rdfs:label "from_manual"@en ;
     rdfs:comment "the passage is quoted from this manual edition"@en ;
     rdfs:domain tb:Passage ;
     rdfs:isDefinedBy tb: ;
     rdfs:range tb:Manual .
+
+tb:holds_for a rdf:Property ;
+    rdfs:comment "the economies, years and editions for which the formula holds"@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:isDefinedBy tb: .
+
+tb:measure_of a rdf:Property ;
+    rdfs:label "measure_of"@en ;
+    rdfs:comment "the measure is one way of measuring the concept, read from the measure"@en ;
+    rdfs:isDefinedBy tb: ;
+    owl:inverseOf tb:measured_by .
 
 tb:member_of a rdf:Property ;
     rdfs:label "member_of"@en ;
@@ -106,19 +140,19 @@ tb:related_to a rdf:Property ;
     rdfs:isDefinedBy tb: ;
     rdfs:range tb:Concept .
 
-tb:requires a rdf:Property ;
-    rdfs:label "requires"@en ;
-    rdfs:comment "answering a question about the concept needs this measure"@en ;
-    rdfs:domain tb:Concept ;
-    rdfs:isDefinedBy tb: ;
-    rdfs:range tb:Measure .
-
 tb:same_as a rdf:Property ;
     rdfs:label "same_as"@en ;
     rdfs:comment "two names for one concept, usually in different manuals or editions"@en ;
     rdfs:domain tb:Concept ;
     rdfs:isDefinedBy tb: ;
     rdfs:range tb:Concept .
+
+tb:measured_by a rdf:Property ;
+    rdfs:label "measured_by"@en ;
+    rdfs:comment "the measure is one way of measuring the concept; a concept can have several measures and a measure can measure several concepts"@en ;
+    rdfs:domain tb:Concept ;
+    rdfs:isDefinedBy tb: ;
+    rdfs:range tb:Measure .
 
 tb: rdfs:isDefinedBy cb: .
 

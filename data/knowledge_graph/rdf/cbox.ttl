@@ -497,8 +497,6 @@ cb:productivity a skos:Concept ;
     dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
     dcterms:modified "2026-12-09"^^xsd:date ;
     dcterms:source "Claude's draft, 9 Dec 2026, for the vertical domain expert to rewrite" ;
-    skos:altLabel "efficiency"@en,
-        "output per hour"@en ;
     skos:definition "Output for each hour worked. Higher productivity is usually read as more efficient, and so better."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
     skos:prefLabel "productivity"@en ;

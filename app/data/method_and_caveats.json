@@ -91,7 +91,7 @@
   "graph": {
    "vocabulary_terms": 63,
    "classes": 5,
-   "relations": 12,
+   "relations": 13,
    "facts": 119
   }
  },
@@ -126,7 +126,7 @@
   },
   {
    "title": "The knowledge graph is kept in three boxes",
-   "text": "The knowledge graph is kept in three boxes, in the order of Talisman's ontology pipeline. The CBox holds 63 controlled vocabulary terms in SKOS, with a first taxonomy and a thesaurus; the TBox holds five classes and twelve relations in RDFS, with SHACL shapes; and the ABox holds the entities and 119 facts, each with its evidence. In tests, the ABox is checked against the shapes, and the files used for search are checked to be rebuilt from the boxes byte for byte. The method follows Talisman (2026), Ontology Pipeline."
+   "text": "The knowledge graph is kept in three boxes, in the order of Talisman's ontology pipeline. The CBox holds 63 controlled vocabulary terms in SKOS, with a first taxonomy and a thesaurus; the TBox holds five classes and thirteen relations in RDFS, with SHACL shapes; and the ABox holds the entities and 119 facts, each with its evidence. In tests, the ABox is checked against the shapes, and the files used for search are checked to be rebuilt from the boxes byte for byte. The method follows Talisman (2026), Ontology Pipeline."
   }
  ]
 }

@@ -54,7 +54,7 @@ real_gdp_growth,Measure,growth in real GDP at constant local currency prices,gro
 gdp_per_hour,Measure,real GDP per hour worked at constant 2021 PPPs,labour productivity; output per hour; productivity per hour; GDP per hour worked
 living_standards,Concept,living standards,better off; richer; income
 growth,Concept,growth,growing faster; expansion
-productivity,Concept,productivity,output per hour; efficiency
+productivity,Concept,productivity,
 population_total,Measure,"population, total",number of people; inhabitants
 nni_growth,Measure,"growth in real NNI per head, split into parts",what drove income growth; contributions to income growth; decomposition of income growth
 gdp_per_head_ppp,Measure,GDP per head at purchasing power parities,GDP per capita at PPP; output per person; GDP per person

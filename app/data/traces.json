@@ -9065,7 +9065,7 @@
    "passages_kept": 55,
    "questions": 32,
    "answerable": 32,
-   "hits_at_1": 24,
+   "hits_at_1": 25,
    "hits_at_3": 31,
    "hits_at_10": 32,
    "label": "training"
@@ -9075,8 +9075,8 @@
    "passages_kept": 41,
    "questions": 32,
    "answerable": 24,
-   "hits_at_1": 18,
-   "hits_at_3": 22,
+   "hits_at_1": 19,
+   "hits_at_3": 23,
    "hits_at_10": 24,
    "label": "training"
   }
