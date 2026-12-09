@@ -74,7 +74,7 @@
     "built_from": {
       "subject": "Measure",
       "object": "Measure",
-      "meaning": "the subject measure is calculated from the object measure; the formula and whether it holds exactly are in measure_formulas.csv"
+      "meaning": "the subject measure is calculated from the object measure; the formula and whether it is exact are in measure_formulas.csv"
     },
     "affected_by": {
       "subject": "Measure",

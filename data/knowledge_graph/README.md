@@ -123,7 +123,7 @@ from the sources, and a test checks that they are unchanged byte for byte.
 `tests/test_graph_files.py` checks the rebuild, the thesaurus links against
 the `related` column, and the taxonomy.
 
-- The vocabulary now holds 63 terms: the first set of 27; the 33 concepts that
+- There are now 63 terms in the vocabulary: the first set of 27; the 33 concepts that
   were only in `entities.csv`, less depreciation (2025 SNA), merged into
   consumption of fixed capital as an alternative label; and the taxonomy's top
   concept, national accounts aggregate; and, since A6, the three vague

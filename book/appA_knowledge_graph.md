@@ -479,7 +479,7 @@ def must_not_mix(graph, concept_id):
 
 The **knowledge graph** is the CBox and the TBox together with the facts, which is the ABox. Each fact is a triple that follows the TBox's rules, with its evidence.
 
-The ABox has two source files. `abox_entities.csv` lists 66 entities with their kind (35 concepts, 14 measures, 10 manuals, 7 economies); `abox_facts.csv` holds 119 facts.
+The ABox has two source files. `abox_entities.csv` lists 66 entities with their kind (35 concepts, 14 measures, 10 manuals, 7 economies); `abox_facts.csv` lists 119 facts.
 
 Concepts and economies take their names from the controlled vocabulary only, so no name is written twice. The facts are written in RDF as `rdf/abox.ttl`, together with the 57 passages of the corpus.
 
@@ -536,8 +536,8 @@ In a relational database, the same fact would need a new table, or new columns, 
     tb:evidence "ragbook/ch13_model_tool.py real_nni_per_hour" ;
     tb:formula "real NNI per hour worked[e, t, r] = real NNI per head[e, t, r] / (employment rate[e, t, r] / 100 x average hours[e, t, r])"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "every economy and edition"@en ;
-    tb:note "Hours worked per person in the population = employment rate / 100 x average hours"@en .
+    tb:note "Hours worked per person in the population = employment rate / 100 x average hours"@en ;
+    tb:valid_for "every economy and edition"@en .
 ```
 
 `ragbook/appA_competency_questions.py`, the functions `problems_with_evidence` and `measures_and_problems`
@@ -635,7 +635,7 @@ docker run -p 8080:8080 -p 50051:50051 cr.weaviate.io/semitechnologies/weaviate:
 
 Two **collections** are stored. `Passage` holds the 57 passages, each with Chapter 4's saved embedding, Chapter 7's metadata (source, reference, edition, scope, licence) and Chapter 8's licence class.
 
-`Concept` holds the 63 terms of the controlled vocabulary, each linked to the passages that define or discuss it, from the ABox facts. These links are Weaviate cross-references; the passages linked are the answer to competency question 1 (A.6), and this is tested.
+`Concept` is the collection of the 63 terms of the controlled vocabulary, each linked to the passages that define or discuss it, from the ABox facts. These links are Weaviate cross-references; the passages linked are the answer to competency question 1 (A.6), and this is tested.
 
 The embeddings are given, not made by Weaviate, and similarity is cosine, as in Chapter 4. So Weaviate's ranking can be tested against Chapter 4's exact search on the 32 definition questions, as Chroma's is in Chapter 7.
 

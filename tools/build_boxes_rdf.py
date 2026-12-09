@@ -327,7 +327,7 @@ def tbox():
                                       "measure[economy e, year t, edition r]"),
                           ("formula_kind", "identity (true by definition), identity with stated exceptions, "
                                            "or the publisher's definition"),
-                          ("holds_for", "the economies, years and editions for which the formula holds"),
+                          ("valid_for", "the economies, years and editions for which the formula is true"),
                           ("check", "the test that checks the formula on the stored figures, or why none can")]:
         graph.add((TB[name], RDF.type, RDF.Property))
         graph.add((TB[name], RDFS.domain, RDF.Statement))
@@ -416,7 +416,7 @@ def abox():
             graph.add((statement, TB.evidence, Literal(formula["evidence"])))
             graph.add((statement, TB.formula, Literal(formula["formula"], lang="en")))
             graph.add((statement, TB.formula_kind, Literal(formula["kind"], lang="en")))
-            graph.add((statement, TB.holds_for, Literal(formula["holds_for"], lang="en")))
+            graph.add((statement, TB.valid_for, Literal(formula["valid_for"], lang="en")))
             graph.add((statement, TB.check, Literal(formula["check"], lang="en")))
             if formula["note"]:
                 graph.add((statement, TB.note, Literal(formula["note"], lang="en")))

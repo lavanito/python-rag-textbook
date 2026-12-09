@@ -792,8 +792,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "ragbook/ch13_model_tool.py real_nni_per_hour" ;
     tb:formula "real NNI per hour worked[e, t, r] = real NNI per head[e, t, r] / (employment rate[e, t, r] / 100 x average hours[e, t, r])"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "every economy and edition"@en ;
-    tb:note "Hours worked per person in the population = employment rate / 100 x average hours"@en .
+    tb:note "Hours worked per person in the population = employment rate / 100 x average hours"@en ;
+    tb:valid_for "every economy and edition"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/1/employment_rate> a rdf:Statement ;
     rdf:object cb:employment_rate ;
@@ -803,8 +803,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "ragbook/ch13_model_tool.py real_nni_per_hour" ;
     tb:formula "real NNI per hour worked[e, t, r] = real NNI per head[e, t, r] / (employment rate[e, t, r] / 100 x average hours[e, t, r])"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "every economy and edition"@en ;
-    tb:note "Hours worked per person in the population = employment rate / 100 x average hours"@en .
+    tb:note "Hours worked per person in the population = employment rate / 100 x average hours"@en ;
+    tb:valid_for "every economy and edition"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/1/real_nni_per_head_ppp> a rdf:Statement ;
     rdf:object cb:real_nni_per_head_ppp ;
@@ -814,8 +814,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "ragbook/ch13_model_tool.py real_nni_per_hour" ;
     tb:formula "real NNI per hour worked[e, t, r] = real NNI per head[e, t, r] / (employment rate[e, t, r] / 100 x average hours[e, t, r])"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "every economy and edition"@en ;
-    tb:note "Hours worked per person in the population = employment rate / 100 x average hours"@en .
+    tb:note "Hours worked per person in the population = employment rate / 100 x average hours"@en ;
+    tb:valid_for "every economy and edition"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/10/population_total> a rdf:Statement ;
     rdf:object cb:population_total ;
@@ -825,8 +825,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "World Bank WDI series definition" ;
     tb:formula "GNI per head at PPPs[e, t, r] = GNI at PPPs[e, t, r] / population[e, t, r]"@en ;
     tb:formula_kind "publisher's definition"@en ;
-    tb:holds_for "as published"@en ;
-    tb:note "Our code reads the published value"@en .
+    tb:note "Our code reads the published value"@en ;
+    tb:valid_for "as published"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/11/population_total> a rdf:Statement ;
     rdf:object cb:population_total ;
@@ -836,8 +836,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "ragbook/ch13_model_tool.py trend_gap" ;
     tb:formula "trend gap[e, t, r] = (real GDP per head[e, t, r] / trend real GDP per head[e, t, r] - 1) x 100; real GDP per head = GDP at constant local currency prices / population"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "years after 2007"@en ;
-    tb:note "The trend continues average growth from 2000 to 2007"@en .
+    tb:note "The trend continues average growth from 2000 to 2007"@en ;
+    tb:valid_for "years after 2007"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/2/real_nni_per_head_ppp> a rdf:Statement ;
     rdf:object cb:real_nni_per_head_ppp ;
@@ -847,8 +847,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "nni-model decomposition.py NNIDecomposition.year; ragbook/ch13_model_tool.py real_nni_per_head_ppp" ;
     tb:formula "growth in real NNI per head[e, t, r] = 100 x (ln real NNI per head[e, t, r] - ln real NNI per head[e, t-1, r])"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "every economy and edition"@en ;
-    tb:note "t-1 is the year before; the 2021 level is moved by the model's own real NNI per head (method approved 7 November 2026)"@en .
+    tb:note "t-1 is the year before; the 2021 level is moved by the model's own real NNI per head (method approved 7 November 2026)"@en ;
+    tb:valid_for "every economy and edition"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/3/average_hours> a rdf:Statement ;
     rdf:object cb:average_hours ;
@@ -858,8 +858,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "nni-model decomposition.py NNIDecomposition.year" ;
     tb:formula "C4b hours per worker[e, t, r] = 100 x (ln average hours[e, t, r] - ln average hours[e, t-1, r])"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "every economy and edition with hours data (to 2023)"@en ;
-    tb:note "One of the five parts of growth in real NNI per head"@en .
+    tb:note "One of the five parts of growth in real NNI per head"@en ;
+    tb:valid_for "every economy and edition with hours data (to 2023)"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/4/employment_rate> a rdf:Statement ;
     rdf:object cb:employment_rate ;
@@ -869,8 +869,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "nni-model decomposition.py NNIDecomposition.year" ;
     tb:formula "C4c workers per person[e, t, r] = 100 x (ln employment rate[e, t, r] - ln employment rate[e, t-1, r])"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "every economy and edition with hours data (to 2023)"@en ;
-    tb:note "One of the five parts; the employment rate here is the stand-in: persons in work over the whole population"@en .
+    tb:note "One of the five parts; the employment rate here is the stand-in: persons in work over the whole population"@en ;
+    tb:valid_for "every economy and edition with hours data (to 2023)"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/5/gdp_per_hour> a rdf:Statement ;
     rdf:object cb:gdp_per_hour ;
@@ -880,8 +880,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "nni-model decomposition.py NNIDecomposition.year; ragbook/ch13_model_tool.py output_per_hour" ;
     tb:formula "C4a output per hour worked[e, t, r] = 100 x (ln real GDP per hour worked[e, t, r] - ln real GDP per hour worked[e, t-1, r])"@en ;
     tb:formula_kind "identity except the euro area"@en ;
-    tb:holds_for "six economies exactly; the euro area within 0.19 log points"@en ;
-    tb:note "The part uses GDP at constant local currency prices; the measure uses GDP at constant 2021 PPPs (NY.GDP.MKTP.PP.KD). For one economy the two growth rates agree; for the euro area the reason for the difference is not yet checked"@en .
+    tb:note "The part uses GDP at constant local currency prices; the measure uses GDP at constant 2021 PPPs (NY.GDP.MKTP.PP.KD). For one economy the two growth rates agree; for the euro area the reason for the difference is not yet checked"@en ;
+    tb:valid_for "six economies exactly; the euro area within 0.19 log points"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/6/average_hours> a rdf:Statement ;
     rdf:object cb:average_hours ;
@@ -891,8 +891,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "ragbook/ch13_model_tool.py output_per_hour" ;
     tb:formula "real GDP per hour worked[e, t, r] = real GDP at constant 2021 PPPs[e, t, r] / (persons in work[e, t, r] x average hours[e, t, r])"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "every economy and edition with hours data"@en ;
-    tb:note "Total hours worked = persons in work x average hours"@en .
+    tb:note "Total hours worked = persons in work x average hours"@en ;
+    tb:valid_for "every economy and edition with hours data"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/7/population_total> a rdf:Statement ;
     rdf:object cb:population_total ;
@@ -902,8 +902,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "ragbook/ch13_model_tool.py employment_rate" ;
     tb:formula "employment rate[e, t, r] = persons in work[e, t, r] / population[e, t, r] x 100"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "every economy and edition with hours data"@en ;
-    tb:note "A stand-in: the usual rate divides by the population aged 15 to 64"@en .
+    tb:note "A stand-in: the usual rate divides by the population aged 15 to 64"@en ;
+    tb:valid_for "every economy and edition with hours data"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/8/population_total> a rdf:Statement ;
     rdf:object cb:population_total ;
@@ -913,8 +913,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "ragbook/ch13_model_tool.py gdp_per_head_ppp" ;
     tb:formula "GDP per head at PPPs[e, t, r] = GDP in local currency[e, t, r] / PPP for GDP[e, t, r] / population[e, t, r]"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "every economy and edition"@en ;
-    tb:note "For the euro area the members' GDP at PPPs is summed first"@en .
+    tb:note "For the euro area the members' GDP at PPPs is summed first"@en ;
+    tb:valid_for "every economy and edition"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/9/population_total> a rdf:Statement ;
     rdf:object cb:population_total ;
@@ -924,8 +924,8 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "ragbook/ch13_model_tool.py real_nni_per_head_ppp" ;
     tb:formula "real NNI per head[e, 2021, r] = NNI in local currency[e, 2021, r] / household PPP[e, 2021, r] / population[e, 2021, r]"@en ;
     tb:formula_kind "identity"@en ;
-    tb:holds_for "every economy and edition in 2021; other years move with the model's real NNI per head"@en ;
-    tb:note "Row 2 links the other years"@en .
+    tb:note "Row 2 links the other years"@en ;
+    tb:valid_for "every economy and edition in 2021; other years move with the model's real NNI per head"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/from-manual/bea-ch1-revisions> a rdf:Statement ;
     rdf:object ab:BEA ;

@@ -45,7 +45,7 @@ tb:based_on a rdf:Property ;
 
 tb:built_from a rdf:Property ;
     rdfs:label "built_from"@en ;
-    rdfs:comment "the subject measure is calculated from the object measure; the formula and whether it holds exactly are in measure_formulas.csv"@en ;
+    rdfs:comment "the subject measure is calculated from the object measure; the formula and whether it is exact are in measure_formulas.csv"@en ;
     rdfs:domain tb:Measure ;
     rdfs:isDefinedBy tb: ;
     rdfs:range tb:Measure .
@@ -103,11 +103,6 @@ tb:from_manual a rdf:Property ;
     rdfs:isDefinedBy tb: ;
     rdfs:range tb:Manual .
 
-tb:holds_for a rdf:Property ;
-    rdfs:comment "the economies, years and editions for which the formula holds"@en ;
-    rdfs:domain rdf:Statement ;
-    rdfs:isDefinedBy tb: .
-
 tb:measure_of a rdf:Property ;
     rdfs:label "measure_of"@en ;
     rdfs:comment "the measure is one way of measuring the concept, read from the measure"@en ;
@@ -146,6 +141,11 @@ tb:same_as a rdf:Property ;
     rdfs:domain tb:Concept ;
     rdfs:isDefinedBy tb: ;
     rdfs:range tb:Concept .
+
+tb:valid_for a rdf:Property ;
+    rdfs:comment "the economies, years and editions for which the formula is true"@en ;
+    rdfs:domain rdf:Statement ;
+    rdfs:isDefinedBy tb: .
 
 tb:measured_by a rdf:Property ;
     rdfs:label "measured_by"@en ;

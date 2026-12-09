@@ -23,7 +23,7 @@ VOCABULARY = {row["id"]: row for row in csv.DictReader(
 RESULTS = json.load(open(ROOT / "app" / "data" / "figures.json", encoding="utf-8"))["results"]
 KINDS = {"identity", "identity except the euro area", "publisher's definition"}
 EXACT = 1e-9                       # log points, or a share for ratios: rounding error only
-EURO_AREA_LIMIT = 0.19             # log points: the stated bound for row 5 (holds_for)
+EURO_AREA_LIMIT = 0.19             # log points: the stated bound for row 5 (valid_for)
 
 
 def value(economy, year, measure, edition):
