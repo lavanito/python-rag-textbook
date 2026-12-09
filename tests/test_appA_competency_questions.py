@@ -5,11 +5,9 @@ What this checks
     - Each of the four competency questions, asked in SPARQL of the RDF
       files, gives what the code of Chapters 5, 12 and 14 gets from the CSV
       files, for every concept or economy the facts name.
-    - Where the two differ, the difference is one that book_compatibility.csv
-      lists: values kept for the book until the A6 rerun (the merged
-      depreciation entity, and the two same_as links).
-    - The three A.7 queries on facts the code never reads give the answers
-      shown in the review Sheet (tab "Questions (B.6-B.7)", 30 Nov 2026).
+    - Since the A6 rerun (9 Dec 2026) the two agree everywhere: no values are
+      kept for the book, and no same_as facts remain.
+    - The A.7 queries on facts the code never reads give the approved answers.
 
 Why it matters
     The competency questions are what the graph must answer for the book's
@@ -27,7 +25,7 @@ import pytest
 
 from ragbook.appA_competency_questions import (
     defining_and_discussing, framework_and_successor, load_boxes, measures_and_problems,
-    members, must_not_mix, other_names, problems_with_evidence, same_idea)
+    members, must_not_mix, other_names, problems_with_evidence, built_from)
 from ragbook.ch02_minimal_pipeline import load_corpus
 from ragbook.ch05_hybrid_search import KnowledgeGraph
 from ragbook.ch12_routing import DATA_CODES, load_economies
@@ -38,34 +36,18 @@ GRAPH = load_boxes()
 CODE_GRAPH = KnowledgeGraph(load_corpus())
 
 
-def kept_for_the_book():
-    with open(ROOT / "data" / "knowledge_graph" / "book_compatibility.csv", encoding="utf-8", newline="") as file:
-        return list(csv.DictReader(file))
-
-
-KEPT = kept_for_the_book()
-# depreciation (2025 SNA): merged into consumption of fixed capital on 29 Nov;
-# its entity row and links stay in the book's files until A6.
-MERGED = {"depreciation_2025": "consumption_of_fixed_capital"}
-
-
-def test_the_merged_entity_is_listed_as_kept_for_the_book():
-    assert any(row["key"] == "depreciation_2025" for row in KEPT)
-
-
 def subjects_of(*relations):
     return sorted({t["subject"] for t in CODE_GRAPH.triples if t["relation"] in relations})
 
 
 def code_passages(concept_id):
     found = {"defined_in": [], "discussed_in": []}
-    for source in [concept_id] + [old for old, new in MERGED.items() if new == concept_id]:
-        for relation in found:
-            found[relation] += [passage for passage, _ in CODE_GRAPH.linked(source, relation)]
+    for relation in found:
+        found[relation] += [passage for passage, _ in CODE_GRAPH.linked(concept_id, relation)]
     return {relation: sorted(set(passages)) for relation, passages in found.items()}
 
 
-@pytest.mark.parametrize("concept_id", [s for s in subjects_of("defined_in", "discussed_in") if s not in MERGED])
+@pytest.mark.parametrize("concept_id", subjects_of("defined_in", "discussed_in"))
 def test_question_1_defining_and_discussing(concept_id):
     assert defining_and_discussing(GRAPH, concept_id) == code_passages(concept_id)
 
@@ -73,23 +55,21 @@ def test_question_1_defining_and_discussing(concept_id):
 def test_question_1_agrees_with_the_chapter_14_check():
     _, triplets = load_graph()
     for concept_id in subjects_of("defined_in"):
-        if concept_id in MERGED:
-            continue
         passages, undefined = defining_passages([concept_id], triplets)
         assert defining_and_discussing(GRAPH, concept_id)["defined_in"] == sorted(passages)
         assert undefined == []
 
 
-def test_question_2_same_idea():
-    """The code follows two same_as links; the RDF has none, and each is listed as kept for the book."""
-    code_pairs = [(t["subject"], t["object"]) for t in CODE_GRAPH.triples if t["relation"] == "same_as"]
-    assert len(code_pairs) == 2
-    kept_rows = {row["key"] for row in KEPT if row["file"] == "triples.csv" and row["generated"] == "same_as"}
-    assert len(kept_rows) == 2
-    for subject, other in code_pairs:
-        assert same_idea(GRAPH, subject) == [] and same_idea(GRAPH, other) == []
-    # The merged concept's name is now one of consumption of fixed capital's names.
+def test_question_2_other_names():
+    """The code finds a concept by the same names the CBox holds (A6: no same_as facts remain)."""
+    assert [t for t in CODE_GRAPH.triples if t["relation"] == "same_as"] == []
     assert "depreciation (2025 SNA)" in other_names(GRAPH, "consumption_of_fixed_capital")
+    for concept_id, entity in CODE_GRAPH.entities.items():
+        if entity["type"] != "Concept":
+            continue
+        cbox = {name.lower() for name in other_names(GRAPH, concept_id)}
+        for name in CODE_GRAPH.names(concept_id):
+            assert name.lower() in cbox or any(n.startswith(name.lower() + " (") for n in cbox), (concept_id, name)
 
 
 @pytest.mark.parametrize("concept_id", subjects_of("differs_from") + ["bea_gdi"])
@@ -117,3 +97,10 @@ def test_b7_queries_outside_the_competency_questions():
     assert [p for m, p in growth if m == "real_gdp_growth"] == [
         "chain_linking", "double_deflation", "hard_to_measure_services", "hedonic_adjustment", "terms_of_trade"]
     assert framework_and_successor(GRAPH, "ESA10") == [("SNA08", "SNA25")]
+
+
+def test_built_from_carries_its_formula():
+    rows = built_from(GRAPH, "real_nni_per_hour")
+    assert [source for source, _, _ in rows] == ["average_hours", "employment_rate", "real_nni_per_head_ppp"]
+    assert all(kind == "identity" for _, _, kind in rows)
+    assert rows[0][1].startswith("real NNI per hour worked[e, t, r] = real NNI per head[e, t, r]")

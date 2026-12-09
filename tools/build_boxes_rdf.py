@@ -11,7 +11,7 @@ Inputs (data/knowledge_graph/)
 Outputs (data/knowledge_graph/rdf/)
     cbox.ttl     the CBox: one governance record per box (URI, title, version,
                  licence, maker, date, the box it builds on), the namespaces,
-                 every concept as SKOS, in four concept schemes, and the four
+                 every concept as SKOS, in five concept schemes, and the four
                  facets of the measures (aggregate, denominator, price basis,
                  form; approved by Lavan, 29 Nov 2026)
     profile.ttl  the CBox's metadata application profile (stage 2) as SHACL
@@ -25,11 +25,10 @@ Outputs (data/knowledge_graph/rdf/)
     abox.ttl     the ABox: the entities with their kinds, and each fact both
                  as a triple and as a statement with its evidence and note
 
-    The exports follow the sources, not the generated entities.csv and
-    triples.csv: values kept there for the book (book_compatibility.csv) do
-    not appear. So "depreciation (2025 SNA)" is an alternative label of
-    consumption of fixed capital, and chained dollars is skos:related to
-    chain-linked volume measures.
+    The exports follow the sources. "depreciation (2025 SNA)" is an
+    alternative label of consumption of fixed capital, and chained dollars is
+    skos:related to chain-linked volume measures; since the A6 rerun
+    (9 Dec 2026) entities.csv and triples.csv say the same.
 
 Run
     python tools/build_boxes_rdf.py
@@ -84,6 +83,7 @@ SCHEMES = {
     "economy": "Governed RAG economies: the six economies and Ireland",
     "input_flag": "Governed RAG input flags: flags on the NNI model's inputs",
     "concept": "Governed RAG national accounts concepts",
+    "comparison_choice": "Governed RAG vague comparison choices: the concepts a vague comparison is split into",
 }
 PREFIXES = {"cb": CB, "tb": TB, "ab": AB, "shp": SHP, "skos": SKOS, "dcterms": DCTERMS,
             "owl": OWL, "foaf": FOAF, "sh": SH, "adms": ADMS, "prf": PRF,
@@ -314,8 +314,21 @@ def tbox():
         if len(subjects) == 1:
             graph.add((TB[name], RDFS.domain, TB[subjects[0]]))
         graph.add((TB[name], RDFS.range, TB[rule["object"]]))
+        if "inverse" in rule:           # the same facts read from the object: stored once
+            inverse = TB[rule["inverse"]]
+            graph.add((inverse, RDF.type, RDF.Property))
+            graph.add((inverse, RDFS.label, Literal(rule["inverse"], lang="en")))
+            graph.add((inverse, RDFS.comment, Literal(rule["inverse_meaning"], lang="en")))
+            graph.add((inverse, OWL.inverseOf, TB[name]))
+            graph.add((inverse, RDFS.isDefinedBy, box("tbox")))
     for name, comment in [("evidence", "the passage that supports a fact, or 'author' for the author's own framing"),
-                          ("note", "how the fact is to be read")]:
+                          ("note", "how the fact is to be read"),
+                          ("formula", "the formula by which a measure is built from another, in the notation "
+                                      "measure[economy e, year t, edition r]"),
+                          ("formula_kind", "identity (true by definition), identity with stated exceptions, "
+                                           "or the publisher's definition"),
+                          ("valid_for", "the economies, years and editions for which the formula is true"),
+                          ("check", "the test that checks the formula on the stored figures, or why none can")]:
         graph.add((TB[name], RDF.type, RDF.Property))
         graph.add((TB[name], RDFS.domain, RDF.Statement))
         graph.add((TB[name], RDFS.comment, Literal(comment, lang="en")))
@@ -364,8 +377,6 @@ def abox():
     graph = new_graph()
     graph.add((box("abox"), RDFS.isDefinedBy, box("cbox")))
     for entity in read("abox_entities.csv"):
-        if entity["id"] not in in_vocabulary and not entity["label"]:
-            continue          # kept only for the book (book_compatibility.csv): merged depreciation
         uri = entity_uri(entity["id"], in_vocabulary)
         graph.add((uri, RDF.type, TB[entity["type"]]))
         if entity["label"]:
@@ -378,6 +389,37 @@ def abox():
             uri = AB["passage/" + passage["id"]]
             graph.add((uri, RDF.type, TB.Passage))
             graph.add((uri, RDFS.label, Literal(f"{passage['source']}, {passage['reference']}", lang="en")))
+            # from_manual facts are generated from the passage file, never typed
+            # (Lavan, 9 Dec 2026, option (a)): one source, rebuilt each time.
+            manual = entity_uri(passage["source_code"], in_vocabulary)
+            graph.add((uri, TB.from_manual, manual))
+            statement = AB["fact/from-manual/" + passage["id"]]
+            graph.add((statement, RDF.type, RDF.Statement))
+            graph.add((statement, RDF.subject, uri))
+            graph.add((statement, RDF.predicate, TB.from_manual))
+            graph.add((statement, RDF.object, manual))
+            graph.add((statement, TB.evidence, uri))
+            graph.add((statement, TB.note, Literal("Generated from the source_code field of "
+                                                   "data/corpus/passages.jsonl", lang="en")))
+    # built_from facts are generated from measure_formulas.csv (decision 15, 9 Dec 2026):
+    # each carries its formula, so the mathematical logic sits in the graph with the fact.
+    for formula in read("measure_formulas.csv"):
+        subject = entity_uri(formula["measure"], in_vocabulary)
+        for source in [s.strip() for s in formula["built_from"].split("|")]:
+            obj = entity_uri(source, in_vocabulary)
+            graph.add((subject, TB.built_from, obj))
+            statement = AB[f"fact/built-from/{formula['row']}/{source}"]
+            graph.add((statement, RDF.type, RDF.Statement))
+            graph.add((statement, RDF.subject, subject))
+            graph.add((statement, RDF.predicate, TB.built_from))
+            graph.add((statement, RDF.object, obj))
+            graph.add((statement, TB.evidence, Literal(formula["evidence"])))
+            graph.add((statement, TB.formula, Literal(formula["formula"], lang="en")))
+            graph.add((statement, TB.formula_kind, Literal(formula["kind"], lang="en")))
+            graph.add((statement, TB.valid_for, Literal(formula["valid_for"], lang="en")))
+            graph.add((statement, TB.check, Literal(formula["check"], lang="en")))
+            if formula["note"]:
+                graph.add((statement, TB.note, Literal(formula["note"], lang="en")))
     for fact in read("abox_facts.csv"):
         subject = entity_uri(fact["subject"], in_vocabulary)
         obj = (AB["passage/" + fact["object"]] if fact["relation"] in {"defined_in", "discussed_in"}

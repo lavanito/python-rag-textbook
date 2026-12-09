@@ -92,9 +92,9 @@ The **knowledge graph** is a small, hand-built record of the ideas in the corpus
 
 It has two parts: an **ontology**, the rules that say which kinds of thing exist and which relations may link them, and the facts that follow those rules. The glossary (5.8.2) defines both terms strictly and says how a knowledge graph differs from a concept map.
 
-- `entities.csv` lists 67 things: concepts, manuals, economies, indicators and question types. Each has an id, a kind, a label and other names (**aliases**). For example, the concept `gni` has the label "gross national income" and the aliases "GNI" and "national income".
-- `triples.csv` contains 131 facts, each in three parts: subject, relation, object. These are **triplets**. For example, `nni, defined_in, sna08-2.144` says that paragraph 2.144 of the 2008 SNA defines net national income. Every triplet records its evidence: a passage, or `author` for the author's own framing.
-- `schema.json` lists the six kinds of thing and the twelve relations allowed between them: the ontology.
+- `entities.csv` lists 66 things: concepts, manuals, economies and measures. Each has an id, a kind, a label and other names (**aliases**). For example, the concept `gni` has the label "gross national income" and the aliases "GNI" and "national income".
+- `triples.csv` contains 130 facts, each in three parts: subject, relation, object. These are **triplets**. For example, `nni, defined_in, sna08-2.144` says that paragraph 2.144 of the 2008 SNA defines net national income. Every triplet records its evidence: a passage, or `author` for the author's own framing.
+- `schema.json` lists the five kinds of thing and the thirteen relations allowed between them: the ontology.
 
 To use the knowledge graph, the code must first find which concepts a question names. It cleans each name exactly as Chapter 3 cleans questions (`search_words`), then looks for it word by word in the question.
 
@@ -199,6 +199,10 @@ class KnowledgeGraph:
         place, only the longer one counts: "net national income" is NNI, not
         also "national income" (GNI).
 
+        A name with an asterisk, such as "GNI*", counts only where the
+        question writes the asterisk: cleaning drops it, and "GNI*" would
+        otherwise read as "GNI".
+
         Example:
             concepts_in("How do you get from GNI to net national income?")
             returns ["gni", "nni"]
@@ -210,6 +214,8 @@ class KnowledgeGraph:
                 continue
             places = []
             for name in self.names(concept_id):
+                if "*" in name and name.lower() not in question.lower():
+                    continue
                 places.extend(phrase_positions(name, words))
             if places != []:
                 matches[concept_id] = places
@@ -243,8 +249,8 @@ class KnowledgeGraph:
         followed from either end.
 
         Example:
-            linked("consumption_of_fixed_capital", "same_as")
-            returns [("depreciation_2025", "The 2025 SNA renames ...")]
+            linked("chained_dollars", "related_to")
+            returns [("chain_linking", "BEA's name for chain-linked volumes ...")]
         """
         found = []
         for triple in self.triples:
@@ -263,7 +269,7 @@ class KnowledgeGraph:
 - `re.sub(r"\s*\([^)]*\)$", "", ...)` removes a note in brackets at the end of a label. `re` is Python's module for **regular expressions**, patterns that describe text: `\(` is an opening bracket, `[^)]*` any characters except a closing bracket, `$` the end of the text.
 - `words[start:start + size] == phrase_words` compares a slice of the question's words with the phrase, one position at a time.
 - `matches` maps each concept to every place its names were found, as (start, end) pairs; `always_inside_longer_name` then applies the longer-name rule.
-- `linked` reads the triplets each time it is called. With 131 triplets that takes no noticeable time; a larger graph would be indexed once, as `KeywordIndex` does for words.
+- `linked` reads the triplets each time it is called. With 130 triplets that takes no noticeable time; a larger graph would be indexed once, as `KeywordIndex` does for words.
 
 ## 5.4 Widening the keyword search with aliases
 
@@ -617,8 +623,8 @@ The file `tests/test_ch05_hybrid_search.py` has 17 tests. The first fourteen use
 | --- | --- |
 | Hybrid search | Ranking passages with keyword and semantic search together and combining the results |
 | Reciprocal rank fusion (RRF) | Combining rankings by adding 1 / (k + place) for each passage across rankings |
-| Ontology | The rules for a knowledge graph: which kinds of thing exist, and which links may join which kinds. In this book: `schema.json`, six kinds and twelve relations |
-| Knowledge graph | Facts stored as links between named things (subject, relation, object), each checked against fixed rules about which links are allowed. In this book: `data/knowledge_graph/`, 67 things and 131 triplets |
+| Ontology | The rules for a knowledge graph: which kinds of thing exist, and which links may join which kinds. In this book: `schema.json`, five kinds and thirteen relations |
+| Knowledge graph | Facts stored as links between named things (subject, relation, object), each checked against fixed rules about which links are allowed. In this book: `data/knowledge_graph/`, 66 things and 130 triplets |
 | Concept map | A diagram of concepts joined by labelled arrows, with no fixed rules on kinds or links. A knowledge graph differs from it by checking every fact against fixed rules. This book does not use one |
 | Alias | Another name for a concept, such as "GNI" for gross national income |
 | Triplet | One fact in three parts: subject, relation, object |

@@ -7,8 +7,6 @@ What this checks
       writes from the CBox sources (controlled_vocabulary.csv, thesaurus.csv)
       and the ABox sources (abox_entities.csv, abox_facts.csv), byte for byte,
       so Chapter 5's code, the router and the book's counts stay unchanged.
-    - Each value kept for the book (book_compatibility.csv) has a reason and
-      still differs from what the sources give; the build stops otherwise.
     - The thesaurus links and the vocabulary's `related` column agree, both
       ways; each link has evidence.
     - The first taxonomy: one parent at most, no loops, parents in the
@@ -52,21 +50,13 @@ def test_generated_files_are_identical(tmp_path):
         assert (tmp_path / name).read_bytes() == (FOLDER / name).read_bytes(), name
 
 
-def test_each_kept_value_has_a_reason_and_is_still_a_difference():
-    for change in read("book_compatibility.csv"):
-        assert change["file"] in {"entities.csv", "triples.csv"}
-        assert change["reason"].strip() and "A6" in change["reason"], change
-        assert change["generated"] != change["source"], change
-
-
 def test_vocabulary_entities_take_their_names_from_the_vocabulary_only():
     entities = read("abox_entities.csv")
-    kept = {c["key"] for c in read("book_compatibility.csv") if c["file"] == "entities.csv"}
     for entity in entities:
         if entity["id"] in VOCABULARY:
             assert not entity["label"] and not entity["aliases"], entity["id"]
         elif entity["type"] == "Concept":
-            assert entity["id"] in kept, f"{entity['id']}: a concept belongs in the vocabulary"
+            raise AssertionError(f"{entity['id']}: a concept belongs in the vocabulary")
     in_graph = {e["id"] for e in entities}
     # Every concept of the vocabulary is an entity of the graph, except the taxonomy's top concept.
     assert set(CONCEPTS) - in_graph == {"national_accounts_aggregate"}
@@ -107,9 +97,7 @@ def test_hidden_labels_say_why():
 def test_facts_and_links_cover_every_triple_once():
     facts = [int(r["row"]) for r in read("abox_facts.csv")]
     links = [int(r["row"]) for r in read("thesaurus.csv")]
-    kept = {int(c["key"]) for c in read("book_compatibility.csv")
-            if c["file"] == "triples.csv" and c["source"] == "" and c["column"] == "subject"}
-    rows = facts + links + sorted(kept)
+    rows = facts + links
     assert sorted(rows) == list(range(1, len(read("triples.csv")) + 1))
 
 

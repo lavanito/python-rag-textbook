@@ -11,7 +11,7 @@ What this checks
       (A.6) finds in the RDF;
     - object ids are fixed, so the same passage always gets the same id.
     With a Weaviate server at localhost (skipped where none is running):
-    - all 57 passages and 60 concepts are stored;
+    - all 57 passages and 63 concepts are stored (60 before A6);
     - Weaviate ranks passages as Chapter 4's exact search does, on all 32
       definition questions (as Chroma does in test 7.6);
     - with Chapter 8's filters, Weaviate agrees with an exact search of the
@@ -70,7 +70,7 @@ def test_weaviate_filter_examples():
 
 def test_concept_records_link_the_passages_of_question_1():
     graph = load_boxes()
-    assert len(RECORDS) == 60
+    assert len(RECORDS) == 63           # 60 terms plus the three vague comparison choices (A6)
     for record in RECORDS:
         expected = defining_and_discussing(graph, record["concept_id"])
         assert {link: record[link] for link in expected} == expected, record["concept_id"]
@@ -99,7 +99,7 @@ def store():
 def test_store_holds_every_passage_and_concept(store):
     collection, concepts, semantic_index, questions = store
     assert len(collection) == 57
-    assert len(concepts) == 60
+    assert len(concepts) == 63
 
 
 def test_search_store_example(store):

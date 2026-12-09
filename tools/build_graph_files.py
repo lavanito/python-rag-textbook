@@ -14,9 +14,6 @@ Inputs (data/knowledge_graph/)
                                     only for entities the vocabulary does not hold
         abox_facts.csv              every fact (triple) that is not a
                                     thesaurus link, with its evidence and note
-    book_compatibility.csv          each value the generated files keep from
-                                    before A4c, so that Chapter 5's measured
-                                    results stay as printed until the A6 rerun
 
 Outputs
     data/knowledge_graph/entities.csv and triples.csv, rewritten. Both are read
@@ -27,9 +24,9 @@ Rules
     - An entity in the vocabulary takes its label from prefLabel and its aliases
       from altLabel then hiddenLabel, joined by "; ".
     - A thesaurus link "related" is written as the graph relation related_to.
-    - Each row of book_compatibility.csv replaces one generated value. The
-      value the sources give must equal its `source` column, so a row whose
-      difference has gone stops the build.
+    - Until the A6 rerun (9 Dec 2026) a file, book_compatibility.csv, kept
+      older values for the book; the rerun applied them all and the file was
+      removed (Lavan, 9 Dec 2026).
 
 Run
     python tools/build_graph_files.py
@@ -53,23 +50,9 @@ def split(labels):
     return [part.strip() for part in labels.split("|") if part.strip()]
 
 
-def apply_compatibility(rows, key_column, file_name, compatibility):
-    """Replace each kept value; stop if the sources no longer give the recorded value."""
-    by_key = {row[key_column]: row for row in rows}
-    for change in compatibility:
-        if change["file"] != file_name:
-            continue
-        row = by_key[change["key"]]
-        if row.get(change["column"], "") != change["source"]:
-            raise ValueError(f"{file_name} {change['key']} {change['column']}: the sources give "
-                             f"{row.get(change['column'], '')!r}, the record says {change['source']!r}")
-        row[change["column"]] = change["generated"]
-
-
 def entities(folder=FOLDER):
     """Rows of entities.csv, in order."""
     vocabulary = {row["id"]: row for row in read(folder, "controlled_vocabulary.csv")}
-    compatibility = read(folder, "book_compatibility.csv")
     rows = []
     for entity in read(folder, "abox_entities.csv"):
         row = {"id": entity["id"], "type": entity["type"],
@@ -81,13 +64,11 @@ def entities(folder=FOLDER):
             row["label"] = term["prefLabel"]
             row["aliases"] = "; ".join(split(term["altLabel"]) + split(term["hiddenLabel"]))
         rows.append(row)
-    apply_compatibility(rows, "id", "entities.csv", compatibility)
     return rows
 
 
 def triples(folder=FOLDER):
     """Rows of triples.csv, in order."""
-    compatibility = read(folder, "book_compatibility.csv")
     numbered = {}
     for fact in read(folder, "abox_facts.csv"):
         numbered[int(fact["row"])] = {c: fact[c] for c in TRIPLE_COLUMNS}
@@ -96,13 +77,9 @@ def triples(folder=FOLDER):
                                       "relation": GRAPH_RELATION[link["relation"]],
                                       "object": link["other"], "evidence": link["evidence"],
                                       "note": link["note"]}
-    for change in compatibility:          # a row the sources no longer hold at all
-        if change["file"] == "triples.csv":
-            numbered.setdefault(int(change["key"]), {c: "" for c in TRIPLE_COLUMNS})
     if sorted(numbered) != list(range(1, len(numbered) + 1)):
         raise ValueError("triple rows must be numbered 1, 2, 3 ... with no gaps")
     rows = [dict(numbered[n], row=str(n)) for n in sorted(numbered)]
-    apply_compatibility(rows, "row", "triples.csv", compatibility)
     return [{c: row[c] for c in TRIPLE_COLUMNS} for row in rows]
 
 

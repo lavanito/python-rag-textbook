@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
-WORDS = {"six": 6, "ten": 10, "twelve": 12}
+WORDS = {"five": 5, "six": 6, "ten": 10, "twelve": 12, "thirteen": 13}
 
 
 def read_jsonl(path):
@@ -66,11 +66,14 @@ CURRENT_TOTALS = [
     ("book/ch12_routing.md", r"The bank: (\d+) questions", "bank questions"),
     ("book/ch05_hybrid_search.md", r"`entities\.csv` lists (\d+) things", "things"),
     ("book/ch05_hybrid_search.md", r"With (\d+) triplets", "triplets"),
-    ("data/knowledge_graph/README.md", r"The vocabulary now holds (\d+) terms", "vocabulary terms"),
+    ("data/knowledge_graph/README.md", r"There are now (\d+) terms in the vocabulary", "vocabulary terms"),
 ]
 
 # "twelve kinds of relation" (Appendix B, Relation) counts relations, not kinds
-GRAPH_WORDS = re.compile(r"\b(\d+|six|ten|twelve) (things|triplets|relations|kinds)\b(?! of relation)")
+# "five things" in Chapter 6 counts what pypdf passes to a function, not the graph,
+# so "five" is checked only before "kinds" and "relations".
+GRAPH_WORDS = re.compile(r"\b(\d+|six|ten|twelve|thirteen|five(?= (?:kinds|relations))) "
+                         r"(things|triplets|relations|kinds)\b(?! of relation)")
 
 
 def number(text):
@@ -103,8 +106,10 @@ def test_every_graph_count_in_the_text_matches_the_data():
     assert problems == []
 
 
-def test_counts_known_on_29_november_2026():
+def test_counts_known_on_9_december_2026():
     # The counts the build spec and the handover quote; change them together.
-    # Vocabulary: 27 terms until 29 Nov; 60 since gate A4c (32 concepts and the top concept).
-    assert recompute() == {"passages": 57, "sources": 10, "bank questions": 56, "things": 67,
-                           "triplets": 131, "relations": 12, "kinds": 6, "vocabulary terms": 60}
+    # Vocabulary: 27 terms until 29 Nov; 60 since gate A4c (32 concepts and the top concept);
+    # 63 since A6 (the three vague comparison choices). Graph: 67 things, 131 triplets,
+    # 12 relations and 6 kinds until A6 (9 Dec 2026).
+    assert recompute() == {"passages": 57, "sources": 10, "bank questions": 56, "things": 66,
+                           "triplets": 130, "relations": 13, "kinds": 5, "vocabulary terms": 63}

@@ -95,23 +95,25 @@ def test_one_record_per_box_in_order():
 
 def test_every_scheme_has_a_title_and_every_concept_one_scheme():
     schemes = set(CBOX.subjects(RDF.type, SKOS.ConceptScheme))
-    assert len(schemes) == 4
+    assert len(schemes) == 5            # comparison_choice added at A6 (decision 2, 9 Dec 2026)
     for scheme in schemes:
         # Title (warning of 28 Nov); publisher, created and modified (info notes of 29 Nov).
         for prop in [DCTERMS.title, DCTERMS.publisher, DCTERMS.created, DCTERMS.modified]:
             assert CBOX.value(scheme, prop) is not None, (scheme, prop)
     concepts = set(CBOX.subjects(RDF.type, SKOS.Concept))
-    assert len(concepts) == 60
+    assert len(concepts) == 63          # 60 terms plus the three vague comparison choices (A6)
     for concept in concepts:
         assert len(list(CBOX.objects(concept, SKOS.inScheme))) == 1, concept
         assert len(list(CBOX.objects(concept, SKOS.prefLabel))) == 1, concept
 
 
 def test_counts_in_the_abox():
-    assert len(list(ABOX.subjects(RDF.type, RDF.Statement))) == 119
-    kinds = {"Concept", "Indicator", "Manual", "Economy", "QuestionType"}
+    # 119 typed facts, 57 generated from_manual facts (decision 3), 13 generated
+    # built_from facts (decision 15), all as of 9 Dec 2026
+    assert len(list(ABOX.subjects(RDF.type, RDF.Statement))) == 119 + 57 + 13
+    kinds = {"Concept", "Measure", "Manual", "Economy"}
     typed = {s for k in kinds for s in ABOX.subjects(RDF.type, tool.TB[k])}
-    assert len(typed) == 66            # 67 entities in entities.csv less the merged depreciation row
+    assert len(typed) == 66            # the merged depreciation entity removed at A6
     assert len(list(ABOX.subjects(RDF.type, tool.TB["Passage"]))) == 57
 
 

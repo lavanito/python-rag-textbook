@@ -1,6 +1,6 @@
 element,label,rdf_property,standard,applies_to,required,max_count,allowed,checked_in
 id,Identifier,(the concept's URI),RDF,all,yes,1,"lower-case letters, digits and _; no two the same",profile.ttl; test_vocabulary.py
-scheme,Concept scheme,skos:inScheme,SKOS,all,yes,1,measure | economy | input_flag | concept,profile.ttl
+scheme,Concept scheme,skos:inScheme,SKOS,all,yes,1,measure | economy | input_flag | concept | comparison_choice,profile.ttl
 prefLabel,Preferred label,skos:prefLabel,SKOS,all,yes,1,English text; never used as any other label,profile.ttl; test_vocabulary.py
 altLabel,Alternative labels,skos:altLabel,SKOS,all,no,any,English text; never used as any other label,profile.ttl; test_vocabulary.py
 hiddenLabel,Hidden labels,skos:hiddenLabel,SKOS,all,no,any,"English text, with a scope note saying why it is hidden",profile.ttl

@@ -337,7 +337,7 @@ The five measures, corpus and gold lists of 28 October 2026 with supporting pass
 | Search | Precision at 3 | Recall at 3 | F1 at 3 | MRR | MAP | Hits at 1, 3, 10 |
 | --- | --- | --- | --- | --- | --- | --- |
 | BM25 (Chapter 3) | 0.41 | 0.72 | 0.50 | 0.87 | 0.76 | 26, 30, 31 |
-| BM25 + query expansion | 0.41 | 0.74 | 0.50 | 0.80 | 0.69 | 22, 28, 32 |
+| BM25 + query expansion | 0.40 | 0.73 | 0.49 | 0.80 | 0.68 | 22, 28, 32 |
 | Semantic search (Chapter 4) | 0.43 | 0.74 | 0.52 | 0.76 | 0.65 | 18, 32, 32 |
 | Hybrid search (Chapter 5) | 0.42 | 0.74 | 0.51 | 0.90 | 0.76 | 27, 30, 32 |
 | Hybrid search + query expansion (Chapter 5) | 0.46 | 0.81 | 0.56 | 0.86 | 0.74 | 24, 31, 32 |
@@ -351,7 +351,7 @@ Filtered search in commercial use scores 0.32, 0.53, 0.38, 0.65 and 0.50. Most o
 
 - **Hybrid search with query expansion finds the most gold passages.** It has the highest precision, recall and F1 at 3. Filtered search, the one the app uses, is close behind on all three.
 - **The measures rank the searches differently.** Hybrid search has the highest MRR (0.90) and shares the highest MAP with BM25 (0.76); BM25 has the lowest recall at 3. Semantic search finds more gold in the first three than BM25 but puts it first less often (MRR 0.76). Which search is "best" depends on the measure, so the measure is chosen before the comparison.
-- **Query expansion on BM25 alone lowers MRR and MAP.** It leaves precision at 0.41, raises recall by 0.02, and lowers MRR from 0.87 to 0.80 and MAP from 0.76 to 0.69. It costs first place on five questions: q2-06, q2-08, q2-11, q2-17 and q2-25.
+- **Query expansion on BM25 alone lowers MRR and MAP.** It lowers precision from 0.41 to 0.40, raises recall by 0.01, and lowers MRR from 0.87 to 0.80 and MAP from 0.76 to 0.68. It costs first place on six questions: q2-01, q2-06, q2-08, q2-11, q2-17 and q2-25.
 - **Inside hybrid search the same expansion raises recall at 3.** Recall at 3 rises from 0.74 to 0.81, but MRR falls from 0.90 to 0.86. Semantic search uses the original question, so the ranking changes less; the added names bring in further gold passages.
 - **The reranker lowers recall slightly and raises MRR and MAP** (recall 0.79 to 0.78, MRR 0.87 to 0.88, MAP 0.73 to 0.74), which agrees with Chapter 9: one more first place, one question fewer in the top three.
 - **There is room left.** The best precision at 3, 0.46, is three-quarters of the 0.61 cap; the best recall, 0.81, is 0.17 short of the 0.98 cap.
@@ -362,7 +362,7 @@ Expansion adds the other names of every concept the question names (Chapter 5). 
 
 For q2-17, "Why are GDP estimates revised?", the knowledge graph finds GDP and adds "gross domestic product GDP domestic product". The question now has four words about GDP and one about revision, and BM25 ranks passages about GDP first; the first gold passage drops from first to seventh.
 
-q2-11 ("How precise are PPPs?") follows the same pattern: the added names of PPP add more to each passage's score than "precise" does, and the gold passage drops to third. q2-08 ("What is a purchasing power parity?") gains the same names, and ppp23-1.13, a distractor on comparisons before PPPs existed, moves above the gold passage. For q2-06 the added words "export prices relative to import prices" give the ESA passage on real income a higher score than the SNA definition. q2-25 drops to third: its expansion adds 14 words, the names of real GDI and GNI, and passages on GNI move up.
+q2-11 ("How precise are PPPs?") follows the same pattern: the added names of PPP add more to each passage's score than "precise" does, and the gold passage drops to third. q2-08 ("What is a purchasing power parity?") gains the same names, and ppp23-1.13, a distractor on comparisons before PPPs existed, moves above the gold passage. For q2-06 the added words "export prices relative to import prices" give the ESA passage on real income a higher score than the SNA definition. q2-25 drops to third: its expansion adds 14 words, the names of real GDI and GNI, and passages on GNI move up. For q2-01 ("What is consumption of fixed capital?") the expansion adds "depreciation (2025 SNA)", a name merged into consumption of fixed capital at the A6 rerun on 9 December 2026, and the 2025 SNA passage sna25-A4.10, which is not gold, moves above the gold passage esa10-3.139.
 
 Expansion raises the gold passage where it uses a name the question does not. For q2-21 ("Are remittances part of national income?") it adds "current transfers between households", the words that open the ESA definition esa10-4.129; that passage rises from ninth place to second, and recall at 3 rises from 0.50 to 1.00.
 
@@ -517,7 +517,7 @@ MRR, MAP and hits at 1 on the four sets of lists:
 | Search | Before 26 Oct | 26 Oct | 28 Oct | 28 Oct, gold only |
 | --- | --- | --- | --- | --- |
 | BM25 | 0.85, 0.70, 24 | 0.88, 0.73, 26 | 0.87, 0.76, 26 | 0.83, 0.72, 24 |
-| BM25 + query expansion | 0.79, 0.67, 22 | 0.81, 0.69, 23 | 0.80, 0.69, 22 | 0.75, 0.65, 20 |
+| BM25 + query expansion | 0.81, 0.67, 23 | 0.83, 0.69, 24 | 0.80, 0.68, 22 | 0.75, 0.66, 20 |
 | Semantic search | 0.75, 0.64, 19 | 0.79, 0.66, 20 | 0.76, 0.65, 18 | 0.72, 0.62, 18 |
 | Hybrid search | 0.86, 0.70, 25 | 0.90, 0.73, 27 | 0.90, 0.76, 27 | 0.84, 0.72, 25 |
 | Hybrid search + query expansion | 0.84, 0.71, 24 | 0.89, 0.74, 26 | 0.86, 0.74, 24 | 0.80, 0.71, 22 |
@@ -625,7 +625,7 @@ Average precision, question by question, corpus and gold lists of 28 October:
 
 | Comparison | A better | A worse | Same | Sign test |
 | --- | --- | --- | --- | --- |
-| BM25 + query expansion against BM25 | 8 | 10 | 14 | 0.81 |
+| BM25 + query expansion against BM25 | 8 | 11 | 13 | 0.65 |
 | Hybrid search against BM25 | 8 | 6 | 18 | 0.79 |
 | Hybrid search + query expansion against hybrid search | 8 | 9 | 15 | 1.00 |
 | Reranked, pool of 10, against filtered | 8 | 7 | 17 | 1.00 |
@@ -660,7 +660,7 @@ The file `tests/test_ch10_evaluation.py` has 20 tests. None needs a model. Run t
 | Results, 26 October | The 26 October column of 10.7.4 |
 | Results, before 26 October | The first column of 10.7.4 |
 | Commercial use | 0.32, 0.53, 0.38, 0.65, 0.50 |
-| Query expansion on BM25 | First place lost on q2-06, q2-08, q2-11, q2-17, q2-25; 8 better, 10 worse, 14 the same |
+| Query expansion on BM25 | First place lost on q2-01, q2-06, q2-08, q2-11, q2-17, q2-25; 8 better, 11 worse, 13 the same |
 | No clear comparison | The four splits of 10.8.4 and their sign tests, each above 0.05 |
 
 The first eleven tests check the code on hand-worked cases and the gold-list records. The two hit tests tie this chapter to Chapter 5's counts; the last seven check the results.

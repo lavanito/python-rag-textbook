@@ -71,6 +71,8 @@ def test_label_with_bracket_note_is_found(knowledge_graph):
 
 def test_no_two_unrelated_concepts_share_a_cleaned_name(knowledge_graph):
     # "GNI*" once cleaned to "gni" and made every GNI question match modified GNI too.
+    # Since A6 a name with an asterisk counts only where the question writes it
+    # (decision 8 (c), 9 Dec 2026), so it is left out here.
     same_pairs = set()
     for other_id in knowledge_graph.entities:
         for linked_id, note in knowledge_graph.linked(other_id, "same_as"):
@@ -80,6 +82,8 @@ def test_no_two_unrelated_concepts_share_a_cleaned_name(knowledge_graph):
         if entity["type"] != "Concept":
             continue
         for name in knowledge_graph.names(concept_id):
+            if "*" in name:
+                continue
             key = tuple(search_words(name))
             if key in owner and owner[key] != concept_id:
                 assert frozenset([owner[key], concept_id]) in same_pairs, (name, owner[key], concept_id)
@@ -87,10 +91,9 @@ def test_no_two_unrelated_concepts_share_a_cleaned_name(knowledge_graph):
 
 
 def test_two_way_relations_are_followed_from_either_end(knowledge_graph):
-    assert [other for other, note in knowledge_graph.linked("depreciation_2025", "same_as")] == \
-        ["consumption_of_fixed_capital"]
-    assert [other for other, note in knowledge_graph.linked("consumption_of_fixed_capital", "same_as")] == \
-        ["depreciation_2025"]
+    # Since A6 no same_as facts remain; related_to reads both ways in the same way.
+    assert "chain_linking" in [other for other, note in knowledge_graph.linked("chained_dollars", "related_to")]
+    assert "chained_dollars" in [other for other, note in knowledge_graph.linked("chain_linking", "related_to")]
 
 
 def test_query_expansion_adds_full_names(knowledge_graph):

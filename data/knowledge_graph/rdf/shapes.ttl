@@ -12,7 +12,7 @@ shp:FactHasEvidence a sh:NodeShape ;
     sh:targetClass rdf:Statement .
 
 shp:affected_by a sh:NodeShape ;
-    sh:class tb:Indicator ;
+    sh:class tb:Measure ;
     sh:property shp:affected_by-object ;
     sh:targetSubjectsOf tb:affected_by .
 
@@ -20,6 +20,11 @@ shp:based_on a sh:NodeShape ;
     sh:class tb:Manual ;
     sh:property shp:based_on-object ;
     sh:targetSubjectsOf tb:based_on .
+
+shp:built_from a sh:NodeShape ;
+    sh:class tb:Measure ;
+    sh:property shp:built_from-object ;
+    sh:targetSubjectsOf tb:built_from .
 
 shp:compiled_under a sh:NodeShape ;
     sh:class tb:Economy ;
@@ -46,6 +51,11 @@ shp:from_manual a sh:NodeShape ;
     sh:property shp:from_manual-object ;
     sh:targetSubjectsOf tb:from_manual .
 
+shp:measured_by a sh:NodeShape ;
+    sh:class tb:Concept ;
+    sh:property shp:measured_by-object ;
+    sh:targetSubjectsOf tb:measured_by .
+
 shp:member_of a sh:NodeShape ;
     sh:class tb:Economy ;
     sh:property shp:member_of-object ;
@@ -60,11 +70,6 @@ shp:related_to a sh:NodeShape ;
     sh:class tb:Concept ;
     sh:property shp:related_to-object ;
     sh:targetSubjectsOf tb:related_to .
-
-shp:requires a sh:NodeShape ;
-    sh:class tb:QuestionType ;
-    sh:property shp:requires-object ;
-    sh:targetSubjectsOf tb:requires .
 
 shp:same_as a sh:NodeShape ;
     sh:class tb:Concept ;
@@ -93,6 +98,9 @@ shp:affected_by-object sh:class tb:Concept ;
 shp:based_on-object sh:class tb:Manual ;
     sh:path tb:based_on .
 
+shp:built_from-object sh:class tb:Measure ;
+    sh:path tb:built_from .
+
 shp:compiled_under-object sh:class tb:Manual ;
     sh:path tb:compiled_under .
 
@@ -101,10 +109,10 @@ shp:defined_in-object sh:class tb:Passage ;
 
 shp:defined_in-subject-Concept sh:class tb:Concept .
 
-shp:defined_in-subject-Indicator sh:class tb:Indicator .
+shp:defined_in-subject-Measure sh:class tb:Measure .
 
 shp:defined_in-subject-kinds rdf:first shp:defined_in-subject-Concept ;
-    rdf:rest ( shp:defined_in-subject-Indicator ) .
+    rdf:rest ( shp:defined_in-subject-Measure ) .
 
 shp:differs_from-object sh:class tb:Concept ;
     sh:path tb:differs_from .
@@ -114,13 +122,16 @@ shp:discussed_in-object sh:class tb:Passage ;
 
 shp:discussed_in-subject-Concept sh:class tb:Concept .
 
-shp:discussed_in-subject-Indicator sh:class tb:Indicator .
+shp:discussed_in-subject-Measure sh:class tb:Measure .
 
 shp:discussed_in-subject-kinds rdf:first shp:discussed_in-subject-Concept ;
-    rdf:rest ( shp:discussed_in-subject-Indicator ) .
+    rdf:rest ( shp:discussed_in-subject-Measure ) .
 
 shp:from_manual-object sh:class tb:Manual ;
     sh:path tb:from_manual .
+
+shp:measured_by-object sh:class tb:Measure ;
+    sh:path tb:measured_by .
 
 shp:member_of-object sh:class tb:Economy ;
     sh:path tb:member_of .
@@ -130,9 +141,6 @@ shp:next_edition_of-object sh:class tb:Manual ;
 
 shp:related_to-object sh:class tb:Concept ;
     sh:path tb:related_to .
-
-shp:requires-object sh:class tb:Indicator ;
-    sh:path tb:requires .
 
 shp:same_as-object sh:class tb:Concept ;
     sh:path tb:same_as .

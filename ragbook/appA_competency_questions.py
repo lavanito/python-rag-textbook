@@ -8,8 +8,9 @@ asks the graph (decision 1 (a), Lavan, 30 Nov 2026; review Sheet, tab
 
     1. Which passages define a concept, and which only discuss it?
        (Chapter 5, graph search; Chapter 14, answer checks)
-    2. Which concept is the same idea under another manual's name?
-       (Chapter 5, query expansion)
+    2. Which other names, in any manual, does a concept have?
+       (Chapter 5, query expansion; reworded at A6, option (a), because
+       the RDF holds no same_as facts)
     3. Which concept must an answer not mix with this one?
        (Chapter 5, graph search)
     4. Which economies are members of another economy whose figures
@@ -20,9 +21,9 @@ data/knowledge_graph/rdf/ (the CBox, TBox and ABox), run with rdflib.
 tests/test_appA_competency_questions.py checks that each answer equals what
 the Python code of Chapters 5, 12 and 14 gets from the CSV files.
 
-Section A.7 adds three queries on facts the code never reads (affected_by,
-requires, based_on and next_edition_of). They are outside the competency
-questions: the book's results do not test them.
+Section A.7 adds four queries on facts the code never reads (affected_by,
+measured_by, built_from, based_on and next_edition_of). They are outside the
+competency questions: the book's results do not test them.
 """
 
 from pathlib import Path
@@ -98,32 +99,11 @@ def defining_and_discussing(graph, concept_id):
     return {relation: sorted(passages) for relation, passages in found.items()}
 
 
-def same_idea(graph, concept_id):
-    """
-    Competency question 2: which concept is the same idea under another
-    manual's name? Read both ways.
-
-    In the RDF, which follows the corrected sources, no two concepts are the
-    same: depreciation (2025 SNA) is an alternative label of consumption of
-    fixed capital, and chained dollars is related to chain-linked volume
-    measures. The book's files keep both links until A6
-    (book_compatibility.csv). So this returns [] for every concept on main,
-    and other_names() returns the names the search adds.
-
-    Example:
-        same_idea(load_boxes(), "consumption_of_fixed_capital") returns []
-    """
-    rows = ask(graph, f"""
-        SELECT ?other WHERE {{
-            {{ cb:{concept_id} tb:same_as ?other }} UNION {{ ?other tb:same_as cb:{concept_id} }}
-        }}""")
-    return sorted(other for (other,) in rows)
-
-
 def other_names(graph, concept_id):
     """
-    The names a search for a concept can use: its preferred, alternative and
-    hidden labels (the CBox, stages 1 and 4).
+    Competency question 2: which other names, in any manual, does a concept
+    have? Its preferred, alternative and hidden labels in the CBox (stages 1
+    and 4). Hidden labels are searched but never shown.
 
     Example:
         "depreciation (2025 SNA)" in other_names(load_boxes(), "consumption_of_fixed_capital")
@@ -189,12 +169,11 @@ def problems_with_evidence(graph, measure_id):
         }}"""))
 
 
-def measures_and_problems(graph, question_type_id):
+def measures_and_problems(graph, concept_id):
     """
-    Two steps: the measures a part of a vague comparison requires, then the
-    problems that limit each. A measure with no problem recorded gets None:
-    no fact is held, which is not the same as no problem (open world
-    assumption).
+    Two steps: the measures by which a concept is measured, then the problems
+    that limit each. A measure with no problem recorded gets None: no fact is
+    held, which is not the same as no problem (open world assumption).
 
     Example:
         measures_and_problems(load_boxes(), "growth")
@@ -202,9 +181,26 @@ def measures_and_problems(graph, question_type_id):
     """
     return sorted(ask(graph, f"""
         SELECT ?measure ?problem WHERE {{
-            ab:{question_type_id} tb:requires ?measure .
+            cb:{concept_id} tb:measured_by ?measure .
             OPTIONAL {{ ?measure tb:affected_by ?problem }}
         }}"""), key=lambda row: (row[0], row[1] or ""))
+
+
+def built_from(graph, measure_id):
+    """
+    The measures a measure is calculated from, each with its formula and
+    whether the formula is an identity (relation built_from; the formulas
+    are in measure_formulas.csv and checked in tests/test_measure_formulas.py).
+
+    Example:
+        built_from(load_boxes(), "real_nni_per_hour")[0]
+        returns ("average_hours", "real NNI per hour worked[e, t, r] = ...", "identity")
+    """
+    return sorted(ask(graph, f"""
+        SELECT ?source ?formula ?kind WHERE {{
+            ?fact rdf:subject cb:{measure_id} ; rdf:predicate tb:built_from ;
+                  rdf:object ?source ; tb:formula ?formula ; tb:formula_kind ?kind .
+        }}"""))
 
 
 def framework_and_successor(graph, manual_id):

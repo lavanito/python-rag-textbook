@@ -1,18 +1,17 @@
 {
-  "description": "The kinds of thing the book's knowledge graph knows about, and the relations allowed between them. Each relation names the type of its subject and of its object.",
+  "description": "The kinds of entity the book's knowledge graph knows about, and the relations allowed between them. Each relation names the type of its subject and of its object.",
   "entity_types": {
     "Concept": "An idea the manuals define or discuss, such as the terms of trade",
     "Passage": "One quoted passage in data/corpus/passages.jsonl",
     "Manual": "One edition of a manual or handbook, such as the 2008 SNA",
     "Economy": "One of the six economies the book compares, or a member of one (Ireland, in the euro area)",
-    "Indicator": "A measure used to compare economies; one of the NNI model's measures, or one it does not have",
-    "QuestionType": "One of the three questions a vague comparison is split into"
+    "Measure": "A measure used to compare economies; one of the NNI model's measures, or one it does not have"
   },
   "relations": {
     "defined_in": {
       "subject": [
         "Concept",
-        "Indicator"
+        "Measure"
       ],
       "object": "Passage",
       "meaning": "the passage gives a definition of the concept or measure"
@@ -20,7 +19,7 @@
     "discussed_in": {
       "subject": [
         "Concept",
-        "Indicator"
+        "Measure"
       ],
       "object": "Passage",
       "meaning": "the passage explains or uses the concept or measure without defining it"
@@ -65,15 +64,22 @@
       "object": "Economy",
       "meaning": "the subject is a member of the object, a currency union whose figures include it"
     },
-    "requires": {
-      "subject": "QuestionType",
-      "object": "Indicator",
-      "meaning": "answering the question needs this indicator"
+    "measured_by": {
+      "subject": "Concept",
+      "object": "Measure",
+      "meaning": "the measure is one way of measuring the concept; a concept can have several measures and a measure can measure several concepts",
+      "inverse": "measure_of",
+      "inverse_meaning": "the measure is one way of measuring the concept, read from the measure"
+    },
+    "built_from": {
+      "subject": "Measure",
+      "object": "Measure",
+      "meaning": "the subject measure is calculated from the object measure; the formula and whether it is exact are in measure_formulas.csv"
     },
     "affected_by": {
-      "subject": "Indicator",
+      "subject": "Measure",
       "object": "Concept",
-      "meaning": "a known measurement problem that limits comparisons with this indicator"
+      "meaning": "a known measurement problem that limits comparisons with this measure"
     }
   }
 }
