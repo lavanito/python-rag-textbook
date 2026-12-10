@@ -19,10 +19,15 @@ What this tool does
     rather than the controlled term (for example "estimated" as an ordinary
     word, not the old flag): the readability edit decides each one.
 
-    Only the first set is listed (schemes measure, economy and input_flag),
-    as when the record was made. The concepts added at gate A4c (scheme
-    concept, 29 Nov 2026) have short forms the book uses hundreds of times,
-    such as GDP and GNI; whether they join this check is decided at B3s.
+    All five concept schemes are checked (gate B3s, 10 Dec 2026). Three
+    rules keep the record to real uses of an alternative label:
+    - the standard acronyms in ACRONYMS (GDP, GNI, PPP and others) are
+      allowed as short forms, as "US" and "UK" are; glossary rule 15 has
+      them spelled out at first use;
+    - the words in PLAIN_WORDS have an everyday meaning that the check
+      cannot tell apart ("expansion" in "query expansion", "income");
+    - a match inside a preferred label is not a use (the "depletion" of
+      "depletion of natural resources").
 
 Chapter: none (gate B3s).
 """
@@ -40,7 +45,9 @@ ROOT = Path(__file__).parent.parent
 VOCABULARY = ROOT / "data" / "knowledge_graph" / "controlled_vocabulary.csv"
 RECORD = ROOT / "data" / "review" / "alternative_labels_book.csv"
 ALLOWED = {"US", "UK", "GDP growth"}
-SCHEMES = {"measure", "economy", "input_flag"}
+ACRONYMS = {"GDP", "GNI", "NNI", "NDP", "GNP", "GDI", "PPP", "PPPs", "PLI", "CFC"}
+PLAIN_WORDS = {"expansion", "income", "benchmark", "chained", "depreciation"}
+SCHEMES = {"measure", "economy", "input_flag", "concept", "comparison_choice"}
 
 
 def alternative_labels():
@@ -51,9 +58,31 @@ def alternative_labels():
             if row["scheme"] not in SCHEMES:
                 continue
             for label in [part.strip() for part in row["altLabel"].split("|") if part.strip()]:
-                if label not in ALLOWED:
+                if label not in ALLOWED | ACRONYMS | PLAIN_WORDS:
                     labels.append((label, row["prefLabel"], row["id"]))
     return labels
+
+
+def preferred_labels():
+    """Every preferred label, longest first, so a match inside one can be ignored."""
+    with open(VOCABULARY, encoding="utf-8", newline="") as file:
+        return sorted((row["prefLabel"] for row in csv.DictReader(file)), key=len, reverse=True)
+
+
+def inside_preferred_label(line, match, label, preferred):
+    """
+    True if the match is part of a longer preferred label that contains it.
+
+    Example: "depletion" in "the depletion of natural resources" is inside
+    the preferred label "depletion of natural resources", so it is not a use.
+    """
+    for pref in preferred:
+        if len(pref) <= len(label) or label.lower() not in pref.lower():
+            continue
+        for whole in re.finditer(r"(?<![\w-])" + re.escape(pref) + r"(?![\w-])", line, re.I):
+            if whole.start() <= match.start() and match.end() <= whole.end():
+                return True
+    return False
 
 
 def without_quotations(line):
@@ -66,6 +95,7 @@ def without_quotations(line):
 def found():
     """Every use in the book: (file, alternative label, concept id) with a count."""
     labels = alternative_labels()
+    preferred = preferred_labels()
     uses = Counter()
     for path in sorted((ROOT / "book").glob("*.md")):
         if path.name in ("README.md", "appB_glossary.md"):  # Appendix B shows the labels on purpose
@@ -75,7 +105,9 @@ def found():
             for label, _, concept in labels:
                 flags = 0 if any(ch.isupper() for ch in label) else re.I
                 pattern = r"(?<![\w-])" + re.escape(label) + r"(?![\w-])"
-                uses[(f"book/{path.name}", label, concept)] += len(re.findall(pattern, line, flags))
+                for match in re.finditer(pattern, line, flags):
+                    if not inside_preferred_label(line, match, label, preferred):
+                        uses[(f"book/{path.name}", label, concept)] += 1
     return +uses
 
 
