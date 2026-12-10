@@ -1,7 +1,17 @@
 file,label,concept,preferred_label
+book/appA_knowledge_graph.md,depreciation (2025 SNA),consumption_of_fixed_capital,consumption of fixed capital
+book/appA_knowledge_graph.md,depreciation (2025 SNA),consumption_of_fixed_capital,consumption of fixed capital
+book/ch02_minimal_pipeline.md,national income,gni,gross national income
+book/ch03_keyword_search.md,labour input,hours_worked,total hours worked
+book/ch05_hybrid_search.md,real GDI,real_gdi,real gross domestic income (SNA)
 book/ch06_chunking.md,spending shares,spending_components,GDP by spending component (stand-in: household consumption share)
+book/ch09_reranking.md,depletion,depletion,depletion of natural resources
+book/ch09_reranking.md,depletion,depletion,depletion of natural resources
+book/ch09_reranking.md,national income,gni,gross national income
+book/ch10_evaluation.md,real GDI,real_gdi,real gross domestic income (SNA)
 book/ch11_prompts.md,Irish,ireland,Ireland
 book/ch11_prompts.md,Irish,ireland,Ireland
+book/ch11_prompts.md,real GDI,real_gdi,real gross domestic income (SNA)
 book/ch12_routing.md,Japanese,japan,Japan
 book/ch12_routing.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,GDP per hour worked,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
@@ -14,5 +24,8 @@ book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,growth in real GDP,real_gdp_growth,growth in real GDP at constant local currency prices
 book/ch13_model_tool.md,household consumption share,spending_components,GDP by spending component (stand-in: household consumption share)
+book/ch13_model_tool.md,public services,hard_to_measure_services,hard-to-measure services output
+book/ch14_answer_checks.md,depletion,depletion,depletion of natural resources
+book/ch14_answer_checks.md,depletion,depletion,depletion of natural resources
 book/front_matter.md,income per head,gni_per_head_ppp,GNI per head at purchasing power parities
 book/front_matter.md,real net national income per head,real_nni_per_head_ppp,real NNI per head at constant 2021 household-consumption PPPs
