@@ -15,6 +15,7 @@ book/ch05_hybrid_search.md,triplet,triplets,triple,"9e, decision 2"
 book/ch05_hybrid_search.md,triplet,triplets,triple,"9e, decision 2"
 book/ch05_hybrid_search.md,triplet,triplets,triple,"9e, decision 2"
 book/ch05_hybrid_search.md,triplet,triplets,triple,"9e, decision 2"
+book/ch07_vector_store.md,bank question,bank question,question in the question bank,"11 Dec, option (b)"
 book/ch08_filters.md,hits at,Hits at 1,hit rate at k,9g
 book/ch08_filters.md,hits at,Hits at 10,hit rate at k,9g
 book/ch08_filters.md,hits at,Hits at 3,hit rate at k,9g
@@ -28,6 +29,10 @@ book/ch10_evaluation.md,hits at,hits at 1,hit rate at k,9g
 book/ch10_evaluation.md,hits at,hits at 1,hit rate at k,9g
 book/ch10_evaluation.md,hits at,hits at 3,hit rate at k,9g
 book/ch10_evaluation.md,hits at,hits at 3,hit rate at k,9g
+book/ch12_routing.md,bank question,bank question,question in the question bank,"11 Dec, option (b)"
+book/ch12_routing.md,bank question,bank questions,question in the question bank,"11 Dec, option (b)"
+book/ch12_routing.md,bank question,bank questions,question in the question bank,"11 Dec, option (b)"
+book/ch12_routing.md,bank question,bank questions,question in the question bank,"11 Dec, option (b)"
 book/ch12_routing.md,lookup,Lookup,lookup question (question type Q1),9g
 book/ch12_routing.md,lookup,lookup,lookup question (question type Q1),9g
 book/ch12_routing.md,lookup,lookup,lookup question (question type Q1),9g
@@ -48,6 +53,7 @@ book/ch14_answer_checks.md,with content,with content,"explanations shown, other 
 book/ch14_answer_checks.md,with content,with content,"explanations shown, other than the fixed sentence",9g
 book/ch14_answer_checks.md,with content,with content,"explanations shown, other than the fixed sentence",9g
 book/ch14_answer_checks.md,with content,with content,"explanations shown, other than the fixed sentence",9g
+book/ch15_token_cost.md,bank question,bank questions,question in the question bank,"11 Dec, option (b)"
 book/ch15_token_cost.md,by meaning,by meaning,by semantic search,9g
 book/ch15_token_cost.md,lookup,Lookups,lookup question (question type Q1),9g
 book/ch15_token_cost.md,lookup,Lookups,lookup question (question type Q1),9g
