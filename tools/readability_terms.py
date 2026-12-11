@@ -21,6 +21,8 @@ Decisions (claude/decision-log.md)
     9g, 28 Nov: hit rate at k; semantic search; lookup question
     (question type Q1); "with content" in literal words.
     Glossary rule 7, 18 Nov: "template part" replaces "locked block".
+    11 Dec (Lavan, option (b)): "bank question" is not a glossary term;
+    write "question in the question bank" (glossary: Question bank).
 
 Chapter: none (gate B3s).
 """
@@ -44,6 +46,7 @@ TERMS = [
     ("by meaning", r"\bby meaning\b", "by semantic search", "9g"),
     ("lookup", r"\blookups?\b", "lookup question (question type Q1)", "9g"),
     ("with content", r"\bwith content\b", "explanations shown, other than the fixed sentence", "9g"),
+    ("bank question", r"\bbank questions?\b", "question in the question bank", "11 Dec, option (b)"),
 ]
 
 
