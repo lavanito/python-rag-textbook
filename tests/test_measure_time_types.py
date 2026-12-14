@@ -1,13 +1,17 @@
 """
 Test: each measure's time type and frequency in measure_facets.csv
-(gate A6p, approved by Lavan, 14 December 2026, 12:29).
+(gate A6p, approved by Lavan, 14 December 2026, 12:29; the time type of the
+result, option (b), Lavan, 14 December 2026, 15:59).
 
 What this checks
-    - Every measure has a time type from the approved list and the frequency
-      "annual" (all the data are annual).
+    - Every measure has the time type of its result (flow, stock, or rate of
+      change of a flow) and the frequency "annual" (all the data are annual).
+      A flow divided by a stock stays a flow, stated per head; two flows give
+      a flow; two stocks give a stock.
     - A per-head measure divides a flow (income or output over a year) by a
-      stock (the population at a date).
-    - A per-hour measure divides a flow by a flow (hours worked over the year).
+      stock (the population), and is a flow.
+    - A per-hour measure divides a flow by a flow (hours worked over the year),
+      and is a flow.
     - A flow converted with a price uses a price averaged over the period:
       PPPs are averages over the year, and the official exchange rate
       (PA.NUS.FCRF) is, by its title in data/series/wdi_titles.csv, a period
@@ -32,17 +36,7 @@ ROOT = Path(__file__).parent.parent
 FACETS = ROOT / "data" / "knowledge_graph" / "measure_facets.csv"
 TITLES = ROOT / "data" / "series" / "wdi_titles.csv"
 
-TIME_TYPES = {
-    "stock",                         # a level at a date (population)
-    "flow per stock",                # per head
-    "flow per flow",                 # per hour worked
-    "flow per worker",               # average hours
-    "rate of change of a flow",      # growth
-    "flow converted at a price",     # gni_total
-    "ratio of two stocks",           # employment rate (stand-in)
-    "ratio of two flows",            # spending share (stand-in)
-    "ratio of two flows per stock",  # trend gap (stand-in)
-}
+TIME_TYPES = {"flow", "stock", "rate of change of a flow"}
 
 # The price used to convert a flow, for each price basis of the grid, and its timing.
 PRICES = {
@@ -68,9 +62,10 @@ def test_per_head_divides_a_flow_by_a_stock():
     assert by_id["population_total"]["timeType"] == "stock"
     for row in rows():
         if row["denominator"] == "per head" and row["form"] == "level":
-            assert row["timeType"] == "flow per stock", row["id"]
+            assert row["timeType"] == "flow", row["id"]
         if row["denominator"] == "per hour worked":
-            assert row["timeType"] == "flow per flow", row["id"]
+            assert row["timeType"] == "flow", row["id"]
+    assert by_id["employment_rate"]["timeType"] == "stock"          # two stocks
 
 
 def test_a_flow_converted_with_a_price_uses_an_average_over_the_period():
@@ -80,5 +75,5 @@ def test_a_flow_converted_with_a_price_uses_an_average_over_the_period():
     converted = [r for r in rows() if r["priceBasis"] in PRICES]
     assert converted
     for row in converted:
-        assert "flow" in row["timeType"], row["id"]
+        assert row["timeType"] in {"flow", "rate of change of a flow"}, row["id"]
         assert PRICES[row["priceBasis"]][1].startswith("average over the"), row["id"]

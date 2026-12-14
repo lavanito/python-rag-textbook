@@ -1,14 +1,14 @@
 id,aggregate,denominator,priceBasis,form,timeType,frequency,note
-gni_per_head_ppp,gni,per head,current PPPs,level,flow per stock,annual,
-gdp_per_head_ppp,gdp,per head,current PPPs,level,flow per stock,annual,GDP in current local currency / PPP conversion factor for GDP (PA.NUS.PPP) / population (checked 29 Nov)
-gdp_per_hour,gdp,per hour worked,constant PPPs,level,flow per flow,annual,
-real_nni_per_head_ppp,nni,per head,constant PPPs,level,flow per stock,annual,"PPPs for household consumption, not for GDP"
-real_nni_per_hour,nni,per hour worked,constant PPPs,level,flow per flow,annual,PPPs for household consumption
+gni_per_head_ppp,gni,per head,current PPPs,level,flow,annual,
+gdp_per_head_ppp,gdp,per head,current PPPs,level,flow,annual,GDP in current local currency / PPP conversion factor for GDP (PA.NUS.PPP) / population (checked 29 Nov)
+gdp_per_hour,gdp,per hour worked,constant PPPs,level,flow,annual,
+real_nni_per_head_ppp,nni,per head,constant PPPs,level,flow,annual,"PPPs for household consumption, not for GDP"
+real_nni_per_hour,nni,per hour worked,constant PPPs,level,flow,annual,PPPs for household consumption
 nni_growth,nni,per head,volume,growth split into parts,rate of change of a flow,annual,
 real_gdp_growth,gdp,total,volume,growth,rate of change of a flow,annual,GDP at constant local currency prices (NY.GDP.MKTP.KN); no PPPs used (checked 29 Nov)
-gni_total,gni,total,current US dollars,level,flow converted at a price,annual,"NY.GNP.MKTP.CD: current US dollars at exchange rates, not PPPs"
+gni_total,gni,total,current US dollars,level,flow,annual,"NY.GNP.MKTP.CD: current US dollars at exchange rates, not PPPs"
 population_total,,,,,stock,annual,"outside the grid: a population measure, not a national accounts aggregate"
-average_hours,,,,,flow per worker,annual,"outside the grid: a labour measure, not a national accounts aggregate"
-employment_rate,,,,,ratio of two stocks,annual,outside the grid: stand-in measure
-spending_components,,,,,ratio of two flows,annual,outside the grid: stand-in measure
-trend_gap,,,,,ratio of two flows per stock,annual,outside the grid: stand-in measure
+average_hours,,,,,flow,annual,"outside the grid: a labour measure, not a national accounts aggregate"
+employment_rate,,,,,stock,annual,outside the grid: stand-in measure
+spending_components,,,,,flow,annual,outside the grid: stand-in measure
+trend_gap,,,,,flow,annual,outside the grid: stand-in measure
