@@ -434,7 +434,7 @@ cb:living_standards a skos:Concept ;
     skos:altLabel "better off"@en,
         "income"@en,
         "richer"@en ;
-    skos:definition "The economic well being of people; the goods and services they can obtain. If we say an economy's living standards are higher it is both a measure and judges it as better."@en ;
+    skos:definition "The economic well being of people; the goods and services they can obtain. If we say an economy's living standards are higher it both describes it and judges it as better."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
     skos:prefLabel "living standards"@en ;
     skos:scopeNote "Thinner than a vague comparison; still partly thick, because the measures it requires are built from the national accounts (Coyle 2025)."@en ;
