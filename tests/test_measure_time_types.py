@@ -25,8 +25,8 @@ Why it matters
 Open check (C5): the conversion method behind gni_total (NY.GNP.MKTP.CD) is
 not stated in its WDI metadata; the test records the approved reading.
 
-Chapter: concept page 21 ("Is this figure a level at a date or an amount over
-a period?"). Runs on every change.
+Chapter: concept page 21 ("Why are questions about stocks, flows and prices
+complicated?"). Runs on every change.
 """
 
 import csv
