@@ -5,7 +5,7 @@ page,title,priority,glossary_terms,example_question,faq,full_scale_rows,book_sec
 4,How is a measure linked to the data?,,Measure;Concept,q6-02,,1;15,5.3;A.4,7;11;12,,not written
 5,How far can I rely on this figure?,yes,DQR (data quality rating);Proxy,q1-01,1,17,13.5,3;6,,not written
 6,Which edition is this figure from?,,Edition;Edition filter;Bitemporal (table),q4-01,,2;14,8.3,5;20,,not written
-7,Which economy, year, edition and measure is a figure for?,,Measure;Facet,q1-01,,1,A.4,4;21,,not written
+7,"Which economy, year, edition and measure is a figure for?",,Measure;Facet,q1-01,,1,A.4,4;21,,not written
 8,Where does each sentence come from?,,Support;Trace;Provenance,q2-02,,11,14.5,1;2,,not written
 9,Who may see which passages?,yes,Entitlements;Licence filter;Use mode;Withheld passage,q6-01,,7,8.2;8.4,8,,not written
 10,What happens when a question is vague?,yes,Thick concept;Route;Question type,amb-01,,9,12.1,11;13,,not written
@@ -19,4 +19,4 @@ page,title,priority,glossary_terms,example_question,faq,full_scale_rows,book_sec
 18,Do the parts add up to the total?,,NNI model;Log point,q3-01,,,13.3,17;4,,not written
 19,"Can I ask ""what if""?",yes,Question type;NNI model,q7-01,,3,12.2,17;13,,not written
 20,Why are questions with dates and time complicated to answer?,yes,Ragged edge;Edition;forecast (flag);nowcast (flag),q3-01,,2,12.5.6,6;13,,not written
-21,Why are questions about stocks, flows and prices complicated?,,Measure,q1-02,,1,A.4,7;4,,not written
+21,"Why are questions about stocks, flows and prices complicated?",,Measure,q1-02,,1,A.4,7;4,,not written
