@@ -6,7 +6,7 @@ It writes app/data/concept_pages.json from:
     data/concept_pages.csv          the 21 pages: titles (approved by Lavan,
                                     14 Dec 2026), glossary terms, example
                                     question, FAQ, full-scale rows, book
-                                    sections, related pages, "when it fails"
+                                    sections, related pages, "what it does not do"
     data/glossary.csv               the one-line answer and the terms
     app/data/bank_replies.json      the Governed RAG reply to the example
     data/answers/ch11_answers.jsonl the plain RAG reply (Chapter 11), and
@@ -15,7 +15,8 @@ It writes app/data/concept_pages.json from:
     app/data/faq.json, app/data/at_full_scale.json, book/
 Decided by Lavan, 14 Dec 2026 (decision log 9n, option (b)): the pages are
 generated, so each definition is kept in one place; the only new text is
-"when it fails", shown only once Lavan has approved it. A plain RAG reply that
+"What it does not do" (Helix's page type; Lavan, 15 Dec 2026), shown only
+once Lavan has approved it. A plain RAG reply that
 stopped at the reply limit is shown as it is, with a note giving the limit
 (option (a), 14 Dec 2026). Generated files are never edited by hand.
 """
@@ -129,8 +130,8 @@ def build():
             file, heading = headings[key]
             page["book"].append({"section": heading, "file": file, "url": BOOK_URL + file})
         page["related"] = [{"page": int(n), "title": titles[n]} for n in split(row["related_pages"])]
-        if row["when_it_fails_status"] == "approved":
-            page["when_it_fails"] = row["when_it_fails"]
+        if row["what_it_does_not_do_status"] == "approved":
+            page["what_it_does_not_do"] = row["what_it_does_not_do"]
         pages.append(page)
     return {"note": "Written by tools/build_concept_pages.py from data/concept_pages.csv; do not edit by hand.",
             "pages": pages}
@@ -139,8 +140,8 @@ def build():
 def main():
     data = build()
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    shown = sum("when_it_fails" in p for p in data["pages"])
-    print(f"Wrote {OUT.relative_to(REPO)}: {len(data['pages'])} pages, {shown} with an approved 'when it fails'")
+    shown = sum("what_it_does_not_do" in p for p in data["pages"])
+    print(f"Wrote {OUT.relative_to(REPO)}: {len(data['pages'])} pages, {shown} with an approved 'What it does not do'")
 
 
 if __name__ == "__main__":

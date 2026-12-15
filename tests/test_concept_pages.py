@@ -8,7 +8,7 @@ What this checks
       of data/glossary.csv; each related page exists.
     - Every example question has a Governed RAG reply and a plain RAG reply;
       a plain RAG reply cut off at the reply limit carries the note.
-    - "When it fails" appears only where Lavan has approved it.
+    - "What it does not do" appears only where Lavan has approved it.
 
 Why it matters
     The pages repeat no definition and no reply by hand: each comes from the
@@ -61,9 +61,9 @@ def test_every_example_has_both_replies():
     assert notes == {"q6-02"}          # stopped at 400 tokens (laptop run, 14 Dec 2026); shown as it is
 
 
-def test_when_it_fails_only_once_approved():
-    approved = {int(r["page"]) for r in rows() if r["when_it_fails_status"] == "approved"}
-    shown = {p["page"] for p in SAVED["pages"] if "when_it_fails" in p}
+def test_what_it_does_not_do_only_once_approved():
+    approved = {int(r["page"]) for r in rows() if r["what_it_does_not_do_status"] == "approved"}
+    shown = {p["page"] for p in SAVED["pages"] if "what_it_does_not_do" in p}
     assert shown == approved
     for row in rows():
-        assert row["when_it_fails_status"] in {"not written", "draft", "approved"}, row["page"]
+        assert row["what_it_does_not_do_status"] in {"not written", "draft", "approved"}, row["page"]
