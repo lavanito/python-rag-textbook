@@ -17,7 +17,8 @@ It writes app/data/concept_pages.json from:
 Decided by Lavan, 14 Dec 2026 (decision log 9n, option (b)): the pages are
 generated, so each definition is kept in one place; the only new text is
 "What it does not do" (Helix's page type; Lavan, 15 Dec 2026), shown only
-once Lavan has approved it. A plain RAG reply that
+once Lavan has approved it. The errors-and-trade-offs text (column errors_and_tradeoffs, Lavan's, 15 Dec)
+is material for the use cases, not shown on the concept pages. A plain RAG reply that
 stopped at the reply limit is shown as it is, with a note giving the limit
 (option (a), 14 Dec 2026). Generated files are never edited by hand.
 """
