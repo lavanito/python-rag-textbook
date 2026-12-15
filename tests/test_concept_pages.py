@@ -67,3 +67,10 @@ def test_what_it_does_not_do_only_once_approved():
     assert shown == approved
     for row in rows():
         assert row["what_it_does_not_do_status"] in {"not written", "draft", "approved"}, row["page"]
+
+
+def test_headings_come_from_their_file():
+    with open(ROOT / "data" / "concept_page_headings.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert SAVED["headings"] == {r["id"]: r["heading"] for r in rows}
+    assert all(r["status"] in {"draft", "approved"} for r in rows)

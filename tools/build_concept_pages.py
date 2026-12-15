@@ -3,6 +3,7 @@
 Run from the repository folder:
     python tools/build_concept_pages.py
 It writes app/data/concept_pages.json from:
+    data/concept_page_headings.csv  the section headings (Lavan's wording)
     data/concept_pages.csv          the 21 pages: titles (approved by Lavan,
                                     14 Dec 2026), glossary terms, example
                                     question, FAQ, full-scale rows, book
@@ -35,6 +36,7 @@ PLAIN = REPO / "data" / "answers" / "a6p_plain_rag.jsonl"
 FAQ = REPO / "app" / "data" / "faq.json"
 FULL_SCALE = REPO / "app" / "data" / "at_full_scale.json"
 BOOK = REPO / "book"
+HEADINGS = REPO / "data" / "concept_page_headings.csv"
 OUT = REPO / "app" / "data" / "concept_pages.json"
 BOOK_URL = "https://github.com/lavanito/python-rag-textbook/blob/main/book/"
 REPLY_LIMIT = 400          # Chapter 11's num_predict
@@ -133,8 +135,9 @@ def build():
         if row["what_it_does_not_do_status"] == "approved":
             page["what_it_does_not_do"] = row["what_it_does_not_do"]
         pages.append(page)
+    headings = {row["id"]: row["heading"] for row in read_csv(HEADINGS)}
     return {"note": "Written by tools/build_concept_pages.py from data/concept_pages.csv; do not edit by hand.",
-            "pages": pages}
+            "headings": headings, "pages": pages}
 
 
 def main():

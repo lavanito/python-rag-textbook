@@ -1,5 +1,14 @@
 {
  "note": "Written by tools/build_concept_pages.py from data/concept_pages.csv; do not edit by hand.",
+ "headings": {
+  "terms": "Terms on this page",
+  "example": "Governed and plain RAG answers to the same question",
+  "governed": "Governed RAG",
+  "plain": "Plain RAG (Chapter 11)",
+  "does_not_do": "What it does not do",
+  "full_scale": "This demonstration and full scale",
+  "read_more": "Read more"
+ },
  "pages": [
   {
    "page": 1,
@@ -125,7 +134,7 @@
     },
     {
      "page": 5,
-     "title": "How far can I rely on this figure?"
+     "title": "How do I know if this figure is of sufficient quality for what I need?"
     },
     {
      "page": 8,
@@ -272,7 +281,7 @@
   },
   {
    "page": 5,
-   "title": "How far can I rely on this figure?",
+   "title": "How do I know if this figure is of sufficient quality for what I need?",
    "priority": true,
    "answer": "A rating of High, Medium or Low for how far a figure can be trusted for a stated purpose, with the reason.",
    "terms": [
@@ -381,7 +390,7 @@
    "related": [
     {
      "page": 5,
-     "title": "How far can I rely on this figure?"
+     "title": "How do I know if this figure is of sufficient quality for what I need?"
     },
     {
      "page": 20,
