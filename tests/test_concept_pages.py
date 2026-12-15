@@ -74,3 +74,11 @@ def test_headings_come_from_their_file():
         rows = list(csv.DictReader(f))
     assert SAVED["headings"] == {r["id"]: r["heading"] for r in rows}
     assert all(r["status"] in {"draft", "approved"} for r in rows)
+
+
+def test_opening_is_lavans_text_once_approved_else_the_glossary():
+    for row, page in zip(rows(), SAVED["pages"]):
+        if row["opening_status"] == "approved":
+            assert page["answer"] == row["opening"] and page["answer_from"] == "Lavan"
+        else:
+            assert page["answer_from"].startswith("glossary: ")

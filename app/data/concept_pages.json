@@ -15,6 +15,7 @@
    "title": "What is RAG?",
    "priority": false,
    "answer": "A search finds passages that match the question, usually from a set of documents chosen for the subject (the corpus), and they are sent to a language model with the question; the answer is then the language model's final output.",
+   "answer_from": "glossary: RAG (retrieval-augmented generation)",
    "terms": [
     {
      "term": "RAG (retrieval-augmented generation)",
@@ -75,7 +76,8 @@
    "page": 2,
    "title": "What does Governed RAG add to RAG?",
    "priority": true,
-   "answer": "A version of retrieval-augmented generation (RAG) in which the passages are chosen and every figure is supplied with fixed rules (set in advance and applied in the same way to every question) before the language model is called; the language model's output is used only for an explanation, which is checked.",
+   "answer": "For anyone querying a business's data, plain RAG can give a figure (or a passage) with a source, but metadata appears only when what is retrieved happens to contain it. In Governed RAG, the metadata shown with each figure, such as its source, is supplied with fixed rules. The demonstration version contains figures supplied by a model run beforehand, the NNI model, some read from published series and some calculated, as is common with economic data; the source, edition and data quality rating (DQR) are given alongside each figure. At full scale, more is shown with each figure: the known measurement problems of its measure, and how closely the measure captures a concept in the question.",
+   "answer_from": "Lavan",
    "terms": [
     {
      "term": "Governed RAG",
@@ -151,6 +153,7 @@
    "title": "Where do the figures in an answer come from?",
    "priority": true,
    "answer": "The method that calculates real NNI per head at constant 2021 PPPs and splits its growth exactly into five parts.",
+   "answer_from": "glossary: NNI model",
    "terms": [
     {
      "term": "NNI model",
@@ -218,6 +221,7 @@
    "title": "How is a measure linked to the data?",
    "priority": false,
    "answer": "A number used to capture a concept but with a formula linking it to data.",
+   "answer_from": "glossary: Measure",
    "terms": [
     {
      "term": "Measure",
@@ -284,6 +288,7 @@
    "title": "How do I know if this figure is of sufficient quality for what I need?",
    "priority": true,
    "answer": "A rating of High, Medium or Low for how far a figure can be trusted for a stated purpose, with the reason.",
+   "answer_from": "glossary: DQR (data quality rating)",
    "terms": [
     {
      "term": "DQR (data quality rating)",
@@ -342,6 +347,7 @@
    "title": "Which edition is this figure from?",
    "priority": false,
    "answer": "The dated data release that is the source of a figure.",
+   "answer_from": "glossary: Edition",
    "terms": [
     {
      "term": "Edition",
@@ -403,6 +409,7 @@
    "title": "Which economy, year, edition and measure is a figure for?",
    "priority": false,
    "answer": "A number used to capture a concept but with a formula linking it to data.",
+   "answer_from": "glossary: Measure",
    "terms": [
     {
      "term": "Measure",
@@ -455,6 +462,7 @@
    "title": "Where does each sentence come from?",
    "priority": false,
    "answer": "The match between a sentence of an explanation and the passage cited for it: the passage contains the facts in the sentence.",
+   "answer_from": "glossary: Support",
    "terms": [
     {
      "term": "Support",
@@ -511,6 +519,7 @@
    "title": "Who may see which passages?",
    "priority": true,
    "answer": "The access rights of each user or customer, set by contract, which decide the documents allowed in their answers.",
+   "answer_from": "glossary: Entitlements",
    "terms": [
     {
      "term": "Entitlements",
@@ -572,6 +581,7 @@
    "title": "What happens when a question is vague?",
    "priority": true,
    "answer": "A concept that both describes and judges, such as wellbeing: saying an economy's wellbeing is higher states a fact and also judges the economy better.",
+   "answer_from": "glossary: Thick concept",
    "terms": [
     {
      "term": "Thick concept",
@@ -628,6 +638,7 @@
    "title": "Which words does the system understand?",
    "priority": false,
    "answer": "A governed list of approved terms.",
+   "answer_from": "glossary: Controlled vocabulary",
    "terms": [
     {
      "term": "Controlled vocabulary",
@@ -688,6 +699,7 @@
    "title": "How are the concepts connected?",
    "priority": false,
    "answer": "Facts stored as triples about entities, following an ontology.",
+   "answer_from": "glossary: Knowledge graph",
    "terms": [
     {
      "term": "Knowledge graph",
@@ -749,6 +761,7 @@
    "title": "What happens when the data cannot answer?",
    "priority": true,
    "answer": "Mark a question as passed to the vertical domain expert, with the reason: what was missing, or the decision that needs a person.",
+   "answer_from": "glossary: Escalate",
    "terms": [
     {
      "term": "Escalate",
@@ -815,6 +828,7 @@
    "title": "How do we know it works?",
    "priority": true,
    "answer": "A managed collection of questions, each stored with its expected answer and other information, from which test sets and examples are drawn.",
+   "answer_from": "glossary: Question bank",
    "terms": [
     {
      "term": "Question bank",
@@ -869,6 +883,7 @@
    "title": "Who owns each decision?",
    "priority": true,
    "answer": "A specialist inside one subject, such as national accounts, who produces the data; also called a subject matter expert.",
+   "answer_from": "glossary: Vertical domain expert",
    "terms": [
     {
      "term": "Vertical domain expert",
@@ -919,6 +934,7 @@
    "title": "What changes at full scale?",
    "priority": false,
    "answer": "A version that people depend on for their ongoing work, with all the organisation's data, documents and users, and a named team responsible for running it and for correcting its errors.",
+   "answer_from": "glossary: Full-scale production version",
    "terms": [
     {
      "term": "Full-scale production version",
@@ -1035,6 +1051,7 @@
    "title": "What happens when a question refers to a complex calculation?",
    "priority": false,
    "answer": "The method that calculates real NNI per head at constant 2021 PPPs and splits its growth exactly into five parts.",
+   "answer_from": "glossary: NNI model",
    "terms": [
     {
      "term": "NNI model",
@@ -1096,6 +1113,7 @@
    "title": "Do the parts add up to the total?",
    "priority": false,
    "answer": "The method that calculates real NNI per head at constant 2021 PPPs and splits its growth exactly into five parts.",
+   "answer_from": "glossary: NNI model",
    "terms": [
     {
      "term": "NNI model",
@@ -1141,6 +1159,7 @@
    "title": "Can I ask \"what if\"?",
    "priority": true,
    "answer": "The kind of question: in our demonstration version, one of Q1 to Q8, AMB (too vague to answer as asked) or OUT (outside what the demonstration version answers).",
+   "answer_from": "glossary: Question type",
    "terms": [
     {
      "term": "Question type",
@@ -1193,6 +1212,7 @@
    "title": "Why are questions with dates and time complicated to answer?",
    "priority": true,
    "answer": "The last year with data, which differs by economy, by edition and by measure.",
+   "answer_from": "glossary: Ragged edge",
    "terms": [
     {
      "term": "Ragged edge",
@@ -1253,6 +1273,7 @@
    "title": "Why are questions about stocks, flows and prices complicated?",
    "priority": false,
    "answer": "A number used to capture a concept but with a formula linking it to data.",
+   "answer_from": "glossary: Measure",
    "terms": [
     {
      "term": "Measure",

@@ -105,7 +105,9 @@ def build():
             "page": int(row["page"]),
             "title": row["title"],
             "priority": row["priority"] == "yes",
-            "answer": first_sentence(glossary[terms[0]]["definition"]),
+            "answer": (row["opening"] if row["opening_status"] == "approved"
+                       else first_sentence(glossary[terms[0]]["definition"])),
+            "answer_from": "Lavan" if row["opening_status"] == "approved" else "glossary: " + terms[0],
             "terms": [{"term": t, "definition": glossary[t]["definition"]} for t in terms],
         }
         if row["example_question"]:
