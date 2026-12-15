@@ -4,5 +4,5 @@ example,Governed and plain RAG answers to the same question,approved,"Lavan, 15 
 governed,Governed RAG,draft,Claude's draft; Lavan rewrites
 plain,Plain RAG (Chapter 11),draft,Claude's draft; Lavan rewrites
 does_not_do,What it does not do,approved,"Helix's page type; Lavan, 15 Dec 2026"
-full_scale,This demonstration and full scale,draft,Claude's draft; Lavan rewrites
+full_scale,This demonstration versus full scale,approved,"Lavan, 15 Dec 2026"
 read_more,Read more,draft,Claude's draft; Lavan rewrites
