@@ -76,7 +76,7 @@
    "page": 2,
    "title": "What does Governed RAG add to RAG?",
    "priority": true,
-   "answer": "For anyone querying a business's data, plain RAG can give a figure (or a passage) with a source, but metadata appears only when what is retrieved happens to contain it. In Governed RAG, the metadata shown with each figure, such as its source, is supplied with fixed rules. The demonstration version contains figures supplied by a model run beforehand, the NNI model, some read from published series and some calculated, as is common with economic data; the source, edition and data quality rating (DQR) are given alongside each figure. At full scale, more is shown with each figure: the known measurement problems of its measure, and how closely the measure captures a concept in the question.",
+   "answer": "For anyone querying a business's data, plain RAG can give a figure (or a passage) with a source, but metadata appears only when what is retrieved happens to contain it. In Governed RAG, the metadata shown with each figure, such as its source, is supplied with fixed rules. The demonstration version contains figures supplied by a model run beforehand with some read from published series and some calculated. This mix is common with economic data. What matters is that the source, edition and data quality rating (DQR) are given alongside each figure. At full scale, more is shown with each figure: the known measurement problems of its measure, and how closely the measure captures a concept in the question.",
    "answer_from": "Lavan",
    "terms": [
     {
