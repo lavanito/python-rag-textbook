@@ -579,7 +579,7 @@
   },
   {
    "page": 10,
-   "title": "What happens when a question is vague?",
+   "title": "What happens when a question can be read in more than one way?",
    "priority": true,
    "answer": "A concept that both describes and judges, such as wellbeing: saying an economy's wellbeing is higher states a fact and also judges the economy better.",
    "answer_from": "glossary: Thick concept",
@@ -816,7 +816,7 @@
    "related": [
     {
      "page": 10,
-     "title": "What happens when a question is vague?"
+     "title": "What happens when a question can be read in more than one way?"
     },
     {
      "page": 20,

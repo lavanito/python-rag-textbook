@@ -8,7 +8,7 @@ page,title,priority,glossary_terms,example_question,faq,full_scale_rows,book_sec
 7,"Which economy, year, edition and measure is a figure for?",,Measure;Facet,q1-01,,1,A.4,4;21,,,,not written
 8,Where does each sentence come from?,,Support;Trace;Provenance,q2-02,,11,14.5,1;2,,,,not written
 9,Who may see which passages?,yes,Entitlements;Licence filter;Use mode;Withheld passage,q6-01,,7,8.2;8.4,8,,,,not written
-10,What happens when a question is vague?,yes,Thick concept;Route;Question type,amb-01,,9,12.1,11;13,,,,not written
+10,What happens when a question can be read in more than one way?,yes,Thick concept;Route;Question type,amb-01,,9,12.1,11;13,,,,not written
 11,Which words does the system understand?,,Controlled vocabulary;Alias;Alternative label;Query expansion,q2-22,,15,5.4,12;4,,,,not written
 12,How are the concepts connected?,,Knowledge graph;Thesaurus;Relation,q2-04,,6,5.3;5.5,11;4,,,,not written
 13,What happens when the data cannot answer?,yes,Escalate;Ragged edge;Answerable question,out-03,,9;12,12.5.5;13.5.5,10;20,,,,not written
