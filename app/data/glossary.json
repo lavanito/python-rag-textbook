@@ -864,14 +864,14 @@
    "term": "Governed RAG",
    "preferred_label": "Governed RAG",
    "alternative_labels": [],
-   "definition": "A version of retrieval-augmented generation (RAG) in which the passages are chosen and every figure is supplied with fixed rules before the language model is called; the language model's output is used only for an explanation, which is checked. Suited to questions whose answers need data and calculation logic as well as text. The figures are not calculated in the RAG step: they are results stored from a model run beforehand, such as the NNI model's split of growth into five parts, and the relations between them, such as which inputs each measure is built from, are recorded in a knowledge graph. Its purpose is that every figure can be traced and checked, and cannot be changed by the language model.",
+   "definition": "A version of retrieval-augmented generation (RAG) in which the passages are chosen and every figure is supplied with fixed rules (set in advance and applied in the same way to every question) before the language model is called; the language model's output is used only for an explanation, which is checked. Suited to questions whose answers need data and calculation logic as well as text. The figures are not calculated in the RAG step: they are results stored from a model run beforehand, such as the NNI model's split of growth into five parts, and the relations between them, such as which inputs each measure is built from, are recorded in a knowledge graph. Its purpose is that every figure can be traced and checked, and cannot be changed by the language model. In contrast, we use the term plain RAG for retrieval-augmented generation in which figures are supplied without fixed rules and the language model's output is not checked: any figure, source or metadata in a reply comes only from what was retrieved, as in Chapter 11.",
    "cite": "",
    "link_forms": [
     "Governed RAG"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-15"
   },
   {
    "id": "graph-database",
