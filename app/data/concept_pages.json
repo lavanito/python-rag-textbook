@@ -146,7 +146,8 @@
      "page": 13,
      "title": "What happens when the data cannot answer?"
     }
-   ]
+   ],
+   "what_it_does_not_do": "An error is much more likely when a reply contains a figure that is in neither the question nor the figures supplied, or an explanation the passages do not support. In plain RAG this is not flagged, so the user has to find the errors and decide how far to trust the reply. In Governed RAG, figures are calculated by code, not written by the language model. Each explanation is checked for support and for the presence of unsupported numbers, and dropped if it fails. Even in the demonstration version, the reader is told what happened: the figures come from code, and a dropped explanation is replaced by an italic demonstrator note. At full scale, more can be said: the error rate of each check is measured, and every dropped explanation is read by the vertical domain expert."
   },
   {
    "page": 3,
