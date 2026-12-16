@@ -8,7 +8,7 @@ section "What it does not do" states operating limits as numbers, in Helix's
 format (limit and value), generated from the files and tested, so the page
 claims no more than the code does; one Limits reference section lists them
 all. Values are worked out here from the files, never typed; the labels are
-fixed text for Lavan to approve. Generated files are never edited by hand.
+fixed text, approved by Lavan on 16 Dec 2026. Generated files are never edited by hand.
 """
 
 import csv
@@ -128,7 +128,7 @@ def build():
     ]
     rows = [{"id": i, "area": a, "limit": l, "value": v, "from": f} for i, a, l, v, f in limits]
     assert {r["area"] for r in rows} <= set(AREAS)
-    return {"note": "Written by tools/build_limits.py; do not edit by hand. Labels are drafts until Lavan approves them.",
+    return {"note": "Written by tools/build_limits.py; do not edit by hand. Labels approved by Lavan, 16 Dec 2026.",
             "areas": AREAS, "limits": rows}
 
 

@@ -5,7 +5,7 @@
   "example": "Governed and plain RAG answers to the same question",
   "governed": "Governed RAG",
   "plain": "Plain RAG (Chapter 11)",
-  "does_not_do": "What it does not do",
+  "does_not_do": "Limitations of the demonstration version",
   "full_scale": "This demonstration versus full scale",
   "read_more": "Read more"
  },
