@@ -714,68 +714,68 @@
    "approved": "2026-12-16"
   },
   "nav_audit": {
-   "text": "Audit of each job",
-   "approved": ""
+   "text": "Do you need Governed RAG?",
+   "approved": "2026-12-16"
   },
   "audit_heading": {
-   "text": "Next step: audit each job before building",
-   "approved": ""
+   "text": "Do you need Governed RAG? Audit each job before building",
+   "approved": "2026-12-16"
   },
   "audit_source": {
    "text": "A job is something your data product is used for, such as checking the price in a contract. Place each job by the two costs used to judge the use cases on this page.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_wrong": {
    "text": "Cost of a wrong answer",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_unanswered": {
    "text": "Cost of an unanswered question",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_low": {
    "text": "Low",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_high": {
    "text": "High",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_build": {
    "text": "Build with Governed RAG",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_build_text": {
    "text": "Figures are supplied with fixed rules, each with its source, edition and data quality rating. A question outside the data goes to an analyst. Examples: a benchmark price; a reported carbon footprint.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_partly": {
    "text": "Fits partly",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_partly_text": {
    "text": "A document not found can cost as much as a wrong answer, so the miss rate of the search is reported and a named role reads the passages cited. Example: documents under investigation.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_leave": {
    "text": "Leave as it is",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_leave_text": {
    "text": "Neither cost is high enough to pay for the rules and checks. Example: a routine internal lookup.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_assistant": {
    "text": "Use a general AI assistant",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_assistant_text": {
    "text": "The text is checked by the reader before it is used. Example: the draft of an email.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "audit_action": {
    "text": "List the jobs your data product is used for, place each one here, then score 50 to 100 real questions for the job with the highest value.",
-   "approved": ""
+   "approved": "2026-12-16"
   }
  },
  "reply_wording": {

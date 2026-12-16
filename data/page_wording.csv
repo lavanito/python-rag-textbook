@@ -177,19 +177,19 @@ review_all,All rows,2026-12-16
 review_attempt,Attempt,2026-12-16
 review_problem,Problem,2026-12-16
 review_roles,Steps done by each domain expert,2026-12-16
-nav_audit,Audit of each job,
-audit_heading,Next step: audit each job before building,
-audit_source,"A job is something your data product is used for, such as checking the price in a contract. Place each job by the two costs used to judge the use cases on this page.",
-audit_wrong,Cost of a wrong answer,
-audit_unanswered,Cost of an unanswered question,
-audit_low,Low,
-audit_high,High,
-audit_build,Build with Governed RAG,
-audit_build_text,"Figures are supplied with fixed rules, each with its source, edition and data quality rating. A question outside the data goes to an analyst. Examples: a benchmark price; a reported carbon footprint.",
-audit_partly,Fits partly,
-audit_partly_text,"A document not found can cost as much as a wrong answer, so the miss rate of the search is reported and a named role reads the passages cited. Example: documents under investigation.",
-audit_leave,Leave as it is,
-audit_leave_text,Neither cost is high enough to pay for the rules and checks. Example: a routine internal lookup.,
-audit_assistant,Use a general AI assistant,
-audit_assistant_text,The text is checked by the reader before it is used. Example: the draft of an email.,
-audit_action,"List the jobs your data product is used for, place each one here, then score 50 to 100 real questions for the job with the highest value.",
+nav_audit,Do you need Governed RAG?,2026-12-16
+audit_heading,Do you need Governed RAG? Audit each job before building,2026-12-16
+audit_source,"A job is something your data product is used for, such as checking the price in a contract. Place each job by the two costs used to judge the use cases on this page.",2026-12-16
+audit_wrong,Cost of a wrong answer,2026-12-16
+audit_unanswered,Cost of an unanswered question,2026-12-16
+audit_low,Low,2026-12-16
+audit_high,High,2026-12-16
+audit_build,Build with Governed RAG,2026-12-16
+audit_build_text,"Figures are supplied with fixed rules, each with its source, edition and data quality rating. A question outside the data goes to an analyst. Examples: a benchmark price; a reported carbon footprint.",2026-12-16
+audit_partly,Fits partly,2026-12-16
+audit_partly_text,"A document not found can cost as much as a wrong answer, so the miss rate of the search is reported and a named role reads the passages cited. Example: documents under investigation.",2026-12-16
+audit_leave,Leave as it is,2026-12-16
+audit_leave_text,Neither cost is high enough to pay for the rules and checks. Example: a routine internal lookup.,2026-12-16
+audit_assistant,Use a general AI assistant,2026-12-16
+audit_assistant_text,The text is checked by the reader before it is used. Example: the draft of an email.,2026-12-16
+audit_action,"List the jobs your data product is used for, place each one here, then score 50 to 100 real questions for the job with the highest value.",2026-12-16
