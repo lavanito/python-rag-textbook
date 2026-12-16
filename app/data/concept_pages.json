@@ -811,7 +811,7 @@
    "full_scale": [
     {
      "in_this_build": "Questions sorted into question types by keyword rules; a typed question read in parts, with each part open to correction by the user.",
-     "at_full_scale": "Questions sorted into question types by a small or fine-tuned language model, with routing accuracy measured all the time; the catalogue of measures kept by the vertical domain expert for each subject.",
+     "at_full_scale": "Questions sorted into question types by a small language model, with routing accuracy measured all the time; the catalogue of measures kept by the vertical domain expert for each subject.",
      "agreed": "2026-11-27"
     }
    ],
@@ -1025,7 +1025,7 @@
    "full_scale": [
     {
      "in_this_build": "Questions sorted into question types by keyword rules; a typed question read in parts, with each part open to correction by the user.",
-     "at_full_scale": "Questions sorted into question types by a small or fine-tuned language model, with routing accuracy measured all the time; the catalogue of measures kept by the vertical domain expert for each subject.",
+     "at_full_scale": "Questions sorted into question types by a small language model, with routing accuracy measured all the time; the catalogue of measures kept by the vertical domain expert for each subject.",
      "agreed": "2026-11-27"
     },
     {
@@ -1270,7 +1270,7 @@
     },
     {
      "in_this_build": "Questions sorted into question types by keyword rules; a typed question read in parts, with each part open to correction by the user.",
-     "at_full_scale": "Questions sorted into question types by a small or fine-tuned language model, with routing accuracy measured all the time; the catalogue of measures kept by the vertical domain expert for each subject.",
+     "at_full_scale": "Questions sorted into question types by a small language model, with routing accuracy measured all the time; the catalogue of measures kept by the vertical domain expert for each subject.",
      "agreed": "2026-11-27"
     },
     {
