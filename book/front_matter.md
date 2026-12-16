@@ -1,4 +1,4 @@
-# Python RAG
+# The Governed RAG
 
 ## About this book
 
