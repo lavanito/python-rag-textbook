@@ -626,8 +626,8 @@
    "approved": "2026-12-16"
   },
   "comparison_intro": {
-   "text": "{questions} questions in the question bank were also answered with plain RAG, using the same language model. {definitions} of them are definition questions.",
-   "approved": "2026-12-16"
+   "text": "{questions} questions in the question bank were also answered with plain RAG, using the same language model: {figures} routed to the NNI model for a figure, {definitions} definition questions, and {sent_back} that cannot be answered as asked.",
+   "approved": ""
   },
   "comparison_fair": {
    "text": "The comparison has a limit: plain RAG was supplied with passages only, not with the figures, so it could not have given a figure from the data.",

@@ -155,7 +155,7 @@ concept_faq,Questions and answers,2026-12-16
 concept_book,In the book,2026-12-16
 concept_related,Related pages,2026-12-16
 concept_passages,Passages supplied,2026-12-16
-comparison_intro,"{questions} questions in the question bank were also answered with plain RAG, using the same language model. {definitions} of them are definition questions.",2026-12-16
+comparison_intro,"{questions} questions in the question bank were also answered with plain RAG, using the same language model: {figures} routed to the NNI model for a figure, {definitions} definition questions, and {sent_back} that cannot be answered as asked.",
 comparison_fair,"The comparison has a limit: plain RAG was supplied with passages only, not with the figures, so it could not have given a figure from the data.",2026-12-16
 comparison_item,What is counted,2026-12-16
 comparison_na,Does not apply,2026-12-16
