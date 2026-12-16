@@ -73,6 +73,9 @@ def test_comparison_counts():
     asked = [i for i in ids if bank[i]["explanation"]["status"] not in {"none", "lookup"}]
     assert counts["explained"]["out_of"] == len(asked) == 6 and counts["explained"]["plain"] is None
     assert counts["not_supplied"]["plain"] == 2 and counts["uncited"]["plain"] == 38
+    # Each kind of question is counted out of its own number, by the route set in the question bank (Lavan, 16 Dec).
+    assert data["kinds"] == {"figure": 8, "quoted": 32, "sent_back": 2}
+    assert all(counts[k]["out_of"] == n for k, n in data["kinds"].items())
     # Each Governed RAG reply is in one group only: a figure, quoted passages, sent back, or nothing.
     assert sum(counts[k]["governed"] for k in ("figure", "quoted", "sent_back", "nothing")) == 42
     assert "could not have given a figure" in saved("page")["wording"]["comparison_fair"]["text"]

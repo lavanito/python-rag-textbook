@@ -11,7 +11,6 @@ nav_lessons,Lessons for a production version,2026-11-27
 nav_changes,Change log,2026-11-27
 nav_faq,Questions and answers,2026-11-27
 nav_sources,Sources,2026-11-27
-nav_audit,AI resilience audit,2026-11-28
 use_mode,Use mode,2026-11-27
 use_mode_non_commercial,Non-commercial,2026-11-27
 use_mode_commercial,Commercial,2026-11-27
@@ -68,25 +67,12 @@ cost_out,Tokens out per question,2026-11-27
 cost_seconds,Laptop seconds per question,2026-11-27
 lessons_worked,What worked,2026-11-27
 lessons_needs,What a production version needs,2026-11-27
-audit_heading,Next step: an AI resilience audit of how your data is produced and used,2026-11-28
-audit_source,"AI Resilience Audit (Centellic, Clare Bolton, July 2026): products placed by value and by AI risk, with a strategy for each quarter.",2026-11-27
-audit_value,Value,2026-11-27
-audit_risk,AI risk,2026-11-27
-audit_grow,Grow,2026-11-27
-audit_milk,Milk or transition,2026-11-27
-audit_continue,Continue,2026-11-27
-audit_stop,Stop or automate,2026-11-27
-audit_nni,"Figures supplied from data with a stated source, edition and DQR (this page)",2026-11-28
-audit_contrast,"Answers from a language model alone, with no passages and no data (the comparison under each reply)",2026-11-28
-audit_action,"Audit, regularly and as part of normal work, how your data is produced and used, and whether it is ready for use with AI.",2026-11-28
 sources_corpus,Passages,2026-11-27
 sources_data,Data,2026-11-27
 footer,© 2026 Lavan Mahadeva Limited. Author: Lavan Mahadeva.,2026-11-27
 sandwich_before,Filters;Routing;Parameters;Retrieval;Figures;Template part,2026-11-27
 sandwich_model,Language model: its output is used for the explanation only,2026-11-27
 sandwich_after,Checks;Record;Token count,2026-11-27
-audit_low,Low,2026-11-27
-audit_high,High,2026-11-27
 explanation_executive,The explanation and the definition lines are shown in full replies only.,2026-11-27
 step,Step,2026-11-27
 chapters,Chapters,2026-11-27
@@ -155,7 +141,7 @@ concept_faq,Questions and answers,2026-12-16
 concept_book,In the book,2026-12-16
 concept_related,Related pages,2026-12-16
 concept_passages,Passages supplied,2026-12-16
-comparison_intro,"{questions} questions in the question bank were also answered with plain RAG, using the same language model. {definitions} of them are definition questions.",2026-12-16
+comparison_intro,"{questions} questions in the question bank were also answered with plain RAG, using the same language model: {figures} routed to the NNI model for a figure, {definitions} definition questions, and {sent_back} that cannot be answered as asked.",2026-12-16
 comparison_fair,"The comparison has a limit: plain RAG was supplied with passages only, not with the figures, so it could not have given a figure from the data.",2026-12-16
 comparison_item,What is counted,2026-12-16
 comparison_na,Does not apply,2026-12-16
@@ -191,3 +177,19 @@ review_all,All rows,2026-12-16
 review_attempt,Attempt,2026-12-16
 review_problem,Problem,2026-12-16
 review_roles,Steps done by each domain expert,2026-12-16
+nav_audit,Do you need Governed RAG?,2026-12-16
+audit_heading,Do you need Governed RAG? Audit each job before building,2026-12-16
+audit_source,"A job is something your data product is used for, such as checking the price in a contract. Place each job by the two costs used to judge the use cases on this page.",2026-12-16
+audit_wrong,Cost of a wrong answer,2026-12-16
+audit_unanswered,Cost of an unanswered question,2026-12-16
+audit_low,Low,2026-12-16
+audit_high,High,2026-12-16
+audit_build,Build with Governed RAG,2026-12-16
+audit_build_text,"Figures are supplied with fixed rules, each with its source, edition and data quality rating. A question outside the data goes to an analyst. Examples: a benchmark price; a reported carbon footprint.",2026-12-16
+audit_partly,Fits partly,2026-12-16
+audit_partly_text,"A document not found can cost as much as a wrong answer, so the miss rate of the search is reported and a named role reads the passages cited. Example: documents under investigation.",2026-12-16
+audit_leave,Leave as it is,2026-12-16
+audit_leave_text,Neither cost is high enough to pay for the rules and checks. Example: a routine internal lookup.,2026-12-16
+audit_assistant,Use a general AI assistant,2026-12-16
+audit_assistant_text,The text is checked by the reader before it is used. Example: the draft of an email.,2026-12-16
+audit_action,"List the jobs your data product is used for, place each one here, then score 50 to 100 real questions for the job with the highest value.",2026-12-16
