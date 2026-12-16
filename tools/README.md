@@ -13,6 +13,7 @@ These scripts are for maintaining the data, not part of the book's code.
 | `build_bank_replies.py` | Writes `app/data/bank_replies.json`, the replies to the 56 bank questions in both use modes (A5) |
 | `build_faq.py` | Writes `app/data/faq.json`, the page's questions and answers, from `data/faq.csv` (A5) |
 | `build_page_text.py` | Writes `app/data/lessons.json`, `at_full_scale.json`, `sources.json` and `walkthrough.json` from the book and the records (A5) |
+| `build_comparison.py`, `build_use_cases.py`, `build_review_list.py` | Write the data behind the page types of the same names (A6p) |
 | `run_commercial_explanations.py` | Laptop only: asks for the explanations again in commercial use where the evidence changes; writes `data/answers/a5_explanations_commercial.jsonl` |
 
 ## Adding a passage

@@ -89,7 +89,7 @@ MEANS_AS_ACTOR = re.compile(
 # Matches where the subject is something else.
 NOT_AN_ACTOR = ["steps that call the language model use tokens"]
 PAGE_TEXT_FILES = ["method_and_caveats", "coverage_grid", "change_log", "faq", "lessons", "at_full_scale",
-                   "sources", "walkthrough", "glossary"]
+                   "sources", "walkthrough", "glossary", "use_cases", "pilot_checklist", "limits"]
 
 
 def strings_in(value):

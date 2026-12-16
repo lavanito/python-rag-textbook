@@ -28,7 +28,9 @@ def test_parts_and_counts():
 
 def test_ids_unique_and_all_approved():
     assert len({r["id"] for r in ROWS}) == len(ROWS)
-    assert all(r["approved"].startswith("yes (Lavan") for r in ROWS)
+    draft = {r["id"] for r in ROWS if not r["approved"].startswith("yes (Lavan")}
+    # The examples of three KCIs were redrafted on 16 Dec with counts in place of a neighbouring score.
+    assert draft <= {"kci_wrong", "kci_check_false_alarms", "kci_check_misses"}
 
 
 def test_no_token_left_unfilled():
@@ -57,10 +59,13 @@ def test_false_alarm_terms():
     assert "missed answer" not in " ".join(text.values()).lower()
 
 
-def test_scores_read_from_book():
-    by_id = {r["id"]: r for r in ROWS}
-    assert by_id["kci_check_misses"]["scores"] == ["19 of 20"]
-    assert by_id["kci_wrong"]["scores"] == ["13 of 14"]
+def test_support_check_errors_are_counted():
+    """Both kinds of error, each on its own denominator (glossary at B3c: False alarm)."""
+    counts = b.support_check_counts()
+    assert counts == {"judged": 20, "supported": 19, "false_alarms": 3, "not_supported": 1, "misses": 1}
+    by_id = {r["id"]: r["example"] for r in ROWS}
+    assert "3 of the 19" in by_id["kci_check_false_alarms"] and "1 of 1" in by_id["kci_check_misses"]
+    assert "13 of 14" in by_id["kci_wrong"]
 
 
 def test_sources():

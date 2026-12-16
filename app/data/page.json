@@ -556,6 +556,218 @@
   "dn_owners": {
    "text": "Demonstrator note: in this demonstration version, one person writes each definition and rating reason as the vertical domain expert and checks it as the horizontal domain expert. In a full-scale production version, each definition and rating reason would have a named owner in the team that produces the data, and a different person would check it.",
    "approved": "2026-11-28"
+  },
+  "nav_what": {
+   "text": "What it is",
+   "approved": ""
+  },
+  "nav_comparison": {
+   "text": "Comparison with plain RAG",
+   "approved": ""
+  },
+  "nav_use_cases": {
+   "text": "Use cases",
+   "approved": ""
+  },
+  "nav_pilot": {
+   "text": "Pilot checklist and value report",
+   "approved": ""
+  },
+  "nav_limits": {
+   "text": "Operating limits",
+   "approved": ""
+  },
+  "nav_review": {
+   "text": "Review list",
+   "approved": ""
+  },
+  "nav_group_about": {
+   "text": "About Governed RAG",
+   "approved": ""
+  },
+  "nav_group_reference": {
+   "text": "The demonstration version",
+   "approved": ""
+  },
+  "what_concepts": {
+   "text": "Concepts, each as a question",
+   "approved": ""
+  },
+  "what_concepts_intro": {
+   "text": "Each question opens a short page: the terms, one example answered with Governed RAG and with plain RAG, the operating limits, and what changes at full scale.",
+   "approved": ""
+  },
+  "what_question": {
+   "text": "Question",
+   "approved": ""
+  },
+  "what_terms": {
+   "text": "Terms",
+   "approved": ""
+  },
+  "concept_back": {
+   "text": "All concepts",
+   "approved": ""
+  },
+  "concept_faq": {
+   "text": "Questions and answers",
+   "approved": ""
+  },
+  "concept_book": {
+   "text": "In the book",
+   "approved": ""
+  },
+  "concept_related": {
+   "text": "Related pages",
+   "approved": ""
+  },
+  "concept_passages": {
+   "text": "Passages supplied",
+   "approved": ""
+  },
+  "comparison_intro": {
+   "text": "{questions} questions in the question bank were also answered with plain RAG, using the same language model. {definitions} of them are definition questions.",
+   "approved": ""
+  },
+  "comparison_fair": {
+   "text": "The comparison has a limit: plain RAG was supplied with passages only, not with the figures, so it could not have given a figure from the data.",
+   "approved": ""
+  },
+  "comparison_item": {
+   "text": "What is counted",
+   "approved": ""
+  },
+  "comparison_na": {
+   "text": "Does not apply",
+   "approved": ""
+  },
+  "comparison_replies": {
+   "text": "The two replies to each question",
+   "approved": ""
+  },
+  "comparison_cut": {
+   "text": "This reply stopped at the reply limit.",
+   "approved": ""
+  },
+  "use_cases_intro": {
+   "text": "Each use case below is judged by that sentence. Only the indicator database is built in this demonstration version.",
+   "approved": ""
+  },
+  "use_case_product": {
+   "text": "Data product",
+   "approved": ""
+  },
+  "use_case_reader": {
+   "text": "Reader",
+   "approved": ""
+  },
+  "use_case_example": {
+   "text": "Example question",
+   "approved": ""
+  },
+  "use_case_wrong": {
+   "text": "Cost of a wrong answer",
+   "approved": ""
+  },
+  "use_case_unanswered": {
+   "text": "Cost of an unanswered question",
+   "approved": ""
+  },
+  "use_case_fit": {
+   "text": "Fit",
+   "approved": ""
+  },
+  "use_case_shown": {
+   "text": "Shown with each figure, by fixed rules",
+   "approved": ""
+  },
+  "use_case_passed": {
+   "text": "Passed to",
+   "approved": ""
+  },
+  "use_case_kcis": {
+   "text": "Key control indicators (KCIs) to watch",
+   "approved": ""
+  },
+  "use_case_demo": {
+   "text": "In this demonstration version",
+   "approved": ""
+  },
+  "sources_cited": {
+   "text": "Sources",
+   "approved": ""
+  },
+  "pilot_intro": {
+   "text": "For a pilot of Governed RAG on your own data product",
+   "approved": " with this demonstration version as the example."
+  },
+  "pilot_area": {
+   "text": "Area",
+   "approved": ""
+  },
+  "pilot_text": {
+   "text": "What to settle",
+   "approved": ""
+  },
+  "pilot_measure": {
+   "text": "What to measure",
+   "approved": ""
+  },
+  "pilot_example": {
+   "text": "Example: this demonstration version",
+   "approved": ""
+  },
+  "pilot_full_scale": {
+   "text": "In a full-scale production version",
+   "approved": ""
+  },
+  "pilot_value_intro": {
+   "text": "The measures are grouped into three species of metric, after Patil.",
+   "approved": ""
+  },
+  "limits_intro": {
+   "text": "Every operating limit of this demonstration version, with its value. The values are read from the files when the page is built.",
+   "approved": ""
+  },
+  "limits_limit": {
+   "text": "Limit",
+   "approved": ""
+  },
+  "limits_value": {
+   "text": "Value",
+   "approved": ""
+  },
+  "review_intro": {
+   "text": "{total} rows from the run of {run}, on {questions} questions.",
+   "approved": ""
+  },
+  "review_check": {
+   "text": "Check",
+   "approved": ""
+  },
+  "review_problems": {
+   "text": "Problems",
+   "approved": ""
+  },
+  "review_questions": {
+   "text": "Questions",
+   "approved": ""
+  },
+  "review_all": {
+   "text": "All rows",
+   "approved": ""
+  },
+  "review_attempt": {
+   "text": "Attempt",
+   "approved": ""
+  },
+  "review_problem": {
+   "text": "Problem",
+   "approved": ""
+  },
+  "review_roles": {
+   "text": "Steps done by each domain expert",
+   "approved": ""
   }
  },
  "reply_wording": {

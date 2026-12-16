@@ -7,7 +7,6 @@
    "area": "Purpose",
    "text": "Which questions is the Governed RAG meant to answer, and for whom? What does a wrong answer cost them, and what does an unanswered question cost them? Which role answers for its replies?",
    "example": "Questions on the national income of 6 economies, for an analyst; the thesis: a wrong answer costs much more than an unanswered question",
-   "scores": [],
    "full_scale": "Value report rows (KPIs); thesis of 15 Dec",
    "approved": "yes (Lavan, 16 Dec 20:17, in chat)"
   },
@@ -17,7 +16,6 @@
    "area": "Limits",
    "text": "Which questions, data and uses are outside the Governed RAG's limits, and what happens to a question outside them?",
    "example": "23 operating limits, generated from the files; a question outside them is clarified, escalated or dropped",
-   "scores": [],
    "full_scale": "Operating limits; areas Data, Questions, Access",
    "approved": "yes (Lavan, 16 Dec 20:17, in chat)"
   },
@@ -27,7 +25,6 @@
    "area": "Finding errors",
    "text": "How is an error found, and how soon? Which checks run on every reply; which summary figures of their results are watched, by which role and how often; and which flagged replies are read in full, and by which role?",
    "example": "Checks run on every reply; a dropped explanation is replaced by a demonstrator note; time to find an error not measured",
-   "scores": [],
    "full_scale": "Area 'Finding and undoing errors'; KCI 'Time to find an error'",
    "approved": "yes (Lavan, 16 Dec 20:17, in chat)"
   },
@@ -37,7 +34,6 @@
    "area": "Undoing errors",
    "text": "Which role can stop the Governed RAG, and when? How is a wrong figure, record, edition or rule put back, and has that been tried?",
    "example": "Figures pinned to one version of the NNI model and one edition, so a release can be put back; putting back a release never tried",
-   "scores": [],
    "full_scale": "Area 'Finding and undoing errors'",
    "approved": "yes (Lavan, 16 Dec 20:17, in chat)"
   },
@@ -47,7 +43,6 @@
    "area": "Data",
    "text": "Which datasets the pilot covers, each with its definition, source and owner; how each edition (version) of the data is kept, and whether an answer can be shown as it was on an earlier date",
    "example": "6 economies; 13 measures with figures, 3 more listed without; 2 editions stored in full; annual only",
-   "scores": [],
    "full_scale": "Rows 1, 2, 14, 16",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -57,7 +52,6 @@
    "area": "Calculation",
    "text": "Which calculations or rules produce the figures, if any; which role approves them; and that every answer uses the same definitions",
    "example": "One method, the NNI model, run beforehand; its formulas tested on every stored figure",
-   "scores": [],
    "full_scale": "Row 3",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -67,7 +61,6 @@
    "area": "Documents and knowledge graph",
    "text": "Which documents are in scope and which role may add or remove them; that the names of things and the relations between them are kept in one place and checked before use",
    "example": "57 passages from 10 sources; 66 entities, 130 triples, 13 relations; checked by SHACL shapes",
-   "scores": [],
    "full_scale": "Rows 4, 6, 15",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -77,7 +70,6 @@
    "area": "Questions",
    "text": "A bank of test questions written by the vertical domain expert, run again after every change; routing accuracy: how often questions are sorted into the right question type and route",
    "example": "56 bank questions, 78 test questions; questions sorted into 10 question types by keyword rules",
-   "scores": [],
    "full_scale": "Rows 8, 9, 10, 12",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -87,7 +79,6 @@
    "area": "Replies and checks",
    "text": "The false-alarm rate and the miss rate of each check; which dropped explanations are read in full, and by which role; how fast the right passages or records are found at the pilot's volume",
    "example": "Explanations checked by word overlap, 1 retry, dropped if they fail; up to 5 passages per explanation",
-   "scores": [],
    "full_scale": "Rows 5, 11",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -97,7 +88,6 @@
    "area": "Data quality",
    "text": "Which data quality metadata is shown with each answer; which role decides the ratings and writes their reasons",
    "example": "84 ratings, each with a reason; 3 bands; not kept by edition",
-   "scores": [],
    "full_scale": "Row 17",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -107,7 +97,6 @@
    "area": "Access",
    "text": "That each customer sees only what their contract or licence covers",
    "example": "2 use modes, chosen by the user",
-   "scores": [],
    "full_scale": "Row 7",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -117,7 +106,6 @@
    "area": "Cost and time",
    "text": "Tokens, seconds and cost per question, with a limit for each route",
    "example": "Tokens and seconds per route, from saved runs",
-   "scores": [],
    "full_scale": "Row 13",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -127,7 +115,6 @@
    "area": "Finding and undoing errors",
    "text": "How an error is found, and how long that takes; which role can stop the Governed RAG, and when; how a wrong figure, record, edition or rule is put back, and whether that has been tried",
    "example": "Checks run on every reply; figures pinned to one version of the NNI model and one edition, so a release can be put back; time to find an error not measured; putting back a release never tried",
-   "scores": [],
    "full_scale": "New (after Patil, 'Safe Operating Speed')",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -137,7 +124,6 @@
    "area": "Key performance indicators (KPIs): directional, want movement",
    "text": "Questions answered without an analyst (should rise)",
    "example": "Not measured",
-   "scores": [],
    "full_scale": "New",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -147,7 +133,6 @@
    "area": "Key performance indicators (KPIs): directional, want movement",
    "text": "Analyst time per declined question: clarified, escalated or dropped (should fall)",
    "example": "Not measured",
-   "scores": [],
    "full_scale": "New",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -156,12 +141,9 @@
    "part": "Value report",
    "area": "Key control indicators (KCIs): rangebound, want stability",
    "text": "Wrong answers (the Governed RAG's misses): questions answered with a reply the vertical domain expert judges wrong, such as one with an unsupported number or an unsupported explanation. Miss rate: wrong answers divided by all questions whose reply the vertical domain expert judges wrong, whether answered or declined",
-   "example": "Read from the scores at build (Chapter 14)",
-   "scores": [
-    "13 of 14"
-   ],
+   "example": "Not measured for the Governed RAG as a whole. The nearest score, from Chapter 13, where the language model's output was used as the whole reply: 13 of 14 replies with no unsupported number",
    "full_scale": "Score names rows 9-10",
-   "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
+   "approved": "text: yes (Lavan, 16 Dec 20:05, in chat); example: draft for Lavan (16 Dec, RAGGDP_v37)"
   },
   {
    "id": "kci_unanswered",
@@ -169,7 +151,6 @@
    "area": "Key control indicators (KCIs): rangebound, want stability",
    "text": "Unanswered questions (the Governed RAG's false alarms): questions declined (clarified, escalated or dropped) that the vertical domain expert judges could have been answered correctly. False-alarm rate: unanswered questions divided by all questions the vertical domain expert judges could have been answered correctly",
    "example": "Not measured",
-   "scores": [],
    "full_scale": "Thesis of 15 Dec",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -178,24 +159,18 @@
    "part": "Value report",
    "area": "Key control indicators (KCIs): rangebound, want stability",
    "text": "False alarms of each check: supported explanations dropped by the check. False-alarm rate: false alarms divided by all explanations the vertical domain expert judges supported. A false alarm of a check can leave a question unanswered",
-   "example": "From the 20 sentences judged by the vertical domain expert in Chapter 14 (the check gave the same verdict for 17 of the 20); counts read at build",
-   "scores": [
-    "19 of 20"
-   ],
+   "example": "Support check: 3 of the 19 sentences judged supported (from 20 judged in Chapter 14)",
    "full_scale": "Row 11",
-   "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
+   "approved": "text: yes (Lavan, 16 Dec 20:05, in chat); example: draft for Lavan (16 Dec, RAGGDP_v37)"
   },
   {
    "id": "kci_check_misses",
    "part": "Value report",
    "area": "Key control indicators (KCIs): rangebound, want stability",
    "text": "Misses of each check: unsupported explanations passed by the check. Miss rate: misses divided by all explanations the vertical domain expert judges unsupported. A miss of a check can lead to a wrong answer. Always reported beside the check's false-alarm rate (glossary: False alarm)",
-   "example": "From the 20 sentences judged by the vertical domain expert in Chapter 14 (the check gave the same verdict for 17 of the 20); counts read at build",
-   "scores": [
-    "19 of 20"
-   ],
+   "example": "Support check: 1 of 1 judged only partly supported (from 20 judged in Chapter 14); one sentence is too few for a rate",
    "full_scale": "Row 11",
-   "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
+   "approved": "text: yes (Lavan, 16 Dec 20:05, in chat); example: draft for Lavan (16 Dec, RAGGDP_v37)"
   },
   {
    "id": "kci_metadata",
@@ -203,7 +178,6 @@
    "area": "Key control indicators (KCIs): rangebound, want stability",
    "text": "Share of figures and records shown with the data quality metadata the pilot sets: at least source, edition, owner and data quality rating; at full scale also the known measurement problems of each measure and how closely it captures the concept asked about",
    "example": "Source, edition and data quality rating on all figures (by design); known problems recorded but not shown",
-   "scores": [],
    "full_scale": "Row 17",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -213,7 +187,6 @@
    "area": "Key control indicators (KCIs): rangebound, want stability",
    "text": "Time to find an error: from an error reaching a reader to the role responsible knowing about it",
    "example": "Not measured",
-   "scores": [],
    "full_scale": "New (after Patil, 'Safe Operating Speed')",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -223,7 +196,6 @@
    "area": "Key assumption indicators (KAIs): exogenous, monitoring assumptions",
    "text": "Changes at the source: when each source issues a new edition, and how much the data change between editions, including revisions and changes to format or definitions",
    "example": "2 editions; revision sizes in data/series/revisions.csv",
-   "scores": [],
    "full_scale": "Rows 2, 14",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -233,7 +205,6 @@
    "area": "Key assumption indicators (KAIs): exogenous, monitoring assumptions",
    "text": "Changes to standards and rules, such as a new accounting or statistical standard, or AI regulation",
    "example": "2008 and 2025 SNA both in the corpus",
-   "scores": [],
    "full_scale": "New",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   }
