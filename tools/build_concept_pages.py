@@ -4,6 +4,7 @@ Run from the repository folder:
     python tools/build_concept_pages.py
 It writes app/data/concept_pages.json from:
     data/concept_page_headings.csv  the section headings (Lavan's wording)
+    app/data/limits.json            the operating limits ("What it does not do")
     data/concept_pages.csv          the 21 pages: titles (approved by Lavan,
                                     14 Dec 2026), glossary terms, example
                                     question, FAQ, full-scale rows, book
@@ -38,6 +39,7 @@ FAQ = REPO / "app" / "data" / "faq.json"
 FULL_SCALE = REPO / "app" / "data" / "at_full_scale.json"
 BOOK = REPO / "book"
 HEADINGS = REPO / "data" / "concept_page_headings.csv"
+LIMITS = REPO / "app" / "data" / "limits.json"   # written by tools/build_limits.py
 OUT = REPO / "app" / "data" / "concept_pages.json"
 BOOK_URL = "https://github.com/lavanito/python-rag-textbook/blob/main/book/"
 REPLY_LIMIT = 400          # Chapter 11's num_predict
@@ -97,6 +99,8 @@ def build():
     full_scale = json.loads(FULL_SCALE.read_text(encoding="utf-8"))["rows"]
     headings = book_headings()
     plain = plain_rag_replies()
+    limits = json.loads(LIMITS.read_text(encoding="utf-8"))["limits"]
+    by_id = {row["id"]: row for row in limits}
     rows = read_csv(PAGES)
     titles = {row["page"]: row["title"] for row in rows}
     pages = []
@@ -135,6 +139,8 @@ def build():
             file, heading = headings[key]
             page["book"].append({"section": heading, "file": file, "url": BOOK_URL + file})
         page["related"] = [{"page": int(n), "title": titles[n]} for n in split(row["related_pages"])]
+        page["limits"] = (limits if row["limits"] == "all"
+                          else [by_id[i] for i in split(row["limits"])])
         if row["what_it_does_not_do_status"] == "approved":
             page["what_it_does_not_do"] = row["what_it_does_not_do"]
         pages.append(page)

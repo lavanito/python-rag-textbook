@@ -70,6 +70,22 @@
      "page": 8,
      "title": "Where does each sentence come from?"
     }
+   ],
+   "limits": [
+    {
+     "id": "passages",
+     "area": "Documents and knowledge graph",
+     "limit": "Passages",
+     "value": "57 from 10 sources",
+     "from": "data/corpus/passages.jsonl"
+    },
+    {
+     "id": "plain_passages",
+     "area": "Replies",
+     "limit": "Passages sent to the language model (plain RAG)",
+     "value": "3",
+     "from": "ragbook/ch11_prompts.py"
+    }
    ]
   },
   {
@@ -146,6 +162,29 @@
      "page": 13,
      "title": "What happens when the data cannot answer?"
     }
+   ],
+   "limits": [
+    {
+     "id": "passages",
+     "area": "Documents and knowledge graph",
+     "limit": "Passages",
+     "value": "57 from 10 sources",
+     "from": "data/corpus/passages.jsonl"
+    },
+    {
+     "id": "measures",
+     "area": "Data",
+     "limit": "Measures",
+     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "from": "app/data/coverage_grid.json"
+    },
+    {
+     "id": "bank",
+     "area": "Questions",
+     "limit": "Question bank",
+     "value": "56 questions",
+     "from": "app/data/bank_replies.json"
+    }
    ]
   },
   {
@@ -214,6 +253,36 @@
      "page": 17,
      "title": "What happens when a question refers to a complex calculation?"
     }
+   ],
+   "limits": [
+    {
+     "id": "measures",
+     "area": "Data",
+     "limit": "Measures",
+     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "from": "app/data/coverage_grid.json"
+    },
+    {
+     "id": "economies",
+     "area": "Data",
+     "limit": "Economies",
+     "value": "6: United States, euro area, United Kingdom, Japan, China, India; Ireland is also readable on the page",
+     "from": "app/data/coverage_grid.json, figures.json"
+    },
+    {
+     "id": "years",
+     "area": "Data",
+     "limit": "Years",
+     "value": "2000 to 2025; the last year differs by economy (2024 or 2025 in the latest edition)",
+     "from": "app/data/figures.json"
+    },
+    {
+     "id": "editions",
+     "area": "Data",
+     "limit": "Editions",
+     "value": "2: latest (WDI 2026-10-08; PWT 11.0); archive (WDI 2024-03)",
+     "from": "app/data/figures.json"
+    }
    ]
   },
   {
@@ -281,6 +350,22 @@
      "page": 12,
      "title": "How are the concepts connected?"
     }
+   ],
+   "limits": [
+    {
+     "id": "measures",
+     "area": "Data",
+     "limit": "Measures",
+     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "from": "app/data/coverage_grid.json"
+    },
+    {
+     "id": "vocabulary",
+     "area": "Documents and knowledge graph",
+     "limit": "Controlled vocabulary",
+     "value": "63 terms in 5 concept schemes",
+     "from": "data/knowledge_graph/controlled_vocabulary.csv"
+    }
    ]
   },
   {
@@ -339,6 +424,36 @@
     {
      "page": 6,
      "title": "Which edition is this figure from?"
+    }
+   ],
+   "limits": [
+    {
+     "id": "ratings",
+     "area": "Data quality",
+     "limit": "Data quality ratings",
+     "value": "84, each with a reason (7 series, by purpose and 6 economies)",
+     "from": "nni_model/dqr.py"
+    },
+    {
+     "id": "bands",
+     "area": "Data quality",
+     "limit": "Rating bands",
+     "value": "3: High, Medium, Low",
+     "from": "app/data/figures.json"
+    },
+    {
+     "id": "criteria",
+     "area": "Data quality",
+     "limit": "Criteria behind a rating",
+     "value": "10",
+     "from": "nni_model/dqr.py"
+    },
+    {
+     "id": "ratings_by_edition",
+     "area": "Data quality",
+     "limit": "Ratings kept by edition",
+     "value": "No",
+     "from": "nni_model/dqr.py (series, purpose, economy; no edition)"
     }
    ]
   },
@@ -402,6 +517,22 @@
      "page": 20,
      "title": "Why are questions with dates and time complicated to answer?"
     }
+   ],
+   "limits": [
+    {
+     "id": "editions",
+     "area": "Data",
+     "limit": "Editions",
+     "value": "2: latest (WDI 2026-10-08; PWT 11.0); archive (WDI 2024-03)",
+     "from": "app/data/figures.json"
+    },
+    {
+     "id": "ratings_by_edition",
+     "area": "Data quality",
+     "limit": "Ratings kept by edition",
+     "value": "No",
+     "from": "nni_model/dqr.py (series, purpose, economy; no edition)"
+    }
    ]
   },
   {
@@ -454,6 +585,43 @@
     {
      "page": 21,
      "title": "Why are questions about stocks, flows and prices complicated?"
+    }
+   ],
+   "limits": [
+    {
+     "id": "economies",
+     "area": "Data",
+     "limit": "Economies",
+     "value": "6: United States, euro area, United Kingdom, Japan, China, India; Ireland is also readable on the page",
+     "from": "app/data/coverage_grid.json, figures.json"
+    },
+    {
+     "id": "measures",
+     "area": "Data",
+     "limit": "Measures",
+     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "from": "app/data/coverage_grid.json"
+    },
+    {
+     "id": "years",
+     "area": "Data",
+     "limit": "Years",
+     "value": "2000 to 2025; the last year differs by economy (2024 or 2025 in the latest edition)",
+     "from": "app/data/figures.json"
+    },
+    {
+     "id": "editions",
+     "area": "Data",
+     "limit": "Editions",
+     "value": "2: latest (WDI 2026-10-08; PWT 11.0); archive (WDI 2024-03)",
+     "from": "app/data/figures.json"
+    },
+    {
+     "id": "frequency",
+     "area": "Data",
+     "limit": "Frequency",
+     "value": "Annual only",
+     "from": "data/knowledge_graph/measure_facets.csv"
     }
    ]
   },
@@ -511,6 +679,22 @@
     {
      "page": 2,
      "title": "What does Governed RAG add to RAG?"
+    }
+   ],
+   "limits": [
+    {
+     "id": "governed_passages",
+     "area": "Replies",
+     "limit": "Passages given for an explanation (Governed RAG)",
+     "value": "Up to 5",
+     "from": "ragbook/ch14_answer_checks.py"
+    },
+    {
+     "id": "retries",
+     "area": "Replies",
+     "limit": "Retries of an explanation that fails a check",
+     "value": "1",
+     "from": "ragbook/ch14_answer_checks.py"
     }
    ]
   },
@@ -574,6 +758,22 @@
      "page": 8,
      "title": "Where does each sentence come from?"
     }
+   ],
+   "limits": [
+    {
+     "id": "use_modes",
+     "area": "Access",
+     "limit": "Use modes",
+     "value": "2: non-commercial, commercial, chosen by the user",
+     "from": "ragbook/ch08_filters.py"
+    },
+    {
+     "id": "passages",
+     "area": "Documents and knowledge graph",
+     "limit": "Passages",
+     "value": "57 from 10 sources",
+     "from": "data/corpus/passages.jsonl"
+    }
    ]
   },
   {
@@ -630,6 +830,22 @@
     {
      "page": 13,
      "title": "What happens when the data cannot answer?"
+    }
+   ],
+   "limits": [
+    {
+     "id": "types",
+     "area": "Questions",
+     "limit": "Question types",
+     "value": "10",
+     "from": "ragbook/ch12_routing.py"
+    },
+    {
+     "id": "memory",
+     "area": "Questions",
+     "limit": "Earlier questions remembered",
+     "value": "None: each question is answered on its own",
+     "from": "full-scale table, row 10"
     }
    ]
   },
@@ -692,6 +908,15 @@
      "page": 4,
      "title": "How is a measure linked to the data?"
     }
+   ],
+   "limits": [
+    {
+     "id": "vocabulary",
+     "area": "Documents and knowledge graph",
+     "limit": "Controlled vocabulary",
+     "value": "63 terms in 5 concept schemes",
+     "from": "data/knowledge_graph/controlled_vocabulary.csv"
+    }
    ]
   },
   {
@@ -753,6 +978,15 @@
     {
      "page": 4,
      "title": "How is a measure linked to the data?"
+    }
+   ],
+   "limits": [
+    {
+     "id": "graph",
+     "area": "Documents and knowledge graph",
+     "limit": "Knowledge graph",
+     "value": "66 entities, 130 triples, 13 relations",
+     "from": "data/knowledge_graph/entities.csv, triples.csv, schema.json"
     }
    ]
   },
@@ -821,6 +1055,22 @@
      "page": 20,
      "title": "Why are questions with dates and time complicated to answer?"
     }
+   ],
+   "limits": [
+    {
+     "id": "years",
+     "area": "Data",
+     "limit": "Years",
+     "value": "2000 to 2025; the last year differs by economy (2024 or 2025 in the latest edition)",
+     "from": "app/data/figures.json"
+    },
+    {
+     "id": "editions",
+     "area": "Data",
+     "limit": "Editions",
+     "value": "2: latest (WDI 2026-10-08; PWT 11.0); archive (WDI 2024-03)",
+     "from": "app/data/figures.json"
+    }
    ]
   },
   {
@@ -876,6 +1126,22 @@
      "page": 8,
      "title": "Where does each sentence come from?"
     }
+   ],
+   "limits": [
+    {
+     "id": "bank",
+     "area": "Questions",
+     "limit": "Question bank",
+     "value": "56 questions",
+     "from": "app/data/bank_replies.json"
+    },
+    {
+     "id": "tests",
+     "area": "Questions",
+     "limit": "Test questions",
+     "value": "78",
+     "from": "data/question_bank (four test files)"
+    }
    ]
   },
   {
@@ -926,6 +1192,22 @@
     {
      "page": 14,
      "title": "How do we know it works?"
+    }
+   ],
+   "limits": [
+    {
+     "id": "corrections",
+     "area": "Replies",
+     "limit": "Explanations corrected by the vertical domain expert",
+     "value": "1",
+     "from": "data/answers/a5_corrections.csv"
+    },
+    {
+     "id": "retries",
+     "area": "Replies",
+     "limit": "Retries of an explanation that fails a check",
+     "value": "1",
+     "from": "ragbook/ch14_answer_checks.py"
     }
    ]
   },
@@ -1044,6 +1326,169 @@
      "page": 2,
      "title": "What does Governed RAG add to RAG?"
     }
+   ],
+   "limits": [
+    {
+     "id": "economies",
+     "area": "Data",
+     "limit": "Economies",
+     "value": "6: United States, euro area, United Kingdom, Japan, China, India; Ireland is also readable on the page",
+     "from": "app/data/coverage_grid.json, figures.json"
+    },
+    {
+     "id": "measures",
+     "area": "Data",
+     "limit": "Measures",
+     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "from": "app/data/coverage_grid.json"
+    },
+    {
+     "id": "years",
+     "area": "Data",
+     "limit": "Years",
+     "value": "2000 to 2025; the last year differs by economy (2024 or 2025 in the latest edition)",
+     "from": "app/data/figures.json"
+    },
+    {
+     "id": "editions",
+     "area": "Data",
+     "limit": "Editions",
+     "value": "2: latest (WDI 2026-10-08; PWT 11.0); archive (WDI 2024-03)",
+     "from": "app/data/figures.json"
+    },
+    {
+     "id": "frequency",
+     "area": "Data",
+     "limit": "Frequency",
+     "value": "Annual only",
+     "from": "data/knowledge_graph/measure_facets.csv"
+    },
+    {
+     "id": "passages",
+     "area": "Documents and knowledge graph",
+     "limit": "Passages",
+     "value": "57 from 10 sources",
+     "from": "data/corpus/passages.jsonl"
+    },
+    {
+     "id": "graph",
+     "area": "Documents and knowledge graph",
+     "limit": "Knowledge graph",
+     "value": "66 entities, 130 triples, 13 relations",
+     "from": "data/knowledge_graph/entities.csv, triples.csv, schema.json"
+    },
+    {
+     "id": "vocabulary",
+     "area": "Documents and knowledge graph",
+     "limit": "Controlled vocabulary",
+     "value": "63 terms in 5 concept schemes",
+     "from": "data/knowledge_graph/controlled_vocabulary.csv"
+    },
+    {
+     "id": "bank",
+     "area": "Questions",
+     "limit": "Question bank",
+     "value": "56 questions",
+     "from": "app/data/bank_replies.json"
+    },
+    {
+     "id": "tests",
+     "area": "Questions",
+     "limit": "Test questions",
+     "value": "78",
+     "from": "data/question_bank (four test files)"
+    },
+    {
+     "id": "types",
+     "area": "Questions",
+     "limit": "Question types",
+     "value": "10",
+     "from": "ragbook/ch12_routing.py"
+    },
+    {
+     "id": "memory",
+     "area": "Questions",
+     "limit": "Earlier questions remembered",
+     "value": "None: each question is answered on its own",
+     "from": "full-scale table, row 10"
+    },
+    {
+     "id": "whatif",
+     "area": "Questions",
+     "limit": "What-if questions with figures calculated",
+     "value": "0 of 1",
+     "from": "app/data/bank_replies.json"
+    },
+    {
+     "id": "plain_passages",
+     "area": "Replies",
+     "limit": "Passages sent to the language model (plain RAG)",
+     "value": "3",
+     "from": "ragbook/ch11_prompts.py"
+    },
+    {
+     "id": "governed_passages",
+     "area": "Replies",
+     "limit": "Passages given for an explanation (Governed RAG)",
+     "value": "Up to 5",
+     "from": "ragbook/ch14_answer_checks.py"
+    },
+    {
+     "id": "reply_limit",
+     "area": "Replies",
+     "limit": "Reply length from the language model",
+     "value": "400 tokens",
+     "from": "ragbook/ch11_prompts.py"
+    },
+    {
+     "id": "retries",
+     "area": "Replies",
+     "limit": "Retries of an explanation that fails a check",
+     "value": "1",
+     "from": "ragbook/ch14_answer_checks.py"
+    },
+    {
+     "id": "corrections",
+     "area": "Replies",
+     "limit": "Explanations corrected by the vertical domain expert",
+     "value": "1",
+     "from": "data/answers/a5_corrections.csv"
+    },
+    {
+     "id": "ratings",
+     "area": "Data quality",
+     "limit": "Data quality ratings",
+     "value": "84, each with a reason (7 series, by purpose and 6 economies)",
+     "from": "nni_model/dqr.py"
+    },
+    {
+     "id": "bands",
+     "area": "Data quality",
+     "limit": "Rating bands",
+     "value": "3: High, Medium, Low",
+     "from": "app/data/figures.json"
+    },
+    {
+     "id": "criteria",
+     "area": "Data quality",
+     "limit": "Criteria behind a rating",
+     "value": "10",
+     "from": "nni_model/dqr.py"
+    },
+    {
+     "id": "ratings_by_edition",
+     "area": "Data quality",
+     "limit": "Ratings kept by edition",
+     "value": "No",
+     "from": "nni_model/dqr.py (series, purpose, economy; no edition)"
+    },
+    {
+     "id": "use_modes",
+     "area": "Access",
+     "limit": "Use modes",
+     "value": "2: non-commercial, commercial, chosen by the user",
+     "from": "ragbook/ch08_filters.py"
+    }
    ]
   },
   {
@@ -1106,6 +1551,22 @@
      "page": 19,
      "title": "Can I ask \"what if\"?"
     }
+   ],
+   "limits": [
+    {
+     "id": "measures",
+     "area": "Data",
+     "limit": "Measures",
+     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "from": "app/data/coverage_grid.json"
+    },
+    {
+     "id": "graph",
+     "area": "Documents and knowledge graph",
+     "limit": "Knowledge graph",
+     "value": "66 entities, 130 triples, 13 relations",
+     "from": "data/knowledge_graph/entities.csv, triples.csv, schema.json"
+    }
    ]
   },
   {
@@ -1151,6 +1612,15 @@
     {
      "page": 4,
      "title": "How is a measure linked to the data?"
+    }
+   ],
+   "limits": [
+    {
+     "id": "measures",
+     "area": "Data",
+     "limit": "Measures",
+     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "from": "app/data/coverage_grid.json"
     }
    ]
   },
@@ -1204,6 +1674,15 @@
     {
      "page": 13,
      "title": "What happens when the data cannot answer?"
+    }
+   ],
+   "limits": [
+    {
+     "id": "whatif",
+     "area": "Questions",
+     "limit": "What-if questions with figures calculated",
+     "value": "0 of 1",
+     "from": "app/data/bank_replies.json"
     }
    ]
   },
@@ -1266,6 +1745,29 @@
      "page": 13,
      "title": "What happens when the data cannot answer?"
     }
+   ],
+   "limits": [
+    {
+     "id": "frequency",
+     "area": "Data",
+     "limit": "Frequency",
+     "value": "Annual only",
+     "from": "data/knowledge_graph/measure_facets.csv"
+    },
+    {
+     "id": "years",
+     "area": "Data",
+     "limit": "Years",
+     "value": "2000 to 2025; the last year differs by economy (2024 or 2025 in the latest edition)",
+     "from": "app/data/figures.json"
+    },
+    {
+     "id": "editions",
+     "area": "Data",
+     "limit": "Editions",
+     "value": "2: latest (WDI 2026-10-08; PWT 11.0); archive (WDI 2024-03)",
+     "from": "app/data/figures.json"
+    }
    ]
   },
   {
@@ -1314,6 +1816,22 @@
     {
      "page": 4,
      "title": "How is a measure linked to the data?"
+    }
+   ],
+   "limits": [
+    {
+     "id": "frequency",
+     "area": "Data",
+     "limit": "Frequency",
+     "value": "Annual only",
+     "from": "data/knowledge_graph/measure_facets.csv"
+    },
+    {
+     "id": "measures",
+     "area": "Data",
+     "limit": "Measures",
+     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "from": "app/data/coverage_grid.json"
     }
    ]
   }
