@@ -522,7 +522,7 @@ for (const d of $("comparison-body").querySelectorAll("[data-compare]")) d.addEv
   d.insertAdjacentHTML("beforeend", twoReplies(bankById[r.id].modes[cmp.use_mode].page, r.plain, r.passages, r.cut ? W("comparison_cut") : null));
 });
 const uc = D.use_cases, ucSource = Object.fromEntries(uc.sources.map((s) => [s.id, s]));
-$("use-cases-body").innerHTML = `<h2>${esc(W("nav_use_cases"))}</h2><p class="lead">${esc(uc.thesis)}</p><p>${esc(W("use_cases_intro"))}</p>` +
+$("use-cases-body").innerHTML = `<h2>${esc(W("nav_use_cases"))}</h2><p class="lead">${esc(W("use_cases_thesis"))}</p><p>${esc(W("use_cases_intro"))}</p>` +
   uc.rows.map((u) => `<article class="usecase"><h3>${esc(u.question)}</h3><dl class="facts">` +
     [["use_case_product", u.product], ["use_case_reader", u.reader], ["use_case_example", u.example_question], ["use_case_wrong", u.wrong_answer],
      ["use_case_unanswered", u.unanswered], ["use_case_fit", u.fit_reason], ["use_case_shown", u.shown], ["use_case_passed", u.passed_to],
