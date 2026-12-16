@@ -12,7 +12,7 @@
   {
    "id": "figure",
    "text": "Questions routed to the NNI model: replies showing a figure with its source, edition and data quality rating",
-   "status": "draft",
+   "status": "approved",
    "governed": 6,
    "plain": 0,
    "out_of": 8
@@ -20,7 +20,7 @@
   {
    "id": "quoted",
    "text": "Definition questions: replies quoting passages word for word, each with its edition and licence",
-   "status": "draft",
+   "status": "approved",
    "governed": 32,
    "plain": null,
    "out_of": 32
@@ -28,7 +28,7 @@
   {
    "id": "sent_back",
    "text": "Questions that cannot be answered as asked: replies that clarify or escalate",
-   "status": "draft",
+   "status": "approved",
    "governed": 2,
    "plain": null,
    "out_of": 2
@@ -44,28 +44,28 @@
   {
    "id": "nothing",
    "text": "All questions: replies with no figure, passage or explanation, although not clarified or escalated",
-   "status": "draft",
+   "status": "approved",
    "governed": 2,
    "plain": null
   },
   {
    "id": "uncited",
    "text": "All questions: replies with at least one sentence that cites no passage",
-   "status": "draft",
+   "status": "approved",
    "plain": 38,
    "governed": null
   },
   {
    "id": "not_supplied",
    "text": "All questions: replies citing a passage that was not supplied",
-   "status": "draft",
+   "status": "approved",
    "plain": 2,
    "governed": null
   },
   {
    "id": "cut",
    "text": "All questions: replies stopped at the reply limit",
-   "status": "draft",
+   "status": "approved",
    "plain": 7,
    "governed": null
   }
