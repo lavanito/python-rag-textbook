@@ -187,7 +187,7 @@ audit_high,High,2026-12-16
 audit_build,Build with Governed RAG,2026-12-16
 audit_build_text,"Figures are supplied with fixed rules, each with its source, edition and data quality rating. A question outside the data goes to an analyst. Examples: a benchmark price; a reported carbon footprint.",2026-12-16
 audit_partly,Decide case by case,
-audit_partly_text,"A wrong answer and an unanswered question are both important, so more may need to be spent on reducing both: on the search, on the checks, and on a named role that reads the passages cited. Example: documents under investigation.",
+audit_partly_text,"A wrong answer and an unanswered question are both important, and reducing one usually increases the other. Governed RAG may be needed, but with more spent on finding the right passages, such as hybrid search and reranking, and on a named role that reads the passages cited. Example: documents under investigation.",
 audit_leave,Leave as it is,2026-12-16
 audit_leave_text,Neither cost is high enough to pay for the rules and checks. Example: a routine internal lookup.,2026-12-16
 audit_assistant,Use a general AI assistant,2026-12-16
