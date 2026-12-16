@@ -1,6 +1,6 @@
 # Book text
 
-The text of *Python RAG*: the front matter (`front_matter.md`) and the
+The text of *The Governed RAG*: the front matter (`front_matter.md`) and the
 signed-off chapters, one Markdown file per chapter, named like the code file
 they explain (`ch01_python_basics.md` explains `ragbook/ch01_python_basics.py`).
 Diagrams are PNG files in `images/`, named by their widget id in the shared document.
