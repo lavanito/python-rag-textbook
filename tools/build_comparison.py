@@ -61,7 +61,10 @@ def build():
     # Plain RAG has no such part: only passages were supplied, and the whole reply is the language model's output.
     for key in ("figure", "quoted", "sent_back", "nothing"):
         counts[key]["plain"] = 0 if key == "figure" else None
-    counts["explained"]["plain"] = len(ids)
+    # An explanation is asked for only where the reply is neither quoted passages, a lookup nor sent back, so the
+    # count is out of those questions. In plain RAG the whole reply is the language model's output (Lavan, 16 Dec).
+    counts["explained"].update(plain=None, out_of=sum(
+        bank[i]["modes"][USE_MODE]["explanation"]["status"] in SHOWN | {"dropped"} for i in ids))
     # The three checks read text from the language model; a Governed RAG reply here shows none (see "explained").
     assert counts["explained"]["governed"] == 0, "count the three checks for Governed RAG too"
     for key in ("uncited", "not_supplied", "cut"):

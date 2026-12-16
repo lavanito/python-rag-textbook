@@ -27,10 +27,11 @@
   },
   {
    "id": "explained",
-   "text": "Replies with an explanation from the language model, other than the fixed sentence",
+   "text": "Explanations shown, other than the fixed sentence, out of the questions sent to the language model for an explanation",
    "status": "draft",
    "governed": 0,
-   "plain": 42
+   "plain": null,
+   "out_of": 6
   },
   {
    "id": "nothing",

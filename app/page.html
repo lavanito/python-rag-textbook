@@ -510,11 +510,11 @@ function showConcept(p) {
     `<h4>${esc(W("concept_book"))}</h4><ul>${p.book.map((b) => `<li><a href="${esc(b.url)}">${esc(b.section)}</a></li>`).join("")}</ul>`;
   $("concept-body").innerHTML = html;
 }
-const cmp = D.comparison, cmpCell = (n) => n === null ? esc(W("comparison_na")) : esc(`${n} of ${cmp.questions}`);
+const cmp = D.comparison, cmpCell = (n, of) => n === null ? esc(W("comparison_na")) : esc(`${n} of ${of || cmp.questions}`);
 $("comparison-body").innerHTML = `<h2>${esc(W("nav_comparison"))}</h2><p>${esc(fill(W("comparison_intro"), { questions: cmp.questions, definitions: cmp.definition_questions }))}</p>` +
   `<p>${esc(W("comparison_fair"))}</p>` +
   `<div class="scroll"><table class="stack"><thead><tr><th>${esc(W("comparison_item"))}</th><th class="n">${esc(H.governed)}</th><th class="n">${esc(H.plain)}</th></tr></thead><tbody>` +
-  cmp.rows.map((r) => `<tr><td>${esc(r.text + draftMark(r.status === "draft", "comparison_rows: " + r.id))}</td><td class="n">${cmpCell(r.governed)}</td><td class="n">${cmpCell(r.plain)}</td></tr>`).join("") + "</tbody></table></div>" +
+  cmp.rows.map((r) => `<tr><td>${esc(r.text + draftMark(r.status === "draft", "comparison_rows: " + r.id))}</td><td class="n">${cmpCell(r.governed, r.out_of)}</td><td class="n">${cmpCell(r.plain)}</td></tr>`).join("") + "</tbody></table></div>" +
   `<h3>${esc(W("comparison_replies"))}</h3><div class="steps">` + cmp.replies.map((r) => `<details data-compare="${esc(r.id)}"><summary>${esc(bankById[r.id].question)}</summary></details>`).join("") + "</div>";
 for (const d of $("comparison-body").querySelectorAll("[data-compare]")) d.addEventListener("toggle", () => {
   if (!d.open || d.querySelector(".two")) return;      // written when first opened, to keep the page light

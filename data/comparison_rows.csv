@@ -2,7 +2,7 @@ id,text,status
 figure,"Replies showing a figure with its source, edition and data quality rating",draft
 quoted,"Replies quoting passages word for word, each with its edition and licence",draft
 sent_back,"Questions clarified or escalated, with no figure or passage given",draft
-explained,"Replies with an explanation from the language model, other than the fixed sentence",draft
+explained,"Explanations shown, other than the fixed sentence, out of the questions sent to the language model for an explanation",draft
 nothing,"Replies with no figure, passage or explanation, although not clarified or escalated",draft
 uncited,Replies with at least one sentence that cites no passage,draft
 not_supplied,Replies citing a passage that was not supplied,draft

@@ -70,6 +70,8 @@ def test_comparison_counts():
     assert counts["figure"]["governed"] == sum(bool(re.search(r"DQR (High|Medium|Low)", bank[i]["locked"])) for i in ids)
     assert counts["quoted"]["governed"] == sum(bank[i]["locked"].startswith("Passages (quoted") for i in ids)
     assert counts["cut"]["plain"] == sum(r["cut"] for r in data["replies"])
+    asked = [i for i in ids if bank[i]["explanation"]["status"] not in {"none", "lookup"}]
+    assert counts["explained"]["out_of"] == len(asked) == 6 and counts["explained"]["plain"] is None
     assert counts["not_supplied"]["plain"] == 2 and counts["uncited"]["plain"] == 38
     # Each Governed RAG reply is in one group only: a figure, quoted passages, sent back, or nothing.
     assert sum(counts[k]["governed"] for k in ("figure", "quoted", "sent_back", "nothing")) == 42
