@@ -1,5 +1,7 @@
 # The Governed RAG: code for the textbook
 
+*Retrieval-augmented generation in which every figure is shown with its source, edition and data quality rating*
+
 This repository holds the tested Python code for *The Governed RAG*, a textbook on retrieval-augmented generation (RAG). RAG means finding the right passages in your own documents first, then asking a language model to answer from those passages only.
 
 The running example is a small corpus of passages on GDP statistics, quoted from published national accounts manuals, and a bank of test questions. The same material drives the online demonstration *Demonstrating AI readiness: what it takes*.
