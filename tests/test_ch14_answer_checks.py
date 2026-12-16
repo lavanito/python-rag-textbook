@@ -286,6 +286,10 @@ def test_domain_experts_judgements_are_kept_and_scored(corpus):
     rows = support_agreement(judgements, load_answers(ANSWERS_800_FILE), corpus)
     failing = {row["row"] for row in rows if not row["code_passes"]}
     assert {"7", "15"} <= failing                # both miscited
+    # The check passes 17 sentences but agrees with him on 16: three he judged Supported fail, and one he judged
+    # Partly passes. Chapter 15 printed 17 until 16 December 2026.
+    assert sum(row["code_passes"] for row in rows) == 17
+    assert sum((row["expert_support"] == "Supported") == row["code_passes"] for row in rows) == 16
 
 
 # 14.6  Evidence, retry and fall-back ---------------------------------------

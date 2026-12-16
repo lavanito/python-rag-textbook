@@ -559,215 +559,215 @@
   },
   "nav_what": {
    "text": "What it is",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "nav_comparison": {
    "text": "Comparison with plain RAG",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "nav_use_cases": {
    "text": "Use cases",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "nav_pilot": {
    "text": "Pilot checklist and value report",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "nav_limits": {
    "text": "Operating limits",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "nav_review": {
    "text": "Review list",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "nav_group_about": {
    "text": "About Governed RAG",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "nav_group_reference": {
    "text": "The demonstration version",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "what_concepts": {
    "text": "Concepts, each as a question",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "what_concepts_intro": {
    "text": "Each question opens a short page: the terms, one example answered with Governed RAG and with plain RAG, the operating limits, and what changes at full scale.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "what_question": {
    "text": "Question",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "what_terms": {
    "text": "Terms",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "concept_back": {
    "text": "All concepts",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "concept_faq": {
    "text": "Questions and answers",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "concept_book": {
    "text": "In the book",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "concept_related": {
    "text": "Related pages",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "concept_passages": {
    "text": "Passages supplied",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "comparison_intro": {
    "text": "{questions} questions in the question bank were also answered with plain RAG, using the same language model. {definitions} of them are definition questions.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "comparison_fair": {
    "text": "The comparison has a limit: plain RAG was supplied with passages only, not with the figures, so it could not have given a figure from the data.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "comparison_item": {
    "text": "What is counted",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "comparison_na": {
    "text": "Does not apply",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "comparison_replies": {
    "text": "The two replies to each question",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "comparison_cut": {
    "text": "This reply stopped at the reply limit.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "use_cases_intro": {
    "text": "Each use case below is judged by that sentence. Only the indicator database is built in this demonstration version.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "use_case_product": {
    "text": "Data product",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "use_case_reader": {
    "text": "Reader",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "use_case_example": {
    "text": "Example question",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "use_case_wrong": {
    "text": "Cost of a wrong answer",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "use_case_unanswered": {
    "text": "Cost of an unanswered question",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "use_case_fit": {
    "text": "Fit",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "use_case_shown": {
    "text": "Shown with each figure, by fixed rules",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "use_case_passed": {
    "text": "Passed to",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "use_case_kcis": {
    "text": "Key control indicators (KCIs) to watch",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "use_case_demo": {
    "text": "In this demonstration version",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "sources_cited": {
    "text": "Sources",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "pilot_intro": {
-   "text": "For a pilot of Governed RAG on your own data product",
-   "approved": " with this demonstration version as the example."
+   "text": "For a pilot of Governed RAG on your own data product, with this demonstration version as the example.",
+   "approved": "2026-12-16"
   },
   "pilot_area": {
    "text": "Area",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "pilot_text": {
    "text": "What to settle",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "pilot_measure": {
    "text": "What to measure",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "pilot_example": {
    "text": "Example: this demonstration version",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "pilot_full_scale": {
    "text": "In a full-scale production version",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "pilot_value_intro": {
    "text": "The measures are grouped into three species of metric, after Patil.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "limits_intro": {
    "text": "Every operating limit of this demonstration version, with its value. The values are read from the files when the page is built.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "limits_limit": {
    "text": "Limit",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "limits_value": {
    "text": "Value",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "review_intro": {
    "text": "{total} rows from the run of {run}, on {questions} questions.",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "review_check": {
    "text": "Check",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "review_problems": {
    "text": "Problems",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "review_questions": {
    "text": "Questions",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "review_all": {
    "text": "All rows",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "review_attempt": {
    "text": "Attempt",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "review_problem": {
    "text": "Problem",
-   "approved": ""
+   "approved": "2026-12-16"
   },
   "review_roles": {
    "text": "Steps done by each domain expert",
-   "approved": ""
+   "approved": "2026-12-16"
   }
  },
  "reply_wording": {

@@ -28,9 +28,7 @@ def test_parts_and_counts():
 
 def test_ids_unique_and_all_approved():
     assert len({r["id"] for r in ROWS}) == len(ROWS)
-    draft = {r["id"] for r in ROWS if not r["approved"].startswith("yes (Lavan")}
-    # The examples of three KCIs were redrafted on 16 Dec with counts in place of a neighbouring score.
-    assert draft <= {"kci_wrong", "kci_check_false_alarms", "kci_check_misses"}
+    assert all(r["approved"].startswith("yes (Lavan") for r in ROWS)
 
 
 def test_no_token_left_unfilled():

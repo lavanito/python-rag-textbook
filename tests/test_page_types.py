@@ -94,6 +94,16 @@ def test_six_page_types_come_first():
     assert 'hash : "what"' in page
 
 
+def test_every_label_is_whole_and_approved():
+    """Each label has three fields and a date: a comma outside quotes cuts the text short (found 16 Dec 2026)."""
+    import csv
+    with open(ROOT / "data" / "page_wording.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.reader(f))
+    assert all(len(row) == 3 for row in rows), [row[0] for row in rows if len(row) != 3]
+    assert all(re.fullmatch(r"\d{4}-\d\d-\d\d", row[2]) for row in rows[1:])
+    assert all(r["status"] == "approved" for r in saved("comparison")["rows"])
+
+
 def test_every_label_used_exists():
     page = (ROOT / "app" / "page.html").read_text(encoding="utf-8")
     used = set(re.findall(r'\bW\("([a-z_0-9]+)"\)', page)) | set(re.findall(r'"(nav_[a-z_]+|use_case_[a-z]+)"', page))
