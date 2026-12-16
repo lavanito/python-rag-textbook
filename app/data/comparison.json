@@ -7,28 +7,28 @@
   {
    "id": "figure",
    "text": "Replies showing a figure with its source, edition and data quality rating",
-   "status": "draft",
+   "status": "approved",
    "governed": 6,
    "plain": 0
   },
   {
    "id": "quoted",
    "text": "Replies quoting passages word for word, each with its edition and licence",
-   "status": "draft",
+   "status": "approved",
    "governed": 32,
    "plain": null
   },
   {
    "id": "sent_back",
    "text": "Questions clarified or escalated, with no figure or passage given",
-   "status": "draft",
+   "status": "approved",
    "governed": 2,
    "plain": null
   },
   {
    "id": "explained",
    "text": "Explanations shown, other than the fixed sentence, out of the questions sent to the language model for an explanation",
-   "status": "draft",
+   "status": "approved",
    "governed": 0,
    "plain": null,
    "out_of": 6
@@ -36,28 +36,28 @@
   {
    "id": "nothing",
    "text": "Replies with no figure, passage or explanation, although not clarified or escalated",
-   "status": "draft",
+   "status": "approved",
    "governed": 2,
    "plain": null
   },
   {
    "id": "uncited",
    "text": "Replies with at least one sentence that cites no passage",
-   "status": "draft",
+   "status": "approved",
    "plain": 38,
    "governed": null
   },
   {
    "id": "not_supplied",
    "text": "Replies citing a passage that was not supplied",
-   "status": "draft",
+   "status": "approved",
    "plain": 2,
    "governed": null
   },
   {
    "id": "cut",
    "text": "Replies stopped at the reply limit",
-   "status": "draft",
+   "status": "approved",
    "plain": 7,
    "governed": null
   }

@@ -6,7 +6,7 @@
   "The template part gave an answer to all 24 questions in the Chapter 14 run and corrected q4-02's false premise.",
   "The four kinds of mistake in the language model's output in Chapter 13 (wrong sign, false premise, added flags, escalation not called for; F15 to F18) cannot occur in the template part: each of those lines comes from a tested function.",
   "In the run of 16 November, the checks dropped all 28 faulty explanations and showed none.",
-  "The vertical domain expert judged 19 of 20 cited sentences supported; the word-overlap check agreed on 17.",
+  "The vertical domain expert judged 19 of 20 cited sentences supported; the word-overlap check agreed on 16.",
   "Routing: 56 of 56 bank questions (training); 19 of 32 new questions in the first fair test.",
   "Definition questions: a correct passage in the top three for 31 of 32.",
   "The licence filter in the vector database kept the same passages as the hand-written filter on all 32 questions.",

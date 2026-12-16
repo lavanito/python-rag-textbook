@@ -369,7 +369,7 @@ One table gathers the scores of Chapters 8 to 14. Nothing new is measured. A **t
 | 13 | Parameters read right (same figures), keyword rules, new questions | 2 of 20 | Fair |
 | 13 | Parameters read right (same figures), language model round 2, new questions | 9 of 20 | Fair |
 | 13 | Replies with no unsupported number (language model output used as the whole reply) | 13 of 14 | Training |
-| 14 | The vertical domain expert's sentences judged supported; the check agreed on 17 | 19 of 20 | Training |
+| 14 | The vertical domain expert's sentences judged supported; the check agreed on 16 | 19 of 20 | Training |
 | 14 | Explanations with content shown, first run, new questions | 0 of 10 | Fair |
 | 14 | Explanations with content shown, after the review, the vertical domain expert's 10 | 2 of 10 | Training |
 | 14 | Explanations with content shown, rerun of 22 November 2026, the vertical domain expert's 10 | 2 of 10 | Training |
@@ -385,7 +385,7 @@ One table gathers the scores of Chapters 8 to 14. Nothing new is measured. A **t
 2. The template part gave an answer to all 24 questions in the Chapter 14 run and corrected q4-02's false premise.
 3. The four kinds of mistake in the language model's output in Chapter 13 (wrong sign, false premise, added flags, escalation not called for; F15 to F18) cannot occur in the template part: each of those lines comes from a tested function.
 4. In the run of 16 November, the checks dropped all 28 faulty explanations and showed none.
-5. The vertical domain expert judged 19 of 20 cited sentences supported; the word-overlap check agreed on 17.
+5. The vertical domain expert judged 19 of 20 cited sentences supported; the word-overlap check agreed on 16.
 6. Routing: 56 of 56 bank questions (training); 19 of 32 new questions in the first fair test.
 7. Definition questions: a correct passage in the top three for 31 of 32.
 8. The licence filter in the vector database kept the same passages as the hand-written filter on all 32 questions.
