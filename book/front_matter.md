@@ -1,5 +1,7 @@
 # The Governed RAG
 
+*Retrieval-augmented generation in which every figure is shown with its source, edition and data quality rating*
+
 ## About this book
 
 This book teaches retrieval-augmented generation (RAG) in Python by building one small working system, step by step. RAG means finding the right passages in your own documents first, then asking a language model to answer from those passages only.
