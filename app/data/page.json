@@ -750,11 +750,11 @@
    "approved": "2026-12-16"
   },
   "audit_partly": {
-   "text": "Fits partly",
+   "text": "Decide case by case",
    "approved": "2026-12-16"
   },
   "audit_partly_text": {
-   "text": "A document not found can cost as much as a wrong answer, so the miss rate of the search is reported and a named role reads the passages cited. Example: documents under investigation.",
+   "text": "A wrong answer and an unanswered question are both important, and reducing one usually increases the other. Governed RAG may be needed, but with more spent on finding the right passages, such as reranking and a larger set of test questions, and on a named role that reads the passages cited. Example: documents under investigation.",
    "approved": "2026-12-16"
   },
   "audit_leave": {
