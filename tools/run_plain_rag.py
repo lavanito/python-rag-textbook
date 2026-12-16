@@ -14,6 +14,10 @@ them are asked here, with the same code. The reply is saved as it comes;
 nothing is checked or changed. The file is saved after each question, and a
 question already in the file is not asked again, so the run can be stopped
 and started again.
+
+    python tools/run_plain_rag.py --bank
+asks every question in the bank that has no plain RAG reply yet, so the page's
+comparison covers all 56 questions (RAGGDP_v37, 16 December 2026).
 """
 
 import csv
@@ -55,13 +59,15 @@ def model_embedder():
     return lambda text: embed_texts(model, [text])[0]
 
 
-def run(ask=None, out=OUT, embed_question=None):
+def run(ask=None, out=OUT, embed_question=None, whole_bank=False):
     bank = load_passages(BANK)
     embed = embed_question or model_embedder()
     search = FilteredSearch(load_corpus(), load_embeddings(), embed)
     records = load_answers(out) if Path(out).exists() else []
     done = {r["id"] for r in records}
-    todo = [q for q in questions_to_ask(bank) if q["id"] not in done]
+    if whole_bank:
+        done |= {r["id"] for r in load_answers(ANSWERS_FILE)}
+    todo = [q for q in (bank if whole_bank else questions_to_ask(bank)) if q["id"] not in done]
     for question in todo:
         kwargs = {} if ask is None else {"ask": ask}
         record = answer_bank([question], search, use_mode="non-commercial",
@@ -75,6 +81,6 @@ def run(ask=None, out=OUT, embed_question=None):
 
 if __name__ == "__main__":
     try:
-        run()
+        run(whole_bank="--bank" in sys.argv)
     except urllib.error.URLError as error:
         print(f"Could not reach Ollama ({error.reason}). Start Ollama and run again.")

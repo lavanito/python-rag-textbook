@@ -35,7 +35,7 @@ def test_every_question_gets_all_57_passages_and_a_stopped_run_continues(tmp_pat
         tool.run(ask=fake, out=out)
     assert len(tool.load_answers(out)) == 2
     records = tool.run(ask=fake, out=out)
-    assert len(records) == len({r["id"] for r in records}) == 42
+    assert len(records) == len({r["id"] for r in records}) == 56
     assert all(len(r["passage_ids"]) == 57 for r in records)
     assert seen[0][0] == tool.build_messages("any", [], "analyst")[0]      # Chapter 11's instructions
 

@@ -1,4 +1,4 @@
-"""Ask the comparison's 42 questions with all 57 passages in the prompt (after A6p).
+"""Ask all 56 questions in the question bank with all 57 passages in the prompt (after A6p).
 
 Laptop only (needs Ollama and qwen3:4b-instruct). Run from the repository folder:
     python tools/run_long_context.py
@@ -35,7 +35,6 @@ from ragbook.ch08_filters import licence_filter                         # noqa: 
 from ragbook.ch11_prompts import SETTINGS, build_messages, load_answers, save_answers, word_count  # noqa: E402
 
 BANK = REPO / "data" / "question_bank" / "questions.jsonl"
-COMPARISON = REPO / "app" / "data" / "comparison.json"
 OUT = REPO / "data" / "answers" / "long_context.jsonl"
 USE_MODE = "non-commercial"
 LONG_SETTINGS = dict(SETTINGS, num_ctx=20480)
@@ -43,9 +42,8 @@ TIMEOUT = 3600          # seconds for one reply; Chapter 11 allows 600
 
 
 def questions_to_ask():
-    """The questions of the page's comparison, in the question bank's order."""
-    wanted = {r["id"] for r in json.loads(COMPARISON.read_text(encoding="utf-8"))["replies"]}
-    return [q for q in load_passages(BANK) if q["id"] in wanted]
+    """Every question in the bank; those routed to the NNI model first, as they are the fewest."""
+    return sorted(load_passages(BANK), key=lambda q: "R2" not in q["route"])
 
 
 def ask_with_time(messages):
