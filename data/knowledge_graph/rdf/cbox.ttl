@@ -358,8 +358,8 @@ cb:growth a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-12-09"^^xsd:date ;
     dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-12-09"^^xsd:date ;
-    dcterms:source "Claude's draft, 9 Dec 2026, for the vertical domain expert to rewrite" ;
+    dcterms:modified "2026-12-14"^^xsd:date ;
+    dcterms:source "approved by the vertical domain expert, 14 Dec 2026 (Claude's draft of 9 Dec)" ;
     skos:altLabel "expansion"@en,
         "growing faster"@en ;
     skos:definition "The rise in the volume of what an economy produces, or the income it earns, from one year to the next. It describes a change, although faster growth is usually read as better."@en ;
@@ -367,7 +367,7 @@ cb:growth a skos:Concept ;
     skos:prefLabel "growth"@en ;
     skos:scopeNote "Thinner than a vague comparison; still partly thick, because the measures it requires are built from the national accounts (Coyle 2025)."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
-    adms:status <http://purl.org/adms/status/UnderDevelopment> .
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:hedonic_adjustment a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -429,17 +429,17 @@ cb:living_standards a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-12-09"^^xsd:date ;
     dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-12-09"^^xsd:date ;
-    dcterms:source "Claude's draft, 9 Dec 2026, for the vertical domain expert to rewrite" ;
+    dcterms:modified "2026-12-14"^^xsd:date ;
+    dcterms:source "written by the vertical domain expert, 14 Dec 2026" ;
     skos:altLabel "better off"@en,
         "income"@en,
         "richer"@en ;
-    skos:definition "How well off the people of an economy are: the goods and services they can obtain. Saying one economy's living standards are higher both describes it and judges it better."@en ;
+    skos:definition "The economic well being of people; the goods and services they can obtain. If we say an economy's living standards are higher it both describes it and judges it as better."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
     skos:prefLabel "living standards"@en ;
     skos:scopeNote "Thinner than a vague comparison; still partly thick, because the measures it requires are built from the national accounts (Coyle 2025)."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
-    adms:status <http://purl.org/adms/status/UnderDevelopment> .
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:ndp a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -495,14 +495,14 @@ cb:productivity a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-12-09"^^xsd:date ;
     dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-12-09"^^xsd:date ;
-    dcterms:source "Claude's draft, 9 Dec 2026, for the vertical domain expert to rewrite" ;
-    skos:definition "Output for each hour worked. Higher productivity is usually read as more efficient, and so better."@en ;
+    dcterms:modified "2026-12-14"^^xsd:date ;
+    dcterms:source "written by the vertical domain expert, 14 Dec 2026" ;
+    skos:definition "In general, output per unit input. There is no one agreed measure of an economy's productivity, but the input is usually in terms of human inputs such as hours worked and the output is national production. Higher productivity is usually read as getting more value from given quantities of inputs, and so is said to be better."@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
     skos:prefLabel "productivity"@en ;
     skos:scopeNote "Thinner than a vague comparison; still partly thick, because the measures it requires are built from the national accounts (Coyle 2025)."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> ;
-    adms:status <http://purl.org/adms/status/UnderDevelopment> .
+    adms:status <http://purl.org/adms/status/Completed> .
 
 cb:real_gdi a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -1045,7 +1045,7 @@ cb:national_accounts_aggregate a skos:Concept ;
 <https://id.lavanito.com/governed-rag/cbox/scheme/comparison_choice> a skos:ConceptScheme ;
     dcterms:created "2026-12-09"^^xsd:date ;
     dcterms:isPartOf cb: ;
-    dcterms:modified "2026-12-09"^^xsd:date ;
+    dcterms:modified "2026-12-14"^^xsd:date ;
     dcterms:publisher <https://id.lavanito.com/governed-rag/maker> ;
     dcterms:title "Governed RAG vague comparison choices: the concepts a vague comparison is split into"@en ;
     skos:hasTopConcept cb:growth,

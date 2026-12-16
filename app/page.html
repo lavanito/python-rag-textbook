@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>National income questions</title>
+<meta name="claude:search" content="A demonstration of Governed RAG on national income data: what it is, a comparison with plain RAG, use cases, a pilot checklist and value report, operating limits and a review list. Short pages each answer one question about the method, and an Ask view shows replies with sources and data quality ratings. Black text on white, two rows of section links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -11,7 +12,8 @@
    IDEA: a printed data release: headed blocks, ruled tables, source lines.
    PICTURE: the reply itself, built block by block, with the provenance sandwich in the walkthrough.
    COLOUR and TYPE: black on white, aluminium greys; colour only for the DQR, always with its word (spec 17.4). Geist.
-   LAYOUT: header and settings, one row of section links, one view at a time; light mode only (spec 17.4). */
+   LAYOUT: header, two rows of section links (about Governed RAG; the demonstration version), one view at a time;
+   settings shown with the Ask view; light mode only (spec 17.4). */
 :root{color-scheme:light;--bg:#fff;--ink:#141517;--soft:#5b5f66;--line:#d6d8dc;--panel:#f2f3f5;--alu:#e9eaec;
  --high:#1d6b3a;--high-bg:#e3f1e8;--med:#8a5a00;--med-bg:#fbefd6;--low:#a3241b;--low-bg:#f9e1de}
 *{box-sizing:border-box;min-width:0}
@@ -39,7 +41,10 @@ legend,label.lab{font-size:13px;color:var(--soft);display:block;margin-bottom:4p
 .seg input:focus-visible+label{outline:3px solid var(--ink);outline-offset:-5px;box-shadow:inset 0 0 0 5px #fff}
 .hint{font-size:13px;color:var(--soft);max-width:44ch;margin:4px 0 0}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:2px;overflow-x:auto;padding:0 max(4vw,16px)}
+nav .row{display:flex;gap:2px;overflow-x:auto;align-items:center;padding:0 max(4vw,16px,calc((100% - 1240px)/2))}
+nav .row+.row{background:var(--panel)}
+nav .row+.row a{font-size:14px;padding-block:8px;min-height:40px}
+nav .group{flex:none;font-size:13px;color:var(--soft);padding-right:8px}
 nav a{flex:none;padding:12px 12px;text-decoration:none;font-size:15px;border-bottom:3px solid transparent;min-height:44px}
 nav a[aria-current=page]{border-color:var(--ink);font-weight:600}
 main section[hidden]{display:none}
@@ -98,6 +103,16 @@ dl.glossary{margin:0;max-width:80ch}
 dl.glossary dt{font-weight:600;margin-top:1.1em;scroll-margin-top:64px}
 dl.glossary dd{margin:.15em 0 0}
 dl.glossary dt:target{background:var(--panel)}
+.concepts td:first-child{width:62%}
+.lead{font-size:18px;line-height:1.5;max-width:70ch}
+.usecase{border-top:2px solid var(--ink);padding:.9em 0 1.4em}
+.usecase h3{margin:0 0 .2em}
+.facts{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:6px 20px;margin:.6em 0 0;font-size:15px}
+.facts dt{color:var(--soft)}
+.facts dd{margin:0;max-width:76ch}
+@media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd{margin-bottom:.7em}}
+.settings[hidden]{display:none}
+#comparison td.n,#review td.n{width:9em}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.reply{transition:opacity .15s}.reply.busy{opacity:.5}}
@@ -110,14 +125,21 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
  <h1 id="title"></h1>
  <p class="sub" id="subtitle"></p>
  <p class="size" id="size"></p><p class="note" id="size-note"></p>
- <div class="settings">
+ <div class="settings" id="settings">
   <fieldset><legend id="l-mode"></legend><div class="seg" id="mode"></div><p class="hint" id="h-mode"></p></fieldset>
   <fieldset><legend id="l-role"></legend><div class="seg" id="role"></div><p class="hint" id="h-role"></p></fieldset>
  </div>
 </div></header>
-<nav aria-label="Sections"><div class="wrap" id="nav"></div></nav>
+<nav aria-label="Sections" id="nav"></nav>
 <main>
- <section id="ask" class="band"><div class="wrap askgrid">
+ <section id="what" class="band" hidden><div class="wrap" id="what-body"></div></section>
+ <section id="concept" class="band" hidden><div class="wrap" id="concept-body"></div></section>
+ <section id="comparison" class="band" hidden><div class="wrap" id="comparison-body"></div></section>
+ <section id="use-cases" class="band" hidden><div class="wrap" id="use-cases-body"></div></section>
+ <section id="pilot" class="band" hidden><div class="wrap" id="pilot-body"></div></section>
+ <section id="limits" class="band" hidden><div class="wrap" id="limits-body"></div></section>
+ <section id="review" class="band" hidden><div class="wrap" id="review-body"></div></section>
+ <section id="ask" class="band" hidden><div class="wrap askgrid">
   <div>
    <form id="typed-form">
     <label class="lab" for="typed" id="l-typed"></label>
@@ -155,7 +177,8 @@ const D = JSON.parse(document.getElementById("page-data").textContent);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const REVIEW = /*REVIEW*/false;   // true only in the copy built for reviewing the page's wording
-const W = (id) => (D.page.wording[id] || { text: id }).text + (REVIEW && D.page.wording[id] ? ` ⟦${id}⟧` : "");
+const draftMark = (draft, id) => (REVIEW && draft ? ` ⟦${id}⟧` : "");
+const W = (id) => (D.page.wording[id] || { text: id }).text + draftMark(D.page.wording[id] && !D.page.wording[id].approved, id);
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
 const italics = (s) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
 const state = { mode: "non-commercial", role: "analyst", shown: null, embed: null, model: "idle", vectors: {} };
@@ -181,18 +204,31 @@ $("l-mode").textContent = W("use_mode"); $("h-mode").textContent = W("use_mode_n
 $("l-role").textContent = W("role"); $("h-role").textContent = W("role_note");
 segment("mode", "mode", [["non-commercial", W("use_mode_non_commercial")], ["commercial", W("use_mode_commercial")]], "mode");
 segment("role", "role", [["analyst", W("role_analyst")], ["executive", W("role_executive")]], "role");
-const VIEWS = [["ask", "nav_ask"], ["walkthrough", "nav_walkthrough"], ["lessons", "nav_lessons"], ["method", "nav_method"],
-  ["coverage", "nav_coverage"], ["scores", "nav_scores"], ["changes", "nav_changes"], ["faq", "nav_faq"],
-  ["sources", "nav_sources"], ["glossary", "nav_glossary"], ["audit", "nav_audit"]];
-$("nav").innerHTML = VIEWS.map(([id, w]) => `<a href="#${id}" data-view="${id}">${esc(W(w))}</a>`).join("");
+// Two rows: the six page types (Lavan, 15 Dec 2026), then the demonstration version's own views.
+const GROUPS = [["nav_group_about", [["what", "nav_what"], ["comparison", "nav_comparison"], ["use-cases", "nav_use_cases"],
+    ["pilot", "nav_pilot"], ["limits", "nav_limits"], ["review", "nav_review"]]],
+  ["nav_group_reference", [["ask", "nav_ask"], ["walkthrough", "nav_walkthrough"], ["lessons", "nav_lessons"], ["method", "nav_method"],
+    ["coverage", "nav_coverage"], ["scores", "nav_scores"], ["changes", "nav_changes"], ["faq", "nav_faq"],
+    ["sources", "nav_sources"], ["glossary", "nav_glossary"], ["audit", "nav_audit"]]]];
+const VIEWS = GROUPS.flatMap(([, views]) => views);
+$("nav").innerHTML = GROUPS.map(([g, views]) => `<div class="row"><span class="group">${esc(W(g))}</span>` +
+  views.map(([id, w]) => `<a href="#${id}" data-view="${id}">${esc(W(w))}</a>`).join("") + "</div>").join("");
 function route() {
-  const view = VIEWS.some(([id]) => "#" + id === location.hash) ? location.hash.slice(1) : "ask";
-  for (const [id] of VIEWS) $(id).hidden = id !== view;
+  const hash = location.hash.slice(1), concept = /^concept-(\d+)$/.exec(hash);
+  const page = concept && D.concept_pages.pages.find((p) => p.page === Number(concept[1]));
+  const view = page ? "concept" : VIEWS.some(([id]) => id === hash) ? hash : "what";
+  if (page) showConcept(page);
+  for (const id of ["concept", ...VIEWS.map(([v]) => v)]) $(id).hidden = id !== view;
+  $("settings").hidden = view !== "ask";      // the two settings change replies in the Ask view only
+  for (const id of ["subtitle", "size", "size-note"]) $(id).hidden = view !== "what" && view !== "ask";   // a short header elsewhere
   for (const a of document.querySelectorAll("nav a")) {
-    if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (a.dataset.view === (page ? "what" : view)) { a.setAttribute("aria-current", "page"); const row = a.parentElement; row.scrollLeft = Math.max(0, a.offsetLeft - row.offsetLeft - 60); }
+    else a.removeAttribute("aria-current");
   }
+  if (moved) { const y = document.querySelector("header").offsetHeight; if (scrollY > y) scrollTo(0, y); }
 }
-window.addEventListener("hashchange", route);
+let moved = false;
+window.addEventListener("hashchange", () => { moved = true; route(); });
 
 // ---------- glossary links: the first use of each term in each section (decision 2a) ----------
 const GL = globalThis.glossaryCode, glMatcher = GL.compile(D.glossary.terms);
@@ -450,9 +486,70 @@ function rerender() {
   if (s.kind === "bank") showBank(s.id, s.option); else showTyped(s.question, s.corrected, s.aspect);
 }
 
-// ---------- reference views ----------
+// ---------- the six page types (gate A6p) and the concept pages ----------
 const table = (heads, rows, cls = "stack") => `<div class="scroll"><table class="${cls}"><thead><tr>${heads.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
   rows.map((r) => "<tr>" + r.map((c) => `<td>${c}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>";
+const C = D.concept_pages, H = C.headings, LIMITS = D.limits.limits;
+const conceptLink = (p) => `<a href="#concept-${p.page}">${esc(p.title)}</a>`;
+const limitsTable = (rows) => table([W("limits_limit"), W("limits_value")], rows.map((l) => [esc(l.limit), esc(l.value)]));
+const fullScaleTable = (rows) => table(D.at_full_scale.columns, rows.map((x) => [esc(x.in_this_build), esc(x.at_full_scale)]));
+const twoReplies = (governed, plain, passages, note) => `<div class="two"><div><h4>${esc(H.governed)}</h4><p class="pre">${esc(governed)}</p></div>` +
+  `<div><h4>${esc(H.plain)}</h4><p class="pre">${esc(plain)}</p><p class="meta">${esc(W("concept_passages"))}: ${esc(passages.join(", "))}</p>${note ? `<p class="note">${esc(note)}</p>` : ""}</div></div>`;
+$("what-body").innerHTML = `<h2>${esc(W("nav_what"))}</h2><p class="lead">${esc(C.pages[1].answer)}</p>` +
+  `<h3>${esc(W("what_concepts"))}</h3><p>${esc(W("what_concepts_intro"))}</p>` +
+  table([W("what_question"), W("what_terms")], C.pages.map((p) => [conceptLink(p), esc(p.terms.map((t) => t.term).join("; "))]), "stack concepts");
+function showConcept(p) {
+  let html = `<p><a href="#what">← ${esc(W("concept_back"))}</a></p><h2>${esc(p.title)}</h2><p class="lead">${esc(p.answer)}</p>`;
+  html += `<h3>${esc(H.terms)}</h3><dl class="glossary">` + p.terms.map((t) => `<dt>${esc(t.term)}</dt><dd>${linkify(t.definition)}</dd>`).join("") + "</dl>";
+  if (p.example) html += `<h3>${esc(H.example)}</h3><p class="q">${esc(p.example.question)}</p>` +
+    twoReplies(p.example.governed_rag, p.example.plain_rag, p.example.plain_rag_passages, p.example.plain_rag_note);
+  if (p.faq) html += `<h3>${esc(W("concept_faq"))}</h3><h4>${esc(p.faq.question)}</h4><p>${esc(p.faq.answer)}</p>`;
+  if (p.limits.length) html += `<h3>${esc(H.does_not_do)}</h3>` + limitsTable(p.limits);
+  if (p.full_scale) html += `<h3>${esc(H.full_scale)}</h3>` + fullScaleTable(p.full_scale);
+  html += `<h3>${esc(H.read_more)}</h3><h4>${esc(W("concept_related"))}</h4><ul>${p.related.map((r) => `<li>${conceptLink(r)}</li>`).join("")}</ul>` +
+    `<h4>${esc(W("concept_book"))}</h4><ul>${p.book.map((b) => `<li><a href="${esc(b.url)}">${esc(b.section)}</a></li>`).join("")}</ul>`;
+  $("concept-body").innerHTML = html;
+}
+const cmp = D.comparison, cmpCell = (n, of) => n === null ? esc(W("comparison_na")) : esc(`${n} of ${of || cmp.questions}`);
+$("comparison-body").innerHTML = `<h2>${esc(W("nav_comparison"))}</h2><p>${esc(fill(W("comparison_intro"), { questions: cmp.questions, definitions: cmp.definition_questions }))}</p>` +
+  `<p>${esc(W("comparison_fair"))}</p>` +
+  `<div class="scroll"><table class="stack"><thead><tr><th>${esc(W("comparison_item"))}</th><th class="n">${esc(H.governed)}</th><th class="n">${esc(H.plain)}</th></tr></thead><tbody>` +
+  cmp.rows.map((r) => `<tr><td>${esc(r.text + draftMark(r.status === "draft", "comparison_rows: " + r.id))}</td><td class="n">${cmpCell(r.governed, r.out_of)}</td><td class="n">${cmpCell(r.plain)}</td></tr>`).join("") + "</tbody></table></div>" +
+  `<h3>${esc(W("comparison_replies"))}</h3><div class="steps">` + cmp.replies.map((r) => `<details data-compare="${esc(r.id)}"><summary>${esc(bankById[r.id].question)}</summary></details>`).join("") + "</div>";
+for (const d of $("comparison-body").querySelectorAll("[data-compare]")) d.addEventListener("toggle", () => {
+  if (!d.open || d.querySelector(".two")) return;      // written when first opened, to keep the page light
+  const r = cmp.replies.find((x) => x.id === d.dataset.compare);
+  d.insertAdjacentHTML("beforeend", twoReplies(bankById[r.id].modes[cmp.use_mode].page, r.plain, r.passages, r.cut ? W("comparison_cut") : null));
+});
+const uc = D.use_cases, ucSource = Object.fromEntries(uc.sources.map((s) => [s.id, s]));
+$("use-cases-body").innerHTML = `<h2>${esc(W("nav_use_cases"))}</h2><p class="lead">${esc(uc.thesis)}</p><p>${esc(W("use_cases_intro"))}</p>` +
+  uc.rows.map((u) => `<article class="usecase"><h3>${esc(u.question)}</h3><dl class="facts">` +
+    [["use_case_product", u.product], ["use_case_reader", u.reader], ["use_case_example", u.example_question], ["use_case_wrong", u.wrong_answer],
+     ["use_case_unanswered", u.unanswered], ["use_case_fit", u.fit_reason], ["use_case_shown", u.shown], ["use_case_passed", u.passed_to],
+     ["use_case_kcis", u.kcis], ["use_case_demo", u.demonstration]].map(([w, t]) => `<dt>${esc(W(w))}</dt><dd>${esc(t)}</dd>`).join("") +
+    (u.sources.length ? `<dt>${esc(W("sources_cited"))}</dt><dd>${u.sources.map((s) => `<a href="${esc(ucSource[s].url)}">${esc(ucSource[s].citation)}</a> (${esc(ucSource[s].date)})`).join("; ")}</dd>` : "") +
+    "</dl></article>").join("");
+const pc = D.pilot_checklist, parts = [...new Set(pc.rows.map((r) => r.part))];
+const fullScaleOf = (r) => (/^Rows? [\d, ]+$/.test(r.full_scale) ? r.full_scale.match(/\d+/g).map((n) => D.at_full_scale.rows[n - 1].at_full_scale) : []);
+$("pilot-body").innerHTML = `<h2>${esc(W("nav_pilot"))}</h2><p>${esc(W("pilot_intro"))}</p>` + parts.map((part) => {
+  const rows = pc.rows.filter((r) => r.part === part), value = part === "Value report";
+  if (value) return `<h3>${esc(part)}</h3><p>${esc(W("pilot_value_intro"))}</p>` + [...new Set(rows.map((r) => r.area))].map((area) => `<h4>${esc(area)}</h4>` +
+    table([W("pilot_measure"), W("pilot_example")], rows.filter((r) => r.area === area).map((r) => [esc(r.text), esc(r.example + draftMark(r.approved.includes("draft"), "pilot_checklist: " + r.id))]))).join("");
+  if (part === "Pilot checklist") return `<h3>${esc(part)}</h3>` + table([W("pilot_area"), W("pilot_text"), W("pilot_full_scale"), W("pilot_example")],
+    rows.map((r) => [`<strong>${esc(r.area)}</strong>`, esc(r.text), fullScaleOf(r).map((t) => `<span style="display:block">${esc(t)}</span>`).join(""), esc(r.example + draftMark(r.approved.includes("draft"), "pilot_checklist: " + r.id))]));
+  return `<h3>${esc(part)}</h3>` + table([W("pilot_area"), W("what_question"), W("pilot_example")], rows.map((r) => [`<strong>${esc(r.area)}</strong>`, esc(r.text), esc(r.example + draftMark(r.approved.includes("draft"), "pilot_checklist: " + r.id))]));
+}).join("") + `<h4>${esc(W("sources_cited"))}</h4><ul>${pc.sources.map((s) => `<li>${linkify(s.label)}: <a href="${esc(/https?:\/\/\S+/.exec(s.citation)[0])}">${esc(/https?:\/\/\S+/.exec(s.citation)[0])}</a></li>`).join("")}</ul>`;
+$("limits-body").innerHTML = `<h2>${esc(H.does_not_do)}</h2><p>${esc(W("limits_intro"))}</p>` +
+  D.limits.areas.map((a) => `<h3>${esc(a)}</h3>` + limitsTable(LIMITS.filter((l) => l.area === a))).join("");
+const rv = D.review_list;
+$("review-body").innerHTML = `<h2>${esc(W("nav_review"))}</h2><p class="lead">${esc(D.glossary.terms.find((t) => t.term === "Review list").definition)}</p>` +
+  `<p>${esc(fill(W("review_intro"), { total: rv.total, run: rv.run, questions: rv.questions }))}</p>` +
+  table([W("review_check"), W("review_problems"), W("review_questions")], rv.counts.map((c) => [esc(c.check), esc(c.problems), esc(c.questions)])) +
+  `<details><summary>${esc(W("review_all"))} (${rv.total})</summary>` + table([W("what_question"), W("review_attempt"), W("review_check"), W("review_problem")],
+    rv.rows.map((r) => [esc(r.question), esc(r.attempt ?? ""), esc(r.check), esc(r.problem)])) + "</details>" +
+  `<h3>${esc(W("review_roles"))}</h3><div class="two">` + rv.roles.map((r) => `<div><h4>${esc(r.role)}</h4><ul>${r.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("") + "</div>";
+
+// ---------- reference views ----------
 const wt = D.walkthrough;
 $("walk").innerHTML = `<h2>${esc(W("nav_walkthrough"))}</h2><p>${esc(W("walkthrough_intro"))}</p>` +
   `<div class="sandwich" role="img" aria-label="${esc(W("sandwich"))}"><div><ol>${W("sandwich_before").split(";").map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>` +
@@ -511,7 +608,7 @@ $("glossary-body").innerHTML = `<h2>${esc(W("nav_glossary"))}</h2><p>${esc(W("gl
   `</dl><p class="meta">${esc(fill(W("glossary_reference"), { reference: gd.reference }))}</p>`;
 linkTerms(document.querySelector("header .wrap"));
 linkTerms(document.querySelector("#ask .askgrid > div"));
-for (const section of document.querySelectorAll("main section:not(#ask):not(#glossary)")) linkTerms(section);
+for (const section of document.querySelectorAll("main section:not(#ask):not(#glossary):not(#concept)")) linkTerms(section);
 
 route();
 showBank(D.bank_replies.suggested[0]);

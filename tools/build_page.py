@@ -12,8 +12,8 @@ the measure is read by name only (Lavan, 26 Nov 2026, option (a)).
 A test rebuilds this file and fails if it differs.
 
     python tools/build_page.py --review <file>
-writes a copy for reviewing the page's own wording instead: each piece of it
-is followed by its id in data/page_wording.csv, in brackets like these: ⟦title⟧.
+writes a copy for reviewing the page's own wording instead: each piece not yet
+approved is followed by its id, in brackets like these: ⟦title⟧.
 The copy is for the reviewer only and is not kept in the repository.
 """
 
@@ -28,10 +28,12 @@ OUT = APP / "index.html"
 
 DATA_FILES = ["bank_replies", "figures", "reading", "routing", "search", "outside_topics", "page", "traces",
               "measure_embeddings", "method_and_caveats", "coverage_grid", "walkthrough", "at_full_scale",
-              "lessons", "change_log", "faq", "sources", "glossary"]
+              "lessons", "change_log", "faq", "sources", "glossary", "concept_pages", "comparison", "use_cases",
+              "pilot_checklist", "limits", "review_list"]
 # In the order they need each other: each reads the ones before it from globalThis.
 SCRIPTS = ["nni.js", "locked_block.js", "read_question.js", "read_as.js", "route_question.js", "search.js",
            "outside_topics.js", "answer_typed.js", "glossary.js"]
+# The six page types come first (gate A6p; Lavan, 15 Dec 2026), then the demonstration's own views.
 
 
 def script(name):

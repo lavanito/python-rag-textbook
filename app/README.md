@@ -18,6 +18,12 @@ hand, and a test rebuilds each file and fails if it differs.
 | `data/walkthrough.json` | `tools/build_page_text.py` | The six lifecycle steps: process sentence (`data/walkthrough.csv`, approved 24 Nov 2026), steps and the means used for each (front matter, "Steps and the means used"), and the "At full scale" rows for each step |
 | `data/figures.json` | `tools/build_figures.py` | Every NNI model result the page can ask for (seven economies, 2000 to 2025, 12 measures, two editions) with value, flags, DQR band and reason; with the last years, measures, size cuts, approved definitions and approved wording the locked-block code needs |
 | `data/search.json` | `tools/build_search_data.py` | The 57 passages, the filters' use modes and editions, and every concept's names and `same_as` links, for finding passages for a typed question |
+| `data/concept_pages.json` | `tools/build_concept_pages.py` | The 21 concept pages (gate A6p), from `data/concept_pages.csv`, the glossary, the saved replies and the book |
+| `data/comparison.json` | `tools/build_comparison.py` | Governed RAG and plain RAG on the same 42 bank questions: counts worked out from the saved replies, and the plain RAG replies (gate A6p) |
+| `data/use_cases.json` | `tools/build_use_cases.py` | The use cases, from `data/use_cases.csv` (approved 16 Dec 2026), with numbers read from `limits.json` |
+| `data/pilot_checklist.json` | `tools/build_pilot_checklist.py` | The pilot checklist and value report, from `data/pilot_checklist.csv`, with numbers read from `limits.json` and the saved runs |
+| `data/limits.json` | `tools/build_limits.py` | The operating limits of the demonstration version, read from the files |
+| `data/review_list.json` | `tools/build_review_list.py` | Chapter 15's review list over the run of 22 November 2026, and the steps done by each domain expert (front matter) |
 | `data/page.json` | `tools/build_page_data.py` | The page's own wording from `data/page_wording.csv` (each with its approval date), the approved reply wording, series titles, and the three aspects of a vague question |
 | `data/traces.json` | `tools/build_traces.py` | The trace of each bank reply in each use mode, all scores (training or fair), tokens and laptop seconds per saved run, and the contrast run once `data/answers/a5_contrast.jsonl` is saved |
 
