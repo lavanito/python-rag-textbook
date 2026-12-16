@@ -32,9 +32,9 @@
    "shown": "Forecast round (edition); scenario name; the identities checked by code (such as GDP equal to the sum of its spending parts); the assumptions behind the figure",
    "passed_to": "Economist who owns the forecast (vertical domain expert)",
    "kcis": "Wrong answers; share of figures shown with round and scenario; changes at the source (official releases)",
-   "demonstration": "Figures from a model run beforehand (the NNI model), its formulas tested on every stored figure. What-if questions with figures calculated: 0 of 1, so a scenario question is passed to an analyst",
+   "demonstration": "Figures from a model run beforehand (the NNI model), its formulas tested on every stored figure. What-if questions with figures calculated: 0 of 1, so no figure is given",
    "sources": [],
-   "approved": "yes (Lavan, 16 Dec 20:54, in chat)"
+   "approved": "yes (Lavan, 16 Dec 20:54, in chat); corrected 16 Dec 21:21 (Lavan, in chat)"
   },
   {
    "id": "indicators",
@@ -98,7 +98,7 @@
    "example_question": "Which documents mention this company, and when?",
    "wrong_answer": "A wrong lead followed, or a claim published that the documents do not support; reporters read the cited documents before anything is published",
    "unanswered": "High: a document not found may be the story",
-   "fit_reason": "Partly: the corpus is closed and answers carry citations, but the language model plans the queries, so what is retrieved is not set by fixed rules; a missed document can cost more than a wrong one (Nguyen et al., 2026, arXiv 2609.30611)",
+   "fit_reason": "Partly: the main corpus is a fixed release of documents and answers carry citations, but the language model plans the queries, so what is retrieved is not set by fixed rules; a missed document can cost more than a wrong one (Nguyen et al., 2026, arXiv 2609.30611)",
    "shown": "Document and page cited for each claim",
    "passed_to": "Reporter and editor, who decide what is evidence",
    "kcis": "Share of relevant documents found (the miss rate of the search); wrong answers",
@@ -106,7 +106,7 @@
    "sources": [
     "nguyen"
    ],
-   "approved": "yes (Lavan, 16 Dec 20:54, in chat)"
+   "approved": "yes (Lavan, 16 Dec 20:54, in chat); corrected 16 Dec 21:21 (Lavan, in chat)"
   },
   {
    "id": "less",

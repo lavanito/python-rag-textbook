@@ -15,9 +15,9 @@
    "part": "Opening: four questions to answer before going live",
    "area": "Limits",
    "text": "Which questions, data and uses are outside the Governed RAG's limits, and what happens to a question outside them?",
-   "example": "23 operating limits, generated from the files; a question outside them is clarified, escalated or dropped",
+   "example": "23 operating limits, generated from the files; a question outside them is clarified or escalated, or gets a reply with no figure",
    "full_scale": "Operating limits; areas Data, Questions, Access",
-   "approved": "yes (Lavan, 16 Dec 20:17, in chat)"
+   "approved": "yes (Lavan, 16 Dec 20:17, in chat; example corrected 21:21)"
   },
   {
    "id": "finding",
@@ -143,7 +143,7 @@
    "text": "Wrong answers (the Governed RAG's misses): questions answered with a reply the vertical domain expert judges wrong, such as one with an unsupported number or an unsupported explanation. Miss rate: wrong answers divided by all questions whose reply the vertical domain expert judges wrong, whether answered or declined",
    "example": "Not measured for the Governed RAG as a whole. The nearest score, from Chapter 13, where the language model's output was used as the whole reply: 13 of 14 replies with no unsupported number",
    "full_scale": "Score names rows 9-10",
-   "approved": "text: yes (Lavan, 16 Dec 20:05, in chat); example: draft for Lavan (16 Dec, RAGGDP_v37)"
+   "approved": "yes (Lavan, 16 Dec 20:05, in chat; example 21:21)"
   },
   {
    "id": "kci_unanswered",
@@ -161,7 +161,7 @@
    "text": "False alarms of each check: supported explanations dropped by the check. False-alarm rate: false alarms divided by all explanations the vertical domain expert judges supported. A false alarm of a check can leave a question unanswered",
    "example": "Support check: 3 of the 19 sentences judged supported (from 20 judged in Chapter 14)",
    "full_scale": "Row 11",
-   "approved": "text: yes (Lavan, 16 Dec 20:05, in chat); example: draft for Lavan (16 Dec, RAGGDP_v37)"
+   "approved": "yes (Lavan, 16 Dec 20:05, in chat; example 21:21)"
   },
   {
    "id": "kci_check_misses",
@@ -170,7 +170,7 @@
    "text": "Misses of each check: unsupported explanations passed by the check. Miss rate: misses divided by all explanations the vertical domain expert judges unsupported. A miss of a check can lead to a wrong answer. Always reported beside the check's false-alarm rate (glossary: False alarm)",
    "example": "Support check: 1 of 1 judged only partly supported (from 20 judged in Chapter 14); one sentence is too few for a rate",
    "full_scale": "Row 11",
-   "approved": "text: yes (Lavan, 16 Dec 20:05, in chat); example: draft for Lavan (16 Dec, RAGGDP_v37)"
+   "approved": "yes (Lavan, 16 Dec 20:05, in chat; example 21:21)"
   },
   {
    "id": "kci_metadata",
