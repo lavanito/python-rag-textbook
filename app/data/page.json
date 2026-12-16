@@ -754,7 +754,7 @@
    "approved": ""
   },
   "audit_partly_text": {
-   "text": "A wrong answer and an unanswered question are both important, and reducing one usually increases the other. Governed RAG may be needed, but with more spent on finding the right passages, such as hybrid search and reranking, and on a named role that reads the passages cited. Example: documents under investigation.",
+   "text": "A wrong answer and an unanswered question are both important, and reducing one usually increases the other. Governed RAG may be needed, but with more spent on finding the right passages, such as reranking and a larger set of test questions, and on a named role that reads the passages cited. Example: documents under investigation.",
    "approved": ""
   },
   "audit_leave": {
