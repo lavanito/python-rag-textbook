@@ -593,12 +593,12 @@ $("sources-body").innerHTML = `<h2>${esc(W("nav_sources"))}</h2><h3>${esc(W("sou
   so.corpus.map((c) => `<h4>${italics(c.source)} (${esc(c.edition)})</h4><p><a href="${esc(c.url)}">${esc(c.url)}</a></p><p class="meta">${esc(c.terms_for_quoting)}</p><p class="meta">${esc(c.status)}</p>`).join("") +
   `<h3>${esc(W("sources_data"))}</h3>` + so.data.map((d) => `<h4>${esc(d.name)}: ${esc(d.edition)}</h4><p>${esc(d.licence)} · ${esc(d.document_date)}${d.ppp_benchmark ? " · " + esc(d.ppp_benchmark) : ""}</p>` +
     (d.series ? `<p class="meta">${d.series.map((s) => `<a href="${esc(s.url)}">${esc(s.code)}</a>`).join(" · ")}</p>` : "")).join("");
-const quad = (name, asset, strong) => `<div class="quad${strong ? " mark2" : ""}"><b>${esc(W(name))}</b>${asset ? `<span>${esc(W(asset))}</span>` : ""}</div>`;
-$("audit-body").innerHTML = `<h2>${esc(W("audit_heading"))}</h2><p>${esc(W("audit_source"))}</p><div class="grid2">` +
-  `<div class="axis yaxis" style="grid-row:1/3">${esc(W("audit_value"))}: ${esc(W("audit_low"))} → ${esc(W("audit_high"))}</div>` +
-  quad("audit_grow", "audit_nni", true) + quad("audit_milk") + quad("audit_continue") + quad("audit_stop", "audit_contrast", true) +
-  `<div></div><div class="axis" style="grid-column:2/4">${esc(W("audit_risk"))}: ${esc(W("audit_low"))} → ${esc(W("audit_high"))}</div></div>` +
-  `<p style="font-size:20px;font-weight:600;margin-top:1em">${esc(W("audit_action"))}</p>`;
+const quad = (name, strong) => `<div class="quad${strong ? " mark2" : ""}"><b>${esc(W(name))}</b><span>${esc(W(name + "_text"))}</span></div>`;
+$("audit-body").innerHTML = `<h2>${esc(W("audit_heading"))}</h2><p>${esc(W("audit_source"))}</p><div class="grid2" style="margin-top:1em">` +
+  `<div class="axis yaxis" style="grid-row:1/3">${esc(W("audit_wrong"))}: ${esc(W("audit_low"))} → ${esc(W("audit_high"))}</div>` +
+  quad("audit_build", true) + quad("audit_partly") + quad("audit_leave") + quad("audit_assistant") +
+  `<div></div><div class="axis" style="grid-column:2/4">${esc(W("audit_unanswered"))}: ${esc(W("audit_low"))} → ${esc(W("audit_high"))}</div></div>` +
+  `<p style="font-size:18px;font-weight:600;margin-top:1em">${esc(W("audit_action"))}</p>`;
 
 const gd = D.glossary;
 $("glossary-body").innerHTML = `<h2>${esc(W("nav_glossary"))}</h2><p>${esc(W("glossary_intro"))}</p><dl class="glossary">` +
