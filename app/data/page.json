@@ -750,12 +750,12 @@
    "approved": "2026-12-16"
   },
   "audit_partly": {
-   "text": "Fits partly",
-   "approved": "2026-12-16"
+   "text": "Decide case by case",
+   "approved": ""
   },
   "audit_partly_text": {
-   "text": "A document not found can cost as much as a wrong answer, so the miss rate of the search is reported and a named role reads the passages cited. Example: documents under investigation.",
-   "approved": "2026-12-16"
+   "text": "A wrong answer and an unanswered question are both important, so more may need to be spent on reducing both: on the search, on the checks, and on a named role that reads the passages cited. Example: documents under investigation.",
+   "approved": ""
   },
   "audit_leave": {
    "text": "Leave as it is",
