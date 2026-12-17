@@ -41,7 +41,7 @@ def test_saved_files_equal_builds():
 
 def test_use_cases_approved_and_filled():
     data = saved("use_cases")
-    assert [r["fit"] for r in data["rows"]].count("Strong") == 5 and len(data["rows"]) == 7
+    assert [r["fit"] for r in data["rows"]].count("Strong") == 7 and len(data["rows"]) == 9
     ids = {s["id"] for s in data["sources"]}
     for row in data["rows"]:
         assert row["approved"].startswith("yes (Lavan"), row["id"]
@@ -59,7 +59,7 @@ def test_use_case_numbers_are_not_typed():
 def test_only_the_agreed_use_cases():
     """Two more use cases are drafted but wait for an agreement; they are added here once it is given."""
     assert [r["id"] for r in saved("use_cases")["rows"]] == [
-        "benchmark", "scenarios", "indicators", "planning", "archive", "partly", "less"]
+        "benchmark", "scenarios", "indicators", "planning", "lenders", "footprint", "archive", "partly", "less"]
 
 
 def test_comparison_counts():
