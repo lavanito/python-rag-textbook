@@ -495,7 +495,7 @@ def explain(question, question_class, locked, evidence, must_cite_first, ask):
 
 - `ask` is passed in, so the tests use a stand-in that gives fixed replies and the laptop run uses Ollama (Chapter 11's `ask_model_with_details`).
 - The retry adds the language model's first output and the problems to the same conversation, so the second prompt holds the first output and why it failed.
-- Temperature 0: the same messages give the same reply, so a retry differs only because the problems were added.
+- With a language model, outcomes can differ from one run to the next, even with the same settings. With Governed RAG, this can change only the explanation: the figures, sources, data quality ratings and definitions come from code and are the same each time.
 
 ### 14.6.4 Near measures
 

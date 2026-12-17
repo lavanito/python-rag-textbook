@@ -124,7 +124,6 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
  <div class="mark" id="mark">Lavan Mahadeva Limited</div>
  <h1 id="title"></h1>
  <p class="sub" id="subtitle"></p>
- <p class="note" id="checking-note" role="note"></p>
  <p class="size" id="size"></p><p class="note" id="size-note"></p>
  <div class="settings" id="settings">
   <fieldset><legend id="l-mode"></legend><div class="seg" id="mode"></div><p class="hint" id="h-mode"></p></fieldset>
@@ -189,7 +188,7 @@ const passageById = Object.fromEntries(D.search.passages.map((p) => [p.id, p]));
 const DEF = D.figures.wording.definitions_heading;
 
 // ---------- header, settings, navigation ----------
-$("title").textContent = W("title"); $("checking-note").textContent = W("checking_note");
+$("title").textContent = W("title");
 $("subtitle").textContent = W("subtitle");
 const counts = D.method_and_caveats.counts;
 $("size").textContent = fill(W("size_line"), { passages: counts.passages, sources: counts.sources,
