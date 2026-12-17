@@ -594,8 +594,8 @@
    "approved": "2026-12-16"
   },
   "use_cases_intro": {
-   "text": "Each use case below is judged by that sentence. Only the indicator database is built in this demonstration version.",
-   "approved": "2026-12-16"
+   "text": "Each use case below is judged on both points. Only the indicator database is built in this demonstration version.",
+   "approved": "2026-12-17"
   },
   "use_case_product": {
    "text": "Data product",
@@ -776,6 +776,10 @@
   "audit_action": {
    "text": "List the jobs your data product is used for, place each one here, then score 50 to 100 real questions for the job with the highest value.",
    "approved": "2026-12-16"
+  },
+  "use_cases_thesis": {
+   "text": "Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing this metadata adds more value than is spent on delivering it. Where that is so, the relative net value of preventing wrong answers versus preventing unanswered questions helps to decide where to spend. Governed RAG matters most when the net value of preventing a wrong answer is high.",
+   "approved": "2026-12-17"
   }
  },
  "reply_wording": {
