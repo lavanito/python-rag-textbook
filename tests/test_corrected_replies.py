@@ -86,3 +86,15 @@ def test_nearest_sentence_only_where_the_label_says_so():
     sentence = NEAREST.format(measures=MEASURES["real_nni_per_head_ppp"]["description"])
     assert near == f"{sentence}\n\n{plain}"
     assert not any(p.get("nearest") for p in reply_parameters().values())
+
+
+def test_corrected_explanations_belong_to_the_replies_as_they_are_now():
+    """Each saved explanation was written from the figures shown now, and the page shows its status."""
+    path = ROOT / "data" / "answers" / "corrected_explanations.jsonl"
+    records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    assert {(r["id"], r["use_mode"]) for r in records} == {
+        (i, m) for i in ("q6-02", "q6-03", "q3-02", "q4-02") for m in ("non-commercial", "commercial")}
+    for r in records:
+        shown = REPLIES[r["id"]]["modes"][r["use_mode"]]
+        assert shown["locked"].startswith(r["locked"]["text"].split("\n\nWhat the measures mean")[0])
+        assert shown["explanation"]["status"] == r["status"] and shown["evidence"] == r["evidence"]
