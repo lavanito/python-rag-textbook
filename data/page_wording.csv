@@ -141,13 +141,15 @@ concept_faq,Questions and answers,2026-12-16
 concept_book,In the book,2026-12-16
 concept_related,Related pages,2026-12-16
 concept_passages,Passages supplied,2026-12-16
-comparison_intro,"{questions} questions in the question bank were also answered with plain RAG, using the same language model: {figures} routed to the NNI model for a figure, {definitions} definition questions, and {sent_back} that cannot be answered as asked.",2026-12-16
-comparison_fair,"The comparison has a limit: plain RAG was supplied with passages only, not with the figures, so it could not have given a figure from the data.",2026-12-16
+comparison_intro,"The {questions} questions in the question bank were also put to the same language model in two other ways: with plain RAG, where three passages are found for each question, and with all {passages} passages at once. Of these questions, {figures} are routed to the NNI model for a figure, {definitions} are definition questions, {sent_back} cannot be answered as asked, and {other} are of other types.",
+comparison_fair,"The comparison has a limit: in the two other ways, the language model was supplied with passages only, not with the figures, so it could not have given a figure from the data. No reply has a figure for an economy that is not in the passages.",
+comparison_long,"Supplying all the passages is called a long context, or cache-augmented generation (CAG) when the language model's calculations for the passages are stored and reused, as they were here. The median length of these prompts was {long_tokens} tokens, against {plain_tokens} for plain RAG. The question came after the passages, not before them as in plain RAG, and this order can change a reply.",
+comparison_long_heading,Language model given all {passages} passages,
 comparison_item,What is counted,2026-12-16
 comparison_na,Does not apply,2026-12-16
-comparison_replies,The two replies to each question,2026-12-16
+comparison_replies,The replies to each question,
 comparison_cut,This reply stopped at the reply limit.,2026-12-16
-use_cases_intro,Each use case below is judged by that sentence. Only the indicator database is built in this demonstration version.,2026-12-16
+use_cases_intro,Each use case below is judged on both points. Only the indicator database is built in this demonstration version.,2026-12-17
 use_case_product,Data product,2026-12-16
 use_case_reader,Reader,2026-12-16
 use_case_example,Example question,2026-12-16
@@ -186,10 +188,11 @@ audit_low,Low,2026-12-16
 audit_high,High,2026-12-16
 audit_build,Build with Governed RAG,2026-12-16
 audit_build_text,"Figures are supplied with fixed rules, each with its source, edition and data quality rating. A question outside the data goes to an analyst. Examples: a benchmark price; a reported carbon footprint.",2026-12-16
-audit_partly,Fits partly,2026-12-16
-audit_partly_text,"A document not found can cost as much as a wrong answer, so the miss rate of the search is reported and a named role reads the passages cited. Example: documents under investigation.",2026-12-16
+audit_partly,Decide case by case,2026-12-16
+audit_partly_text,"A wrong answer and an unanswered question are both important, and reducing one usually increases the other. Governed RAG may be needed, but with more spent on finding the right passages, such as reranking and a larger set of test questions, and on a named role that reads the passages cited. Example: documents under investigation.",2026-12-16
 audit_leave,Leave as it is,2026-12-16
 audit_leave_text,Neither cost is high enough to pay for the rules and checks. Example: a routine internal lookup.,2026-12-16
 audit_assistant,Use a general AI assistant,2026-12-16
 audit_assistant_text,The text is checked by the reader before it is used. Example: the draft of an email.,2026-12-16
 audit_action,"List the jobs your data product is used for, place each one here, then score 50 to 100 real questions for the job with the highest value.",2026-12-16
+use_cases_thesis,"Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing this metadata adds more value than is spent on delivering it. Where that is so, the relative net value of preventing wrong answers versus preventing unanswered questions helps to decide where to spend. Governed RAG matters most when the net value of preventing a wrong answer is high.",2026-12-17

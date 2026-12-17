@@ -570,12 +570,20 @@
    "approved": "2026-12-16"
   },
   "comparison_intro": {
-   "text": "{questions} questions in the question bank were also answered with plain RAG, using the same language model: {figures} routed to the NNI model for a figure, {definitions} definition questions, and {sent_back} that cannot be answered as asked.",
-   "approved": "2026-12-16"
+   "text": "The {questions} questions in the question bank were also put to the same language model in two other ways: with plain RAG, where three passages are found for each question, and with all {passages} passages at once. Of these questions, {figures} are routed to the NNI model for a figure, {definitions} are definition questions, {sent_back} cannot be answered as asked, and {other} are of other types.",
+   "approved": ""
   },
   "comparison_fair": {
-   "text": "The comparison has a limit: plain RAG was supplied with passages only, not with the figures, so it could not have given a figure from the data.",
-   "approved": "2026-12-16"
+   "text": "The comparison has a limit: in the two other ways, the language model was supplied with passages only, not with the figures, so it could not have given a figure from the data. No reply has a figure for an economy that is not in the passages.",
+   "approved": ""
+  },
+  "comparison_long": {
+   "text": "Supplying all the passages is called a long context, or cache-augmented generation (CAG) when the language model's calculations for the passages are stored and reused, as they were here. The median length of these prompts was {long_tokens} tokens, against {plain_tokens} for plain RAG. The question came after the passages, not before them as in plain RAG, and this order can change a reply.",
+   "approved": ""
+  },
+  "comparison_long_heading": {
+   "text": "Language model given all {passages} passages",
+   "approved": ""
   },
   "comparison_item": {
    "text": "What is counted",
@@ -586,16 +594,16 @@
    "approved": "2026-12-16"
   },
   "comparison_replies": {
-   "text": "The two replies to each question",
-   "approved": "2026-12-16"
+   "text": "The replies to each question",
+   "approved": ""
   },
   "comparison_cut": {
    "text": "This reply stopped at the reply limit.",
    "approved": "2026-12-16"
   },
   "use_cases_intro": {
-   "text": "Each use case below is judged by that sentence. Only the indicator database is built in this demonstration version.",
-   "approved": "2026-12-16"
+   "text": "Each use case below is judged on both points. Only the indicator database is built in this demonstration version.",
+   "approved": "2026-12-17"
   },
   "use_case_product": {
    "text": "Data product",
@@ -750,11 +758,11 @@
    "approved": "2026-12-16"
   },
   "audit_partly": {
-   "text": "Fits partly",
+   "text": "Decide case by case",
    "approved": "2026-12-16"
   },
   "audit_partly_text": {
-   "text": "A document not found can cost as much as a wrong answer, so the miss rate of the search is reported and a named role reads the passages cited. Example: documents under investigation.",
+   "text": "A wrong answer and an unanswered question are both important, and reducing one usually increases the other. Governed RAG may be needed, but with more spent on finding the right passages, such as reranking and a larger set of test questions, and on a named role that reads the passages cited. Example: documents under investigation.",
    "approved": "2026-12-16"
   },
   "audit_leave": {
@@ -776,6 +784,10 @@
   "audit_action": {
    "text": "List the jobs your data product is used for, place each one here, then score 50 to 100 real questions for the job with the highest value.",
    "approved": "2026-12-16"
+  },
+  "use_cases_thesis": {
+   "text": "Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing this metadata adds more value than is spent on delivering it. Where that is so, the relative net value of preventing wrong answers versus preventing unanswered questions helps to decide where to spend. Governed RAG matters most when the net value of preventing a wrong answer is high.",
+   "approved": "2026-12-17"
   }
  },
  "reply_wording": {

@@ -9,7 +9,7 @@ You may share and adapt it for any purpose, including commercially, provided
 you give appropriate credit, link to the licence, and indicate if changes
 were made.
 
-Credit as: Lavan Mahadeva, *Python RAG*, https://github.com/lavanito/python-rag-textbook
+Credit as: Lavan Mahadeva, *The Governed RAG*, https://github.com/lavanito/python-rag-textbook
 
 Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
 

@@ -1588,15 +1588,17 @@
    "alternative_labels": [
     "retrieval-augmented generation"
    ],
-   "definition": "A search finds passages that match the question, usually from a set of documents chosen for the subject (the corpus), and they are sent to a language model with the question; the answer is then the language model's final output. Used so that answers draw on stored passages, not only on what the language model learned in training.",
-   "cite": "",
+   "definition": "A search finds passages that match the question, usually from a set of documents chosen for the subject (the corpus), and they are sent to a language model with the question; the answer is then the language model's final output. Used so that answers draw on stored passages, not only on what the language model learned in training. In cache-augmented generation (CAG), no search is made: all the passages are put before the question, and the language model's calculations for them are stored and reused for each question (Chan et al., 2025). It is possible only where all the passages fit in one prompt.",
+   "cite": "Chan et al. (2025), https://arxiv.org/abs/2412.15605",
    "link_forms": [
     "RAG",
-    "retrieval-augmented generation"
+    "retrieval-augmented generation",
+    "CAG",
+    "cache-augmented generation"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-17"
   },
   {
    "id": "ragged-edge",

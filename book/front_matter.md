@@ -1,4 +1,6 @@
-# Python RAG
+# The Governed RAG
+
+*Retrieval-augmented generation in which every figure is shown with its source, edition and data quality rating*
 
 ## About this book
 

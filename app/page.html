@@ -74,7 +74,8 @@ button.quiet{background:#fff;color:var(--ink);text-align:left}
 details{border-top:1px solid var(--line);margin-top:1.2em;padding-top:.6em}
 summary{cursor:pointer;font-weight:600;min-height:32px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.two.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.two,.two.three{grid-template-columns:minmax(0,1fr)}}
 .pre{white-space:pre-wrap;font-size:14px;background:var(--panel);border-radius:6px;padding:12px;margin:0}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
@@ -493,8 +494,8 @@ const C = D.concept_pages, H = C.headings, LIMITS = D.limits.limits;
 const conceptLink = (p) => `<a href="#concept-${p.page}">${esc(p.title)}</a>`;
 const limitsTable = (rows) => table([W("limits_limit"), W("limits_value")], rows.map((l) => [esc(l.limit), esc(l.value)]));
 const fullScaleTable = (rows) => table(D.at_full_scale.columns, rows.map((x) => [esc(x.in_this_build), esc(x.at_full_scale)]));
-const twoReplies = (governed, plain, passages, note) => `<div class="two"><div><h4>${esc(H.governed)}</h4><p class="pre">${esc(governed)}</p></div>` +
-  `<div><h4>${esc(H.plain)}</h4><p class="pre">${esc(plain)}</p><p class="meta">${esc(W("concept_passages"))}: ${esc(passages.join(", "))}</p>${note ? `<p class="note">${esc(note)}</p>` : ""}</div></div>`;
+const twoReplies = (governed, plain, passages, note, third = "") => `<div class="two${third ? " three" : ""}"><div><h4>${esc(H.governed)}</h4><p class="pre">${esc(governed)}</p></div>` +
+  `<div><h4>${esc(H.plain)}</h4><p class="pre">${esc(plain)}</p><p class="meta">${esc(W("concept_passages"))}: ${esc(passages.join(", "))}</p>${note ? `<p class="note">${esc(note)}</p>` : ""}</div>${third}</div>`;
 $("what-body").innerHTML = `<h2>${esc(W("nav_what"))}</h2><p class="lead">${esc(C.pages[1].answer)}</p>` +
   `<h3>${esc(W("what_concepts"))}</h3><p>${esc(W("what_concepts_intro"))}</p>` +
   table([W("what_question"), W("what_terms")], C.pages.map((p) => [conceptLink(p), esc(p.terms.map((t) => t.term).join("; "))]), "stack concepts");
@@ -511,18 +512,21 @@ function showConcept(p) {
   $("concept-body").innerHTML = html;
 }
 const cmp = D.comparison, cmpCell = (n, of) => n === null ? esc(W("comparison_na")) : esc(`${n} of ${of || cmp.questions}`);
-$("comparison-body").innerHTML = `<h2>${esc(W("nav_comparison"))}</h2><p>${esc(fill(W("comparison_intro"), { questions: cmp.questions, figures: cmp.kinds.figure, definitions: cmp.kinds.quoted, sent_back: cmp.kinds.sent_back }))}</p>` +
+const longHeading = fill(W("comparison_long_heading"), { passages: D.method_and_caveats.counts.passages });
+$("comparison-body").innerHTML = `<h2>${esc(W("nav_comparison"))}</h2><p>${esc(fill(W("comparison_intro"), { questions: cmp.questions, figures: cmp.kinds.figure, definitions: cmp.kinds.quoted, sent_back: cmp.kinds.sent_back, other: cmp.kinds.other, passages: D.method_and_caveats.counts.passages }))}</p>` +
+  `<p>${linkify(fill(W("comparison_long"), { long_tokens: cmp.tokens.long.toLocaleString("en-GB"), plain_tokens: cmp.tokens.plain.toLocaleString("en-GB") }))}</p>` +
   `<p>${esc(W("comparison_fair"))}</p>` +
-  `<div class="scroll"><table class="stack"><thead><tr><th>${esc(W("comparison_item"))}</th><th class="n">${esc(H.governed)}</th><th class="n">${esc(H.plain)}</th></tr></thead><tbody>` +
-  cmp.rows.map((r) => `<tr><td>${esc(r.text + draftMark(r.status === "draft", "comparison_rows: " + r.id))}</td><td class="n">${cmpCell(r.governed, r.out_of)}</td><td class="n">${cmpCell(r.plain, r.out_of)}</td></tr>`).join("") + "</tbody></table></div>" +
+  `<div class="scroll"><table class="stack"><thead><tr><th>${esc(W("comparison_item"))}</th><th class="n">${esc(H.governed)}</th><th class="n">${esc(H.plain)}</th><th class="n">${esc(longHeading)}</th></tr></thead><tbody>` +
+  cmp.rows.map((r) => `<tr><td>${esc(r.text + draftMark(r.status === "draft", "comparison_rows: " + r.id))}</td><td class="n">${cmpCell(r.governed, r.out_of)}</td><td class="n">${cmpCell(r.plain, r.plain_out_of || r.out_of)}</td><td class="n">${cmpCell(r.long, r.long_out_of || r.out_of)}</td></tr>`).join("") + "</tbody></table></div>" +
   `<h3>${esc(W("comparison_replies"))}</h3><div class="steps">` + cmp.replies.map((r) => `<details data-compare="${esc(r.id)}"><summary>${esc(bankById[r.id].question)}</summary></details>`).join("") + "</div>";
 for (const d of $("comparison-body").querySelectorAll("[data-compare]")) d.addEventListener("toggle", () => {
   if (!d.open || d.querySelector(".two")) return;      // written when first opened, to keep the page light
   const r = cmp.replies.find((x) => x.id === d.dataset.compare);
-  d.insertAdjacentHTML("beforeend", twoReplies(bankById[r.id].modes[cmp.use_mode].page, r.plain, r.passages, r.cut ? W("comparison_cut") : null));
+  d.insertAdjacentHTML("beforeend", twoReplies(bankById[r.id].modes[cmp.use_mode].page, r.plain, r.passages, r.cut ? W("comparison_cut") : null,
+    `<div><h4>${esc(longHeading)}</h4><p class="pre">${esc(r.long)}</p>${r.long_cut ? `<p class="note">${esc(W("comparison_cut"))}</p>` : ""}</div>`));
 });
 const uc = D.use_cases, ucSource = Object.fromEntries(uc.sources.map((s) => [s.id, s]));
-$("use-cases-body").innerHTML = `<h2>${esc(W("nav_use_cases"))}</h2><p class="lead">${esc(uc.thesis)}</p><p>${esc(W("use_cases_intro"))}</p>` +
+$("use-cases-body").innerHTML = `<h2>${esc(W("nav_use_cases"))}</h2><p class="lead">${esc(W("use_cases_thesis"))}</p><p>${esc(W("use_cases_intro"))}</p>` +
   uc.rows.map((u) => `<article class="usecase"><h3>${esc(u.question)}</h3><dl class="facts">` +
     [["use_case_product", u.product], ["use_case_reader", u.reader], ["use_case_example", u.example_question], ["use_case_wrong", u.wrong_answer],
      ["use_case_unanswered", u.unanswered], ["use_case_fit", u.fit_reason], ["use_case_shown", u.shown], ["use_case_passed", u.passed_to],

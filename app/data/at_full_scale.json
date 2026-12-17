@@ -47,7 +47,7 @@
   },
   {
    "in_this_build": "Questions sorted into question types by keyword rules; a typed question read in parts, with each part open to correction by the user.",
-   "at_full_scale": "Questions sorted into question types by a small or fine-tuned language model, with routing accuracy measured all the time; the catalogue of measures kept by the vertical domain expert for each subject.",
+   "at_full_scale": "Questions sorted into question types by a small language model, with routing accuracy measured all the time; the catalogue of measures kept by the vertical domain expert for each subject.",
    "agreed": "2026-11-27"
   },
   {
@@ -57,8 +57,8 @@
   },
   {
    "in_this_build": "Explanations checked by word overlap; an explanation that fails the checks is dropped.",
-   "at_full_scale": "The error rate of each check measured; every dropped explanation read by the vertical domain expert, who corrects it or records the fault.",
-   "agreed": "2026-11-27"
+   "at_full_scale": "The false-alarm rate and the miss rate of each check measured; dropped explanations read by the vertical domain expert, by rule or by sample, who corrects each one read or records the fault.",
+   "agreed": "2026-12-17"
   },
   {
    "in_this_build": "The nearest measure to the one asked for, chosen in advance.",

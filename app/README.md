@@ -19,7 +19,7 @@ hand, and a test rebuilds each file and fails if it differs.
 | `data/figures.json` | `tools/build_figures.py` | Every NNI model result the page can ask for (seven economies, 2000 to 2025, 12 measures, two editions) with value, flags, DQR band and reason; with the last years, measures, size cuts, approved definitions and approved wording the locked-block code needs |
 | `data/search.json` | `tools/build_search_data.py` | The 57 passages, the filters' use modes and editions, and every concept's names and `same_as` links, for finding passages for a typed question |
 | `data/concept_pages.json` | `tools/build_concept_pages.py` | The 21 concept pages (gate A6p), from `data/concept_pages.csv`, the glossary, the saved replies and the book |
-| `data/comparison.json` | `tools/build_comparison.py` | Governed RAG and plain RAG on the same 42 bank questions: counts worked out from the saved replies, and the plain RAG replies (gate A6p) |
+| `data/comparison.json` | `tools/build_comparison.py` | Governed RAG, plain RAG and the same language model given all 57 passages, on the 56 bank questions: counts worked out from the saved replies, and the replies (gates A6p, A7) |
 | `data/use_cases.json` | `tools/build_use_cases.py` | The use cases, from `data/use_cases.csv` (approved 16 Dec 2026), with numbers read from `limits.json` |
 | `data/pilot_checklist.json` | `tools/build_pilot_checklist.py` | The pilot checklist and value report, from `data/pilot_checklist.csv`, with numbers read from `limits.json` and the saved runs |
 | `data/limits.json` | `tools/build_limits.py` | The operating limits of the demonstration version, read from the files |

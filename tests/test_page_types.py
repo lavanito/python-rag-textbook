@@ -66,18 +66,23 @@ def test_comparison_counts():
     bank = {r["id"]: r["modes"]["non-commercial"] for r in saved("bank_replies")["replies"]}
     counts = {r["id"]: r for r in data["rows"]}
     ids = [r["id"] for r in data["replies"]]
-    assert data["questions"] == len(ids) == len(set(ids)) == 42 and data["definition_questions"] == 32
+    assert data["questions"] == len(ids) == len(set(ids)) == len(bank) == 56 and data["definition_questions"] == 33
     assert counts["figure"]["governed"] == sum(bool(re.search(r"DQR (High|Medium|Low)", bank[i]["locked"])) for i in ids)
     assert counts["quoted"]["governed"] == sum(bank[i]["locked"].startswith("Passages (quoted") for i in ids)
-    assert counts["cut"]["plain"] == sum(r["cut"] for r in data["replies"])
+    assert counts["cut"]["plain"] == sum(r["cut"] for r in data["replies"]) == 8
+    assert counts["cut"]["long"] == sum(r["long_cut"] for r in data["replies"]) == 8
     asked = [i for i in ids if bank[i]["explanation"]["status"] not in {"none", "lookup"}]
-    assert counts["explained"]["out_of"] == len(asked) == 6 and counts["explained"]["plain"] is None
-    assert counts["not_supplied"]["plain"] == 2 and counts["uncited"]["plain"] == 38
+    assert counts["explained"]["out_of"] == len(asked) == 12 and counts["explained"]["plain"] is None
+    # Plain RAG and the long context: declined, then citations counted only in the replies that answer.
+    assert (counts["declined"]["plain"], counts["declined"]["long"]) == (21, 21)
+    assert (counts["uncited"]["plain"], counts["uncited"]["long"]) == (31, 33)
+    assert (counts["not_supplied"]["plain"], counts["not_supplied"]["long"]) == (3, 2)
+    assert all(counts[k][c + "_out_of"] == 56 - counts["declined"][c] for k in ("uncited", "not_supplied") for c in ("plain", "long"))
     # Each kind of question is counted out of its own number, by the route set in the question bank (Lavan, 16 Dec).
-    assert data["kinds"] == {"figure": 8, "quoted": 32, "sent_back": 2}
-    assert all(counts[k]["out_of"] == n for k, n in data["kinds"].items())
-    # Each Governed RAG reply is in one group only: a figure, quoted passages, sent back, or nothing.
-    assert sum(counts[k]["governed"] for k in ("figure", "quoted", "sent_back", "nothing")) == 42
+    assert data["kinds"] == {"figure": 14, "quoted": 33, "sent_back": 7, "other": 2}
+    assert all(counts[k]["out_of"] == data["kinds"][k] for k in ("figure", "quoted", "sent_back"))
+    # Each Governed RAG reply is in one group only: a figure, quoted passages, sent back, nothing, or the series title (q1-03).
+    assert sum(counts[k]["governed"] for k in ("figure", "quoted", "sent_back", "nothing")) == 56 - 1
     assert "could not have given a figure" in saved("page")["wording"]["comparison_fair"]["text"]
 
 
