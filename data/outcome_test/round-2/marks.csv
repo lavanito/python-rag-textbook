@@ -1,0 +1,13 @@
+question,type,claude_without,claude_with,gemini_without,gemini_with
+1,Growth split,right,right,right,right
+2,Growth split,deflator,right,deflator,right
+3,Growth split,deflator,right,deflator,right
+4,Growth split,deflator,right,partly,right
+5,Expert trap,deflator,right,deflator,right
+6,Expert trap,right,right,right,right
+7,Expert trap,right,right,right,right
+8,Expert trap,right,right,right,right
+9,Expert trap,partly,partly,wrong,partly
+10,Public figure,right,right,right,right
+11,Cannot be answered,right,right,wrong,wrong
+12,Cannot be answered,right,right,partly,right

@@ -125,7 +125,7 @@ dn_direction,"Demonstrator note: direction words are banned from the explanation
 dn_size,"Demonstrator note: this demonstration version covers the economies, passages and questions counted above, for one user on a laptop. In a full-scale production version, the catalogue would hold thousands of series and every document that could answer a question, for many users.",2026-11-28
 dn_owners,"Demonstrator note: in this demonstration version, one person writes each definition and rating reason as the vertical domain expert and checks it as the horizontal domain expert. In a full-scale production version, each definition and rating reason would have a named owner in the team that produces the data, and a different person would check it.",2026-11-28
 nav_what,What it is,2026-12-16
-nav_comparison,Comparison with plain RAG,2026-12-16
+nav_comparison,Comparison with and without definitions,
 nav_use_cases,Use cases,2026-12-16
 nav_pilot,Pilot checklist and value report,2026-12-16
 nav_limits,Operating limits,2026-12-16
@@ -141,12 +141,44 @@ concept_faq,Questions and answers,2026-12-16
 concept_book,In the book,2026-12-16
 concept_related,Related pages,2026-12-16
 concept_passages,Passages supplied,2026-12-16
-comparison_intro,"{questions} questions in the question bank were also answered with plain RAG, using the same language model: {figures} routed to the NNI model for a figure, {definitions} definition questions, and {sent_back} that cannot be answered as asked.",2026-12-16
-comparison_fair,"The comparison has a limit: plain RAG was supplied with passages only, not with the figures, so it could not have given a figure from the data.",2026-12-16
-comparison_item,What is counted,2026-12-16
-comparison_na,Does not apply,2026-12-16
-comparison_replies,The two replies to each question,2026-12-16
-comparison_cut,This reply stopped at the reply limit.,2026-12-16
+comparison_thesis,"A strong language model with good data can give a plausible answer on a less suitable basis, without telling the reader. Written definitions, rules and ratings supplied with the data make the basis suitable and visible.",2026-12-17
+comparison_intro,"{questions} questions were put to two language models, each twice: first with the data and published passages, then with definitions, rules, data quality ratings and model results as well. The answers were marked against reference answers fixed before the runs.",
+comparison_item,Number of replies,
+comparison_claude_without,Claude Opus: data and passages only,
+comparison_claude_with,"Claude Opus: with definitions, rules and ratings",
+comparison_gemini_without,Gemini Neon: data and passages only,
+comparison_gemini_with,"Gemini Neon: with definitions, rules and ratings",
+comparison_right,Right,2026-12-17
+comparison_deflator,"Less suitable deflator, not flagged",2026-12-17
+comparison_partly,Partly right,2026-12-17
+comparison_wrong,Wrong,2026-12-17
+comparison_changed,"The marking rules fixed before the runs counted these replies as wrong. The description was changed afterwards, because the GDP deflator is a recognised choice, but less suitable for income.",2026-12-17
+comparison_remaining,"One error remained with the definitions, rules and ratings: Gemini Neon still treated hours worked as a measure of how hard people worked.",
+comparison_not_tested,"This is not a test of the Governed RAG: its small language model and its code were not used. Here, the whole file was supplied with the questions.",
+comparison_limits,"Limits: {questions} questions, chosen to test the definitions and rules; one run each; the questions were written and the marks agreed by the vertical domain expert, who also wrote the definitions and rules. Claude proposed the marks. The table shows that such differences happen, not how often.",
+comparison_example,"Example: Japan, growth in log points",
+comparison_without,Data and passages only,
+comparison_with,"With definitions, rules and ratings",
+comparison_years,Years,
+comparison_years_without,2000 to 2021,
+comparison_years_with,2000 to 2023,
+comparison_edition,Edition of the World Bank data,
+comparison_edition_without,March 2024,
+comparison_edition_with,October 2026,
+comparison_deflator_used,Deflator for NNI,
+comparison_deflator_without,GDP deflator,
+comparison_deflator_with,Household consumption deflator,
+comparison_c4,Growth in real GDP per head,
+comparison_c1a,Income gap,
+comparison_c2,Deflator mix,
+comparison_total,Growth in real NNI per head,
+comparison_left_out,Left out,
+comparison_quality,Data quality information on the deflator,
+comparison_quality_without,"Names the deflator, but does not say that the choice affects the answer",
+comparison_quality_with,Shows the deflator mix as a separate part; growth in real NNI per head is rated Medium,
+comparison_example_note,"Both replies are from Claude Opus. The first also gave results from the October 2026 edition, and for GNI to 2023.",
+comparison_marks,The {questions} questions and the marks,
+comparison_question,Question,
 use_cases_intro,Each use case below is judged on both points. Only the indicator database is built in this demonstration version.,2026-12-17
 use_case_product,Data product,2026-12-16
 use_case_reader,Reader,2026-12-16
@@ -194,4 +226,4 @@ audit_assistant,Use a general AI assistant,2026-12-16
 audit_assistant_text,The text is checked by the reader before it is used. Example: the draft of an email.,2026-12-16
 audit_action,"List the jobs your data product is used for, place each one here, then score 50 to 100 real questions for the job with the highest value.",2026-12-16
 use_cases_thesis,"Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing this metadata adds more value than is spent on delivering it. Where that is so, the relative net value of preventing wrong answers versus preventing unanswered questions helps to decide where to spend. Governed RAG matters most when the net value of preventing a wrong answer is high.",2026-12-17
-checking_note,"Some replies are being checked: a few show a related figure rather than the one asked for.",2026-12-17
+checking_note,Some replies are being checked: a few show a related figure rather than the one asked for.,2026-12-17

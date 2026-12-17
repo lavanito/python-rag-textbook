@@ -506,8 +506,8 @@
    "approved": "2026-12-16"
   },
   "nav_comparison": {
-   "text": "Comparison with plain RAG",
-   "approved": "2026-12-16"
+   "text": "Comparison with and without definitions",
+   "approved": ""
   },
   "nav_use_cases": {
    "text": "Use cases",
@@ -569,29 +569,157 @@
    "text": "Passages supplied",
    "approved": "2026-12-16"
   },
-  "comparison_intro": {
-   "text": "{questions} questions in the question bank were also answered with plain RAG, using the same language model: {figures} routed to the NNI model for a figure, {definitions} definition questions, and {sent_back} that cannot be answered as asked.",
-   "approved": "2026-12-16"
+  "comparison_thesis": {
+   "text": "A strong language model with good data can give a plausible answer on a less suitable basis, without telling the reader. Written definitions, rules and ratings supplied with the data make the basis suitable and visible.",
+   "approved": "2026-12-17"
   },
-  "comparison_fair": {
-   "text": "The comparison has a limit: plain RAG was supplied with passages only, not with the figures, so it could not have given a figure from the data.",
-   "approved": "2026-12-16"
+  "comparison_intro": {
+   "text": "{questions} questions were put to two language models, each twice: first with the data and published passages, then with definitions, rules, data quality ratings and model results as well. The answers were marked against reference answers fixed before the runs.",
+   "approved": ""
   },
   "comparison_item": {
-   "text": "What is counted",
-   "approved": "2026-12-16"
+   "text": "Number of replies",
+   "approved": ""
   },
-  "comparison_na": {
-   "text": "Does not apply",
-   "approved": "2026-12-16"
+  "comparison_claude_without": {
+   "text": "Claude Opus: data and passages only",
+   "approved": ""
   },
-  "comparison_replies": {
-   "text": "The two replies to each question",
-   "approved": "2026-12-16"
+  "comparison_claude_with": {
+   "text": "Claude Opus: with definitions, rules and ratings",
+   "approved": ""
   },
-  "comparison_cut": {
-   "text": "This reply stopped at the reply limit.",
-   "approved": "2026-12-16"
+  "comparison_gemini_without": {
+   "text": "Gemini Neon: data and passages only",
+   "approved": ""
+  },
+  "comparison_gemini_with": {
+   "text": "Gemini Neon: with definitions, rules and ratings",
+   "approved": ""
+  },
+  "comparison_right": {
+   "text": "Right",
+   "approved": "2026-12-17"
+  },
+  "comparison_deflator": {
+   "text": "Less suitable deflator, not flagged",
+   "approved": "2026-12-17"
+  },
+  "comparison_partly": {
+   "text": "Partly right",
+   "approved": "2026-12-17"
+  },
+  "comparison_wrong": {
+   "text": "Wrong",
+   "approved": "2026-12-17"
+  },
+  "comparison_changed": {
+   "text": "The marking rules fixed before the runs counted these replies as wrong. The description was changed afterwards, because the GDP deflator is a recognised choice, but less suitable for income.",
+   "approved": "2026-12-17"
+  },
+  "comparison_remaining": {
+   "text": "One error remained with the definitions, rules and ratings: Gemini Neon still treated hours worked as a measure of how hard people worked.",
+   "approved": ""
+  },
+  "comparison_not_tested": {
+   "text": "This is not a test of the Governed RAG: its small language model and its code were not used. Here, the whole file was supplied with the questions.",
+   "approved": ""
+  },
+  "comparison_limits": {
+   "text": "Limits: {questions} questions, chosen to test the definitions and rules; one run each; the questions were written and the marks agreed by the vertical domain expert, who also wrote the definitions and rules. Claude proposed the marks. The table shows that such differences happen, not how often.",
+   "approved": ""
+  },
+  "comparison_example": {
+   "text": "Example: Japan, growth in log points",
+   "approved": ""
+  },
+  "comparison_without": {
+   "text": "Data and passages only",
+   "approved": ""
+  },
+  "comparison_with": {
+   "text": "With definitions, rules and ratings",
+   "approved": ""
+  },
+  "comparison_years": {
+   "text": "Years",
+   "approved": ""
+  },
+  "comparison_years_without": {
+   "text": "2000 to 2021",
+   "approved": ""
+  },
+  "comparison_years_with": {
+   "text": "2000 to 2023",
+   "approved": ""
+  },
+  "comparison_edition": {
+   "text": "Edition of the World Bank data",
+   "approved": ""
+  },
+  "comparison_edition_without": {
+   "text": "March 2024",
+   "approved": ""
+  },
+  "comparison_edition_with": {
+   "text": "October 2026",
+   "approved": ""
+  },
+  "comparison_deflator_used": {
+   "text": "Deflator for NNI",
+   "approved": ""
+  },
+  "comparison_deflator_without": {
+   "text": "GDP deflator",
+   "approved": ""
+  },
+  "comparison_deflator_with": {
+   "text": "Household consumption deflator",
+   "approved": ""
+  },
+  "comparison_c4": {
+   "text": "Growth in real GDP per head",
+   "approved": ""
+  },
+  "comparison_c1a": {
+   "text": "Income gap",
+   "approved": ""
+  },
+  "comparison_c2": {
+   "text": "Deflator mix",
+   "approved": ""
+  },
+  "comparison_total": {
+   "text": "Growth in real NNI per head",
+   "approved": ""
+  },
+  "comparison_left_out": {
+   "text": "Left out",
+   "approved": ""
+  },
+  "comparison_quality": {
+   "text": "Data quality information on the deflator",
+   "approved": ""
+  },
+  "comparison_quality_without": {
+   "text": "Names the deflator, but does not say that the choice affects the answer",
+   "approved": ""
+  },
+  "comparison_quality_with": {
+   "text": "Shows the deflator mix as a separate part; growth in real NNI per head is rated Medium",
+   "approved": ""
+  },
+  "comparison_example_note": {
+   "text": "Both replies are from Claude Opus. The first also gave results from the October 2026 edition, and for GNI to 2023.",
+   "approved": ""
+  },
+  "comparison_marks": {
+   "text": "The {questions} questions and the marks",
+   "approved": ""
+  },
+  "comparison_question": {
+   "text": "Question",
+   "approved": ""
   },
   "use_cases_intro": {
    "text": "Each use case below is judged on both points. Only the indicator database is built in this demonstration version.",
