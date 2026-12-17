@@ -37,7 +37,19 @@ def test_every_question_gets_all_57_passages_and_a_stopped_run_continues(tmp_pat
     records = tool.run(ask=fake, out=out)
     assert len(records) == len({r["id"] for r in records}) == 56
     assert all(len(r["passage_ids"]) == 57 for r in records)
-    assert seen[0][0] == tool.build_messages("any", [], "analyst")[0]      # Chapter 11's instructions
+    # Chapter 11's instructions, with one word changed
+    assert seen[0][0]["content"].replace("above the question", "below the question") == \
+        tool.build_messages("any", [], "analyst")[0]["content"]
+
+
+def test_only_the_end_of_the_prompt_changes_between_questions():
+    """The passages come first and are the same each time, so their reading can be reused."""
+    passages = tool.load_corpus()
+    first, second = (tool.messages_question_last(q, passages) for q in ("What is GDP?", "What is GNI?"))
+    assert first[0] == second[0]
+    start = first[1]["content"].removesuffix("Question: What is GDP?")
+    assert start == second[1]["content"].removesuffix("Question: What is GNI?")
+    assert start.startswith("Passages:") and all(p["id"] in start for p in passages)
 
 
 def test_a_prompt_that_does_not_fit_is_not_saved(tmp_path):

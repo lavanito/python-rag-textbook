@@ -80,6 +80,8 @@ def run(ask=None, out=OUT, embed_question=None, whole_bank=False):
 
 
 if __name__ == "__main__":
+    from keep_awake import keep_awake          # tools/keep_awake.py, beside this file
+    keep_awake()
     try:
         run(whole_bank="--bank" in sys.argv)
     except urllib.error.URLError as error:
