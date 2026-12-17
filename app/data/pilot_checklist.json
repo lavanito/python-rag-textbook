@@ -104,19 +104,19 @@
    "id": "cost",
    "part": "Pilot checklist",
    "area": "Cost and time",
-   "text": "Tokens, seconds and cost per question, with a limit for each route",
+   "text": "Tokens, seconds and cost per question, with a limit for each route; the cost to include the time people spend on checks and on declined questions",
    "example": "Tokens and seconds per route, from saved runs",
    "full_scale": "Row 13",
-   "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
+   "approved": "yes (Lavan, 16 Dec 20:05, in chat; people's time 17 Dec 09:57)"
   },
   {
    "id": "errors",
    "part": "Pilot checklist",
    "area": "Finding and undoing errors",
-   "text": "How an error is found, and how long that takes; which role can stop the Governed RAG, and when; how a wrong figure, record, edition or rule is put back, and whether that has been tried",
+   "text": "How an error is found, and how long that takes; which role can stop the Governed RAG, and when; how a wrong figure, record, edition or rule is put back, and whether that has been tried. What evidence would let a role check fewer replies, and what would make it check more again",
    "example": "Checks run on every reply; figures pinned to one version of the NNI model and one edition, so a release can be put back; time to find an error not measured; putting back a release never tried",
    "full_scale": "New (after Patil, 'Safe Operating Speed')",
-   "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
+   "approved": "yes (Lavan, 16 Dec 20:05, in chat; last sentence 17 Dec 09:44)"
   },
   {
    "id": "kpi_answered",

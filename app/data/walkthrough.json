@@ -210,7 +210,7 @@
    "at_full_scale": [
     {
      "in_this_build": "Explanations checked by word overlap; an explanation that fails the checks is dropped.",
-     "at_full_scale": "The error rate of each check measured; every dropped explanation read by the vertical domain expert, who corrects it or records the fault."
+     "at_full_scale": "The false-alarm rate and the miss rate of each check measured; dropped explanations read by the vertical domain expert, by rule or by sample, who corrects each one read or records the fault."
     },
     {
      "in_this_build": "Tokens and seconds for each route, from saved runs.",
