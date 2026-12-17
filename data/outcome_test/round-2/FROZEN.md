@@ -13,6 +13,6 @@ Change since round 1: the euro area series for PPPs, hours and employment were m
 
 ## Questions and answers
 
-The 12 questions (`questions.txt`) were written by the vertical domain expert after both files were frozen. The reference answers and marking rules were also fixed before any run; they will be added here after marking. Until then, this is their SHA-256:
+The 12 questions (`questions.txt`) were written by the vertical domain expert after both files were frozen. The reference answers and marking rules were also fixed before any run; they were added after marking as `reference-answers.md`. Their SHA-256, recorded before the runs:
 
 `e42d4f140436e47619731941f4798e76822a4a6e49ec9160af2c373478580fbf`
