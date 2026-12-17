@@ -778,8 +778,8 @@
    "approved": "2026-12-16"
   },
   "use_cases_thesis": {
-   "text": "Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing them adds more value than it costs. Where that is so, the relative cost of a wrong answer versus an unanswered question helps to decide how much to spend. The Governed RAG element is most important when the cost of a wrong answer is high.",
-   "approved": "2026-12-17"
+   "text": "Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing this metadata adds more value than is spent on delivering it. Where that is so, the relative net value of preventing wrong answers versus preventing unanswered questions helps to decide how much to spend. The Governed RAG matters most when the net value of preventing a wrong answer is high.",
+   "approved": ""
   }
  },
  "reply_wording": {
