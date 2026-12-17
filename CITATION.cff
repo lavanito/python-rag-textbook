@@ -15,10 +15,17 @@ license:
 abstract: "The Governed RAG is a textbook with tested Python code, its data and a demonstration version. In retrieval-augmented generation (RAG), a search finds passages that match a question, and they are sent to a language model with the question. In Governed RAG, the passages are chosen and every figure is supplied with fixed rules before the language model is called, and every figure is shown with its source, edition and data quality rating. The language model's output is used only for an explanation, which is checked, and left out if it fails the checks twice.\nThe demonstration version is for questions on the national income of 6 economies: the United States, the euro area, the United Kingdom, Japan, China and India. It has annual figures from 2000 to 2025 for 13 measures, in 2 editions; 84 data quality ratings, each with a reason; 57 quoted passages from 10 sources; a knowledge graph of 66 entities and 130 triples; and a bank of 56 questions. The figures come from a model run beforehand (nni-model, a separate repository). It runs on an ordinary laptop with a small language model, Qwen3 4B.\nResults, including the weak ones: on 78 test questions typed in free text, every part was read correctly for 32. On 10 new questions, an explanation with content was shown for 0. What-if questions are not calculated. The results are for one small language model and a small set of data, and are not evidence about larger ones. This is not production software.\nThe code was written and tested with an AI coding assistant. The definitions, the reasons for the data quality ratings and the judgements of replies were written or approved by the author.\nLicences: code, MIT; book text, CC BY 4.0. The quoted passages and the source data keep their publishers' terms, which are recorded in the repository; some passages may be quoted only, and those from the IMF are for non-commercial use."
 keywords:
   - retrieval-augmented generation
+  - RAG
   - Governed RAG
-  - national accounts
+  - large language models
+  - hallucination
+  - AI governance
+  - data governance
+  - data provenance
   - data quality
+  - metadata
   - knowledge graph
-  - language models
-  - Python
-  - textbook
+  - official statistics
+  - national accounts
+  - JEL C82
+  - JEL E01

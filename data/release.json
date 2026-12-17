@@ -1,5 +1,5 @@
 {
- "status": "draft for Lavan (17 Dec 2026, RAGGDP_v37)",
+ "status": "abstract approved by the author, 17 Dec 2026 06:58; version and ORCID still to be decided",
  "title": "The Governed RAG",
  "subtitle": "Retrieval-augmented generation in which every figure is shown with its source, edition and data quality rating",
  "version": "0.9.0",
@@ -18,14 +18,40 @@
  ],
  "keywords": [
   "retrieval-augmented generation",
+  "RAG",
   "Governed RAG",
-  "national accounts",
+  "large language models",
+  "hallucination",
+  "AI governance",
+  "data governance",
+  "data provenance",
   "data quality",
+  "metadata",
   "knowledge graph",
-  "language models",
-  "Python",
-  "textbook"
+  "official statistics",
+  "national accounts",
+  "JEL C82",
+  "JEL E01"
  ],
  "repository": "https://github.com/lavanito/python-rag-textbook",
- "requires": "https://github.com/lavanito/nni-model"
+ "requires": "https://github.com/lavanito/nni-model",
+ "github_topics": [
+  "rag",
+  "retrieval-augmented-generation",
+  "llm",
+  "hallucination",
+  "ai-governance",
+  "data-governance",
+  "data-provenance",
+  "data-quality",
+  "metadata",
+  "knowledge-graph",
+  "official-statistics",
+  "national-accounts",
+  "hybrid-search",
+  "ollama",
+  "qwen3",
+  "python",
+  "textbook"
+ ]
 }
