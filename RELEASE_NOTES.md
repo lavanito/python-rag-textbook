@@ -13,7 +13,7 @@ First release of *The Governed RAG*.
 
 **Results and limits**
 
-- The results, including the weak ones, are in Chapter 15 and on the page. Each result is labelled training (the rules were changed after these questions were seen) or fair (they were not).
+- The results, including the weak ones, are in Chapter 15 and on the page. Each is labelled a training score (the rules were written while reading these questions) or a fair score (the questions were written after the rules were fixed).
 - The page's operating limits list what the demonstration version does not do. What-if questions, for example, are not calculated.
 - This is not production software.
 
