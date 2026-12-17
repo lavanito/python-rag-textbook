@@ -193,4 +193,4 @@ audit_leave_text,Neither cost is high enough to pay for the rules and checks. Ex
 audit_assistant,Use a general AI assistant,2026-12-16
 audit_assistant_text,The text is checked by the reader before it is used. Example: the draft of an email.,2026-12-16
 audit_action,"List the jobs your data product is used for, place each one here, then score 50 to 100 real questions for the job with the highest value.",2026-12-16
-use_cases_thesis,"Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing them adds more value than it costs. Where that is so, the cost of a wrong answer and the cost of an unanswered question help to decide how much to spend.",
+use_cases_thesis,"Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing them adds more value than it costs. Where that is so, the relative cost of a wrong answer versus an unanswered question helps to decide how much to spend. The Governed RAG element is most important when the cost of a wrong answer is high.",2026-12-17
