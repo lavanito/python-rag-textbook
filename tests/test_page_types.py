@@ -72,7 +72,7 @@ def test_comparison_counts():
         for c in data["counts"]:
             assert c[run] == [r[run] for r in data["rows"]].count(c["mark"]), (run, c["mark"])
     words = saved("page")["wording"]
-    assert "counted these replies as wrong" in words["comparison_changed"]["text"]
+    assert "counted the replies in the second row as wrong" in words["comparison_changed"]["text"]
     assert "not a test of the Governed RAG" in words["comparison_not_tested"]["text"]
 
 
