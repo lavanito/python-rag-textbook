@@ -2,20 +2,39 @@
 import csv, json, sys
 sys.path[:0] = ['/home/claude/nni-model', '/home/claude/python-rag-textbook']
 import nni_model.data as D
-from nni_model import dqr
+from nni_model.measures import household_ppp
 T='/home/claude/python-rag-textbook/'; N='/home/claude/nni-model/nni_model/data/'
 E=['USA','EA21','GBR','CHN','IND','JPN']; NAME=dict(USA='United States',EA21='euro area (21 members)',GBR='United Kingdom',CHN='China',IND='India',JPN='Japan')
 Y=list(range(2000,2026))
 sig=lambda v:'' if v is None else f'{float(v):.6g}' if abs(float(v))<1e6 else str(int(float(f'{float(v):.6g}')))
 titles={r[0]:r[1] for r in csv.reader(open(T+'data/series/wdi_titles.csv',encoding='utf-8'))}
 latest=D.latest_snapshot(); arch={}
+pwt={(r['economy'],int(r['year'])):r for r in csv.DictReader(open(N+'pwt/pwt110_hours.csv'))}
+def euro_area():
+    """Add the euro area series that the model builds elsewhere, so that both files carry the same data."""
+    g,M=latest.get,D.EURO_MEMBERS
+    D.load_csv(N+'wdi/wdi_latest_2026-10-08_euro_members_ppp.csv',latest)
+    figures=json.load(open(T+'app/data/figures.json'))['results']
+    for y in Y:
+        gdp,vol,pop=(g('EA21',x,y) for x in('NY.GDP.MKTP.CN','NY.GDP.MKTP.KN','SP.POP.TOTL'))
+        fx=g('DEU','PA.NUS.FCRF',y)
+        new={'NY.GDP.MKTP.PP.KD':D.total(latest,'NY.GDP.MKTP.PP.KD',y),'NY.GDP.DEFL.ZS':100*gdp/vol,'NY.GDP.PCAP.KN':vol/pop,
+             'PA.NUS.FCRF':fx,'NY.GDP.MKTP.CD':gdp/fx if fx else None,
+             'PA.NUS.PPP':gdp/sum(g(m,'NY.GDP.MKTP.CN',y)/g(m,'PA.NUS.PPP',y) for m in M),
+             'PA.NUS.PRVT.PP':household_ppp(latest,'EA21',y),
+             'NY.GNP.PCAP.PP.CD':(figures.get(f'EA21|{y}|gni_per_head_ppp|latest') or {}).get('value')}
+        for k,v in new.items():
+            if v is not None: latest.set('EA21',k,y,v)
+        if (M[0],y) in pwt:
+            f=lambda k:sum(float(pwt[(m,y)][k]) for m in M)
+            pwt[('EA21',y)]={'emp_millions':f('emp_millions'),'rgdpo':f('rgdpo'),'rgdpna':f('rgdpna'),'avh_hours':g('EA21','PWT.AVH',y)}
+euro_area()
 for r in csv.DictReader(open(N+'wdi/wdi_archive_202403.csv')): arch[(r['economy'],r['series'],int(r['year']))]=r['value']
 SER=sorted({r['series'] for r in csv.DictReader(open(N+'wdi/wdi_latest_2026-10-08.csv'))})
-pwt={(r['economy'],int(r['year'])):r for r in csv.DictReader(open(N+'pwt/pwt110_hours.csv'))}
 PW={'rgdpo':'rgdpo: output-side real GDP at chained PPPs','rgdpna':'rgdpna: real GDP at constant national prices','emp_millions':'emp: persons engaged, millions','avh_hours':'avh: average annual hours worked by persons engaged'}
 def row(*c): return '|'.join(str(x) for x in c)
 def data():
-    o=['# Data','','Values are separated by "|". An empty value means not available. Years run from 2000 to 2025.','','## World Bank World Development Indicators (WDI), edition of 8 October 2026','',row('series','economy',*Y)]
+    o=['# Data','','Values are separated by "|". An empty value means not available. Years run from 2000 to 2025.','The euro area figures are built from the 21 members.','','## World Bank World Development Indicators (WDI), edition of 8 October 2026','',row('series','economy',*Y)]
     for s in SER:
         o.append(f'[{s}: {titles.get(s,"")}]')
         for e in E:
