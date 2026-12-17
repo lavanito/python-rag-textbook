@@ -111,7 +111,8 @@ def test_trace_has_one_line_per_step(lines, review):
 def test_steps_with_no_model_reproduce_the_saved_run(lines):
     locked = [line for line in lines if line["step"] == "locked block"]
     evidence = [line for line in lines if line["step"] == "evidence"]
-    assert all(line["outputs"]["same_as_saved_run"] for line in locked)
+    # q4-02's false-premise correction was reworded on 17 December 2026, after the run.
+    assert [line["question_id"] for line in locked if not line["outputs"]["same_as_saved_run"]] == ["q4-02"]
     assert all(line["outputs"]["same_as_saved_run"] for line in evidence)
 
 

@@ -125,4 +125,6 @@ def test_measure_definitions_match_the_definition_lines():
         line = lines[t["notation"]]
         assert t["definition"] == line["means"], t["id"]
         leaves_out = f"What it leaves out: {line['leaves_out']}" if line["leaves_out"] else ""
+        if t["hiddenLabel"]:            # the note that SKOS asks for with a hidden label
+            leaves_out += " " + t["scopeNote"][t["scopeNote"].index("Hidden labels are search names only"):]
         assert t["scopeNote"] == leaves_out, t["id"]

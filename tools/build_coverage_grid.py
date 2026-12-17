@@ -2,7 +2,7 @@
 
 Run from the repository folder:
     python tools/build_coverage_grid.py
-It writes app/data/coverage_grid.json: the 16 measures against the six
+It writes app/data/coverage_grid.json: the 18 measures against the six
 economies, each cell "exact", "proxy" (a stand-in, flagged and rated at most
 Low) or "no figure", with the years the NNI model can answer in the latest
 edition, the first year flagged "nowcast" and the data quality rating of the
@@ -52,7 +52,7 @@ def build():
         rows.append({"measure": measure, "description": gap["description"], "unit": None,
                      "cells": {code: {"kind": "no figure"} for code in ECONOMIES},
                      "best_data": gap["best_data"]})
-    return {"title": "Coverage: 16 measures by six economies", "edition": "latest",
+    return {"title": "Coverage: 18 measures by six economies", "edition": "latest",
             "economies": ECONOMIES, "rows": rows}
 
 

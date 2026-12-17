@@ -183,8 +183,8 @@ def cbox():
 
 FACETS = {
     "aggregate": "the national accounts aggregate a measure is built from (a concept of the vocabulary)",
-    "denominator": "what the aggregate is divided by: total (nothing), per head or per hour worked",
-    "priceBasis": "the prices used: current PPPs, constant PPPs, volume or current US dollars",
+    "denominator": "what the aggregate is divided by: total (nothing), per head, per hour worked or GDP",
+    "priceBasis": "the prices used: current PPPs, constant PPPs, volume, current US dollars or current local currency prices",
     "form": "level, growth, or growth split into parts",
 }
 

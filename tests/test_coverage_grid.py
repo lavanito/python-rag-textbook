@@ -26,11 +26,11 @@ def test_stored_grid_equals_the_rebuilt_grid():
     assert stored == json.loads(json.dumps(BUILT))
 
 
-def test_sixteen_measures_by_six_economies():
-    assert len(BUILT["rows"]) == 16
+def test_eighteen_measures_by_six_economies():
+    assert len(BUILT["rows"]) == 18
     kinds = [c["kind"] for row in BUILT["rows"] for c in row["cells"].values()]
-    assert len(kinds) == 96
-    assert (kinds.count("exact"), kinds.count("proxy"), kinds.count("no figure")) == (60, 18, 18)
+    assert len(kinds) == 108
+    assert (kinds.count("exact"), kinds.count("proxy"), kinds.count("no figure")) == (72, 18, 18)
 
 
 def test_every_stand_in_and_missing_figure_names_the_best_data():

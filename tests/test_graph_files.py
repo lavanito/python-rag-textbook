@@ -21,6 +21,7 @@ Chapter: Appendix A (planned). Runs on every change.
 """
 
 import csv
+import re
 import importlib.util
 from pathlib import Path
 
@@ -91,7 +92,8 @@ def test_first_taxonomy_has_one_parent_and_no_loops():
 def test_hidden_labels_say_why():
     for i, term in VOCABULARY.items():
         if term["hiddenLabel"]:
-            assert "search names only" in term["scopeNote"] and "A6" in term["scopeNote"], i
+            assert "search names only" in term["scopeNote"], i
+            assert re.search("A6|17 December 2026", term["scopeNote"]), i
 
 
 def test_facts_and_links_cover_every_triple_once():
@@ -103,14 +105,15 @@ def test_facts_and_links_cover_every_triple_once():
 
 def test_measure_facets_as_approved():
     # Approved by Lavan, 29 Nov 2026 (review Sheet, tab "Facets").
-    allowed = {"denominator": {"total", "per head", "per hour worked"},
-               "priceBasis": {"current PPPs", "constant PPPs", "volume", "current US dollars"},
+    allowed = {"denominator": {"total", "per head", "per hour worked", "GDP"},
+               "priceBasis": {"current PPPs", "constant PPPs", "volume", "current US dollars",
+                              "current local currency prices"},
                "form": {"level", "growth", "growth split into parts"}}
     facets = read("measure_facets.csv")
     measures = {i for i, t in VOCABULARY.items() if t["scheme"] == "measure"}
     assert sorted(r["id"] for r in facets) == sorted(measures)
     in_grid = [r for r in facets if r["aggregate"]]
-    assert len(in_grid) == 8
+    assert len(in_grid) == 10       # two measures added on 17 Dec 2026
     for row in facets:
         if not row["aggregate"]:
             assert not (row["denominator"] or row["priceBasis"] or row["form"]), row["id"]

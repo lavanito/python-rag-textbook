@@ -5206,7 +5206,8 @@
        "2023"
       ],
       "measures": [
-       "gdp_per_hour"
+       "gdp_per_hour",
+       "nni_growth"
       ],
       "editions": [
        "latest"
@@ -5259,35 +5260,9 @@
      "seconds": null
     },
     {
-     "step": "explanation, attempt 1",
-     "outputs": {
-      "failed_checks": [
-       "passage_talk",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 1687,
-     "tokens_out": 126,
-     "seconds": 79.5
-    },
-    {
-     "step": "explanation, attempt 2",
-     "outputs": {
-      "failed_checks": [
-       "passage_talk",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 1982,
-     "tokens_out": 96,
-     "seconds": 30.3
-    },
-    {
      "step": "status",
      "outputs": {
-      "status": "dropped"
+      "status": "awaiting the corrected run"
      },
      "means": "code; no language model",
      "tokens_in": 0,
@@ -5319,7 +5294,8 @@
        "2023"
       ],
       "measures": [
-       "gdp_per_hour"
+       "gdp_per_hour",
+       "nni_growth"
       ],
       "editions": [
        "latest"
@@ -5386,34 +5362,9 @@
      "seconds": null
     },
     {
-     "step": "explanation, attempt 1",
-     "outputs": {
-      "failed_checks": [
-       "numbers",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 1798,
-     "tokens_out": 150,
-     "seconds": 84.1
-    },
-    {
-     "step": "explanation, attempt 2",
-     "outputs": {
-      "failed_checks": [
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 2121,
-     "tokens_out": 92,
-     "seconds": 26.5
-    },
-    {
      "step": "status",
      "outputs": {
-      "status": "dropped"
+      "status": "awaiting the corrected run"
      },
      "means": "code; no language model",
      "tokens_in": 0,
@@ -5445,7 +5396,7 @@
       ],
       "years": [],
       "measures": [
-       "nni_growth"
+       "nni_share_of_gdp"
       ],
       "editions": [
        "latest"
@@ -5498,36 +5449,9 @@
      "seconds": null
     },
     {
-     "step": "explanation, attempt 1",
-     "outputs": {
-      "failed_checks": [
-       "numbers",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 1502,
-     "tokens_out": 134,
-     "seconds": 72.8
-    },
-    {
-     "step": "explanation, attempt 2",
-     "outputs": {
-      "failed_checks": [
-       "numbers",
-       "passage_talk",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 1729,
-     "tokens_out": 90,
-     "seconds": 23.4
-    },
-    {
      "step": "status",
      "outputs": {
-      "status": "dropped"
+      "status": "awaiting the corrected run"
      },
      "means": "code; no language model",
      "tokens_in": 0,
@@ -5557,7 +5481,7 @@
       ],
       "years": [],
       "measures": [
-       "nni_growth"
+       "nni_share_of_gdp"
       ],
       "editions": [
        "latest"
@@ -5623,35 +5547,9 @@
      "seconds": null
     },
     {
-     "step": "explanation, attempt 1",
-     "outputs": {
-      "failed_checks": [
-       "passage_talk",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 1423,
-     "tokens_out": 80,
-     "seconds": 48.9
-    },
-    {
-     "step": "explanation, attempt 2",
-     "outputs": {
-      "failed_checks": [
-       "passage_talk",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 1603,
-     "tokens_out": 64,
-     "seconds": 15.4
-    },
-    {
      "step": "status",
      "outputs": {
-      "status": "dropped"
+      "status": "awaiting the corrected run"
      },
      "means": "code; no language model",
      "tokens_in": 0,
@@ -6373,7 +6271,7 @@
       ],
       "years": [],
       "measures": [
-       "nni_growth"
+       "gdp_growth_split"
       ],
       "editions": [
        "latest"
@@ -6413,8 +6311,9 @@
      "step": "evidence",
      "outputs": {
       "ids": [
-       "sna08-2.144",
-       "sna25-3.145"
+       "una14-ch1-deflator",
+       "esa10-10.20",
+       "ons-psp-1"
       ]
      },
      "means": "code; no language model",
@@ -6423,32 +6322,9 @@
      "seconds": null
     },
     {
-     "step": "explanation, attempt 1",
-     "outputs": {
-      "failed_checks": [
-       "passage_talk",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 835,
-     "tokens_out": 29,
-     "seconds": 25.1
-    },
-    {
-     "step": "explanation, attempt 2",
-     "outputs": {
-      "failed_checks": []
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 968,
-     "tokens_out": 9,
-     "seconds": 5.6
-    },
-    {
      "step": "status",
      "outputs": {
-      "status": "passed on retry"
+      "status": "awaiting the corrected run"
      },
      "means": "code; no language model",
      "tokens_in": 0,
@@ -6478,7 +6354,7 @@
       ],
       "years": [],
       "measures": [
-       "nni_growth"
+       "gdp_growth_split"
       ],
       "editions": [
        "latest"
@@ -6529,19 +6405,22 @@
      "seconds": null
     },
     {
-     "step": "explanation, attempt 1",
+     "step": "evidence",
      "outputs": {
-      "failed_checks": []
+      "ids": [
+       "esa10-10.20",
+       "ons-psp-1"
+      ]
      },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 643,
-     "tokens_out": 9,
-     "seconds": 11.8
+     "means": "code; no language model",
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "seconds": null
     },
     {
      "step": "status",
      "outputs": {
-      "status": "passed"
+      "status": "awaiting the corrected run"
      },
      "means": "code; no language model",
      "tokens_in": 0,
@@ -7596,35 +7475,9 @@
      "seconds": null
     },
     {
-     "step": "explanation, attempt 1",
-     "outputs": {
-      "failed_checks": [
-       "directions",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 2400,
-     "tokens_out": 103,
-     "seconds": 118.3
-    },
-    {
-     "step": "explanation, attempt 2",
-     "outputs": {
-      "failed_checks": [
-       "directions",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 2647,
-     "tokens_out": 99,
-     "seconds": 38.7
-    },
-    {
      "step": "status",
      "outputs": {
-      "status": "dropped"
+      "status": "awaiting the corrected run"
      },
      "means": "code; no language model",
      "tokens_in": 0,
@@ -7723,35 +7576,9 @@
      "seconds": null
     },
     {
-     "step": "explanation, attempt 1",
-     "outputs": {
-      "failed_checks": [
-       "directions",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 2400,
-     "tokens_out": 103,
-     "seconds": 118.3
-    },
-    {
-     "step": "explanation, attempt 2",
-     "outputs": {
-      "failed_checks": [
-       "directions",
-       "citations"
-      ]
-     },
-     "means": "language model on the laptop, saved run",
-     "tokens_in": 2647,
-     "tokens_out": 99,
-     "seconds": 38.7
-    },
-    {
      "step": "status",
      "outputs": {
-      "status": "dropped"
+      "status": "awaiting the corrected run"
      },
      "means": "code; no language model",
      "tokens_in": 0,

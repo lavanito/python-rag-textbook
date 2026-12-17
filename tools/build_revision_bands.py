@@ -37,7 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from ragbook.ch13_model_tool import MEASURES, call_model, is_rate, log_change  # noqa: E402
+from ragbook.ch13_model_tool import MEASURES_7_NOVEMBER, call_model, is_rate, log_change  # noqa: E402
 
 ECONOMIES = ["USA", "EA21", "GBR", "CHN", "IND", "JPN"]
 YEARS = range(1990, 2023)
@@ -65,7 +65,7 @@ def percentile(values, share):
 
 def main():
     rows = []
-    for measure in MEASURES:
+    for measure in MEASURES_7_NOVEMBER:
         for economy in ECONOMIES:
             for year in YEARS:
                 old = call_model(economy, year, measure, "archive")

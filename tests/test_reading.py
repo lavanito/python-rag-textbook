@@ -127,7 +127,7 @@ def test_read_as_line():
     assert out[2]["line"] == "Read as: no economy found · a measure not in the data · the latest year"
     assert out[3]["line"].startswith("Read as: Japan and the United States · Real GDP per hour worked")
     assert out[0]["parts"]["economies"]["choices"][0]["label"][0].isupper()
-    assert len(out[0]["parts"]["measures"]["choices"]) == 16
+    assert len(out[0]["parts"]["measures"]["choices"]) == 18
     assert out[0]["parts"]["years"]["choices"][1]["label"] == str(max(
         y for y in figures["last_years"].values() if y))
 

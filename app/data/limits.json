@@ -20,7 +20,7 @@
    "id": "measures",
    "area": "Data",
    "limit": "Measures",
-   "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+   "value": "15 with figures (12 exact, 3 stand-ins); 3 more listed without figures",
    "from": "app/data/coverage_grid.json"
   },
   {
@@ -55,14 +55,14 @@
    "id": "graph",
    "area": "Documents and knowledge graph",
    "limit": "Knowledge graph",
-   "value": "66 entities, 130 triples, 13 relations",
+   "value": "68 entities, 136 triples, 13 relations",
    "from": "data/knowledge_graph/entities.csv, triples.csv, schema.json"
   },
   {
    "id": "vocabulary",
    "area": "Documents and knowledge graph",
    "limit": "Controlled vocabulary",
-   "value": "63 terms in 5 concept schemes",
+   "value": "65 terms in 5 concept schemes",
    "from": "data/knowledge_graph/controlled_vocabulary.csv"
   },
   {

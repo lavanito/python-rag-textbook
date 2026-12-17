@@ -42,14 +42,21 @@ from ragbook.ch11_prompts import load_answers                        # noqa: E40
 from ragbook.ch12_routing import (ESCALATION_MESSAGES, ECONOMIES_IN_DATA, beyond_the_edge_graph,  # noqa: E402
                                   beyond_the_edge_message, corpus_words, load_economies,
                                   load_last_years, load_titles, route_question_graph)
-from ragbook.ch13_model_tool import ESCALATION_NOTE, PARAMETER_FILE  # noqa: E402
-from ragbook.ch14_answer_checks import (DEMONSTRATOR_ANALYST, DEMONSTRATOR_WITHHELD, EXPLANATION_HEADING, RERUN_FILE,  # noqa: E402
+from ragbook.ch13_model_tool import (CORRECTED_FILE, ESCALATION_NOTE, PARAMETER_FILE,  # noqa: E402
+                                     reply_parameters)
+from ragbook.ch14_answer_checks import (DEMONSTRATOR_ANALYST, DEMONSTRATOR_WITHHELD, EARLIER_REVISION,  # noqa: E402
+                                        EXPLANATION_HEADING, RERUN_FILE,
                                         WITHHELD, evidence_for, load_definitions, load_graph,
                                         locked_block)
 
 DATA = REPO / "data"
 OUT = REPO / "app" / "data" / "bank_replies.json"
 COMMERCIAL_FILE = DATA / "answers" / "a5_explanations_commercial.jsonl"
+# The four replies corrected on 17 December 2026 (q6-02, q6-03, q3-02, q4-02): their locked
+# block changed, so their explanations are asked for again, on the laptop, by
+# tools/run_corrected_explanations.py.
+CORRECTED_RUN = DATA / "answers" / "corrected_explanations.jsonl"
+AWAITING_CORRECTED = "awaiting the corrected run"
 MODES = ("non-commercial", "commercial")
 assert set(MODES) == set(USE_MODES)
 
@@ -191,28 +198,40 @@ def withheld_ids(corpus, mode):
 # ---------------------------------------------------------------------------
 
 def code_reply(question, saved, commercial, context):
-    """R2 questions: the stored rerun; commercial evidence by code."""
+    """R2 questions: the stored rerun; commercial evidence by code. Where the locked block has
+    changed since the stored rerun, the block as it is now, with the corrected run's explanation."""
     modes = {}
-    locked_text = saved["locked"]["text"]
+    parameters = context["parameters"][question["id"]]
+    now = locked_block(question["question"], parameters, context["last_years"], context["definitions"])
+    changed = now["text"] != saved["locked"]["text"]
+    if changed:
+        saved = dict(saved, locked=now)
+    locked_text = now["text"]
     if compares_economies(question["class"], context["parameters"].get(question["id"])):
         locked_text = with_comparison_line(locked_text)
     for mode in MODES:
         record = saved
-        evidence, _, _ = evidence_for(question["question"], saved["locked"], question["route"],
+        evidence, _, undefined = evidence_for(question["question"], saved["locked"], question["route"],
                                       question["class"], context["corpus"], context["graph"],
                                       context["definitions"], mode)
         ids = [p["id"] for p in evidence]
         explanation = explanation_part(record)
-        if mode == "commercial" and ids != saved["evidence"] and saved["status"] != "lookup":
+        shown = locked_text
+        if now["premise"] in EARLIER_REVISION.values():       # "see the passages": quoted here
+            shown += "\n\n" + "\n\n".join(passage_block(evidence, undefined).split("\n\n")[:-1])
+        if changed:
+            record = context["corrected"].get((question["id"], mode))
+            explanation = explanation_part(record) if record else {"status": AWAITING_CORRECTED, "text": None}
+        elif mode == "commercial" and ids != saved["evidence"] and saved["status"] != "lookup":
             record = commercial.get(question["id"])
             explanation = explanation_part(record) if record else {"status": AWAITING, "text": None}
         correction = context["corrections"].get((question["id"], mode))
         if correction:
             explanation = {"status": "corrected", "text": f"{CORRECTED_HEADING}\n{correction['text']}",
                            "model_text": explanation["text"], "judgement": correction["judgement_file"]}
-        modes[mode] = {"locked": locked_text, "evidence": ids,
+        modes[mode] = {"locked": shown, "evidence": ids,
                        "withheld": withheld_ids(context["corpus"], mode), "explanation": explanation,
-                       "page": page_text(locked_text, explanation["text"])}
+                       "page": page_text(shown, explanation["text"])}
     return modes
 
 
@@ -275,7 +294,13 @@ def load_context():
     return {"corpus": corpus, "known_words": corpus_words(corpus), "titles": load_titles(),
             "last_years": load_last_years(), "economies": load_economies(),
             "definitions": load_definitions(), "graph": load_graph(), "corrections": load_corrections(),
-            "parameters": {p["id"]: p for p in load_passages(PARAMETER_FILE)}}
+            "parameters": reply_parameters(), "corrected": load_corrected()}
+
+
+def load_corrected():
+    """The corrected run's records, by question and use mode; none until it is run."""
+    return ({(r["id"], r["use_mode"]): r for r in load_answers(CORRECTED_RUN)}
+            if CORRECTED_RUN.exists() else {})
 
 
 def build():
@@ -307,6 +332,8 @@ def build():
                       "commercial_file": f"data/answers/{COMMERCIAL_FILE.name}",
                       "commercial_run_saved": COMMERCIAL_FILE.exists()},
             "parameters_file": f"data/question_bank/{PARAMETER_FILE.name}",
+            "corrected_parameters_file": f"data/question_bank/{CORRECTED_FILE.name}",
+            "corrected_run": {"file": f"data/answers/{CORRECTED_RUN.name}", "saved": CORRECTED_RUN.exists()},
             "wording_approved": [{"date": "2026-11-23", "items": APPROVED_WORDING},
                                  {"date": "2026-11-24", "items": ["COMPARISON_LINE", "CORRECTED_HEADING"]}],
             "corrections_file": f"data/answers/{CORRECTIONS_FILE.name}",
@@ -318,9 +345,10 @@ def main():
     page = build()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(page, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    awaiting = [r["id"] for r in page["replies"] if r["modes"]["commercial"]["explanation"]["status"] == AWAITING]
+    awaiting = [r["id"] for r in page["replies"]
+                if r["modes"]["commercial"]["explanation"]["status"] in (AWAITING, AWAITING_CORRECTED)]
     print(f"Wrote {OUT.relative_to(REPO)}: {len(page['replies'])} replies; "
-          f"awaiting the commercial run: {', '.join(awaiting) or 'none'}")
+          f"awaiting a laptop run: {', '.join(awaiting) or 'none'}")
 
 
 if __name__ == "__main__":

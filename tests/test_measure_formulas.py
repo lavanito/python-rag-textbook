@@ -103,3 +103,27 @@ def test_parts_add_up_to_the_total():
         assert abs(parts["C1a"] + parts["C2"] + parts["C4"] - found["value"]) < EXACT
         if parts.get("C4a") is not None:
             assert abs(parts["C4a"] + parts["C4b"] + parts["C4c"] - parts["C4"]) < EXACT
+
+
+def test_row_12_income_gap_is_the_log_change_of_nni_as_a_share_of_gdp():
+    checked = 0
+    for economy, year, edition, found in growth_records():
+        change = log_change(economy, year, "nni_share_of_gdp", edition)
+        if change is None:
+            continue
+        assert abs(found["parts"]["C1a"] - change) < EXACT, (economy, year, edition)
+        checked += 1
+    assert checked > 100
+
+
+def test_row_13_prices_and_volumes_add_up_and_volumes_are_real_gdp_growth():
+    checked = 0
+    for key, found in RESULTS.items():
+        economy, year, measure, edition = key.split("|")
+        if measure != "gdp_growth_split":
+            continue
+        parts = found["parts"]
+        assert abs(parts["prices"] + parts["volumes"] - found["value"]) < EXACT, key
+        assert abs(parts["volumes"] - value(economy, int(year), "real_gdp_growth", edition)) < EXACT, key
+        checked += 1
+    assert checked > 100

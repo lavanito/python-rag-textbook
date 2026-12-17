@@ -92,7 +92,7 @@
    ],
    "at_full_scale": [
     {
-     "in_this_build": "Six economies and 16 measures.",
+     "in_this_build": "Six economies and 18 measures.",
      "at_full_scale": "A catalogue of thousands of series, each with its definition, source and owner."
     },
     {
@@ -112,7 +112,7 @@
      "at_full_scale": "Hybrid search over a vector index, with reranking within a set time limit."
     },
     {
-     "in_this_build": "A knowledge graph of 66 entities and 130 triples.",
+     "in_this_build": "A knowledge graph of 68 entities and 136 triples.",
      "at_full_scale": "A graph database management system, such as Neo4j, or an RDF triple store queried with SPARQL, in which each new triple is checked against rules on entry."
     },
     {

@@ -27,7 +27,7 @@ facet:aggregate a rdf:Property ;
 
 facet:denominator a rdf:Property ;
     rdfs:label "denominator"@en ;
-    rdfs:comment "what the aggregate is divided by: total (nothing), per head or per hour worked"@en ;
+    rdfs:comment "what the aggregate is divided by: total (nothing), per head, per hour worked or GDP"@en ;
     rdfs:isDefinedBy cb: .
 
 facet:form a rdf:Property ;
@@ -37,7 +37,7 @@ facet:form a rdf:Property ;
 
 facet:priceBasis a rdf:Property ;
     rdfs:label "priceBasis"@en ;
-    rdfs:comment "the prices used: current PPPs, constant PPPs, volume or current US dollars"@en ;
+    rdfs:comment "the prices used: current PPPs, constant PPPs, volume, current US dollars or current local currency prices"@en ;
     rdfs:isDefinedBy cb: .
 
 cb:average_hours a skos:Concept ;
@@ -255,6 +255,27 @@ cb:flag_published a skos:Concept ;
     skos:prefLabel "published"@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/input_flag> ;
     adms:status <http://purl.org/adms/status/Completed> .
+
+cb:gdp_growth_split a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
+    dcterms:created "2026-12-17"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    dcterms:source "data/definitions.csv (approved by the vertical domain expert, 17 Dec 2026)" ;
+    skos:altLabel "growth in nominal GDP"@en,
+        "nominal GDP growth"@en ;
+    skos:definition "The change from the year before in GDP at current prices, in two parts that add up exactly: growth in the GDP deflator (prices) and growth in real GDP (volumes)."@en ;
+    skos:hiddenLabel "prices rather than volumes"@en ;
+    skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    skos:notation "gdp_growth_split" ;
+    skos:prefLabel "growth in GDP at current prices, split into prices and volumes"@en ;
+    skos:scopeNote "What it leaves out: The GDP deflator covers the prices of what is produced, not of what households buy. Growth in services whose prices are hard to measure, such as public services, is uncertain. It leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women. Hidden labels are search names only, never shown: a question can ask for this measure in words that are not its name (17 December 2026)."@en ;
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    facet:aggregate cb:gdp ;
+    facet:denominator "total"@en ;
+    facet:form "growth split into parts"@en ;
+    facet:priceBasis "current local currency prices"@en .
 
 cb:gdp_per_head_ppp a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -474,6 +495,28 @@ cb:nni_growth a skos:Concept ;
     facet:denominator "per head"@en ;
     facet:form "growth split into parts"@en ;
     facet:priceBasis "volume"@en .
+
+cb:nni_share_of_gdp a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
+    dcterms:created "2026-12-17"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    dcterms:source "data/definitions.csv (approved by the vertical domain expert, 17 Dec 2026)" ;
+    skos:altLabel "NNI to GDP ratio"@en,
+        "net national income as a share of GDP"@en ;
+    skos:definition "Net national income (gross national income less depreciation and natural resource depletion) as a per cent of GDP, both at current prices. 100 less this share is the gap between GDP and NNI."@en ;
+    skos:hiddenLabel "gap between GDP and NNI"@en,
+        "gap between GDP and national income"@en ;
+    skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    skos:notation "nni_share_of_gdp" ;
+    skos:prefLabel "NNI as a share of GDP"@en ;
+    skos:scopeNote "What it leaves out: It does not show how income is shared. It leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women. After the last year with published NNI (2021; United Kingdom 2018), it is estimated. Hidden labels are search names only, never shown: a question can ask for this measure in words that are not its name (17 December 2026)."@en ;
+    skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/measure> ;
+    adms:status <http://purl.org/adms/status/Completed> ;
+    facet:aggregate cb:nni ;
+    facet:denominator "GDP"@en ;
+    facet:form "level"@en ;
+    facet:priceBasis "current local currency prices"@en .
 
 cb:population_total a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
@@ -962,33 +1005,6 @@ cb:ppp a skos:Concept ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     adms:status <http://purl.org/adms/status/Completed> .
 
-cb:gdp a skos:Concept ;
-    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
-    dcterms:created "2026-11-29"^^xsd:date ;
-    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
-    dcterms:source "ESA 2010, para. 8.89 (passage esa10-8.89); glossary row 'GDP'" ;
-    skos:altLabel "GDP"@en,
-        "domestic product"@en ;
-    skos:broader cb:national_accounts_aggregate ;
-    skos:definition "The value added by all production in an economy in a year."@en ;
-    skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
-    skos:prefLabel "gross domestic product"@en ;
-    adms:status <http://purl.org/adms/status/Completed> .
-
-cb:nni a skos:Concept ;
-    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
-    dcterms:created "2026-11-29"^^xsd:date ;
-    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
-    dcterms:source "SNA 2008, para. 2.144; SNA 2025, para. 3.145; glossary row 'NNI'" ;
-    skos:altLabel "NNI"@en ;
-    skos:broader cb:national_accounts_aggregate ;
-    skos:definition "GNI less the wear and tear of buildings and machinery. The World Bank's adjusted NNI also takes off the using-up of natural resources."@en ;
-    skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
-    skos:prefLabel "net national income"@en ;
-    adms:status <http://purl.org/adms/status/Completed> .
-
 cb:ppp_extrapolation a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
@@ -1007,6 +1023,20 @@ cb:ppp_extrapolation a skos:Concept ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     adms:status <http://purl.org/adms/status/Completed> .
 
+cb:gdp a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
+    dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source "ESA 2010, para. 8.89 (passage esa10-8.89); glossary row 'GDP'" ;
+    skos:altLabel "GDP"@en,
+        "domestic product"@en ;
+    skos:broader cb:national_accounts_aggregate ;
+    skos:definition "The value added by all production in an economy in a year."@en ;
+    skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    skos:prefLabel "gross domestic product"@en ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
 cb:gni a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
@@ -1021,6 +1051,19 @@ cb:gni a skos:Concept ;
     skos:prefLabel "gross national income"@en ;
     skos:related cb:gnp,
         cb:modified_gni ;
+    adms:status <http://purl.org/adms/status/Completed> .
+
+cb:nni a skos:Concept ;
+    dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
+    dcterms:created "2026-11-29"^^xsd:date ;
+    dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:source "SNA 2008, para. 2.144; SNA 2025, para. 3.145; glossary row 'NNI'" ;
+    skos:altLabel "NNI"@en ;
+    skos:broader cb:national_accounts_aggregate ;
+    skos:definition "GNI less the wear and tear of buildings and machinery. The World Bank's adjusted NNI also takes off the using-up of natural resources."@en ;
+    skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
+    skos:prefLabel "net national income"@en ;
     adms:status <http://purl.org/adms/status/Completed> .
 
 cb:national_accounts_aggregate a skos:Concept ;
@@ -1094,16 +1137,18 @@ cb: a owl:Ontology ;
 <https://id.lavanito.com/governed-rag/cbox/scheme/measure> a skos:ConceptScheme ;
     dcterms:created "2026-11-21"^^xsd:date ;
     dcterms:isPartOf cb: ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:publisher <https://id.lavanito.com/governed-rag/maker> ;
     dcterms:title "Governed RAG measures: the NNI model's measures"@en ;
     skos:hasTopConcept cb:average_hours,
         cb:employment_rate,
+        cb:gdp_growth_split,
         cb:gdp_per_head_ppp,
         cb:gdp_per_hour,
         cb:gni_per_head_ppp,
         cb:gni_total,
         cb:nni_growth,
+        cb:nni_share_of_gdp,
         cb:population_total,
         cb:real_gdp_growth,
         cb:real_nni_per_head_ppp,

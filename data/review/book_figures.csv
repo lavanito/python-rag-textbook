@@ -2,9 +2,9 @@ file,section,place,position,figure,count
 book/appA_knowledge_graph.md,A.1,prose,0,0.40.1,1
 book/appA_knowledge_graph.md,A.1,prose,0,1,1
 book/appA_knowledge_graph.md,A.1,prose,0,11,1
-book/appA_knowledge_graph.md,A.1,prose,0,119,1
-book/appA_knowledge_graph.md,A.1,prose,0,13,1
-book/appA_knowledge_graph.md,A.1,prose,0,130,2
+book/appA_knowledge_graph.md,A.1,prose,0,125,1
+book/appA_knowledge_graph.md,A.1,prose,0,136,2
+book/appA_knowledge_graph.md,A.1,prose,0,15,1
 book/appA_knowledge_graph.md,A.1,prose,0,18,1
 book/appA_knowledge_graph.md,A.1,prose,0,2,1
 book/appA_knowledge_graph.md,A.1,prose,0,2.0,1
@@ -16,14 +16,14 @@ book/appA_knowledge_graph.md,A.1,prose,0,4,3
 book/appA_knowledge_graph.md,A.1,prose,0,5,5
 book/appA_knowledge_graph.md,A.1,prose,0,57,1
 book/appA_knowledge_graph.md,A.1,prose,0,6,1
-book/appA_knowledge_graph.md,A.1,prose,0,63,2
-book/appA_knowledge_graph.md,A.1,prose,0,66,2
+book/appA_knowledge_graph.md,A.1,prose,0,65,2
+book/appA_knowledge_graph.md,A.1,prose,0,68,2
 book/appA_knowledge_graph.md,A.1,prose,0,7,4
 book/appA_knowledge_graph.md,A.1,prose,0,7.6.0,1
-book/appA_knowledge_graph.md,A.1,prose,0,70,1
+book/appA_knowledge_graph.md,A.1,prose,0,72,1
 book/appA_knowledge_graph.md,A.1,prose,0,8,2
-book/appA_knowledge_graph.md,A.2.1,prose,0,63,1
-book/appA_knowledge_graph.md,A.2.1,table 1,1,13,1
+book/appA_knowledge_graph.md,A.2.1,prose,0,65,1
+book/appA_knowledge_graph.md,A.2.1,table 1,1,15,1
 book/appA_knowledge_graph.md,A.2.1,table 1,2,7,1
 book/appA_knowledge_graph.md,A.2.1,table 1,3,7,1
 book/appA_knowledge_graph.md,A.2.1,table 1,4,33,1
@@ -33,7 +33,7 @@ book/appA_knowledge_graph.md,A.2.3,prose,0,12,1
 book/appA_knowledge_graph.md,A.2.3,prose,0,13,1
 book/appA_knowledge_graph.md,A.3.1,prose,0,18,1
 book/appA_knowledge_graph.md,A.3.3,prose,0,18,1
-book/appA_knowledge_graph.md,A.4.1,prose,0,13,1
+book/appA_knowledge_graph.md,A.4.1,prose,0,15,1
 book/appA_knowledge_graph.md,A.4.1,prose,0,1993,1
 book/appA_knowledge_graph.md,A.4.1,prose,0,2021,1
 book/appA_knowledge_graph.md,A.4.3,prose,0,2026,2
@@ -81,16 +81,16 @@ book/appA_knowledge_graph.md,A.7.1,prose,0,0.19,1
 book/appA_knowledge_graph.md,A.7.1,prose,0,10,1
 book/appA_knowledge_graph.md,A.7.1,prose,0,100,1
 book/appA_knowledge_graph.md,A.7.1,prose,0,11,1
-book/appA_knowledge_graph.md,A.7.1,prose,0,119,2
-book/appA_knowledge_graph.md,A.7.1,prose,0,130,2
-book/appA_knowledge_graph.md,A.7.1,prose,0,14,1
+book/appA_knowledge_graph.md,A.7.1,prose,0,125,2
+book/appA_knowledge_graph.md,A.7.1,prose,0,136,2
+book/appA_knowledge_graph.md,A.7.1,prose,0,16,1
 book/appA_knowledge_graph.md,A.7.1,prose,0,2008,1
 book/appA_knowledge_graph.md,A.7.1,prose,0,2010,1
 book/appA_knowledge_graph.md,A.7.1,prose,0,2025,1
 book/appA_knowledge_graph.md,A.7.1,prose,0,35,1
 book/appA_knowledge_graph.md,A.7.1,prose,0,5,1
 book/appA_knowledge_graph.md,A.7.1,prose,0,57,2
-book/appA_knowledge_graph.md,A.7.1,prose,0,66,2
+book/appA_knowledge_graph.md,A.7.1,prose,0,68,2
 book/appA_knowledge_graph.md,A.7.1,prose,0,7,1
 book/appA_knowledge_graph.md,A.7.1,table 1,1,62,1
 book/appA_knowledge_graph.md,A.7.1,table 1,2,5,1
@@ -108,16 +108,14 @@ book/appA_knowledge_graph.md,A.7.1,table 1,13,12,1
 book/appA_knowledge_graph.md,A.7.1,table 1,14,4,1
 book/appA_knowledge_graph.md,A.7.1,table 1,15,23,1
 book/appA_knowledge_graph.md,A.7.1,table 1,16,7,1
-book/appA_knowledge_graph.md,A.7.1,table 1,17,13,1
+book/appA_knowledge_graph.md,A.7.1,table 1,17,15,1
 book/appA_knowledge_graph.md,A.7.1,table 1,18,57,1
 book/appA_knowledge_graph.md,A.7.1,table 1,19,2,1
 book/appA_knowledge_graph.md,A.7.1,table 1,20,1,1
 book/appA_knowledge_graph.md,A.7.1,table 1,21,1,1
 book/appA_knowledge_graph.md,A.7.2,prose,0,89,1
-book/appA_knowledge_graph.md,A.7.3,prose,0,2025,1
 book/appA_knowledge_graph.md,A.7.3,prose,0,5,1
-book/appA_knowledge_graph.md,A.7.3,prose,0,66,1
-book/appA_knowledge_graph.md,A.7.3,prose,0,67,1
+book/appA_knowledge_graph.md,A.7.3,prose,0,68,1
 book/appA_knowledge_graph.md,A.7.3,prose,0,90,2
 book/appA_knowledge_graph.md,A.8.1,prose,0,1,2
 book/appA_knowledge_graph.md,A.8.1,prose,0,1.27,1
@@ -127,7 +125,8 @@ book/appA_knowledge_graph.md,A.8.1,prose,0,32,3
 book/appA_knowledge_graph.md,A.8.1,prose,0,4,3
 book/appA_knowledge_graph.md,A.8.1,prose,0,4.25.1,1
 book/appA_knowledge_graph.md,A.8.1,prose,0,57,2
-book/appA_knowledge_graph.md,A.8.1,prose,0,63,2
+book/appA_knowledge_graph.md,A.8.1,prose,0,63,1
+book/appA_knowledge_graph.md,A.8.1,prose,0,65,1
 book/appA_knowledge_graph.md,A.8.1,prose,0,7,3
 book/appA_knowledge_graph.md,A.8.1,prose,0,8,3
 book/appA_knowledge_graph.md,A.8.1,prose,0,9,1
@@ -163,10 +162,10 @@ book/appA_knowledge_graph.md,A.9.2,table 1,3,7,1
 book/appA_knowledge_graph.md,A.9.2,table 1,4,33,1
 book/appA_knowledge_graph.md,A.9.2,table 1,5,3,1
 book/appA_knowledge_graph.md,A.9.2,table 1,6,13,1
-book/appA_knowledge_graph.md,A.9.2,table 1,7,119,1
+book/appA_knowledge_graph.md,A.9.2,table 1,7,125,1
 book/appA_knowledge_graph.md,A.9.2,table 1,8,70,1
-book/appA_knowledge_graph.md,A.9.2,table 1,9,66,1
-book/appA_knowledge_graph.md,A.9.2,table 1,10,130,1
+book/appA_knowledge_graph.md,A.9.2,table 1,9,68,1
+book/appA_knowledge_graph.md,A.9.2,table 1,10,136,1
 book/appA_knowledge_graph.md,A.9.2,table 1,11,7,1
 book/appA_knowledge_graph.md,A.9.2,table 1,12,7,1
 book/appA_knowledge_graph.md,A.9.2,table 1,13,250,1
@@ -520,14 +519,14 @@ book/ch05_hybrid_search.md,5.2.3,prose,0,0,1
 book/ch05_hybrid_search.md,5.2.3,prose,0,1,1
 book/ch05_hybrid_search.md,5.2.3,prose,0,3,1
 book/ch05_hybrid_search.md,5.2.3,prose,0,3.4.2,1
-book/ch05_hybrid_search.md,5.3.1,prose,0,130,1
+book/ch05_hybrid_search.md,5.3.1,prose,0,136,1
 book/ch05_hybrid_search.md,5.3.1,prose,0,2.144,1
 book/ch05_hybrid_search.md,5.3.1,prose,0,2008,1
 book/ch05_hybrid_search.md,5.3.1,prose,0,3,1
 book/ch05_hybrid_search.md,5.3.1,prose,0,5.8.1,1
 book/ch05_hybrid_search.md,5.3.1,prose,0,5.8.2,1
-book/ch05_hybrid_search.md,5.3.1,prose,0,66,1
-book/ch05_hybrid_search.md,5.3.3,prose,0,130,1
+book/ch05_hybrid_search.md,5.3.1,prose,0,68,1
+book/ch05_hybrid_search.md,5.3.3,prose,0,136,1
 book/ch05_hybrid_search.md,5.4.1,prose,0,10,1
 book/ch05_hybrid_search.md,5.4.1,prose,0,11,1
 book/ch05_hybrid_search.md,5.4.1,prose,0,4,1
@@ -584,8 +583,8 @@ book/ch05_hybrid_search.md,5.8.1,table 1,7,5.6,1
 book/ch05_hybrid_search.md,5.8.1,table 1,8,5.6,1
 book/ch05_hybrid_search.md,5.8.1,table 1,9,5.7,1
 book/ch05_hybrid_search.md,5.8.2,table 1,1,1,1
-book/ch05_hybrid_search.md,5.8.2,table 1,2,66,1
-book/ch05_hybrid_search.md,5.8.2,table 1,3,130,1
+book/ch05_hybrid_search.md,5.8.2,table 1,2,68,1
+book/ch05_hybrid_search.md,5.8.2,table 1,3,136,1
 book/ch05_hybrid_search.md,5.8.3,prose,0,10.1145,1
 book/ch05_hybrid_search.md,5.8.3,prose,0,2009,2
 book/ch05_hybrid_search.md,5.8.3,prose,0,5,1
@@ -2285,9 +2284,13 @@ book/ch13_model_tool.md,13.1,prose,0,12,1
 book/ch13_model_tool.md,13.2.1,table 1,1,2024,1
 book/ch13_model_tool.md,13.2.1,table 1,2,13,1
 book/ch13_model_tool.md,13.2.1,table 1,3,13.5,1
-book/ch13_model_tool.md,13.2.1,table 1,4,8,1
-book/ch13_model_tool.md,13.2.1,table 1,5,2026,1
-book/ch13_model_tool.md,13.2.1,table 1,6,2024,1
+book/ch13_model_tool.md,13.2.1,table 1,4,15,1
+book/ch13_model_tool.md,13.2.1,table 1,5,17,1
+book/ch13_model_tool.md,13.2.1,table 1,6,2026,1
+book/ch13_model_tool.md,13.2.1,table 1,7,13.5.1,1
+book/ch13_model_tool.md,13.2.1,table 1,8,8,1
+book/ch13_model_tool.md,13.2.1,table 1,9,2026,1
+book/ch13_model_tool.md,13.2.1,table 1,10,2024,1
 book/ch13_model_tool.md,13.2.3,prose,0,2011,1
 book/ch13_model_tool.md,13.2.3,prose,0,2026,1
 book/ch13_model_tool.md,13.2.3,prose,0,4,1
@@ -2392,15 +2395,28 @@ book/ch13_model_tool.md,13.4.5,table 1,14,17,1
 book/ch13_model_tool.md,13.4.5,table 1,15,6,1
 book/ch13_model_tool.md,13.4.5,table 1,16,9,1
 book/ch13_model_tool.md,13.5.1,prose,0,1,1
+book/ch13_model_tool.md,13.5.1,prose,0,13.4,1
+book/ch13_model_tool.md,13.5.1,prose,0,13.6,1
+book/ch13_model_tool.md,13.5.1,prose,0,17,1
 book/ch13_model_tool.md,13.5.1,prose,0,2,1
-book/ch13_model_tool.md,13.5.1,prose,0,2026,1
+book/ch13_model_tool.md,13.5.1,prose,0,2026,2
 book/ch13_model_tool.md,13.5.1,prose,0,3,1
-book/ch13_model_tool.md,13.5.1,prose,0,7,1
+book/ch13_model_tool.md,13.5.1,prose,0,7,3
 book/ch13_model_tool.md,13.5.1,table 1,1,2022,1
 book/ch13_model_tool.md,13.5.1,table 2,1,2023,1
 book/ch13_model_tool.md,13.5.1,table 2,2,2023,1
 book/ch13_model_tool.md,13.5.1,table 2,3,2000,1
 book/ch13_model_tool.md,13.5.1,table 2,4,2007,1
+book/ch13_model_tool.md,13.5.1,table 3,1,2021,1
+book/ch13_model_tool.md,13.5.1,table 3,2,2023,1
+book/ch13_model_tool.md,13.5.1,table 3,3,3.0,1
+book/ch13_model_tool.md,13.5.1,table 3,4,79.3,1
+book/ch13_model_tool.md,13.5.1,table 3,5,2025,1
+book/ch13_model_tool.md,13.5.1,table 3,6,20.7,1
+book/ch13_model_tool.md,13.5.1,table 3,7,2025,1
+book/ch13_model_tool.md,13.5.1,table 3,8,5.01,1
+book/ch13_model_tool.md,13.5.1,table 3,9,3.63,1
+book/ch13_model_tool.md,13.5.1,table 3,10,1.38,1
 book/ch13_model_tool.md,13.5.3,prose,0,2021,1
 book/ch13_model_tool.md,13.5.3,prose,0,2026,1
 book/ch13_model_tool.md,13.5.3,prose,0,7,1
@@ -2435,7 +2451,9 @@ book/ch13_model_tool.md,13.5.5,prose,0,12,1
 book/ch13_model_tool.md,13.6.1,prose,0,13.4,1
 book/ch13_model_tool.md,13.6.1,prose,0,14,1
 book/ch13_model_tool.md,13.6.3,prose,0,14,2
+book/ch13_model_tool.md,13.6.3,prose,0,14.2.4,1
 book/ch13_model_tool.md,13.6.3,prose,0,140,1
+book/ch13_model_tool.md,13.6.3,prose,0,2005,1
 book/ch13_model_tool.md,13.6.3,prose,0,2016,1
 book/ch13_model_tool.md,13.6.3,prose,0,2022,1
 book/ch13_model_tool.md,13.6.3,prose,0,2024,1
@@ -2478,12 +2496,15 @@ book/ch14_answer_checks.md,14.2.1,prose,0,0.005,2
 book/ch14_answer_checks.md,14.2.1,prose,0,0.3,2
 book/ch14_answer_checks.md,14.2.1,prose,0,0.5,1
 book/ch14_answer_checks.md,14.2.1,prose,0,1,1
-book/ch14_answer_checks.md,14.2.1,prose,0,13,4
+book/ch14_answer_checks.md,14.2.1,prose,0,13,3
+book/ch14_answer_checks.md,14.2.1,prose,0,15,1
 book/ch14_answer_checks.md,14.2.1,prose,0,16,1
+book/ch14_answer_checks.md,14.2.1,prose,0,17,1
 book/ch14_answer_checks.md,14.2.1,prose,0,2,2
 book/ch14_answer_checks.md,14.2.1,prose,0,2016,1
 book/ch14_answer_checks.md,14.2.1,prose,0,2018,1
-book/ch14_answer_checks.md,14.2.1,prose,0,2026,2
+book/ch14_answer_checks.md,14.2.1,prose,0,2024,1
+book/ch14_answer_checks.md,14.2.1,prose,0,2026,3
 book/ch14_answer_checks.md,14.2.1,prose,0,3,1
 book/ch14_answer_checks.md,14.2.1,prose,0,4,1
 book/ch14_answer_checks.md,14.2.1,prose,0,5,2
@@ -2506,10 +2527,18 @@ book/ch14_answer_checks.md,14.2.3,prose,0,0.3,1
 book/ch14_answer_checks.md,14.2.3,prose,0,−0.3,1
 book/ch14_answer_checks.md,14.2.4,prose,0,13,1
 book/ch14_answer_checks.md,14.2.4,prose,0,140,1
+book/ch14_answer_checks.md,14.2.4,prose,0,17,1
+book/ch14_answer_checks.md,14.2.4,prose,0,"2,222",1
+book/ch14_answer_checks.md,14.2.4,prose,0,2005,1
 book/ch14_answer_checks.md,14.2.4,prose,0,2007,1
 book/ch14_answer_checks.md,14.2.4,prose,0,2016,1
+book/ch14_answer_checks.md,14.2.4,prose,0,2024,1
+book/ch14_answer_checks.md,14.2.4,prose,0,2026,2
+book/ch14_answer_checks.md,14.2.4,prose,0,"3,453",1
+book/ch14_answer_checks.md,14.2.4,prose,0,"4,088",1
 book/ch14_answer_checks.md,14.2.4,prose,0,5570,1
 book/ch14_answer_checks.md,14.2.4,prose,0,5710,1
+book/ch14_answer_checks.md,14.2.4,prose,0,"6,757",1
 book/ch14_answer_checks.md,14.2.4,prose,0,−0.3,1
 book/ch14_answer_checks.md,14.2.4,prose,0,−2.5,1
 book/ch14_answer_checks.md,14.3.1,prose,0,10,1
@@ -2531,10 +2560,12 @@ book/ch14_answer_checks.md,14.4.1,table 1,8,7,1
 book/ch14_answer_checks.md,14.4.1,table 1,9,14.2,1
 book/ch14_answer_checks.md,14.4.1,table 1,10,8,1
 book/ch14_answer_checks.md,14.4.1,table 1,11,9,1
-book/ch14_answer_checks.md,14.4.1,table 1,12,10,1
+book/ch14_answer_checks.md,14.4.1,table 1,12,2005,1
+book/ch14_answer_checks.md,14.4.1,table 1,13,10,1
 book/ch14_answer_checks.md,14.4.3,prose,0,13,1
 book/ch14_answer_checks.md,14.4.4,prose,0,13,1
 book/ch14_answer_checks.md,14.4.4,prose,0,14.7,1
+book/ch14_answer_checks.md,14.4.4,prose,0,2005,1
 book/ch14_answer_checks.md,14.4.4,prose,0,2007,1
 book/ch14_answer_checks.md,14.5.1,prose,0,11,2
 book/ch14_answer_checks.md,14.5.1,prose,0,122,1
@@ -2614,6 +2645,9 @@ book/ch14_answer_checks.md,14.7.2,table 1,9,4,1
 book/ch14_answer_checks.md,14.7.2,table 1,10,1,1
 book/ch14_answer_checks.md,14.7.2,table 1,11,4,1
 book/ch14_answer_checks.md,14.7.2,table 1,12,0,1
+book/ch14_answer_checks.md,14.7.2,table 2,1,2005,1
+book/ch14_answer_checks.md,14.7.2,table 2,2,14.2.4,1
+book/ch14_answer_checks.md,14.7.3,prose,0,14.2.4,1
 book/ch14_answer_checks.md,14.7.3,prose,0,14.8,1
 book/ch14_answer_checks.md,14.7.3,prose,0,16,1
 book/ch14_answer_checks.md,14.7.3,prose,0,2023,1
@@ -2652,7 +2686,7 @@ book/ch14_answer_checks.md,Links,prose,0,11,1
 book/ch14_answer_checks.md,Links,prose,0,13,1
 book/ch14_answer_checks.md,Links,prose,0,20,1
 book/ch14_answer_checks.md,Links,prose,0,2018,1
-book/ch14_answer_checks.md,Tests,prose,0,10,1
+book/ch14_answer_checks.md,Tests,prose,0,12,1
 book/ch14_answer_checks.md,Tests,prose,0,310,1
 book/ch14_answer_checks.md,Tests,prose,0,33,1
 book/ch14_answer_checks.md,Tests,prose,0,7,1
@@ -2771,9 +2805,13 @@ book/ch15_token_cost.md,15.3.4,prose,0,10,2
 book/ch15_token_cost.md,15.3.4,prose,0,12,1
 book/ch15_token_cost.md,15.3.4,prose,0,12.5.7,1
 book/ch15_token_cost.md,15.3.4,prose,0,14,1
+book/ch15_token_cost.md,15.3.4,prose,0,14.2.4,1
+book/ch15_token_cost.md,15.3.4,prose,0,17,1
 book/ch15_token_cost.md,15.3.4,prose,0,"2,093",1
 book/ch15_token_cost.md,15.3.4,prose,0,2023,1
+book/ch15_token_cost.md,15.3.4,prose,0,2026,1
 book/ch15_token_cost.md,15.3.4,prose,0,204,1
+book/ch15_token_cost.md,15.3.4,prose,0,23,1
 book/ch15_token_cost.md,15.3.4,prose,0,24,3
 book/ch15_token_cost.md,15.3.4,prose,0,36,1
 book/ch15_token_cost.md,15.3.4,prose,0,6,1
@@ -2928,12 +2966,16 @@ book/ch15_token_cost.md,What worked,prose,0,1,1
 book/ch15_token_cost.md,What worked,prose,0,10,1
 book/ch15_token_cost.md,What worked,prose,0,11,1
 book/ch15_token_cost.md,What worked,prose,0,13,1
+book/ch15_token_cost.md,What worked,prose,0,13.5.1,1
 book/ch15_token_cost.md,What worked,prose,0,14,1
+book/ch15_token_cost.md,What worked,prose,0,14.2.4,1
 book/ch15_token_cost.md,What worked,prose,0,147,1
 book/ch15_token_cost.md,What worked,prose,0,16,2
+book/ch15_token_cost.md,What worked,prose,0,17,1
 book/ch15_token_cost.md,What worked,prose,0,19,2
 book/ch15_token_cost.md,What worked,prose,0,2,1
 book/ch15_token_cost.md,What worked,prose,0,20,1
+book/ch15_token_cost.md,What worked,prose,0,2026,1
 book/ch15_token_cost.md,What worked,prose,0,22,1
 book/ch15_token_cost.md,What worked,prose,0,24,2
 book/ch15_token_cost.md,What worked,prose,0,28,1

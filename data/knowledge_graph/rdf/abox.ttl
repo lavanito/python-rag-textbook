@@ -251,6 +251,48 @@ ab: rdfs:isDefinedBy cb: .
     rdf:subject cb:average_hours ;
     tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> .
 
+<https://id.lavanito.com/governed-rag/abox/fact/131> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:nni_share_of_gdp ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> ;
+    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/132> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:nni_share_of_gdp ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> ;
+    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/133> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:nni_share_of_gdp ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> ;
+    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/134> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/una14-ch1-deflator> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:gdp_growth_split ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/una14-ch1-deflator> ;
+    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/135> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:gdp_growth_split ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> ;
+    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/136> a rdf:Statement ;
+    rdf:object <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> ;
+    rdf:predicate tb:discussed_in ;
+    rdf:subject cb:gdp_growth_split ;
+    tb:evidence <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> ;
+    tb:note "passage defines or explains a part of the measure; the definition line is assembled from passages"@en .
+
 <https://id.lavanito.com/governed-rag/abox/fact/14> a rdf:Statement ;
     rdf:object <https://id.lavanito.com/governed-rag/abox/passage/sna25-A4.10> ;
     rdf:predicate tb:discussed_in ;
@@ -838,6 +880,28 @@ ab: rdfs:isDefinedBy cb: .
     tb:formula_kind "identity"@en ;
     tb:note "The trend continues average growth from 2000 to 2007"@en ;
     tb:valid_for "years after 2007"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/built-from/12/nni_share_of_gdp> a rdf:Statement ;
+    rdf:object cb:nni_share_of_gdp ;
+    rdf:predicate tb:built_from ;
+    rdf:subject cb:nni_growth ;
+    tb:check "tests/test_measure_formulas.py"@en ;
+    tb:evidence "nni-model decomposition.py NNIDecomposition.year; ragbook/ch13_model_tool.py nni_share_of_gdp" ;
+    tb:formula "C1a income gap[e, t, r] = 100 x (ln NNI as a share of GDP[e, t, r] - ln NNI as a share of GDP[e, t-1, r])"@en ;
+    tb:formula_kind "identity"@en ;
+    tb:note "NNI as a share of GDP[e, t, r] = 100 x GNI[e, t, r] / GDP[e, t, r] x NNI to GNI[e, t, r]; after the last published year the ratio of NNI to GNI is kept at its last published value"@en ;
+    tb:valid_for "every economy and edition"@en .
+
+<https://id.lavanito.com/governed-rag/abox/fact/built-from/13/real_gdp_growth> a rdf:Statement ;
+    rdf:object cb:real_gdp_growth ;
+    rdf:predicate tb:built_from ;
+    rdf:subject cb:gdp_growth_split ;
+    tb:check "tests/test_measure_formulas.py"@en ;
+    tb:evidence "ragbook/ch13_model_tool.py gdp_growth_parts" ;
+    tb:formula "volumes[e, t, r] = growth in real GDP[e, t, r]"@en ;
+    tb:formula_kind "identity"@en ;
+    tb:note "growth in GDP at current prices[e, t, r] = prices[e, t, r] + volumes[e, t, r]; prices[e, t, r] = 100 x (ln GDP deflator[e, t, r] - ln GDP deflator[e, t-1, r]); GDP deflator = GDP at current prices / GDP at constant prices"@en ;
+    tb:valid_for "every economy and edition"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/2/real_nni_per_head_ppp> a rdf:Statement ;
     rdf:object cb:real_nni_per_head_ppp ;
@@ -1488,6 +1552,12 @@ cb:double_deflation a tb:Concept ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.32> ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.33> .
 
+cb:gdp_growth_split a tb:Measure ;
+    tb:built_from cb:real_gdp_growth ;
+    tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20>,
+        <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1>,
+        <https://id.lavanito.com/governed-rag/abox/passage/una14-ch1-deflator> .
+
 cb:terms_of_trade a tb:Concept ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/sna08-15.187> ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> .
@@ -1568,10 +1638,6 @@ cb:terms_of_trade a tb:Concept ;
     rdfs:label "System of National Accounts 2025, Annex 4, para. A4.59"@en ;
     tb:from_manual ab:SNA25 .
 
-<https://id.lavanito.com/governed-rag/abox/passage/una14-ch1-deflator> a tb:Passage ;
-    rdfs:label "OECD, Understanding National Accounts, Chapter 1, p. 22, partial"@en ;
-    tb:from_manual ab:UNA14 .
-
 <https://id.lavanito.com/governed-rag/abox/passage/una14-ch2-ppp> a tb:Passage ;
     rdfs:label "OECD, Understanding National Accounts, Chapter 2, pp. 50–51"@en ;
     tb:from_manual ab:UNA14 .
@@ -1603,6 +1669,11 @@ cb:employment_rate a tb:Measure ;
 
 cb:globalisation a tb:Concept ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/sna25-23.68> .
+
+cb:nni_share_of_gdp a tb:Measure ;
+    tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94>,
+        <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144>,
+        <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> .
 
 <https://id.lavanito.com/governed-rag/abox/passage/bea-ch2-gnp> a tb:Passage ;
     rdfs:label "US Bureau of Economic Analysis, NIPA Handbook, Chapter 2: Fundamental Concepts"@en ;
@@ -1671,21 +1742,26 @@ cb:hours_worked a tb:Concept ;
     rdfs:label "Central Statistics Office Ireland, Modified GNI, paragraph 1"@en ;
     tb:from_manual ab:CSO .
 
+<https://id.lavanito.com/governed-rag/abox/passage/una14-ch1-deflator> a tb:Passage ;
+    rdfs:label "OECD, Understanding National Accounts, Chapter 1, p. 22, partial"@en ;
+    tb:from_manual ab:UNA14 .
+
 cb:average_hours a tb:Measure ;
     tb:affected_by cb:hours_worked ;
     tb:defined_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> .
+
+<https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> a tb:Passage ;
+    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Chapter 18 (Paul McCarthy), introduction"@en ;
+    tb:from_manual ab:WB13 .
 
 cb:nni_growth a tb:Measure ;
     tb:built_from cb:average_hours,
         cb:employment_rate,
         cb:gdp_per_hour,
+        cb:nni_share_of_gdp,
         cb:real_nni_per_head_ppp ;
     tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144>,
         <https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> .
-
-<https://id.lavanito.com/governed-rag/abox/passage/wb13-mccarthy-space-time> a tb:Passage ;
-    rdfs:label "World Bank, Measuring the Real Size of the World Economy: The Framework, Methodology, and Results of the International Comparison Program (ICP), Chapter 18 (Paul McCarthy), introduction"@en ;
-    tb:from_manual ab:WB13 .
 
 ab:CSO a tb:Manual ;
     rdfs:label "CSO Ireland: Modified GNI (web page)"@en .
@@ -1702,20 +1778,6 @@ ab:WB13 a tb:Manual ;
     rdfs:label "World Bank: Measuring the Real Size of the World Economy (2013)"@en ;
     skos:altLabel "ICP 2005 book"@en .
 
-cb:real_gdp_growth a tb:Measure ;
-    tb:affected_by cb:chain_linking,
-        cb:double_deflation,
-        cb:hard_to_measure_services,
-        cb:hedonic_adjustment,
-        cb:terms_of_trade ;
-    tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20>,
-        <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89>,
-        <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> .
-
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.20 (last part)"@en ;
-    tb:from_manual ab:ESA10 .
-
 <https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> a tb:Passage ;
     rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 4.16"@en ;
     tb:from_manual ab:PPP23 .
@@ -1731,10 +1793,6 @@ cb:ppp_extrapolation a tb:Concept ;
 <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.47> a tb:Passage ;
     rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.47 (part)"@en ;
     tb:from_manual ab:ESA10 .
-
-<https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> a tb:Passage ;
-    rdfs:label "Office for National Statistics, blog: The hardest part of productivity measurement (Josh Martin), paragraph 5"@en ;
-    tb:from_manual ab:ONS .
 
 <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.31> a tb:Passage ;
     rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 1.31"@en ;
@@ -1764,6 +1822,16 @@ cb:gni_per_head_ppp a tb:Measure ;
         <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13>,
         <https://id.lavanito.com/governed-rag/abox/passage/ppp23-4.16> .
 
+cb:real_gdp_growth a tb:Measure ;
+    tb:affected_by cb:chain_linking,
+        cb:double_deflation,
+        cb:hard_to_measure_services,
+        cb:hedonic_adjustment,
+        cb:terms_of_trade ;
+    tb:discussed_in <https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20>,
+        <https://id.lavanito.com/governed-rag/abox/passage/esa10-8.89>,
+        <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> .
+
 ab:SNA25 a tb:Manual ;
     rdfs:label "System of National Accounts 2025"@en ;
     skos:altLabel "2025 SNA"@en ;
@@ -1789,13 +1857,13 @@ ab:BEA a tb:Manual ;
     rdfs:label "BEA NIPA Handbook (December 2024)"@en ;
     skos:altLabel "NIPA Handbook"@en .
 
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-10.20> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 10.20 (last part)"@en ;
+    tb:from_manual ab:ESA10 .
+
 <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.05> a tb:Passage ;
     rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 11.05"@en ;
     tb:from_manual ab:ESA10 .
-
-<https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> a tb:Passage ;
-    rdfs:label "System of National Accounts 2025, para. 3.145"@en ;
-    tb:from_manual ab:SNA25 .
 
 cb:gdp_per_hour a tb:Measure ;
     tb:affected_by cb:hard_to_measure_services,
@@ -1809,9 +1877,9 @@ cb:gdp_per_hour a tb:Measure ;
         <https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1>,
         <https://id.lavanito.com/governed-rag/abox/passage/ppp23-1.13> .
 
-<https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> a tb:Passage ;
-    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 8.94"@en ;
-    tb:from_manual ab:ESA10 .
+<https://id.lavanito.com/governed-rag/abox/passage/ons-psp-1> a tb:Passage ;
+    rdfs:label "Office for National Statistics, blog: The hardest part of productivity measurement (Josh Martin), paragraph 5"@en ;
+    tb:from_manual ab:ONS .
 
 <https://id.lavanito.com/governed-rag/abox/passage/esa10-11.27> a tb:Passage ;
     rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 11.27 (first part)"@en ;
@@ -1825,13 +1893,21 @@ cb:gdp_per_hour a tb:Measure ;
     rdfs:label "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, para. 1.13"@en ;
     tb:from_manual ab:PPP23 .
 
-<https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> a tb:Passage ;
-    rdfs:label "System of National Accounts 2008, para. 2.144"@en ;
-    tb:from_manual ab:SNA08 .
+<https://id.lavanito.com/governed-rag/abox/passage/sna25-3.145> a tb:Passage ;
+    rdfs:label "System of National Accounts 2025, para. 3.145"@en ;
+    tb:from_manual ab:SNA25 .
 
 ab:PPP23 a tb:Manual ;
     rdfs:label "Eurostat-OECD Methodological Manual on PPPs (2023)"@en ;
     skos:altLabel "PPP manual"@en .
+
+<https://id.lavanito.com/governed-rag/abox/passage/esa10-8.94> a tb:Passage ;
+    rdfs:label "Eurostat, European System of Accounts (ESA 2010), para. 8.94"@en ;
+    tb:from_manual ab:ESA10 .
+
+<https://id.lavanito.com/governed-rag/abox/passage/sna08-2.144> a tb:Passage ;
+    rdfs:label "System of National Accounts 2008, para. 2.144"@en ;
+    tb:from_manual ab:SNA08 .
 
 ab:ESA10 a tb:Manual ;
     rdfs:label "European System of Accounts 2010"@en ;
