@@ -30,6 +30,7 @@ def test_both_files_agree():
     cff, zenodo = yaml.safe_load(b.CFF.read_text(encoding="utf-8")), json.loads(b.ZENODO.read_text(encoding="utf-8"))
     assert {"cff-version", "message", "title", "authors"} <= set(cff)
     assert cff["title"] == zenodo["title"] and str(cff["version"]) == zenodo["version"]
+    assert cff["doi"] == json.loads(b.RELEASE.read_text(encoding="utf-8"))["doi"] and cff["doi"] in (ROOT / "README.md").read_text(encoding="utf-8")
     assert "".join(f"<p>{p}</p>" for p in cff["abstract"].split("\n")) == zenodo["description"]
     assert "orcid" not in zenodo["creators"][0] or re.fullmatch(r"(\d{4}-){3}\d{3}[\dX]", zenodo["creators"][0]["orcid"])
 

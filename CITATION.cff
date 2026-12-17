@@ -4,6 +4,7 @@ message: If you use this work, please cite it as below.
 type: software
 title: "The Governed RAG: Retrieval-augmented generation in which every figure is shown with its source, edition and data quality rating"
 version: 0.9.0
+doi: 10.5281/zenodo.25324100
 authors:
   - family-names: Mahadeva
     given-names: Lavan

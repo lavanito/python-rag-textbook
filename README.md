@@ -62,7 +62,7 @@ Version 0.9.0. Chapters 1 to 15 and both appendices are signed off; a last edit 
 
 ## How to cite
 
-Use "Cite this repository" on GitHub, or `CITATION.cff`.
+Use "Cite this repository" on GitHub, or `CITATION.cff`. The DOI of version 0.9.0 is https://doi.org/10.5281/zenodo.25324100. The figures come from nni-model 0.9.0, https://doi.org/10.5281/zenodo.25325176.
 
 ## Author
 

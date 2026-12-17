@@ -34,7 +34,7 @@
   "JEL E01"
  ],
  "repository": "https://github.com/lavanito/python-rag-textbook",
- "requires": "https://github.com/lavanito/nni-model",
+ "requires": "10.5281/zenodo.25325176",
  "github_topics": [
   "rag",
   "retrieval-augmented-generation",
@@ -53,5 +53,6 @@
   "qwen3",
   "python",
   "textbook"
- ]
+ ],
+ "doi": "10.5281/zenodo.25324100"
 }

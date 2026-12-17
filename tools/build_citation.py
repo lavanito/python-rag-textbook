@@ -51,7 +51,7 @@ def build():
     quoted = lambda text: json.dumps(text, ensure_ascii=False)       # a JSON string is also a YAML string
     cff = ["# Written by tools/build_citation.py from data/release.json; do not edit by hand.", "cff-version: 1.2.0",
            "message: If you use this work, please cite it as below.", "type: software", f"title: {quoted(title)}",
-           f"version: {r['version']}", "authors:", f"  - family-names: {author['family']}",
+           f"version: {r['version']}", f"doi: {r['doi']}", "authors:", f"  - family-names: {author['family']}",
            f"    given-names: {author['given']}", f"    affiliation: {author['affiliation']}"]
     cff += [f"    orcid: https://orcid.org/{author['orcid']}"] if author["orcid"] else []
     cff += [f"repository-code: {r['repository']}", "license:", "  - MIT", "  - CC-BY-4.0",
