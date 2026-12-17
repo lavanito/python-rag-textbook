@@ -7,14 +7,15 @@ What this checks
     - Use cases: every row approved; numbers about the demonstration version
       come from limits.json; every source cited has its record; only the use
       cases agreed for the page are present.
-    - Comparison: each count is recomputed here from the replies in another
-      way; the limit of the comparison (no figures supplied to plain RAG) is
-      on the page.
+    - Comparison: the counts equal the marks, the Japan example adds up, the
+      test's files are unchanged, and the page states the change of mark.
     - Review list: the counts equal the table printed in Chapter 15.5.3.
     - The page opens on "What it is", and the six page types come first.
 """
 
+import hashlib
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -62,23 +63,32 @@ def test_only_the_agreed_use_cases():
 
 
 def test_comparison_counts():
+    """Every question has one mark for each run; the page states what changed after the runs."""
     data = saved("comparison")
-    bank = {r["id"]: r["modes"]["non-commercial"] for r in saved("bank_replies")["replies"]}
-    counts = {r["id"]: r for r in data["rows"]}
-    ids = [r["id"] for r in data["replies"]]
-    assert data["questions"] == len(ids) == len(set(ids)) == 42 and data["definition_questions"] == 32
-    assert counts["figure"]["governed"] == sum(bool(re.search(r"DQR (High|Medium|Low)", bank[i]["locked"])) for i in ids)
-    assert counts["quoted"]["governed"] == sum(bank[i]["locked"].startswith("Passages (quoted") for i in ids)
-    assert counts["cut"]["plain"] == sum(r["cut"] for r in data["replies"])
-    asked = [i for i in ids if bank[i]["explanation"]["status"] not in {"none", "lookup"}]
-    assert counts["explained"]["out_of"] == len(asked) == 6 and counts["explained"]["plain"] is None
-    assert counts["not_supplied"]["plain"] == 2 and counts["uncited"]["plain"] == 38
-    # Each kind of question is counted out of its own number, by the route set in the question bank (Lavan, 16 Dec).
-    assert data["kinds"] == {"figure": 8, "quoted": 32, "sent_back": 2}
-    assert all(counts[k]["out_of"] == n for k, n in data["kinds"].items())
-    # Each Governed RAG reply is in one group only: a figure, quoted passages, sent back, or nothing.
-    assert sum(counts[k]["governed"] for k in ("figure", "quoted", "sent_back", "nothing")) == 42
-    assert "could not have given a figure" in saved("page")["wording"]["comparison_fair"]["text"]
+    assert data["questions"] == len(data["rows"]) == 12
+    runs = ("claude_without", "claude_with", "gemini_without", "gemini_with")
+    for run in runs:
+        assert sum(c[run] for c in data["counts"]) == 12, run
+        for c in data["counts"]:
+            assert c[run] == [r[run] for r in data["rows"]].count(c["mark"]), (run, c["mark"])
+    words = saved("page")["wording"]
+    assert "counted the replies in the second row as wrong" in words["comparison_changed"]["text"]
+    assert "not a test of the Governed RAG" in words["comparison_not_tested"]["text"]
+
+
+def test_japan_example_adds_up():
+    rows = {r["id"]: r for r in saved("comparison")["japan"]}
+    level = {y: saved("figures")["results"][f"JPN|{y}|real_nni_per_head_ppp|latest"]["value"] for y in (2000, 2023)}
+    assert rows["total"]["with"] == round(100 * math.log(level[2023] / level[2000]), 1)
+    assert rows["C2"]["without"] is None
+
+
+def test_outcome_test_files_are_unchanged():
+    """The two files and the reference answers are those whose SHA-256 was recorded before the runs."""
+    folder = ROOT / "data" / "outcome_test" / "round-2"
+    frozen = (folder / "FROZEN.md").read_text(encoding="utf-8")
+    for name in ("file-1-data-and-passages.md", "file-2-with-definitions-rules-ratings.md", "reference-answers.md"):
+        assert hashlib.sha256((folder / name).read_bytes()).hexdigest() in frozen, name
 
 
 def test_review_list_equals_chapter_15():
@@ -104,7 +114,6 @@ def test_every_label_is_whole_and_approved():
         rows = list(csv.reader(f))
     assert all(len(row) == 3 for row in rows), [row[0] for row in rows if len(row) != 3]
     assert all(re.fullmatch(r"\d{4}-\d\d-\d\d", row[2]) for row in rows[1:])
-    assert all(r["status"] == "approved" for r in saved("comparison")["rows"])
 
 
 def test_every_label_used_exists():
