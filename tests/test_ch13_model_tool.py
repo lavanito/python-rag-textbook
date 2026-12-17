@@ -15,7 +15,7 @@ from nni_model.decomposition import NNIDecomposition
 from ragbook.ch01_python_basics import load_passages
 from ragbook.ch11_prompts import load_answers
 from ragbook.ch12_routing import ECONOMIES, load_last_years
-from ragbook.ch13_model_tool import (ECONOMY_CODES, GAPS, MEASURES, PARAMETER_REPLIES, PARAMETER_EXAMPLES,
+from ragbook.ch13_model_tool import (ECONOMY_CODES, GAPS, MEASURES, MEASURES_7_NOVEMBER, PARAMETER_REPLIES, PARAMETER_EXAMPLES,
                                      PARAMETER_FILE, PARAMETER_SCHEMA, SERIES, TOOL, call_model,
                                      fields_right, load_edition, model_questions, plan_calls,
                                      read_model_reply, read_parameters_with_model,
@@ -127,7 +127,9 @@ def test_the_examples_are_not_scored_questions():
 
 def test_the_reply_shape_offers_every_measure():
     choices = PARAMETER_SCHEMA["properties"]["measures"]["items"]["enum"]
-    assert choices == list(MEASURES) + list(GAPS) + ["other"]
+    # The measures of Chapter 13's saved runs; the two of 17 December 2026 came later.
+    assert choices == MEASURES_7_NOVEMBER + list(GAPS) + ["other"]
+    assert set(MEASURES) - set(MEASURES_7_NOVEMBER) == {"nni_share_of_gdp", "gdp_growth_split"}
 
 
 def test_the_rules_read_a_relative_year():

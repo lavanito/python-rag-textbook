@@ -129,3 +129,9 @@ real_nni_per_head_ppp,affected_by,ppp,ppp23-1.31,
 real_nni_per_head_ppp,affected_by,ppp_extrapolation,wb13-mccarthy-space-time,
 real_nni_per_hour,affected_by,hours_worked,esa10-11.27,
 average_hours,affected_by,hours_worked,esa10-11.27,
+nni_share_of_gdp,discussed_in,esa10-8.94,esa10-8.94,passage defines or explains a part of the measure; the definition line is assembled from passages
+nni_share_of_gdp,discussed_in,sna08-2.144,sna08-2.144,passage defines or explains a part of the measure; the definition line is assembled from passages
+nni_share_of_gdp,discussed_in,sna25-3.145,sna25-3.145,passage defines or explains a part of the measure; the definition line is assembled from passages
+gdp_growth_split,discussed_in,una14-ch1-deflator,una14-ch1-deflator,passage defines or explains a part of the measure; the definition line is assembled from passages
+gdp_growth_split,discussed_in,esa10-10.20,esa10-10.20,passage defines or explains a part of the measure; the definition line is assembled from passages
+gdp_growth_split,discussed_in,ons-psp-1,ons-psp-1,passage defines or explains a part of the measure; the definition line is assembled from passages

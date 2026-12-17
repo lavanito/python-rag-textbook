@@ -175,7 +175,7 @@
      "id": "measures",
      "area": "Data",
      "limit": "Measures",
-     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "value": "15 with figures (12 exact, 3 stand-ins); 3 more listed without figures",
      "from": "app/data/coverage_grid.json"
     },
     {
@@ -259,7 +259,7 @@
      "id": "measures",
      "area": "Data",
      "limit": "Measures",
-     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "value": "15 with figures (12 exact, 3 stand-ins); 3 more listed without figures",
      "from": "app/data/coverage_grid.json"
     },
     {
@@ -304,7 +304,7 @@
    "example": {
     "id": "q6-02",
     "question": "What is output per hour worked, and how did it change for India in 2023?",
-    "governed_rag": "Figures (calculated from the data)\n- India, Real GDP per hour worked, at constant 2021 PPPs: about 8 constant 2021 international dollars per hour in 2023. Source: World Bank WDI (NY.GDP.MKTP.PP.KD); PWT 11.0 hours and persons engaged; edition WDI 2026-10-08; PWT 11.0. DQR Low: IND real_gdp: C-time (Consistency: Temporal Consistency): base year changed from 2011-12 to 2022-23 (MoSPI, Feb 2026); nominal GDP about 3-4% lower; break in the series.\n\nWhat the measures mean\n- Real GDP per hour worked, at constant 2021 PPPs. What it means: GDP at 2021 prices, converted with 2021 purchasing power parities, divided by the total hours worked in the year (persons in work times their average annual hours). What it leaves out: Hours count paid work and self-employment, not unpaid work at home, such as caring, cooking and cleaning, most of it done by women; total hours are built from Penn World Table estimates; and the output of public services is often measured by what goes in, so output per hour there says little about productivity. See esa10-8.89, esa10-11.27, ppp23-1.13, ons-psp-1.",
+    "governed_rag": "Figures (calculated from the data)\n- India, Real GDP per hour worked, at constant 2021 PPPs: about 8 constant 2021 international dollars per hour in 2023. Source: World Bank WDI (NY.GDP.MKTP.PP.KD); PWT 11.0 hours and persons engaged; edition WDI 2026-10-08; PWT 11.0. DQR Low: IND real_gdp: C-time (Consistency: Temporal Consistency): base year changed from 2011-12 to 2022-23 (MoSPI, Feb 2026); nominal GDP about 3-4% lower; break in the series.\n- India, Growth in real NNI per head from the year before, split into parts: about 5.8 log points from 2022 to 2023; made up of income gap about -0.0, deflator mix about -0.2, real GDP per head about 6.1 (of which output per hour worked about 3.0, hours per worker about -2.0, workers per person about 5.0). Source: NNI model decomposition of World Bank WDI data; edition WDI 2026-10-08; PWT 11.0. DQR Low: IND real_gdp: C-time (Consistency: Temporal Consistency): base year changed from 2011-12 to 2022-23 (MoSPI, Feb 2026); nominal GDP about 3-4% lower; break in the series; also nowcast. Flags: nowcast: NNI/GNI held at last published value.\n\nComparisons (calculated from the figures)\n- India, real NNI per head: grew from 2022 to 2023 (about 5.8 log points; a large change: about one third of revisions are this large).\n\nWhat the measures mean\n- Real GDP per hour worked, at constant 2021 PPPs. What it means: GDP at 2021 prices, converted with 2021 purchasing power parities, divided by the total hours worked in the year (persons in work times their average annual hours). What it leaves out: Hours count paid work and self-employment, not unpaid work at home, such as caring, cooking and cleaning, most of it done by women; total hours are built from Penn World Table estimates; and the output of public services is often measured by what goes in, so output per hour there says little about productivity. See esa10-8.89, esa10-11.27, ppp23-1.13, ons-psp-1.\n- Growth in real NNI per head from the year before, split into parts. What it means: The change from the year before in real NNI (net national income) per head, in log points, in five parts that add up exactly: income gap, deflator mix, output per hour worked, hours per worker and workers per person. What it leaves out: It leaves out unpaid work at home, such as caring, cooking and cleaning, most of it done by women. After the last year with published NNI (2021; United Kingdom 2018), the income gap is estimated, not measured. See sna08-2.144, sna25-3.145.",
     "plain_rag": "The question asks for the definition of \"output per hour worked\" and how it changed for India in 2023. None of the provided passages define \"output per hour worked\" or discuss any changes in this measure for India in 2023.  \n\n[esa10-11.27] defines \"total hours worked\" as the aggregate number of hours actually worked by employees or self-employed persons during an accounting period, within production boundaries, and notes that total hours worked is the most appropriate measure of labour inputs for national accounts. However, it does not define \"output per hour worked\" nor provide any data on India or 2023.  \n\n[sna25-16.95] discusses the concept of labour productivity and notes that using total hours worked as an input implicitly assumes all hours are of equal quality, regardless of worker skill. While this relates to productivity, it does not define \"output per hour worked\" and offers no information about India or 2023.  \n\n[wb13-deaton-revision] discusses PPP-adjusted GDP for India and China in 2005, showing a decline in international dollar values, but these are for a single year (2005), not 2023, and do not relate to output per hour worked.  \n\nTherefore, based on the provided passages, there is no information about what \"output per hour worked\" is or how it changed for India in 2023.  \n\n[wb13-deaton-revision] does not address output per hour worked or India’s productivity in 2023.  \n[esa10-11.27] does not define output per hour worked or provide India-specific data.  \n[sna25-16.95] discusses labour productivity but does not define output per hour worked or report India’s 2023 data.  \n\nThus, the passages",
     "plain_rag_passages": [
      "sna25-16.95",
@@ -315,7 +315,7 @@
    },
    "full_scale": [
     {
-     "in_this_build": "Six economies and 16 measures.",
+     "in_this_build": "Six economies and 18 measures.",
      "at_full_scale": "A catalogue of thousands of series, each with its definition, source and owner.",
      "agreed": "2026-11-27"
     },
@@ -356,14 +356,14 @@
      "id": "measures",
      "area": "Data",
      "limit": "Measures",
-     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "value": "15 with figures (12 exact, 3 stand-ins); 3 more listed without figures",
      "from": "app/data/coverage_grid.json"
     },
     {
      "id": "vocabulary",
      "area": "Documents and knowledge graph",
      "limit": "Controlled vocabulary",
-     "value": "63 terms in 5 concept schemes",
+     "value": "65 terms in 5 concept schemes",
      "from": "data/knowledge_graph/controlled_vocabulary.csv"
     }
    ]
@@ -548,7 +548,7 @@
     },
     {
      "term": "Facet",
-     "definition": "One property by which concepts are described, with its own fixed list of values, separate from the other facets. A concept takes one value from each facet, in place of a single place in a tree. Used where the is-a test fails, so that concepts can be grouped and filtered by each property on its own. In the demonstration version: aggregate, denominator, price basis and form, for eight measures."
+     "definition": "One property by which concepts are described, with its own fixed list of values, separate from the other facets. A concept takes one value from each facet, in place of a single place in a tree. Used where the is-a test fails, so that concepts can be grouped and filtered by each property on its own. In the demonstration version: aggregate, denominator, price basis and form, for ten measures."
     }
    ],
    "example": {
@@ -565,7 +565,7 @@
    },
    "full_scale": [
     {
-     "in_this_build": "Six economies and 16 measures.",
+     "in_this_build": "Six economies and 18 measures.",
      "at_full_scale": "A catalogue of thousands of series, each with its definition, source and owner.",
      "agreed": "2026-11-27"
     }
@@ -599,7 +599,7 @@
      "id": "measures",
      "area": "Data",
      "limit": "Measures",
-     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "value": "15 with figures (12 exact, 3 stand-ins); 3 more listed without figures",
      "from": "app/data/coverage_grid.json"
     },
     {
@@ -914,7 +914,7 @@
      "id": "vocabulary",
      "area": "Documents and knowledge graph",
      "limit": "Controlled vocabulary",
-     "value": "63 terms in 5 concept schemes",
+     "value": "65 terms in 5 concept schemes",
      "from": "data/knowledge_graph/controlled_vocabulary.csv"
     }
    ]
@@ -928,7 +928,7 @@
    "terms": [
     {
      "term": "Knowledge graph",
-     "definition": "Facts stored as triples about entities, following an ontology. In Talisman's terms it is made of the controlled vocabularies and taxonomies (CBox), the ontology (TBox) and the facts (ABox), with a reasoner for drawing new facts. Used to answer questions about how entities are connected. This demonstration version has 66 entities, 130 triples and no reasoner."
+     "definition": "Facts stored as triples about entities, following an ontology. In Talisman's terms it is made of the controlled vocabularies and taxonomies (CBox), the ontology (TBox) and the facts (ABox), with a reasoner for drawing new facts. Used to answer questions about how entities are connected. This demonstration version has 68 entities, 136 triples and no reasoner."
     },
     {
      "term": "Thesaurus",
@@ -953,7 +953,7 @@
    },
    "full_scale": [
     {
-     "in_this_build": "A knowledge graph of 66 entities and 130 triples.",
+     "in_this_build": "A knowledge graph of 68 entities and 136 triples.",
      "at_full_scale": "A graph database management system, such as Neo4j, or an RDF triple store queried with SPARQL, in which each new triple is checked against rules on entry.",
      "agreed": "2026-11-30"
     }
@@ -985,7 +985,7 @@
      "id": "graph",
      "area": "Documents and knowledge graph",
      "limit": "Knowledge graph",
-     "value": "66 entities, 130 triples, 13 relations",
+     "value": "68 entities, 136 triples, 13 relations",
      "from": "data/knowledge_graph/entities.csv, triples.csv, schema.json"
     }
    ]
@@ -1229,7 +1229,7 @@
    ],
    "full_scale": [
     {
-     "in_this_build": "Six economies and 16 measures.",
+     "in_this_build": "Six economies and 18 measures.",
      "at_full_scale": "A catalogue of thousands of series, each with its definition, source and owner.",
      "agreed": "2026-11-27"
     },
@@ -1254,7 +1254,7 @@
      "agreed": "2026-11-27"
     },
     {
-     "in_this_build": "A knowledge graph of 66 entities and 130 triples.",
+     "in_this_build": "A knowledge graph of 68 entities and 136 triples.",
      "at_full_scale": "A graph database management system, such as Neo4j, or an RDF triple store queried with SPARQL, in which each new triple is checked against rules on entry.",
      "agreed": "2026-11-30"
     },
@@ -1339,7 +1339,7 @@
      "id": "measures",
      "area": "Data",
      "limit": "Measures",
-     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "value": "15 with figures (12 exact, 3 stand-ins); 3 more listed without figures",
      "from": "app/data/coverage_grid.json"
     },
     {
@@ -1374,14 +1374,14 @@
      "id": "graph",
      "area": "Documents and knowledge graph",
      "limit": "Knowledge graph",
-     "value": "66 entities, 130 triples, 13 relations",
+     "value": "68 entities, 136 triples, 13 relations",
      "from": "data/knowledge_graph/entities.csv, triples.csv, schema.json"
     },
     {
      "id": "vocabulary",
      "area": "Documents and knowledge graph",
      "limit": "Controlled vocabulary",
-     "value": "63 terms in 5 concept schemes",
+     "value": "65 terms in 5 concept schemes",
      "from": "data/knowledge_graph/controlled_vocabulary.csv"
     },
     {
@@ -1557,14 +1557,14 @@
      "id": "measures",
      "area": "Data",
      "limit": "Measures",
-     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "value": "15 with figures (12 exact, 3 stand-ins); 3 more listed without figures",
      "from": "app/data/coverage_grid.json"
     },
     {
      "id": "graph",
      "area": "Documents and knowledge graph",
      "limit": "Knowledge graph",
-     "value": "66 entities, 130 triples, 13 relations",
+     "value": "68 entities, 136 triples, 13 relations",
      "from": "data/knowledge_graph/entities.csv, triples.csv, schema.json"
     }
    ]
@@ -1619,7 +1619,7 @@
      "id": "measures",
      "area": "Data",
      "limit": "Measures",
-     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "value": "15 with figures (12 exact, 3 stand-ins); 3 more listed without figures",
      "from": "app/data/coverage_grid.json"
     }
    ]
@@ -1796,7 +1796,7 @@
    },
    "full_scale": [
     {
-     "in_this_build": "Six economies and 16 measures.",
+     "in_this_build": "Six economies and 18 measures.",
      "at_full_scale": "A catalogue of thousands of series, each with its definition, source and owner.",
      "agreed": "2026-11-27"
     }
@@ -1830,7 +1830,7 @@
      "id": "measures",
      "area": "Data",
      "limit": "Measures",
-     "value": "13 with figures (10 exact, 3 stand-ins); 3 more listed without figures",
+     "value": "15 with figures (12 exact, 3 stand-ins); 3 more listed without figures",
      "from": "app/data/coverage_grid.json"
     }
    ]

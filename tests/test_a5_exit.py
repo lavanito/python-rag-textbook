@@ -57,7 +57,9 @@ def test_every_printed_template_line_is_on_the_page():
 
 def test_q4_02_opens_with_the_false_premise_correction():
     for mode in REPLIES["q4-02"]["modes"].values():
-        assert mode["locked"].startswith("The question assumes a fall; the figures show a rise.")
+        assert mode["locked"].startswith("The question assumes a fall. The figures rose between the two editions in the data, "
+                                         "but an earlier revision may have lowered them")
+        assert "[wb13-deaton-revision]" in mode["locked"]      # "see the passages": quoted below
 
 
 def test_q5_01_uses_the_latest_year():

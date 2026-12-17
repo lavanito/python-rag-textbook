@@ -5,13 +5,15 @@
  "versions": {
   "q8": {
    "questions": 134,
-   "same_best_measure": 125,
-   "same_top_three": 103,
-   "largest_cosine_difference": 0.0534,
+   "same_best_measure": 123,
+   "same_top_three": 96,
+   "largest_cosine_difference": 0.061,
    "best_measure_differs": [
+    "q2-04",
     "q2-22",
-    "q3-02",
+    "amb-02",
     "out-02",
+    "t-11",
     "t-14",
     "t-20",
     "u-04",

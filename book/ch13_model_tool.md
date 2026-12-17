@@ -19,7 +19,7 @@ A tool is a function a program can call, with fixed inputs and outputs. Its cont
 | --- | --- |
 | economy | A name ("United Kingdom") or a code ("GBR"); euro area members by code ("IRL") |
 | year | A whole year, such as 2024 |
-| measure | One of the measures in MEASURES: four at first (GNI per head at PPP, population, GDP per hour worked, growth in real NNI per head split into parts), 13 after the gap table of 13.5 |
+| measure | One of the measures in MEASURES: four at first (GNI per head at PPP, population, GDP per hour worked, growth in real NNI per head split into parts), 13 after the gap table of 13.5, 15 since 17 December 2026 (13.5.1) |
 | edition | "latest" (WDI 8 October 2026) or "archive" (WDI March 2024) |
 
 | Output | What it is |
@@ -66,7 +66,7 @@ class ToolResult:
     flags: list = field(default_factory=list)
     dqr_band: str = None         # High, Medium or Low
     dqr_reason: str = None
-    parts: dict = field(default_factory=dict)   # nni_growth only: C1a, C2, C4 and the rest
+    parts: dict = field(default_factory=dict)   # growth measures split into parts (SPLITS)
     message: str = None          # set when value is None
 ```
 
@@ -186,6 +186,11 @@ def call_model(economy, year, measure, edition="latest"):
             reply.parts = {"C1a": result.c1a, "C2": result.c2, "C4": result.c4,
                            "C4a": result.c4a, "C4b": result.c4b, "C4c": result.c4c,
                            "CHK": result.chk}
+    elif measure == "gdp_growth_split":
+        parts = gdp_growth_parts(snapshot, code, year)
+        if parts is not None:
+            reply.parts = parts
+            reply.value = sum(parts.values())
     elif measure in COMPUTE:
         reply.value, reply.flags = COMPUTE[measure](snapshot, code, year)
     if "proxy" in MEASURES[measure]:
@@ -260,7 +265,7 @@ PARAMETER_SCHEMA = {
             "type": "string", "enum": list(ECONOMY_CODES) + EURO_MEMBERS + ["other"]}},
         "years": {"type": "array", "items": {"type": "string"}},
         "measures": {"type": "array", "items": {
-            "type": "string", "enum": list(MEASURES) + list(GAPS) + ["other"]}},
+            "type": "string", "enum": MEASURES_7_NOVEMBER + list(GAPS) + ["other"]}},
         "editions": {"type": "array", "items": {"type": "string", "enum": ["latest", "archive"]}},
         "change": {"type": "boolean"},
     },
@@ -354,7 +359,7 @@ def plan_calls(parameters, last_years):
             # A span fetches every year in it (the horizontal domain expert, 7 November 2026). Growth in
             # a year is growth from the year before, so for nni_growth a span
             # from 2004 to 2024 is the growth of 2005 to 2024: 20 years.
-            start = years[0] + 1 if measure == "nni_growth" else years[0]
+            start = years[0] + 1 if measure in SPLITS else years[0]
             span = range(start, years[-1] + 1) if len(years) > 1 else years
             calls += [(code, year, measure, edition) for code in codes for year in span]
     return calls, problems
@@ -467,6 +472,18 @@ Any answer that is not exact is also escalated: the trace marks it "passed to an
 | Terms of trade effect | t-30 | No figure: export and import deflators needed |
 | Net trade | t-24 | No figure |
 | How public services are measured | q5-03 | No figure: a comparable study needed |
+
+**Corrections of 17 December 2026.** Three labels of 7 November gave a nearby measure in place of the one asked for, and no test caught it: the tests compared each reply with its label, not with the question. Every reply was then compared with the question and with the answer expected in the question bank. The vertical domain expert approved two new measures and these corrections.
+
+| Question | The reply gave | It now gives |
+| --- | --- | --- |
+| q6-02: real GDP per hour worked at constant 2021 PPPs in India, and its change in 2023 | The level only | The level, and the change (3.0 log points) |
+| q6-03: the size of the gap between GDP and NNI, euro area | The effect of the gap on growth | NNI as a share of GDP: 79.3 per cent in 2025, so a gap of 20.7 per cent |
+| q3-02: United Kingdom growth from prices or volumes | The split of growth in real NNI per head | Growth in GDP at current prices in 2025: 5.01 log points, made up of prices 3.63 and volumes 1.38 |
+
+The income gap (C1a) is the yearly log change in NNI as a share of GDP. The two measures use ratings already approved for their inputs. GDP at current prices follows the rating of real GDP. The saved runs of 13.4 and 13.6 keep the labels of 7 November.
+
+If only a nearby measure is in the data, the reply now opens with: "The exact measure asked for is not in the data. The nearest one is shown instead."
 
 ### 13.5.2 Code
 
@@ -622,7 +639,7 @@ The horizontal domain expert ran the language model on 7 November 2026: 14 repli
 | No flag the figures do not have | 7 |
 
 - **One reply worked out a number, and got its sign wrong.** For q4-01 the reply stated that India's 2016 GNI per head "increased by 140" between editions. It fell, from 5710 in the March 2024 edition to 5570 in the latest. The number check flagged it.
-- **One reply repeated a wrong premise, and the check did not flag it.** q4-02 asks why China's and India's GDP per head at PPP fell with the new ICP results. In the data both rose: China from 21483 to 23028 in 2022. The language model copied the numbers correctly but swapped the editions, so it reported a fall. No number was invented.
+- **One reply repeated a wrong premise, and the check did not flag it.** q4-02 asks why China's and India's GDP per head at PPP fell with the new ICP results. Between the two editions in the data both rose: China from 21483 to 23028 in 2022. The language model copied the numbers correctly but swapped the editions, so it reported a fall between these editions. No number was invented. (The question is right about an earlier revision: both fell with the 2005 ICP, as the passage wb13-deaton-revision says. See 14.2.4.)
 - **Most replies ended with an escalation.** Seven replies end "Passed to an analyst." when the escalation rule in code was not met.
 - **It added flags.** Seven replies call a figure "estimated" or "proxy" when the figures have no such flag.
 - **What follows:** anything a rule in code can settle should be written by code. The escalation sentence and the flags can be added by code after the reply. Only the wording is left to the language model, and Chapter 14 checks it further.

@@ -240,7 +240,7 @@ The trace of the 24 questions has 204 lines (`data/traces/ch15_traces.jsonl`). T
 | explanation, attempt 2 | failed: passage talk, citations | 28.2 | 2,031 | 73 |
 | status | dropped | 0 | 0 | 0 |
 
-- The template part and the evidence are the same as in the saved run for all 24 questions.
+- The evidence is the same as in the saved run for all 24 questions, and the template part for 23. The exception is q4-02, whose false-premise correction was reworded on 17 December 2026 (14.2.4).
 - Over the 24 questions, the steps in Python took under a tenth of a second here; the language model's 36 attempts took 2,093 seconds on the laptop. The NNI model's data load once, in about 0.03 seconds.
 - The third-round routing rules (Chapter 12) gave 6 of the vertical domain expert's 10 questions a route other than the one the run used. Five went to R4, the default for definitions, because the rules did not know "USA", "Euroarea", "Chinese" or "Japanese" as economy names (f-02 to f-05, f-10); f-06 ("revised by in 2023") was escalated as beyond the data. The Chapter 14 run used the labelled routes, so its figures are right.
 - The fourth-round rules (12.5.7) read the economy names from the knowledge graph and route all 10 as labelled, a training score. The trace uses the fourth round.
@@ -382,8 +382,8 @@ One table gathers the scores of Chapters 8 to 14. Nothing new is measured. A **t
 ### What worked
 
 1. Every figure is calculated by Python from WDI and PWT data. The JavaScript version gives the same numbers for all 147 economy-years tested.
-2. The template part gave an answer to all 24 questions in the Chapter 14 run and corrected q4-02's false premise.
-3. The four kinds of mistake in the language model's output in Chapter 13 (wrong sign, false premise, added flags, escalation not called for; F15 to F18) cannot occur in the template part: each of those lines comes from a tested function.
+2. The template part gave an answer to all 24 questions in the Chapter 14 run. Three of them gave a nearby measure in place of the one asked for, and one called a true premise false; all four were corrected on 17 December 2026 (13.5.1, 14.2.4).
+3. The four kinds of mistake in the language model's output in Chapter 13 (wrong sign, swapped editions, added flags, escalation not called for; F15 to F18) cannot occur in the template part: each of those lines comes from a tested function.
 4. In the run of 16 November, the checks dropped all 28 faulty explanations and showed none.
 5. The vertical domain expert judged 19 of 20 cited sentences supported; the word-overlap check agreed on 16.
 6. Routing: 56 of 56 bank questions (training); 19 of 32 new questions in the first fair test.

@@ -2,17 +2,17 @@
 
 ## A.1 What this appendix builds
 
-In Chapter 5, the passages were searched with a knowledge graph of 66 entities and 130 triples. This appendix shows the same graph built in the six stages of Talisman's ontology pipeline (Talisman, 2026), then stores the passages in a second vector database, Weaviate.
+In Chapter 5, the passages were searched with a knowledge graph of 68 entities and 136 triples. This appendix shows the same graph built in the six stages of Talisman's ontology pipeline (Talisman, 2026), then stores the passages in a second vector database, Weaviate.
 
 The first four stages make up the CBox, the ontology is the TBox, and the facts are the ABox. Each stage uses the one before, and each is a file in `data/knowledge_graph/` with a test.
 
-1. **Controlled vocabulary** (A.2): 63 terms in five concept schemes (measures 13, economies 7, input flags 7, concepts 33, vague comparison choices 3), each with one preferred label, a definition and the definition's source.
+1. **Controlled vocabulary** (A.2): 65 terms in five concept schemes (measures 15, economies 7, input flags 7, concepts 33, vague comparison choices 3), each with one preferred label, a definition and the definition's source.
 2. **Metadata application profile** (A.3): 18 rules, one per column of the controlled vocabulary, written as a file and as SHACL shapes, with a test that every term meets them.
 3. **Taxonomy** (A.4): one top concept, national accounts aggregate, with five narrower concepts (GDP, GNI, GNP (BEA), NDP and NNI); the measures are described by four facets, not placed in the tree.
 4. **Thesaurus** (A.5): alternative labels, hidden labels and 11 related links, each with its evidence. These labels are added to the keyword search in Chapter 5's query expansion.
 5. **Ontology** (A.6): five kinds of entity and thirteen relations, written in RDFS with SHACL shapes; the four competency questions, written as SPARQL queries.
-6. **Knowledge graph** (A.7): 66 entities and 119 facts, from which the 130 triples of Chapter 5 are generated, and 70 more facts generated from the passage file and the formulas file. Relations outside the competency questions are shown with their own queries.
-7. **Passage retrieval** (A.8): the 57 passages with Chapter 4's saved embeddings and their metadata, and the 63 concepts linked to their passages.
+6. **Knowledge graph** (A.7): 68 entities and 125 facts, from which the 136 triples of Chapter 5 are generated, and 72 more facts generated from the passage file and the formulas file. Relations outside the competency questions are shown with their own queries.
+7. **Passage retrieval** (A.8): the 57 passages with Chapter 4's saved embeddings and their metadata, and the 65 concepts linked to their passages.
 
 Questions about relations, such as which passages define GNI, are answered from the knowledge graph with SPARQL. In Weaviate, the vector database used for passage retrieval, passages are searched by meaning and filtered by source, edition, scope and licence, as in Chapter 8.
 
@@ -30,11 +30,11 @@ A **controlled vocabulary** gives each concept one approved name, its **preferre
 
 Every name used in search, routing and the answer checks comes from one file, `data/knowledge_graph/controlled_vocabulary.csv`. A name changed there is changed everywhere, so two copies of a name cannot disagree.
 
-The 63 terms are in five **concept schemes**, each a list with its own rules.
+The 65 terms are in five **concept schemes**, each a list with its own rules.
 
 | Concept scheme | Terms | Example | Also recorded for each term |
 | --- | --- | --- | --- |
-| measures | 13 | GNI per head at purchasing power parities | the World Bank series code, NY.GNP.PCAP.PP.CD |
+| measures | 15 | GNI per head at purchasing power parities | the World Bank series code, NY.GNP.PCAP.PP.CD |
 | economies | 7 | euro area | the code used in the data, EA21 |
 | input flags | 7 | nowcast | the flag word written by the NNI model |
 | concepts | 33 | gross national income | the manual paragraph that defines it: ESA 2010, para. 8.94 |
@@ -212,15 +212,15 @@ GDP, GNI, GNP (BEA), NDP and NNI are each a type of national accounts aggregate,
 
 Each concept has at most one broader concept, and no chain of broader concepts leads back to where it started. With one parent each, every concept has one place in the tree.
 
-The 13 measures fail the is-a test, so they are not placed in the tree. GNI per head at purchasing power parities is not a type of GNI: it is GNI divided by the population and converted with purchasing power parities.
+The 15 measures fail the is-a test, so they are not placed in the tree. GNI per head at purchasing power parities is not a type of GNI: it is GNI divided by the population and converted with purchasing power parities.
 
-Instead, eight measures are described by four **facets**, each a separate property with a fixed list of values, in `data/knowledge_graph/measure_facets.csv`.
+Instead, ten measures are described by four **facets**, each a separate property with a fixed list of values, in `data/knowledge_graph/measure_facets.csv`.
 
 | Facet | Values |
 | --- | --- |
 | aggregate | GDP, GNI or NNI, a concept in the tree |
-| denominator | total, per head, per hour worked |
-| price basis | current PPPs, constant PPPs, volume, current US dollars |
+| denominator | total, per head, per hour worked, GDP |
+| price basis | current PPPs, constant PPPs, volume, current US dollars, current local currency prices |
 | form | level, growth, growth split into parts |
 
 For example, real NNI per head at constant 2021 household-consumption PPPs is NNI, per head, at constant PPPs, as a level. The other five measures (population, average hours and three stand-in measures) are outside the grid, because none is built from a national accounts aggregate.
@@ -260,7 +260,7 @@ def test_first_taxonomy_has_one_parent_and_no_loops():
 def test_facets_of_the_measures():
     aggregate = tool.CB["facet/aggregate"]
     with_aggregate = set(CBOX.subjects(aggregate, None))
-    assert len(with_aggregate) == 8
+    assert len(with_aggregate) == 10
     assert CBOX.value(tool.CB["real_gdp_growth"], tool.CB["facet/priceBasis"]) == Literal("volume", lang="en")
     assert CBOX.value(tool.CB["gdp_per_head_ppp"], aggregate) == tool.CB["gdp"]
     assert CBOX.value(tool.CB["population_total"], aggregate) is None
@@ -273,7 +273,7 @@ def test_facets_of_the_measures():
 - The last `assert` fixes the five narrower concepts approved on 29 November 2026.
 - In SKOS, a term with no broader concept is a top concept of its concept scheme, so each measure has `skos:topConceptOf` the measures scheme.
 - `facet:` is the prefix for the facet addresses, `https://id.lavanito.com/governed-rag/cbox/facet/`. With `facet:aggregate cb:nni`, the measure is linked to the concept NNI in the tree; the other three facets are text.
-- In `test_facets_of_the_measures`, eight measures have an aggregate and population has none. Real GDP growth is at volume prices, with no PPPs, as checked in the code on 29 November 2026.
+- In `test_facets_of_the_measures`, ten measures have an aggregate and population has none. Real GDP growth is at volume prices, with no PPPs, as checked in the code on 29 November 2026.
 - In `test_measure_facets_as_approved`, in `tests/test_graph_files.py`, every value is checked against the approved lists in the table above.
 
 ## A.5 Thesaurus
@@ -317,7 +317,8 @@ def test_thesaurus_links_and_related_column_agree():
 def test_hidden_labels_say_why():
     for i, term in VOCABULARY.items():
         if term["hiddenLabel"]:
-            assert "search names only" in term["scopeNote"] and "A6" in term["scopeNote"], i
+            assert "search names only" in term["scopeNote"], i
+            assert re.search("A6|17 December 2026", term["scopeNote"]), i
 ```
 
 `data/knowledge_graph/rdf/cbox.ttl`, the concept price level index (generated by `tools/build_boxes_rdf.py`)
@@ -479,11 +480,11 @@ def must_not_mix(graph, concept_id):
 
 The **knowledge graph** is the CBox and the TBox together with the facts, which is the ABox. Each fact is a triple that follows the TBox's rules, with its evidence.
 
-The ABox has two source files. `abox_entities.csv` lists 66 entities with their kind (35 concepts, 14 measures, 10 manuals, 7 economies); `abox_facts.csv` lists 119 facts.
+The ABox has two source files. `abox_entities.csv` lists 68 entities with their kind (35 concepts, 16 measures, 10 manuals, 7 economies); `abox_facts.csv` lists 125 facts.
 
 Concepts and economies take their names from the controlled vocabulary only, so no name is written twice. The facts are written in RDF as `rdf/abox.ttl`, together with the 57 passages of the corpus.
 
-The files read in Chapter 5, `entities.csv` (66 entities) and `triples.csv` (130 triples), are generated from the three boxes by `tools/build_graph_files.py`. The 130 triples are the 119 facts and the 11 related links of the thesaurus.
+The files read in Chapter 5, `entities.csv` (68 entities) and `triples.csv` (136 triples), are generated from the three boxes by `tools/build_graph_files.py`. The 136 triples are the 125 facts and the 11 related links of the thesaurus.
 
 | Relation | Facts | Read by the code in |
 | --- | --- | --- |
@@ -493,7 +494,7 @@ The files read in Chapter 5, `entities.csv` (66 entities) and `triples.csv` (130
 | member_of | 1 | Chapter 12 (competency question 4) |
 | affected_by | 23 | none |
 | measured_by | 7 | none |
-| built_from | 13 | none (generated from `measure_formulas.csv`) |
+| built_from | 15 | none (generated from `measure_formulas.csv`) |
 | from_manual | 57 | none (generated from `data/corpus/passages.jsonl`) |
 | compiled_under | 2 | none |
 | based_on | 1 | none |
@@ -604,12 +605,12 @@ def test_generated_files_are_identical(tmp_path):
 
 ```python
 def test_counts_in_the_abox():
-    # 119 typed facts, 57 generated from_manual facts (decision 3), 13 generated
-    # built_from facts (decision 15), all as of 9 Dec 2026
-    assert len(list(ABOX.subjects(RDF.type, RDF.Statement))) == 119 + 57 + 13
+    # 125 typed facts, 57 generated from_manual facts (decision 3), 15 generated
+    # built_from facts (decision 15), all as of 17 Dec 2026
+    assert len(list(ABOX.subjects(RDF.type, RDF.Statement))) == 125 + 57 + 15
     kinds = {"Concept", "Measure", "Manual", "Economy"}
     typed = {s for k in kinds for s in ABOX.subjects(RDF.type, tool.TB[k])}
-    assert len(typed) == 66            # the merged depreciation entity removed at A6
+    assert len(typed) == 68            # 66 since A6; two measures added on 17 Dec 2026
     assert len(list(ABOX.subjects(RDF.type, tool.TB["Passage"]))) == 57
 ```
 
@@ -619,7 +620,7 @@ def test_counts_in_the_abox():
 - In `problems_with_evidence`, the fact is read as a statement, so that each problem comes with its passage.
 - In `measures_and_problems`, with `OPTIONAL`, a measure is kept even if it has no `affected_by` fact, with `None` in place of a problem. Without it, NNI growth would be missing from the answer.
 - In `test_generated_files_are_identical`, the two files are rebuilt in a temporary folder and compared byte for byte with the files Chapter 5 reads.
-- In `test_counts_in_the_abox`, 66 entities have a kind in the RDF: the 67 of `entities.csv` less depreciation (2025 SNA), which is merged into consumption of fixed capital and kept in the CSV file until the A6 rerun.
+- In `test_counts_in_the_abox`, 68 entities have a kind in the RDF, the same as in `entities.csv`.
 
 ## A.8 Passage retrieval
 
@@ -635,13 +636,13 @@ docker run -p 8080:8080 -p 50051:50051 cr.weaviate.io/semitechnologies/weaviate:
 
 Two **collections** are stored. `Passage` holds the 57 passages, each with Chapter 4's saved embedding, Chapter 7's metadata (source, reference, edition, scope, licence) and Chapter 8's licence class.
 
-`Concept` is the collection of the 63 terms of the controlled vocabulary, each linked to the passages that define or discuss it, from the ABox facts. These links are Weaviate cross-references; the passages linked are the answer to competency question 1 (A.6), and this is tested.
+`Concept` is the collection of the 65 terms of the controlled vocabulary, each linked to the passages that define or discuss it, from the ABox facts. These links are Weaviate cross-references; the passages linked are the answer to competency question 1 (A.6), and this is tested.
 
 The embeddings are given, not made by Weaviate, and similarity is cosine, as in Chapter 4. So Weaviate's ranking can be tested against Chapter 4's exact search on the 32 definition questions, as Chroma's is in Chapter 7.
 
 Chapter 8's licence and edition filters are written as Weaviate filters and applied before the ranking. The fields that filters read are compared whole, so a filter on the licence class "quotation only" matches that value and no other.
 
-The tests that need a server are skipped on a computer that does not yet have a server. They were run again on 9 December 2026, after the A6 rerun, on GitHub's machines, with Weaviate 1.40.0 in a container (workflow `.github/workflows/weaviate.yml`), and all nine passed. All 57 passages and 63 concepts were stored; Weaviate's top three were the same as exact nearest-neighbour search for all 32 definition questions, and with Chapter 8's filters for all 32 in both use modes; and each concept's links gave the passages of competency question 1.
+The tests that need a server are skipped on a computer that does not yet have a server. They were run again on 17 December 2026, after two measures were added, on GitHub's machines, with Weaviate 1.40.0 in a container (workflow `.github/workflows/weaviate.yml`), and all nine passed. All 57 passages and 65 concepts were stored; Weaviate's top three were the same as exact nearest-neighbour search for all 32 definition questions, and with Chapter 8's filters for all 32 in both use modes; and each concept's links gave the passages of competency question 1.
 
 ### A.8.2 Code
 
@@ -745,7 +746,7 @@ def concept_passages(collection, concept_id):
 - `object_id` is a fixed id made from each passage id, so the same passage always has the same object in Weaviate, and links to it can be written before a search.
 - `weaviate_filter` has the same conditions as `chroma_filter` in Chapter 8: `any_of` for the licence classes a use mode allows, and `all_of` with one `not_equal` for each passage the edition filter withholds.
 - In `concept_passages`, the concept's two kinds of link are read with `QueryReference`, and only each linked passage's id is returned.
-- `tests/test_appA_weaviate.py` has four tests that run without a server and five that run only with one: 57 passages and 63 concepts stored; the search example of Chapter 7; the same top three as exact search for all 32 questions; the same with Chapter 8's filters in both use modes; and each concept's links equal to competency question 1.
+- `tests/test_appA_weaviate.py` has four tests that run without a server and five that run only with one: 57 passages and 65 concepts stored; the search example of Chapter 7; the same top three as exact search for all 32 questions; the same with Chapter 8's filters in both use modes; and each concept's links equal to competency question 1.
 
 ## A.9 Tests, glossary and links
 
@@ -761,7 +762,7 @@ Seven test files cover Appendix A: 105 tests, of which 5 run only where a Weavia
 | `test_boxes_rdf.py` | 8 | A.4, A.6, A.7 | One record per box, in order; the ABox passes the shapes; a wrong kind and a missing evidence are caught; counts in the ABox; facets of the measures |
 | `test_knowledge_graph.py` | 8 | A.6 | Every triple uses a declared relation, with subject and object of the right kinds and evidence that exists |
 | `test_appA_competency_questions.py` | 51 | A.6, A.7 | Each competency question gives, in SPARQL, what the code of Chapters 5, 12 and 14 gets from the CSV files; the three queries outside them give the approved answers |
-| `test_appA_weaviate.py` | 9 | A.8 | Without a server: fields, filter conditions, concept links equal to question 1, fixed ids. With a server: 57 passages and 63 concepts stored; the same top three as exact search; the same with Chapter 8's filters; concept links equal to question 1 |
+| `test_appA_weaviate.py` | 9 | A.8 | Without a server: fields, filter conditions, concept links equal to question 1, fixed ids. With a server: 57 passages and 65 concepts stored; the same top three as exact search; the same with Chapter 8's filters; concept links equal to question 1 |
 
 ### A.9.2 Glossary additions
 
@@ -789,9 +790,9 @@ The meanings are copied from the book's glossary (`data/glossary.csv`).
 | RDFS | The basic W3C vocabulary for describing classes and properties in RDF, including domain and range. |
 | Open world assumption | The rule that a fact not found in the data is unknown, not false, because the data may exist elsewhere. Used by OWL and SKOS. |
 | Closed world assumption | The rule that a fact not found in the data is false. Used by databases and by SHACL, and by our checks on explanations. |
-| Reasoner | A program with which an ontology's rules are applied to the facts, to draw the new facts that follow from them and to flag facts that break them. Its purpose is that facts implied by the rules need not be written by hand, and that contradictions are found. For example, with the RDFS rule that the subject of member_of is an economy, the fact 'Ireland member_of euro area' gives the new fact 'Ireland is an economy'. In a full-scale production version, with rules such as 'a measure built from a revised measure is also revised', a reasoner would be used to find every published figure that changes when GNI is revised. The demonstration version does not need one: its 119 facts are written by hand, each with its evidence, and 70 more are generated from the passage file and the formulas file, and its TBox has no rule from which a new fact follows, apart from the kind of each entity, which is already written for every entity. Instead, the facts are checked against SHACL shapes (closed world assumption), and questions are answered from the facts as written, with SPARQL queries and Python code. |
+| Reasoner | A program with which an ontology's rules are applied to the facts, to draw the new facts that follow from them and to flag facts that break them. Its purpose is that facts implied by the rules need not be written by hand, and that contradictions are found. For example, with the RDFS rule that the subject of member_of is an economy, the fact 'Ireland member_of euro area' gives the new fact 'Ireland is an economy'. In a full-scale production version, with rules such as 'a measure built from a revised measure is also revised', a reasoner would be used to find every published figure that changes when GNI is revised. The demonstration version does not need one: its 125 facts are written by hand, each with its evidence, and 70 more are generated from the passage file and the formulas file, and its TBox has no rule from which a new fact follows, apart from the kind of each entity, which is already written for every entity. Instead, the facts are checked against SHACL shapes (closed world assumption), and questions are answered from the facts as written, with SPARQL queries and Python code. |
 | Competency question | A question in plain language with a definite answer that the knowledge graph must be able to return; used to test the ontology. Not a business objective or a target. |
-| Knowledge graph | Facts stored as triples about entities, following an ontology. In Talisman's terms it is made of the controlled vocabularies and taxonomies (CBox), the ontology (TBox) and the facts (ABox), with a reasoner for drawing new facts. Used to answer questions about how entities are connected. This demonstration version has 66 entities, 130 triples and no reasoner. |
+| Knowledge graph | Facts stored as triples about entities, following an ontology. In Talisman's terms it is made of the controlled vocabularies and taxonomies (CBox), the ontology (TBox) and the facts (ABox), with a reasoner for drawing new facts. Used to answer questions about how entities are connected. This demonstration version has 68 entities, 136 triples and no reasoner. |
 | CBox | The first of the three parts of a knowledge graph, and the first built: its administrative and governance layer. It holds the controlled vocabularies, metadata application profiles, taxonomies and thesauri, usually in SKOS, made in the first four stages of the ontology pipeline. It also holds the records that govern the whole knowledge graph: its namespaces; the URI, version and licence of each vocabulary, of the ontology and of the facts; and their provenance. Built first so that terms, names and reuse rights are agreed before any class (TBox) or fact (ABox) is written with them. |
 | TBox | The second of the three parts of a knowledge graph, built after the CBox: the ontology, meaning the classes, properties and their rules, usually in RDFS or OWL, made in the ontology stage of the pipeline; the statement naming the ontology, with its URI, version and licence, is kept in the CBox. Built from the agreed terms of the CBox, so that every class and property has an agreed name before any fact (ABox) is recorded. |
 | ABox | The third and last of the three parts of a knowledge graph, built after the CBox and the TBox: the facts about individual entities, such as 'Ireland is a member of the euro area', made in the knowledge graph stage of the pipeline. Kept apart from the ontology so that facts can be added or changed without changing the rules, and written only with the classes and properties that the TBox defines. |

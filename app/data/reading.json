@@ -266,6 +266,32 @@
     "real GDP per capita against its 2000 to 2007 trend"
    ]
   },
+  "nni_share_of_gdp": {
+   "figure": true,
+   "description": "NNI as a share of GDP",
+   "names": [
+    "NNI as a share of GDP",
+    "NNI to GDP ratio",
+    "net national income as a share of GDP",
+    "gap between GDP and national income",
+    "gap between GDP and NNI"
+   ],
+   "names_by_rule": []
+  },
+  "gdp_growth_split": {
+   "figure": true,
+   "description": "Growth in GDP at current prices from the year before, split into prices and volumes",
+   "names": [
+    "growth in GDP at current prices, split into prices and volumes",
+    "growth in nominal GDP",
+    "nominal GDP growth",
+    "prices rather than volumes",
+    "growth in GDP"
+   ],
+   "names_by_rule": [
+    "growth in GDP"
+   ]
+  },
   "terms_of_trade": {
    "figure": false,
    "description": "The terms of trade effect",

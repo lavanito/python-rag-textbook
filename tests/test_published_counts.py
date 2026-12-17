@@ -106,10 +106,11 @@ def test_every_graph_count_in_the_text_matches_the_data():
     assert problems == []
 
 
-def test_counts_known_on_9_december_2026():
+def test_counts_known_on_17_december_2026():
     # The counts the build spec and the handover quote; change them together.
     # Vocabulary: 27 terms until 29 Nov; 60 since gate A4c (32 concepts and the top concept);
     # 63 since A6 (the three vague comparison choices). Graph: 67 things, 131 triplets,
-    # 12 relations and 6 kinds until A6 (9 Dec 2026).
-    assert recompute() == {"passages": 57, "sources": 10, "bank questions": 56, "things": 66,
-                           "triplets": 130, "relations": 13, "kinds": 5, "vocabulary terms": 63}
+    # 12 relations and 6 kinds until A6 (9 Dec 2026); 66 things, 130 triplets and 63 terms
+    # until two measures were added (17 Dec 2026).
+    assert recompute() == {"passages": 57, "sources": 10, "bank questions": 56, "things": 68,
+                           "triplets": 136, "relations": 13, "kinds": 5, "vocabulary terms": 65}

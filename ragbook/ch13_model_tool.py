@@ -192,7 +192,30 @@ MEASURES = {
                              "in 2000; a study may use a longer period and another method",
                   "best_data": "the study the question cites"},
     },
+    # Added on 17 December 2026 (definitions, formulas and ratings approved by the vertical
+    # domain expert): the two measures that q6-03 and q3-02 ask for. Each uses the ratings and
+    # reasons already approved for its inputs; GDP at current prices follows the rating of real
+    # GDP, as the consumption deflator does (26 October 2026).
+    "nni_share_of_gdp": {
+        "description": "NNI as a share of GDP",
+        "unit": "per cent of GDP",
+        "source": "NNI model: GNI (NY.GNP.MKTP.CN) times adjusted NNI / GNI (NY.ADJ.NNTY.CD / "
+                  "NY.GNP.MKTP.CD), divided by GDP (NY.GDP.MKTP.CN); World Bank WDI",
+        "purpose": "P4",
+        "inputs": ["gni_nni", "real_gdp"],
+    },
+    "gdp_growth_split": {
+        "description": "Growth in GDP at current prices from the year before, split into prices and volumes",
+        "unit": "log points",
+        "source": "World Bank WDI, series NY.GDP.MKTP.CN and NY.GDP.MKTP.KN",
+        "purpose": "P1",
+        "inputs": ["real_gdp"],
+    },
 }
+# The measures of Chapter 13's saved runs (7 November 2026): the prompt of those runs listed these.
+MEASURES_7_NOVEMBER = [m for m in MEASURES if m not in ("nni_share_of_gdp", "gdp_growth_split")]
+# Measures of growth from the year before, shown with their parts.
+SPLITS = {"nni_growth": "real NNI per head", "gdp_growth_split": "GDP at current prices"}
 SERIES = {"gni_per_head_ppp": "NY.GNP.PCAP.PP.CD", "population": "SP.POP.TOTL",
           "gni": "NY.GNP.MKTP.CD", "average_hours": "PWT.AVH"}
 
@@ -235,7 +258,7 @@ class ToolResult:
     flags: list = field(default_factory=list)
     dqr_band: str = None         # High, Medium or Low
     dqr_reason: str = None
-    parts: dict = field(default_factory=dict)   # nni_growth only: C1a, C2, C4 and the rest
+    parts: dict = field(default_factory=dict)   # growth measures split into parts (SPLITS)
     message: str = None          # set when value is None
 
 
@@ -252,6 +275,13 @@ def load_edition(edition):
     if edition == "archive":
         return load_csv(ARCHIVE_FILE, Snapshot("WDI 2024-03"))
     raise ValueError(f"Unknown edition {edition!r}: use 'latest' or 'archive'")
+
+
+def reply_parameters():
+    """The label of each question routed to code, with the corrections of 17 December 2026."""
+    labels = {row["id"]: row for row in load_passages(PARAMETER_FILE)}
+    labels.update({row["id"]: row for row in load_passages(CORRECTED_FILE)})
+    return labels
 
 
 def economy_code(economy):
@@ -405,6 +435,31 @@ def trend_gap(s, code, y):
     return (now / trend - 1) * 100, []
 
 
+def nni_share_of_gdp(s, code, y):
+    """NNI as a per cent of GDP, both at current prices in local currency.
+
+    100 x GNI / GDP x adjusted NNI / GNI. After the last year with published
+    adjusted NNI, the ratio of NNI to GNI is kept at its last published value
+    and the year is flagged "nowcast", as in the NNI model.
+    """
+    gni, gdp = s.get(code, "NY.GNP.MKTP.CN", y), s.get(code, "NY.GDP.MKTP.CN", y)
+    ratio, kept = NNIDecomposition(s, code).nni_to_gni(y)
+    if None in (gni, gdp, ratio):
+        return None, []
+    return 100 * gni / gdp * ratio, ["nowcast: NNI/GNI held at last published value"] if kept else []
+
+
+def gdp_growth_parts(s, code, y):
+    """Growth in GDP at current prices from the year before, as prices (GDP deflator)
+    and volumes (real GDP), in log points; the two parts add up exactly."""
+    values = [s.get(code, series, t) for series in ("NY.GDP.MKTP.CN", "NY.GDP.MKTP.KN") for t in (y - 1, y)]
+    if None in values:
+        return None
+    nominal_old, nominal_new, real_old, real_new = values
+    return {"prices": log_change(nominal_old / real_old, nominal_new / real_new),
+            "volumes": log_change(real_old, real_new)}
+
+
 # The measures worked out from the data by the functions above.
 COMPUTE = {
     "real_gdp_growth": real_gdp_growth,
@@ -414,6 +469,7 @@ COMPUTE = {
     "employment_rate": employment_rate,
     "spending_components": spending_components,
     "trend_gap": trend_gap,
+    "nni_share_of_gdp": nni_share_of_gdp,
 }
 
 
@@ -450,6 +506,11 @@ def call_model(economy, year, measure, edition="latest"):
             reply.parts = {"C1a": result.c1a, "C2": result.c2, "C4": result.c4,
                            "C4a": result.c4a, "C4b": result.c4b, "C4c": result.c4c,
                            "CHK": result.chk}
+    elif measure == "gdp_growth_split":
+        parts = gdp_growth_parts(snapshot, code, year)
+        if parts is not None:
+            reply.parts = parts
+            reply.value = sum(parts.values())
     elif measure in COMPUTE:
         reply.value, reply.flags = COMPUTE[measure](snapshot, code, year)
     if "proxy" in MEASURES[measure]:
@@ -498,6 +559,9 @@ TOOL = {
 # ---------------------------------------------------------------------------
 
 PARAMETER_FILE = QUESTION_FILE.parent / "parameters_7_november.jsonl"
+# Corrections to that file's labels, for the replies (the vertical domain expert, 17 December 2026).
+# Chapter 13's saved runs of 7 November are scored against the labels of that day.
+CORRECTED_FILE = QUESTION_FILE.parent / "parameters_17_december.jsonl"
 PARAMETER_REPLIES = ANSWER_FOLDER / "ch13_parameter_replies.jsonl"
 SECOND_REPLIES = ANSWER_FOLDER / "ch13_parameter_replies_second.jsonl"
 # Questions the vertical domain expert writes and labels after round 2 is fixed, unseen by the AI coding assistant:
@@ -577,7 +641,7 @@ PARAMETER_SCHEMA = {
             "type": "string", "enum": list(ECONOMY_CODES) + EURO_MEMBERS + ["other"]}},
         "years": {"type": "array", "items": {"type": "string"}},
         "measures": {"type": "array", "items": {
-            "type": "string", "enum": list(MEASURES) + list(GAPS) + ["other"]}},
+            "type": "string", "enum": MEASURES_7_NOVEMBER + list(GAPS) + ["other"]}},
         "editions": {"type": "array", "items": {"type": "string", "enum": ["latest", "archive"]}},
         "change": {"type": "boolean"},
     },
@@ -650,7 +714,7 @@ SECOND_HINTS = {
     "net_trade": "a level",
     "public_service_measurement": "not a figure: methods",
 }
-assert set(SECOND_HINTS) == set(MEASURES) | set(GAPS)
+assert set(SECOND_HINTS) == set(MEASURES_7_NOVEMBER) | set(GAPS)
 
 
 def parameter_messages(question, version="first"):
@@ -664,7 +728,7 @@ def parameter_messages(question, version="first"):
         parameter_messages("What is GDI?")[-1]
         returns {"role": "user", "content": "What is GDI?"}
     """
-    entries = list(MEASURES.items()) + list(GAPS.items())
+    entries = [(name, MEASURES[name]) for name in MEASURES_7_NOVEMBER] + list(GAPS.items())
     if version == "second":
         measures = "\n".join(f"- {name}: {m['description']} ({SECOND_HINTS[name]})"
                              for name, m in entries)
@@ -859,7 +923,7 @@ def plan_calls(parameters, last_years):
             # A span fetches every year in it (the horizontal domain expert, 7 November 2026). Growth in
             # a year is growth from the year before, so for nni_growth a span
             # from 2004 to 2024 is the growth of 2005 to 2024: 20 years.
-            start = years[0] + 1 if measure == "nni_growth" else years[0]
+            start = years[0] + 1 if measure in SPLITS else years[0]
             span = range(start, years[-1] + 1) if len(years) > 1 else years
             calls += [(code, year, measure, edition) for code in codes for year in span]
     return calls, problems
@@ -885,7 +949,7 @@ REPLIES_FILE = ANSWER_FOLDER / "ch13_replies.jsonl"
 BANDS = {"High": dqr.HIGH, "Medium": dqr.MEDIUM, "Low": dqr.LOW}
 PART_NAMES = {"C1a": "income gap", "C2": "deflator mix", "C4": "real GDP per head",
               "C4a": "output per hour worked", "C4b": "hours per worker",
-              "C4c": "workers per person"}
+              "C4c": "workers per person", "prices": "prices", "volumes": "volumes"}
 
 
 def beyond_the_data(parameters, last_years):
@@ -918,8 +982,12 @@ def beyond_the_data(parameters, last_years):
 
 
 def parts_text(parts, band):
-    """The parts of NNI growth in words: three that add to the total, and the
-    split of real GDP per head when every year has hours data."""
+    """The parts of a growth measure in words: prices and volumes for GDP at
+    current prices; for NNI growth, three that add to the total, and the split
+    of real GDP per head when every year has hours data."""
+    if parts.get("prices") is not None:
+        return ", ".join(f"{PART_NAMES[name]} {show(parts[name], band, rate=True)}"
+                         for name in ("prices", "volumes"))
     text = ", ".join(f"{PART_NAMES[name]} {show(parts[name], band, rate=True)}"
                      for name in ("C1a", "C2", "C4"))
     if all(parts.get(name) is not None for name in ("C4a", "C4b", "C4c")):
@@ -932,14 +1000,14 @@ def figure_line(results):
     """
     One line of figures for one economy, measure and edition. A single year
     gives its value; a span of a level gives the first and last years; a
-    span of nni_growth gives the growth over the span and its parts, added
+    span of a growth measure with parts gives the growth over the span and its parts, added
     up year by year. The DQR band is the weakest of the years.
     """
     first, last = results[0], results[-1]
     band = min(BANDS[r.dqr_band] for r in results)
     weakest = min(results, key=lambda r: BANDS[r.dqr_band])
     flags = sorted({flag for r in results for flag in r.flags})
-    if first.measure == "nni_growth":
+    if first.measure in SPLITS:
         parts = {name: (None if any(r.parts.get(name) is None for r in results)
                         else sum(r.parts[name] for r in results)) for name in PART_NAMES}
         total = sum(r.value for r in results)

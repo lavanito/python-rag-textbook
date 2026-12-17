@@ -65,3 +65,5 @@ real_nni_per_hour,Measure,real NNI per hour worked,net national income per hour;
 employment_rate,Measure,employment rate (stand-in: persons in work over total population),share of people in work; persons in work per head
 spending_components,Measure,GDP by spending component (stand-in: household consumption share),household consumption share; GDP by expenditure; spending shares
 trend_gap,Measure,real GDP per head against its 2000 to 2007 trend (stand-in),gap to trend; shortfall from the pre-2008 trend; lost output since 2008
+nni_share_of_gdp,Measure,NNI as a share of GDP,NNI to GDP ratio; net national income as a share of GDP; gap between GDP and national income; gap between GDP and NNI
+gdp_growth_split,Measure,"growth in GDP at current prices, split into prices and volumes",growth in nominal GDP; nominal GDP growth; prices rather than volumes

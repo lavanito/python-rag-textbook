@@ -4,8 +4,8 @@ Run from the repository folder:
     python tools/build_figures.py
 It writes app/data/figures.json: every result the NNI model tool (Chapter 13,
 call_model) gives for the seven economies the page reads, each year from 2000
-to 2025, the 12 measures with a figure and both editions, with the value,
-flags, DQR band and reason, and the parts of NNI growth. It also writes what
+to 2025, the 15 measures with a figure and both editions, with the value,
+flags, DQR band and reason, and the parts of the growth measures. It also writes what
 the locked-block code needs alongside: measure descriptions, units, sources
 and proxies, the measures with no figure, the last year by economy and
 edition, the size cuts, the approved definitions and the approved wording.
@@ -28,8 +28,8 @@ from nni_model import dqr                                             # noqa: E4
 
 from ragbook.ch12_routing import DISPLAY_NAMES, load_economies, load_last_years  # noqa: E402
 from ragbook.ch13_model_tool import (ECONOMY_CODES, ESCALATION_NOTE, FIRST_YEAR, GAPS,  # noqa: E402
-                                     MEASURES, PART_NAMES, call_model, load_edition)
-from ragbook.ch14_answer_checks import (DEMONSTRATOR_ANALYST, SIZE_CUTS, SIZE_NOTE,  # noqa: E402
+                                     MEASURES, PART_NAMES, SPLITS, call_model, load_edition)
+from ragbook.ch14_answer_checks import (DEMONSTRATOR_ANALYST, EARLIER_REVISION, NEAREST, SIZE_CUTS, SIZE_NOTE,  # noqa: E402
                                         SIZE_NOTE_OTHER, ZERO, load_definitions)
 from tools.build_bank_replies import COMPARING_CLASSES, COMPARISON_LINE, DEFINITIONS_HEADING  # noqa: E402
 
@@ -80,6 +80,7 @@ def build():
                             if key in m} for name, m in MEASURES.items()},
         "gaps": GAPS,
         "part_names": PART_NAMES,
+        "splits": SPLITS,
         "bands": {name: band for band, name in dqr.NAMES.items()},
         "size_cuts": SIZE_CUTS,
         "zero": ZERO,
@@ -87,7 +88,8 @@ def build():
                         for m, d in load_definitions().items()},
         "wording": {"escalation_note": ESCALATION_NOTE, "demonstrator_analyst": DEMONSTRATOR_ANALYST,
                     "size_note": SIZE_NOTE, "size_note_other": SIZE_NOTE_OTHER,
-                    "comparison_line": COMPARISON_LINE, "definitions_heading": DEFINITIONS_HEADING},
+                    "comparison_line": COMPARISON_LINE, "definitions_heading": DEFINITIONS_HEADING,
+                    "earlier_revision": EARLIER_REVISION, "nearest": NEAREST},
         "comparing_classes": sorted(COMPARING_CLASSES),
         "reasons": reasons,
         "results": found,

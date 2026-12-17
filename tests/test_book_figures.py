@@ -5,7 +5,7 @@ What this checks
     tools/book_figures.py lists every figure written in digits in the book's
     text outside code and headings: prose figures counted per section, table
     figures in order per table. The list is recorded in
-    data/review/book_figures.csv (3,461 figures on 10 December 2026). This
+    data/review/book_figures.csv (the record is updated with each deliberate change). This
     test fails when a figure is added, removed or changed.
 
 Why it matters

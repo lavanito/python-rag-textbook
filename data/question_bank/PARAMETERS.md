@@ -52,3 +52,15 @@ The horizontal domain expert agreed a second round of the model's instructions a
 ## New questions for a fair test (7 November 2026)
 
 `parameters_test.jsonl`: 20 questions the vertical domain expert wrote after round 2 was fixed (commit `7b756d3`), not seen by the AI coding assistant before then. The AI coding assistant proposed the labels (13 judgement calls noted in each row); the vertical domain expert agreed them all the same day. The keyword rules and both versions of the model's instructions were written before these questions, so scores on them are fair scores. Eight questions repeat one wording with a different economy (n-01 to n-04, n-09 to n-12).
+
+## Corrections (17 December 2026)
+
+`parameters_17_december.jsonl`: new labels for three bank questions, used for the replies (`ch13_model_tool.reply_parameters`). `parameters_7_november.jsonl` is unchanged, because Chapter 13's saved runs of 7 November are scored against the labels of that day. Found when every reply was compared with the question and with the bank's `expected` field, which no earlier test used. Decided by the vertical domain expert.
+
+| Question | 7 November | 17 December | Why |
+| --- | --- | --- | --- |
+| q6-02 | gdp_per_hour | gdp_per_hour, nni_growth | The question also asks for the change, which is the part "output per hour worked" |
+| q6-03 | nni_growth | nni_share_of_gdp (new) | The question asks for the size of the gap, not its effect on growth |
+| q3-02 | nni_growth | gdp_growth_split (new) | The note of 7 November was wrong: the deflator mix is the GDP deflator against the household consumption deflator, not prices against volumes |
+
+A label can also have `"nearest": true`, where the measure is only the nearest one in the data to the one asked for. The reply then opens with "The exact measure asked for is not in the data. The nearest one is shown instead". This is the principle of 16 November 2026 in `data/DEFINITIONS.md`. No bank question needs it now.

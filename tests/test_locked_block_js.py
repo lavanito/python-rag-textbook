@@ -29,7 +29,7 @@ import pytest
 
 from ragbook.ch01_python_basics import load_passages
 from ragbook.ch12_routing import load_last_years
-from ragbook.ch13_model_tool import NEW_QUESTION_FILE, PARAMETER_FILE, model_questions
+from ragbook.ch13_model_tool import NEW_QUESTION_FILE, PARAMETER_FILE, model_questions, reply_parameters
 from ragbook.ch14_answer_checks import FAIR_TEST_FILE, load_definitions, locked_block
 
 ROOT = Path(__file__).parent.parent
@@ -48,7 +48,7 @@ def load(name):
 build_figures = load("build_figures")
 copy_nni_js = load("copy_nni_js")
 BANK = json.loads((ROOT / "app" / "data" / "bank_replies.json").read_text(encoding="utf-8"))
-FIELDS = ("economies", "years", "measures", "editions", "change")
+FIELDS = ("economies", "years", "measures", "editions", "change", "nearest")
 
 
 def parameters_of(record):
@@ -65,13 +65,15 @@ def run_js(cases, tmp_path):
 
 def bank_cases():
     """The bank questions with parameters, and the sharper questions, with the stored text."""
-    labelled = {p["id"]: p for p in load_passages(PARAMETER_FILE)}
+    labelled = reply_parameters()
     cases = []
     for r in BANK["replies"]:
         stored = r["modes"]["non-commercial"]
         if r["id"] in labelled:
             cases.append({"id": r["id"], "question": r["question"], "class": r["class"],
-                          "parameters": parameters_of(labelled[r["id"]]), "stored": stored["locked"]})
+                          "parameters": parameters_of(labelled[r["id"]]),
+                          # q4-02's quoted passages are added by the bank builder, not by this code.
+                          "stored": stored["locked"].split("\n\nPassages (quoted from the sources)")[0]})
         for option in stored.get("options", []):
             cases.append({"id": f"{r['id']} {option['aspect']}", "question": option["question"], "class": None,
                           "parameters": option["parameters"], "stored": option["locked"]})
@@ -104,6 +106,16 @@ HARDER = [
     ("Revisions to China's growth?", {"economies": ["CHN", "USA"], "years": ["2015", "2022"],
                                       "measures": ["real_gdp_growth", "nni_growth"],
                                       "editions": ["latest", "archive"]}),
+    # The two measures, the nearest-measure sentence and the earlier-revision sentence (17 Dec 2026).
+    ("Growth in nominal GDP in China and India, 2010 to 2025?", {"economies": ["CHN", "IND"], "years": ["2010", "2025"],
+                                                                "measures": ["gdp_growth_split"]}),
+    ("Why did NNI fall against GDP in Ireland and Japan?", {"economies": ["IRL", "JPN"], "years": ["2000", "latest"],
+                                                           "measures": ["nni_share_of_gdp"]}),
+    ("Why was UK growth in nominal GDP revised up?", {"economies": ["GBR"], "years": ["2021"],
+                                                     "measures": ["gdp_growth_split", "nni_share_of_gdp"],
+                                                     "editions": ["latest", "archive"]}),
+    ("What was China's real NNI?", {"economies": ["CHN"], "years": ["2020"], "measures": ["real_nni_per_head_ppp"],
+                                    "nearest": True}),
 ]
 
 
@@ -171,5 +183,6 @@ def test_no_wording_typed_twice():
     code = (ROOT / "app" / "js" / "locked_block.js").read_text(encoding="utf-8")
     wording = json.loads(FIGURES.read_text(encoding="utf-8"))["wording"]
     for name, text in wording.items():
-        assert text[:30] not in code, name
+        for part in (text.values() if isinstance(text, dict) else [text]):
+            assert part[:30] not in code, name
     assert not re.search(r"Passed to an analyst|benchmark how each", code)
