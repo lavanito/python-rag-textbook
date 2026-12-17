@@ -147,7 +147,7 @@ comparison_item,What is counted,2026-12-16
 comparison_na,Does not apply,2026-12-16
 comparison_replies,The two replies to each question,2026-12-16
 comparison_cut,This reply stopped at the reply limit.,2026-12-16
-use_cases_intro,Each use case below is judged on both points. Only the indicator database is built in this demonstration version.,
+use_cases_intro,Each use case below is judged on both points. Only the indicator database is built in this demonstration version.,2026-12-17
 use_case_product,Data product,2026-12-16
 use_case_reader,Reader,2026-12-16
 use_case_example,Example question,2026-12-16
@@ -193,4 +193,4 @@ audit_leave_text,Neither cost is high enough to pay for the rules and checks. Ex
 audit_assistant,Use a general AI assistant,2026-12-16
 audit_assistant_text,The text is checked by the reader before it is used. Example: the draft of an email.,2026-12-16
 audit_action,"List the jobs your data product is used for, place each one here, then score 50 to 100 real questions for the job with the highest value.",2026-12-16
-use_cases_thesis,"Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing this metadata adds more value than is spent on delivering it. Where that is so, the relative net value of preventing wrong answers versus preventing unanswered questions helps to decide how much to spend. The Governed RAG matters most when the net value of preventing a wrong answer is high.",
+use_cases_thesis,"Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing this metadata adds more value than is spent on delivering it. Where that is so, the relative net value of preventing wrong answers versus preventing unanswered questions helps to decide where to spend. Governed RAG matters most when the net value of preventing a wrong answer is high.",2026-12-17

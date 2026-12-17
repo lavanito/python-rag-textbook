@@ -8,7 +8,7 @@
    "text": "Which questions is the Governed RAG meant to answer, and for whom? What does a wrong answer cost them, and what does an unanswered question cost them? Which role answers for its replies?",
    "example": "Questions on the national income of 6 economies, for an analyst; the thesis: an answer cannot be used without its source, edition and stated quality",
    "full_scale": "Value report rows (KPIs); thesis of 15 Dec",
-   "approved": "example: draft for Lavan (17 Dec)"
+   "approved": "yes (Lavan, 16 Dec 20:17, in chat; example 17 Dec 06:36)"
   },
   {
    "id": "limits",
