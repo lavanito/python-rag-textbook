@@ -57,8 +57,8 @@
   },
   {
    "in_this_build": "Explanations checked by word overlap; an explanation that fails the checks is dropped.",
-   "at_full_scale": "The error rate of each check measured; every dropped explanation read by the vertical domain expert, who corrects it or records the fault.",
-   "agreed": "2026-11-27"
+   "at_full_scale": "The false-alarm rate and the miss rate of each check measured; dropped explanations read by the vertical domain expert, by rule or by sample, who corrects each one read or records the fault.",
+   "agreed": "2026-12-17"
   },
   {
    "in_this_build": "The nearest measure to the one asked for, chosen in advance.",

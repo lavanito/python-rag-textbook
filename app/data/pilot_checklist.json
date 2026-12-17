@@ -113,10 +113,10 @@
    "id": "errors",
    "part": "Pilot checklist",
    "area": "Finding and undoing errors",
-   "text": "How an error is found, and how long that takes; which role can stop the Governed RAG, and when; how a wrong figure, record, edition or rule is put back, and whether that has been tried",
+   "text": "How an error is found, and how long that takes; which role can stop the Governed RAG, and when; how a wrong figure, record, edition or rule is put back, and whether that has been tried. What evidence would let a role check fewer replies, and what would make it check more again",
    "example": "Checks run on every reply; figures pinned to one version of the NNI model and one edition, so a release can be put back; time to find an error not measured; putting back a release never tried",
-   "full_scale": "New (after Patil, 'Safe Operating Speed')",
-   "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
+   "full_scale": "New (after Patil, 'Safe Operating Speed'; Sasto, 'Human-in-the-loop needs an exit plan')",
+   "approved": "yes (Lavan, 16 Dec 20:05, in chat; last sentence 17 Dec 09:44)"
   },
   {
    "id": "kpi_answered",
@@ -219,6 +219,11 @@
    "id": "patil_speed",
    "label": "Patil, four questions before going live",
    "citation": "Ashwinikumar Patil, 'Safe Operating Speed', https://substack.com/home/post/p-208235441 (title and date to check at C5)"
+  },
+  {
+   "id": "sasto_exit",
+   "label": "Sasto, when human checks can be reduced",
+   "citation": "Nathan Sasto, 'Human-in-the-loop needs an exit plan', Untrue Axioms, 16 December 2026, https://untrueaxioms.com/journal/human-in-the-loop-needs-an-exit-plan/"
   }
  ]
 }
