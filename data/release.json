@@ -1,5 +1,5 @@
 {
- "status": "abstract approved by the author, 17 Dec 2026 06:58; version and ORCID still to be decided",
+ "status": "abstract approved by the author, 17 Dec 2026 06:58; version 0.9.0 and ORCID decided the same day",
  "title": "The Governed RAG",
  "subtitle": "Retrieval-augmented generation in which every figure is shown with its source, edition and data quality rating",
  "version": "0.9.0",
@@ -7,7 +7,7 @@
   "family": "Mahadeva",
   "given": "Lavan",
   "affiliation": "Lavan Mahadeva Limited",
-  "orcid": ""
+  "orcid": "0009-0007-8976-6617"
  },
  "abstract": [
   "The Governed RAG is a textbook with tested Python code, its data and a demonstration version. In retrieval-augmented generation (RAG), a search finds passages that match a question, and they are sent to a language model with the question. In Governed RAG, the passages are chosen and every figure is supplied with fixed rules before the language model is called, and every figure is shown with its source, edition and data quality rating. The language model's output is used only for an explanation, which is checked, and left out if it fails the checks twice.",
