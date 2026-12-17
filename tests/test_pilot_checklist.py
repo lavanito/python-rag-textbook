@@ -67,4 +67,4 @@ def test_support_check_errors_are_counted():
 
 
 def test_sources():
-    assert {s["id"] for s in BUILT["sources"]} == {"patil_species", "patil_speed"}
+    assert {s["id"] for s in BUILT["sources"]} == {"patil_species", "patil_speed", "sasto_exit"}
