@@ -10,3 +10,9 @@ Frozen on 17 December 2026, before the questions were written. Neither file chan
 Change since round 1: the euro area series for PPPs, hours and employment were missing from the data, so one question could not be answered from file 1. They were added to the data, which is the same in both files.
 
 `check_files.py` recalculates the 4,082 model results in file 2 from the data in file 1. None differ.
+
+## Questions and answers
+
+The 12 questions (`questions.txt`) were written by the vertical domain expert after both files were frozen. The reference answers and marking rules were also fixed before any run; they will be added here after marking. Until then, this is their SHA-256:
+
+`e42d4f140436e47619731941f4798e76822a4a6e49ec9160af2c373478580fbf`
