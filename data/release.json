@@ -1,0 +1,31 @@
+{
+ "status": "draft for Lavan (17 Dec 2026, RAGGDP_v37)",
+ "title": "The Governed RAG",
+ "subtitle": "Retrieval-augmented generation in which every figure is shown with its source, edition and data quality rating",
+ "version": "0.9.0",
+ "author": {
+  "family": "Mahadeva",
+  "given": "Lavan",
+  "affiliation": "Lavan Mahadeva Limited",
+  "orcid": ""
+ },
+ "abstract": [
+  "The Governed RAG is a textbook with tested Python code, its data and a demonstration version. In retrieval-augmented generation (RAG), a search finds passages that match a question, and they are sent to a language model with the question. In Governed RAG, the passages are chosen and every figure is supplied with fixed rules before the language model is called, and every figure is shown with its source, edition and data quality rating. The language model's output is used only for an explanation, which is checked, and left out if it fails the checks twice.",
+  "The demonstration version is for questions on the national income of {economies} economies: the United States, the euro area, the United Kingdom, Japan, China and India. It has annual figures from 2000 to 2025 for {measures} measures, in {editions} editions; {ratings} data quality ratings, each with a reason; {passages} quoted passages from {passages.2} sources; a knowledge graph of {graph} entities and {graph.2} triples; and a bank of {bank} questions. The figures come from a model run beforehand (nni-model, a separate repository). It runs on an ordinary laptop with a small language model, Qwen3 4B.",
+  "Results, including the weak ones: on {typed_all} test questions typed in free text, every part was read correctly for {typed_right}. On {new_all} new questions, an explanation with content was shown for {new_shown}. What-if questions are not calculated. The results are for one small language model and a small set of data, and are not evidence about larger ones. This is not production software.",
+  "The code was written and tested with an AI coding assistant. The definitions, the reasons for the data quality ratings and the judgements of replies were written or approved by the author.",
+  "Licences: code, MIT; book text, CC BY 4.0. The quoted passages and the source data keep their publishers' terms, which are recorded in the repository; some passages may be quoted only, and those from the IMF are for non-commercial use."
+ ],
+ "keywords": [
+  "retrieval-augmented generation",
+  "Governed RAG",
+  "national accounts",
+  "data quality",
+  "knowledge graph",
+  "language models",
+  "Python",
+  "textbook"
+ ],
+ "repository": "https://github.com/lavanito/python-rag-textbook",
+ "requires": "https://github.com/lavanito/nni-model"
+}
