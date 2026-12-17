@@ -20,6 +20,8 @@ The running example is a small corpus of passages on GDP statistics, quoted from
 | `ragbook/` | One file per chapter, named `chNN_topic.py` (for example `ch03_keyword_search.py`) |
 | `book/` | The signed-off chapter text, one Markdown file per chapter (CC BY 4.0) |
 | `tests/` | The checks for each chapter, and the rule that code is reused forward only |
+| `app/` | The demonstration version's page and its data, written by `tools/` (see `app/README.md`) |
+| `tools/` | The programs that build the data files and the page (see `tools/README.md`) |
 | `data/corpus/` | Quoted passages, each with source, edition, paragraph reference and licence |
 | `data/question_bank/` | Test questions, each with the passages that should answer it |
 | `requirements.txt` | The packages to install, with fixed versions |
@@ -46,7 +48,7 @@ GitHub runs the same tests on every change. The **Actions** tab shows each run; 
 | Python | The language | PSF licence |
 | pytest | Runs the tests | MIT |
 
-Further tools are added as chapters need them, each with its licence: Ollama and Qwen3 (the local language model), sentence-transformers, bm25s and Chroma.
+The chapters also use Ollama and Qwen3 (the local language model), sentence-transformers, bm25s and Chroma; `requirements.txt` lists every package and version.
 
 ## Licences
 
@@ -56,7 +58,11 @@ Further tools are added as chapters need them, each with its licence: Ollama and
 
 ## Status
 
-Chapter 1 signed off. Chapters are drafted in a shared document; each moves into `book/` when signed off. A test checks that every code block in `book/` is an exact copy of the tested code.
+Version 0.9.0. Chapters 1 to 15 and both appendices are signed off; a last edit of the text for readability is still to come, and version 1.0.0 will follow it. A test checks that every code block in `book/` is an exact copy of the tested code.
+
+## How to cite
+
+Use "Cite this repository" on GitHub, or `CITATION.cff`. The DOI of version 0.9.0 is https://doi.org/10.5281/zenodo.25324100. The figures come from nni-model 0.9.0, https://doi.org/10.5281/zenodo.25325176.
 
 ## Author
 

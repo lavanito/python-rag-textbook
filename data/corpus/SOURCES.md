@@ -51,7 +51,8 @@ cannot be quoted. The pre-edit version of the full 2025 SNA is used instead.
 Each passage was copied from text extracted from the publisher's PDF. A script
 then confirmed that every sentence of every passage appears in that PDF's text,
 ignoring only spacing, punctuation and page furniture (page numbers and running
-headers). The PDFs themselves are not stored in this repository.
+headers). The PDFs themselves are not stored in this repository, except
+Chapter 18 of WB13 (`data/sources/`, CC BY 3.0).
 
 ## Rules for every passage
 
@@ -70,7 +71,7 @@ headers). The PDFs themselves are not stored in this repository.
 
 ## Passage plan
 
-56 passages from 10 sources (see `passages.jsonl`). They are chosen to answer
+57 passages from 10 sources (see `passages.jsonl`). They are chosen to answer
 the question bank and to cover the five components of the NNI decomposition (C1a–C4).
 
 | Source | Passages | Words |
