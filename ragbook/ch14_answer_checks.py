@@ -67,7 +67,7 @@ from ragbook.ch11_prompts import (ANSWER_FOLDER, ANSWERS_800_FILE, BRACKETS, SEN
                                   ask_model_with_details, cited_ids, format_evidence,
                                   load_answers, save_answers, sentences)
 from ragbook.ch12_routing import DISPLAY_NAMES, load_last_years
-from ragbook.ch13_model_tool import (BANDS, ESCALATION_NOTE, MEASURES, PARAMETER_FILE,
+from ragbook.ch13_model_tool import (BANDS, ESCALATION_NOTE, MEASURES, PARAMETER_FILE, SPLITS,
                                      REPLIES_FILE, beyond_the_data, bank_model_questions,
                                      call_model, economy_code, escalate, figure_line, is_rate,
                                      log_change, numbers_in, plan_calls, show)
@@ -232,7 +232,7 @@ def over_time(results):
     """
     For one economy, measure and edition over a span of years: the change
     from the first year to the last, with its direction. None for a single
-    year. For growth in real NNI per head, the direction of the total growth.
+    year. For a growth measure with parts, the direction of the total growth.
 
     Example:
         over_time([UK 2007 result, ..., UK 2024 result])
@@ -242,13 +242,13 @@ def over_time(results):
     band = min(BANDS[r.dqr_band] for r in results)
     name = name_of(first.economy)
     description = MEASURES[first.measure]["description"]
-    if first.measure == "nni_growth":
+    if first.measure in SPLITS:
         total = sum(r.value for r in results)
         way = direction(total)
         words = {"up": "grew", "down": "shrank", "none": "was unchanged"}[way]
         note = "" if way == "none" else f"; {size_note(total, 'change')}"
         return {"kind": "growth", "direction": way,
-                "text": f"- {name}, real NNI per head: {words} from {first.year - 1} to {last.year} "
+                "text": f"- {name}, {SPLITS[first.measure]}: {words} from {first.year - 1} to {last.year} "
                         f"({show(total, band, rate=True)} log points{note})."}
     if len(results) == 1:
         return None
@@ -390,6 +390,17 @@ def assumed(text, down_words, up_words):
     return None
 
 
+# Approved by the vertical domain expert, 17 December 2026. The editions in the
+# data start in 2024, so they cannot show that a fall at an earlier revision,
+# such as the 2005 ICP's, did not happen.
+EARLIER_REVISION = {
+    "down": ("The question assumes a fall. The figures rose between the two editions in the data, "
+             "but an earlier revision may have lowered them: see the passages."),
+    "up": ("The question assumes a rise. The figures fell between the two editions in the data, "
+           "but an earlier revision may have raised them: see the passages.")}
+NEAREST = "The exact measure asked for is not in the data. The nearest one is shown instead: {measures}."
+
+
 def premise_line(question, found):
     """
     The line that opens the locked block when the question assumes a
@@ -399,7 +410,7 @@ def premise_line(question, found):
     time and between editions.
 
     Example:
-        premise_line("Why did China's GDP per head fall ...?", [{"kind": "revision", "direction": "up", ...}])
+        premise_line("Why did China's GDP per head fall ...?", [{"kind": "time", "direction": "up", ...}])
         returns "The question assumes a fall; the figures show a rise."
     """
     text = question.lower()
@@ -412,6 +423,9 @@ def premise_line(question, found):
         return "The question assumes it fell behind; the figures show it gained ground or is ahead."
     if compare == "up" and "up" not in between_ways and "down" in between_ways:
         return "The question assumes it caught up or is ahead; the figures show it lost ground or is behind."
+    if change and change_ways and {i["kind"] for i in found if i["kind"] in ("time", "growth")} == set():
+        # Only a comparison of editions: it says nothing about earlier revisions.
+        return EARLIER_REVISION[change] if change not in change_ways and change_ways != {"none"} else None
     if change == "down" and "down" not in change_ways and "up" in change_ways:
         return "The question assumes a fall; the figures show a rise."
     if change == "up" and "up" not in change_ways and "down" in change_ways:
@@ -457,12 +471,14 @@ def locked_block(question, parameters, last_years, definitions):
     """
     Everything code writes for a reply, in the order the page shows it:
     the false-premise correction (if any), figures, comparisons, what is missing, what
-    each measure means and leaves out, and the escalation.
+    each measure means and leaves out, and the escalation. First of all, where
+    the question's label says that the measure is only the nearest one
+    ("nearest"), a sentence that says so.
 
     Example:
         locked_block("Why did China's GDP per head at PPP fall ...?", parameters,
                      load_last_years(), load_definitions())["text"]
-        starts "The question assumes a fall; the figures show a rise."
+        starts "The question assumes a fall. The figures rose between the two editions in the data"
     """
     groups, problems, beyond, escalated = fetch(parameters, last_years)
     found = comparisons(groups)
@@ -474,6 +490,8 @@ def locked_block(question, parameters, last_years, definitions):
     figures = [figure_line(results) for results in groups.values()] + beyond
     definition_lines = [definition_line(m, definitions) for m in measures if m in definitions]
     parts = []
+    if parameters.get("nearest") and measures:
+        parts.append(NEAREST.format(measures="; ".join(MEASURES[m]["description"] for m in measures)))
     if premise:
         parts.append(premise)
     parts.append("Figures (calculated from the data)\n" + ("\n".join(figures) or "- none"))

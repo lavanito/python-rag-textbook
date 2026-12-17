@@ -40,7 +40,7 @@ from ragbook.ch05_hybrid_search import hits_at, saved_question_embedder  # noqa:
 from ragbook.ch08_filters import FilteredSearch, edition_filter, licence_filter, reachable  # noqa: E402
 from ragbook.ch11_prompts import load_answers                          # noqa: E402
 from ragbook.ch14_answer_checks import NO_EXPLANATION                  # noqa: E402
-from ragbook.ch13_model_tool import PARAMETER_FILE                     # noqa: E402
+from ragbook.ch13_model_tool import reply_parameters                   # noqa: E402
 from ragbook.ch15_token_cost import cost_of_runs, failed_checks, score_table  # noqa: E402
 
 OUT = REPO / "app" / "data" / "traces.json"
@@ -71,6 +71,12 @@ def step(name, outputs, means=NO_MODEL, tokens_in=0, tokens_out=0, seconds=None)
             "tokens_out": tokens_out, "seconds": None if seconds is None else round(seconds, 1)}
 
 
+def corrected_runs():
+    """The corrected run of December 2026 by question and use mode; empty until it is run."""
+    path = ANSWERS / "corrected_explanations.jsonl"
+    return {(r["id"], r["use_mode"]): r for r in load_answers(path)} if path.exists() else {}
+
+
 def saved_runs():
     """The saved explanation runs by use mode and question id; commercial falls back to non-commercial."""
     non_commercial = {r["id"]: r for r in load_answers(ANSWERS / "a5_explanations.jsonl")}
@@ -91,6 +97,8 @@ def trace(reply, mode, parameters, corpus, runs):
     if data["evidence"]:
         lines.append(step("evidence", {"ids": data["evidence"]}))
     saved = runs[mode].get(reply["id"])
+    if (reply["id"], mode) in corrected_runs() or data["explanation"]["status"] == "awaiting the corrected run":
+        saved = corrected_runs().get((reply["id"], mode))     # the old attempts belong to the old locked block
     attempts = saved["attempts"] if saved else []
     for number, attempt in enumerate(attempts, start=1):
         lines.append(step(f"explanation, attempt {number}", {"failed_checks": failed_checks(attempt["checks"])},
@@ -171,7 +179,7 @@ def contrast():
 
 def build():
     replies = json.loads((REPO / "app" / "data" / "bank_replies.json").read_text(encoding="utf-8"))["replies"]
-    parameters = {p["id"]: p for p in load_passages(PARAMETER_FILE)}
+    parameters = reply_parameters()
     corpus, runs, names = load_corpus(), saved_runs(), page_names()
     return {
         "note": "Written by tools/build_traces.py; do not edit by hand.",

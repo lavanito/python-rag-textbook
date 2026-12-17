@@ -20,8 +20,8 @@
    "R5>R2": 1,
    "R6": 1
   },
-  "measures": 16,
-  "measures_exact": 10,
+  "measures": 18,
+  "measures_exact": 12,
   "measures_proxy": 3,
   "measures_no_figure": 3,
   "figures_by_band": {
@@ -89,10 +89,10 @@
    }
   ],
   "graph": {
-   "vocabulary_terms": 63,
+   "vocabulary_terms": 65,
    "classes": 5,
    "relations": 13,
-   "facts": 119
+   "facts": 125
   }
  },
  "caveats": [
@@ -118,7 +118,7 @@
   },
   {
    "title": "Some measures have only a stand-in or no figure",
-   "text": "Of 16 measures, 10 have an exact figure, 3 a stand-in (proxy, rated at most Low) and 3 no figure. Questions that need a stand-in or a missing figure are passed to an analyst."
+   "text": "Of 18 measures, 12 have an exact figure, 3 a stand-in (proxy, rated at most Low) and 3 no figure. Questions that need a stand-in or a missing figure are passed to an analyst."
   },
   {
    "title": "Explanations come from a small language model and are often dropped",
@@ -126,7 +126,7 @@
   },
   {
    "title": "The knowledge graph is kept in three boxes",
-   "text": "The knowledge graph is kept in three boxes, in the order of Talisman's ontology pipeline. The CBox holds 63 controlled vocabulary terms in SKOS, with a first taxonomy and a thesaurus; the TBox holds five classes and thirteen relations in RDFS, with SHACL shapes; and the ABox holds the entities and 119 facts, each with its evidence. In tests, the ABox is checked against the shapes, and the files used for search are checked to be rebuilt from the boxes byte for byte. The method follows Talisman (2026), Ontology Pipeline."
+   "text": "The knowledge graph is kept in three boxes, in the order of Talisman's ontology pipeline. The CBox holds 65 controlled vocabulary terms in SKOS, with a first taxonomy and a thesaurus; the TBox holds five classes and thirteen relations in RDFS, with SHACL shapes; and the ABox holds the entities and 125 facts, each with its evidence. In tests, the ABox is checked against the shapes, and the files used for search are checked to be rebuilt from the boxes byte for byte. The method follows Talisman (2026), Ontology Pipeline."
   }
  ]
 }

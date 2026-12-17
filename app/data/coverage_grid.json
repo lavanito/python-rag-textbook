@@ -1,5 +1,5 @@
 {
- "title": "Coverage: 16 measures by six economies",
+ "title": "Coverage: 18 measures by six economies",
  "edition": "latest",
  "economies": {
   "USA": "United States",
@@ -652,6 +652,104 @@
    },
    "how_it_differs": "the trend is growth from 2000 to 2007 only, because the data start in 2000; a study may use a longer period and another method",
    "best_data": "the study the question cites"
+  },
+  {
+   "measure": "nni_share_of_gdp",
+   "description": "NNI as a share of GDP",
+   "unit": "per cent of GDP",
+   "cells": {
+    "USA": {
+     "kind": "exact",
+     "first": 2000,
+     "last": 2025,
+     "nowcast_from": 2022,
+     "dqr_last_year": "Medium"
+    },
+    "EA21": {
+     "kind": "exact",
+     "first": 2000,
+     "last": 2025,
+     "nowcast_from": 2022,
+     "dqr_last_year": "Medium"
+    },
+    "GBR": {
+     "kind": "exact",
+     "first": 2000,
+     "last": 2025,
+     "nowcast_from": 2019,
+     "dqr_last_year": "Medium"
+    },
+    "JPN": {
+     "kind": "exact",
+     "first": 2000,
+     "last": 2025,
+     "nowcast_from": 2022,
+     "dqr_last_year": "Medium"
+    },
+    "CHN": {
+     "kind": "exact",
+     "first": 2000,
+     "last": 2025,
+     "nowcast_from": 2022,
+     "dqr_last_year": "Medium"
+    },
+    "IND": {
+     "kind": "exact",
+     "first": 2000,
+     "last": 2025,
+     "nowcast_from": 2022,
+     "dqr_last_year": "Low"
+    }
+   }
+  },
+  {
+   "measure": "gdp_growth_split",
+   "description": "Growth in GDP at current prices from the year before, split into prices and volumes",
+   "unit": "log points",
+   "cells": {
+    "USA": {
+     "kind": "exact",
+     "first": 2001,
+     "last": 2025,
+     "nowcast_from": null,
+     "dqr_last_year": "High"
+    },
+    "EA21": {
+     "kind": "exact",
+     "first": 2001,
+     "last": 2025,
+     "nowcast_from": null,
+     "dqr_last_year": "High"
+    },
+    "GBR": {
+     "kind": "exact",
+     "first": 2001,
+     "last": 2025,
+     "nowcast_from": null,
+     "dqr_last_year": "High"
+    },
+    "JPN": {
+     "kind": "exact",
+     "first": 2001,
+     "last": 2025,
+     "nowcast_from": null,
+     "dqr_last_year": "High"
+    },
+    "CHN": {
+     "kind": "exact",
+     "first": 2001,
+     "last": 2025,
+     "nowcast_from": null,
+     "dqr_last_year": "Medium"
+    },
+    "IND": {
+     "kind": "exact",
+     "first": 2001,
+     "last": 2025,
+     "nowcast_from": null,
+     "dqr_last_year": "Low"
+    }
+   }
   },
   {
    "measure": "terms_of_trade",

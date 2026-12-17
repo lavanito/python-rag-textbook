@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>National income questions</title>
-<meta name="claude:search" content="A demonstration of Governed RAG on national income data: what it is, a comparison with plain RAG, use cases, a pilot checklist and value report, operating limits and a review list. Short pages each answer one question about the method, and an Ask view shows replies with sources and data quality ratings. Black text on white, two rows of section links.">
+<meta name="claude:search" content="A demonstration of Governed RAG on national income data: what it is, a comparison with and without definitions, use cases, a pilot checklist and value report, operating limits and a review list. Short pages each answer one question about the method, and an Ask view shows replies with sources and data quality ratings. Black text on white, two rows of section links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -112,7 +112,7 @@ dl.glossary dt:target{background:var(--panel)}
 .facts dd{margin:0;max-width:76ch}
 @media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd{margin-bottom:.7em}}
 .settings[hidden]{display:none}
-#comparison td.n,#review td.n{width:9em}
+#review td.n{width:9em}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.reply{transition:opacity .15s}.reply.busy{opacity:.5}}
@@ -510,17 +510,20 @@ function showConcept(p) {
     `<h4>${esc(W("concept_book"))}</h4><ul>${p.book.map((b) => `<li><a href="${esc(b.url)}">${esc(b.section)}</a></li>`).join("")}</ul>`;
   $("concept-body").innerHTML = html;
 }
-const cmp = D.comparison, cmpCell = (n, of) => n === null ? esc(W("comparison_na")) : esc(`${n} of ${of || cmp.questions}`);
-$("comparison-body").innerHTML = `<h2>${esc(W("nav_comparison"))}</h2><p>${esc(fill(W("comparison_intro"), { questions: cmp.questions, figures: cmp.kinds.figure, definitions: cmp.kinds.quoted, sent_back: cmp.kinds.sent_back }))}</p>` +
-  `<p>${esc(W("comparison_fair"))}</p>` +
-  `<div class="scroll"><table class="stack"><thead><tr><th>${esc(W("comparison_item"))}</th><th class="n">${esc(H.governed)}</th><th class="n">${esc(H.plain)}</th></tr></thead><tbody>` +
-  cmp.rows.map((r) => `<tr><td>${esc(r.text + draftMark(r.status === "draft", "comparison_rows: " + r.id))}</td><td class="n">${cmpCell(r.governed, r.out_of)}</td><td class="n">${cmpCell(r.plain, r.out_of)}</td></tr>`).join("") + "</tbody></table></div>" +
-  `<h3>${esc(W("comparison_replies"))}</h3><div class="steps">` + cmp.replies.map((r) => `<details data-compare="${esc(r.id)}"><summary>${esc(bankById[r.id].question)}</summary></details>`).join("") + "</div>";
-for (const d of $("comparison-body").querySelectorAll("[data-compare]")) d.addEventListener("toggle", () => {
-  if (!d.open || d.querySelector(".two")) return;      // written when first opened, to keep the page light
-  const r = cmp.replies.find((x) => x.id === d.dataset.compare);
-  d.insertAdjacentHTML("beforeend", twoReplies(bankById[r.id].modes[cmp.use_mode].page, r.plain, r.passages, r.cut ? W("comparison_cut") : null));
-});
+const cmp = D.comparison, cmpRuns = ["claude_without", "claude_with", "gemini_without", "gemini_with"], cmpN = { questions: cmp.questions };
+const cmpFig = (n) => n === null ? esc(W("comparison_left_out")) : esc((n < 0 ? "\u2212" : "") + Math.abs(n).toFixed(1));
+const cmpHeads = cmpRuns.map((r) => W("comparison_" + r));
+$("comparison-body").innerHTML = `<h2>${esc(W("nav_comparison"))}</h2><p class="lead">${esc(W("comparison_thesis"))}</p><p>${esc(fill(W("comparison_intro"), cmpN))}</p>` +
+  table([W("comparison_item"), ...cmpHeads], cmp.counts.map((c) => [esc(W("comparison_" + c.mark)), ...cmpRuns.map((r) => esc(String(c[r])))])) +
+  ["changed", "remaining", "not_tested", "limits"].map((k) => `<p>${esc(fill(W("comparison_" + k), cmpN))}</p>`).join("") +
+  `<h3>${esc(W("comparison_example"))}</h3><p class="q">${esc(cmp.rows[2].text)}</p>` +
+  table(["", W("comparison_without"), W("comparison_with")], [
+    ...["years", "edition"].map((k) => [W("comparison_" + k), W(`comparison_${k}_without`), W(`comparison_${k}_with`)].map(esc)),
+    [W("comparison_deflator_used"), W("comparison_deflator_without"), W("comparison_deflator_with")].map(esc),
+    ...cmp.japan.map((r) => [esc(W("comparison_" + r.id.toLowerCase())), cmpFig(r.without), cmpFig(r.with)].map((c) => r.id === "total" ? `<strong>${c}</strong>` : c)),
+    [W("comparison_quality"), W("comparison_quality_without"), W("comparison_quality_with")].map(esc)]) +
+  `<p>${esc(W("comparison_example_note"))}</p><details><summary>${esc(fill(W("comparison_marks"), cmpN))}</summary>` +
+  table([W("comparison_question"), ...cmpHeads], cmp.rows.map((r) => [esc(`${r.question}. ${r.text}`), ...cmpRuns.map((k) => esc(W("comparison_" + r[k])))])) + "</details>";
 const uc = D.use_cases, ucSource = Object.fromEntries(uc.sources.map((s) => [s.id, s]));
 $("use-cases-body").innerHTML = `<h2>${esc(W("nav_use_cases"))}</h2><p class="lead">${esc(W("use_cases_thesis"))}</p><p>${esc(W("use_cases_intro"))}</p>` +
   uc.rows.map((u) => `<article class="usecase"><h3>${esc(u.question)}</h3><dl class="facts">` +

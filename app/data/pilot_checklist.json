@@ -42,7 +42,7 @@
    "part": "Pilot checklist",
    "area": "Data",
    "text": "Which datasets the pilot covers, each with its definition, source and owner; how each edition (version) of the data is kept, and whether an answer can be shown as it was on an earlier date",
-   "example": "6 economies; 13 measures with figures, 3 more listed without; 2 editions stored in full; annual only",
+   "example": "6 economies; 15 measures with figures, 3 more listed without; 2 editions stored in full; annual only",
    "full_scale": "Rows 1, 2, 14, 16",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },
@@ -60,7 +60,7 @@
    "part": "Pilot checklist",
    "area": "Documents and knowledge graph",
    "text": "Which documents are in scope and which role may add or remove them; that the names of things and the relations between them are kept in one place and checked before use",
-   "example": "57 passages from 10 sources; 66 entities, 130 triples, 13 relations; checked by SHACL shapes",
+   "example": "57 passages from 10 sources; 68 entities, 136 triples, 13 relations; checked by SHACL shapes",
    "full_scale": "Rows 4, 6, 15",
    "approved": "yes (Lavan, 16 Dec 20:05, in chat)"
   },

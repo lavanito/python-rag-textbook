@@ -177,7 +177,7 @@ function planCalls(figures, parameters) {
     years = [...new Set(years.filter((y) => figures.first_year <= y && y <= last))].sort((a, b) => a - b);
     if (years.length === 0) continue;
     for (const measure of measures) {
-      const start = measure === "nni_growth" ? years[0] + 1 : years[0];
+      const start = measure in figures.splits ? years[0] + 1 : years[0];
       const span = [];
       if (years.length > 1) for (let y = start; y <= years[years.length - 1]; y++) span.push(y);
       else span.push(...years);
@@ -219,6 +219,9 @@ function weakest(figures, results) {
 }
 
 function partsText(figures, parts, band) {
+  if (parts.prices !== null && parts.prices !== undefined) {
+    return ["prices", "volumes"].map((name) => `${figures.part_names[name]} ${show(parts[name], band, { rate: true })}`).join(", ");
+  }
   let text = ["C1a", "C2", "C4"].map(
     (name) => `${figures.part_names[name]} ${show(parts[name], band, { rate: true })}`).join(", ");
   if (["C4a", "C4b", "C4c"].every((name) => parts[name] !== null && parts[name] !== undefined)) {
@@ -234,7 +237,7 @@ function figureLine(figures, results) {
   const band = bandOf(figures, low.dqr_band);
   const flags = [...new Set(results.flatMap((r) => r.flags))].sort();
   let value;
-  if (first.measure === "nni_growth") {
+  if (first.measure in figures.splits) {
     const parts = {};
     for (const name of Object.keys(figures.part_names)) {
       parts[name] = results.some((r) => r.parts[name] === null || r.parts[name] === undefined)
@@ -310,13 +313,13 @@ function overTime(figures, results) {
   const band = minBand(figures, results);
   const name = nameOf(figures, first.economy);
   const description = figures.measures[first.measure].description;
-  if (first.measure === "nni_growth") {
+  if (first.measure in figures.splits) {
     const total = sum(results.map((r) => r.value));
     const way = direction(figures, total);
     const words = { up: "grew", down: "shrank", none: "was unchanged" }[way];
     const note = way === "none" ? "" : `; ${sizeNote(figures, total, "change")}`;
     return { kind: "growth", direction: way,
-             text: `- ${name}, real NNI per head: ${words} from ${first.year - 1} to ${last.year} ` +
+             text: `- ${name}, ${figures.splits[first.measure]}: ${words} from ${first.year - 1} to ${last.year} ` +
                    `(${show(total, band, { rate: true })} log points${note}).` };
   }
   if (results.length === 1) return null;
@@ -435,7 +438,7 @@ function assumed(text, downWords, upWords) {
   return null;
 }
 
-function premiseLine(question, items) {
+function premiseLine(figures, question, items) {
   let text = question.toLowerCase();
   const compare = assumed(text, COMPARE_DOWN, COMPARE_UP);
   text = text.replace(COMPARE_DOWN, " ").replace(COMPARE_UP, " ");
@@ -447,6 +450,11 @@ function premiseLine(question, items) {
   }
   if (compare === "up" && !betweenWays.has("up") && betweenWays.has("down")) {
     return "The question assumes it caught up or is ahead; the figures show it lost ground or is behind.";
+  }
+  if (change && changeWays.size && !items.some((i) => ["time", "growth"].includes(i.kind))) {
+    // Only a comparison of editions: it says nothing about earlier revisions.
+    const moved = [...changeWays].some((way) => way !== "none");
+    return !changeWays.has(change) && moved ? figures.wording.earlier_revision[change] : null;
   }
   if (change === "down" && !changeWays.has("down") && changeWays.has("up")) {
     return "The question assumes a fall; the figures show a rise.";
@@ -499,7 +507,7 @@ function fetchFigures(figures, parametersIn) {
 function lockedBlock(figures, question, parameters) {
   const [groups, problems, beyond, escalated] = fetchFigures(figures, parameters);
   const items = comparisons(figures, groups);
-  const premise = premiseLine(question, items);
+  const premise = premiseLine(figures, question, items);
   const measures = [];
   for (const key of groups.keys()) {
     const measure = key.split("|")[1];
@@ -508,6 +516,9 @@ function lockedBlock(figures, question, parameters) {
   const figureLines = [...[...groups.values()].map((results) => figureLine(figures, results)), ...beyond];
   const definitionLines = measures.filter((m) => m in figures.definitions).map((m) => definitionLine(figures, m));
   const parts = [];
+  if (parameters.nearest && measures.length) {
+    parts.push(figures.wording.nearest.replace("{measures}", measures.map((m) => figures.measures[m].description).join("; ")));
+  }
   if (premise) parts.push(premise);
   parts.push("Figures (calculated from the data)\n" + (figureLines.join("\n") || "- none"));
   if (items.length) parts.push("Comparisons (calculated from the figures)\n" + items.map((i) => i.text).join("\n"));

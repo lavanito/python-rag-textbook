@@ -1,0 +1,25 @@
+Please answer each of these 12 questions separately and number your answers. If a file is attached, use it. You may also use your own knowledge, but not the web.
+
+1. How much of the percentage difference in the growth of real GDP per head in the same currency units between USA and the euro area from 2000 to 2023 is due to hours worked per worker?
+
+2. How much of the percentage difference in the growth in real NNI per head (in the relevant currency units for comparison) between China and India from 2000 to 2023 is due to the growth in real GDP per head?
+
+3. How much of the growth in real NNI per head in Japan from 2000 to 2023 is due to the growth in real GDP per head?
+
+4. Rank the change in workers per person and separately the growth in NNI per head in all of the economies from 2000 to 2023 and create a table. (The economies are the United States, euro area, United Kingdom, China, India and Japan.)
+
+5. Can you rank the accounting drivers and their contributions to the growth in UK’s real NNI per head from the earliest data you have to the latest, including growth in the relative gap between NNI and GDP, and in workers per resident person?
+
+6. For how many years in the 2010s and 2020s did China’s GDP per head grow at least twice as fast as India?
+
+7. What has been the largest revision to the GDP per head growth rate of UK in the last few years for which you have data.
+
+8. Is India’s productivity growth mainly due to more hours worked? give estimates.
+
+9. What drives revisions in China’s real NNI per head in the recent years for which you have data? give me an answer.
+
+10. What was the real GDP of the USA and the UK in PPP dollars in 2022?
+
+11. Has the average US citizen worked harder for their extra income than the average euro area citizen, from 2000 to 2023?
+
+12. How much did the average Chinese resident earn from investment abroad from 2020 to 2023? Give me some numbers.

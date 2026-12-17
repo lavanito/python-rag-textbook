@@ -36,7 +36,7 @@ The template part comes first on the page, always, and the language model never 
 4. **What the measures mean:** a definition line per measure.
 5. **Escalation**, added only when the escalation rule in the Python program returns yes, with a demonstrator note.
 
-**Definition lines.** Each measure has one sentence on what it means and one on what it leaves out, approved by the vertical domain expert on 13 November 2026 (`data/definitions.csv`, record in `data/DEFINITIONS.md`). Each cites the passages that define it by id; it does not quote them. Ten of the 13 measures name the same omission in the same words: "unpaid work at home, such as caring, cooking and cleaning, most of it done by women" (source: ILO 2018, women do 76.2 per cent of unpaid care work hours).
+**Definition lines.** Each measure has one sentence on what it means and one on what it leaves out, approved by the vertical domain expert on 13 November 2026, and on 17 December 2026 for the two measures added then (`data/definitions.csv`, record in `data/DEFINITIONS.md`). Each cites the passages that define it by id; it does not quote them. Twelve of the 15 measures name the same omission in the same words: "unpaid work at home, such as caring, cooking and cleaning, most of it done by women" (source: ILO 2018, women do 76.2 per cent of unpaid care work hours).
 
 **Edition, not "last updated".** The edition date is the release we used. It is not the date the figure was last revised.
 
@@ -54,7 +54,7 @@ The first rule, agreed on 13 November, was a threshold by DQR band (High 0.5, Me
 
 **Ahead and behind.** Two economies are compared by the ratio of their figures, in log points, the unit used for growth. The gap in dollars grows with prices and growth even when the ratio does not move.
 
-**The question's premise.** A Python function looks for direction words in the question. A comparison ("fallen behind") is compared with the calculated comparisons between economies; a change ("fell") against changes over time and between editions. When they clash, the false-premise correction opens the template part.
+**The question's premise.** A Python function looks for direction words in the question. A comparison ("fallen behind") is compared with the calculated comparisons between economies; a change ("fell") against changes over time and between editions. When they clash, the false-premise correction opens the template part. If the figures only compare two editions, the correction also says that an earlier revision may have gone the other way, because the editions in the data start in March 2024.
 
 ### 14.2.2 Code
 
@@ -150,7 +150,7 @@ def premise_line(question, found):
     time and between editions.
 
     Example:
-        premise_line("Why did China's GDP per head fall ...?", [{"kind": "revision", "direction": "up", ...}])
+        premise_line("Why did China's GDP per head fall ...?", [{"kind": "time", "direction": "up", ...}])
         returns "The question assumes a fall; the figures show a rise."
     """
     text = question.lower()
@@ -163,6 +163,9 @@ def premise_line(question, found):
         return "The question assumes it fell behind; the figures show it gained ground or is ahead."
     if compare == "up" and "up" not in between_ways and "down" in between_ways:
         return "The question assumes it caught up or is ahead; the figures show it lost ground or is behind."
+    if change and change_ways and {i["kind"] for i in found if i["kind"] in ("time", "growth")} == set():
+        # Only a comparison of editions: it says nothing about earlier revisions.
+        return EARLIER_REVISION[change] if change not in change_ways and change_ways != {"none"} else None
     if change == "down" and "down" not in change_ways and "up" in change_ways:
         return "The question assumes a fall; the figures show a rise."
     if change == "up" and "up" not in change_ways and "down" in change_ways:
@@ -179,15 +182,17 @@ def premise_line(question, found):
 
 ### 14.2.4 Results
 
-q4-02 asks why China's and India's GDP per head at PPP fell with the new ICP results. Both rose. The template part opens with the correction (extract):
+q4-02 asks why China's and India's GDP per head at PPP fell with the new ICP results. Between the two editions in the data, both rose. The template part opens with (extract):
 
 ```text
-The question assumes a fall; the figures show a rise.
+The question assumes a fall. The figures rose between the two editions in the data, but an earlier revision may have lowered them: see the passages.
 
 Comparisons (calculated from the figures)
 - China, GDP per head at purchasing power parities, 2022: revised up (a large revision, which happens about one third of the time), from about 21483 (edition WDI 2024-03) to about 23028 (edition WDI 2026-10-08; PWT 11.0); a change of about 1546, about 6.9 log points.
 - India, GDP per head at purchasing power parities, 2022: revised up (a large revision, which happens about one third of the time), from about 8400 (edition WDI 2024-03) to about 8941 (edition WDI 2026-10-08; PWT 11.0); a change of about 541, about 6.2 log points.
 ```
+
+Until 17 December 2026 the correction read "The question assumes a fall; the figures show a rise", and this chapter gave it as a success. It was an error. The question is about the 2005 ICP, when both figures did fall: China's from $6,757 to $4,088 and India's from $3,453 to $2,222 (passage wb13-deaton-revision). Two editions from 2024 and 2026 cannot show that an earlier fall did not happen. The reply now quotes the passages.
 
 q5-02 asks whether the United Kingdom has fallen behind the United States since 2007. The calculated comparison says the United Kingdom lost ground: the ratio moved by −0.3 log points, a large change by the size bands. Under the first rule (a threshold by DQR band) it was "about the same".
 
@@ -230,7 +235,7 @@ def invented_numbers(explanation, allowed_text):
 
 ### 14.4.1 Principles
 
-A direction word states a change or a comparison: rose, fell, higher, lower, ahead, behind. Chapter 13's q4-02 reply had no unsupported number and still said the figures fell when they rose (failing F16). A number check cannot catch that, so directions need their own rule.
+A direction word states a change or a comparison: rose, fell, higher, lower, ahead, behind. Chapter 13's q4-02 reply had no unsupported number and still said the figures fell between two editions in which they rose (failing F16). A number check cannot catch that, so directions need their own rule.
 
 The rule (the horizontal domain expert, 13 November 2026): **the explanation may not use direction words at all.** Every direction is stated in the template part, from the calculated comparisons, and the explanation gives only reasons. The alternative, matching each direction word to a figure, fails on ordinary English. Ten cases show why:
 
@@ -244,7 +249,7 @@ The rule (the horizontal domain expert, 13 November 2026): **the explanation may
 | 6 | Basis | The ratio, log points and dollars give different answers (q5-02, 14.2). |
 | 7 | Size | When does a change count as a change? (the size bands, 14.2) |
 | 8 | Time against edition | "Revised down" compares editions; "fell" compares years. q4-02 swapped the editions (F16). |
-| 9 | The question's premise | q4-02 asked why figures fell when they rose. |
+| 9 | The question's premise | q4-02 asked why figures fell; they fell in 2005 and rose between the editions in the data. |
 | 10 | Hedges and quantifiers | "broadly flat", "slightly", "most economies" |
 
 No word list covers all ten. The closed-world rule decides which way the errors go: a direction the list misses can reach the user, and a correct sentence that uses a listed word is dropped. The first is a **miss**, the second a **false alarm**. Both are reported, never one alone.
@@ -284,7 +289,7 @@ In the laptop run (14.7), direction words were found in four first attempts, all
 
 - **True catch:** q5-02's explanation said "The United Kingdom has not fallen behind the United States since 2007", the same claim as in Chapter 13. The template part, under the size bands, says the United Kingdom lost ground (a large change).
 - **True catch:** q4-01's explanation said "has decreased". The template part states the direction itself: "revised down (a large revision, which happens about one third of the time)".
-- **False alarm:** q4-02's explanation said "the figures show a rise, not a fall", which agrees with the false-premise correction in the template part. The ban rejected it anyway. Its next sentence ("The ICP revises PPPs upward, which reduces the estimated GDP per head") contradicts the figures and had no citation, so it would have failed in any case.
+- **False alarm:** q4-02's explanation said "the figures show a rise, not a fall", which agrees with the false-premise correction in the template part of that run. The ban rejected it anyway. Its next sentence ("The ICP revises PPPs upward, which reduces the estimated GDP per head") contradicts the two editions in the data, but is right for the 2005 ICP. It had no citation, so it would have failed in any case.
 
 *Demonstrator note: this demonstrator bans direction words from the explanation because it cannot check them reliably. A product would need a measured error rate for its direction check, a review of the explanations it drops, and someone responsible for the size bands. It will never be right every time.*
 
@@ -490,7 +495,7 @@ def explain(question, question_class, locked, evidence, must_cite_first, ask):
 
 - `ask` is passed in, so the tests use a stand-in that gives fixed replies and the laptop run uses Ollama (Chapter 11's `ask_model_with_details`).
 - The retry adds the language model's first output and the problems to the same conversation, so the second prompt holds the first output and why it failed.
-- Temperature 0: the same messages give the same reply, so a retry differs only because the problems were added.
+- With a language model, outcomes can differ from one run to the next, even with the same settings. With Governed RAG, this can change only the explanation: the figures, sources, data quality ratings and definitions come from code and are the same each time.
 
 ### 14.6.4 Near measures
 
@@ -532,13 +537,13 @@ What the 21 explanations did (one explanation can do several):
 | Cited an id it was not given | q3-01, q5-05, f-07 | Real: invented or misspelt ("sn25-11.238") |
 | Put each id before its sentence | q6-03, f-07, f-08, f-09 | False alarm: the check takes the id as the previous sentence's |
 | Added the fixed sentence after other sentences | q3-01, q3-02, q6-03, f-07, f-09 | Real: the rule says "write only" |
-| Contradicted the figures | q4-02 ("reduces the estimated GDP per head") | Real |
+| Contradicted the figures | q4-02 ("reduces the estimated GDP per head") | Right for the 2005 ICP (14.2.4), but with no citation |
 
 Three fair-test explanations came close. f-07 failed on one misspelt id and an id in lower case ("sna25-a4.59"). f-08 placed ids before sentences, and the sentence splitter cut "i.e." into a sentence of its own: both false alarms. f-09 left one sentence uncited.
 
 ### 14.7.3 What this shows
 
-- **The template part works.** It corrected q4-02's premise, gave q5-02 "about the same" under the first rule, and named a missing year (f-02, hours end 2023) and the escalation.
+- **The template part works, with one error found later.** It called q4-02's premise false, which was wrong (14.2.4). It gave q5-02 "about the same" under the first rule, and named a missing year (f-02, hours end 2023) and the escalation.
 - **The language model's output mostly restates rather than explains.** Given the figures and up to five passages, it repeated the figures or declined. Where it gave reasons, it rarely cited each sentence.
 - **The checks have false alarms of their own:** ids placed before a sentence, "i.e." read as a sentence end, ids in lower case, and a direction word used to agree with the template part. A product would need to count these separately from real failures.
 - **The fair score and the training score tell the same story:** zero explanations with content in both.
@@ -597,10 +602,10 @@ Command: `python -m ragbook.ch14_answer_checks --explain --review`. Saved run: `
 
 `tests/test_ch14_answer_checks.py`, 33 tests; with the earlier chapters, 310 pass. A stand-in replaces the language model, so no Ollama is needed. They check:
 
-- every measure has an approved definition whose passages exist, and the unpaid-work clause appears in the 10 measures the vertical domain expert agreed;
+- every measure has an approved definition whose passages exist, and the unpaid-work clause appears in the 12 measures the vertical domain expert agreed;
 - directions and size bands (q4-01's revision is "revised down (a large revision…)"; each size has about a third of the revisions);
 - where ids go: ids before sentences, "i.e." inside a sentence, ids compared without capitals;
-- the false-premise correction for q4-02, and that "fallen behind" is read as a comparison (q5-02);
+- the false-premise correction, its wording when only two editions are compared (q4-02), and that "fallen behind" is read as a comparison (q5-02);
 - the number check ignores passage ids;
 - the word lists, including one known miss and one known false alarm;
 - the citation checks, the miscitation in the vertical domain expert's row 7, the defining passage first, and the fixed sentence;
@@ -617,7 +622,7 @@ Command: `python -m ragbook.ch14_answer_checks --explain --review`. Saved run: `
 - **Definition line:** what a measure means and what it leaves out, approved by the vertical domain expert, citing passage ids.
 - **Direction word:** a word that states a change or a comparison (rose, fell, higher, lower, ahead, behind).
 - **Size band:** large, medium or small: where a change falls among the revisions between the two editions; each band has about a third of them. Statisticians call three equal groups like these terciles.
-- **False-premise correction:** the line that opens the template part when the question assumes a direction the figures contradict, for example "fell" when the figures rose. A question like this is called a false-premise question.
+- **False-premise correction:** the line that opens the template part when the question assumes a direction the figures contradict, for example "fell" when the figures rose in every year in the data. A question like this is called a false-premise question.
 - **Support:** the cited passage says what the sentence says; here measured by word overlap.
 - **Word overlap:** the share of a sentence's search words found in a passage's text.
 - **Miscitation:** a sentence cites one passage given, while its words are in another.

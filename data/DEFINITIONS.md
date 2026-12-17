@@ -4,7 +4,7 @@ Roles (18 November 2026): the vertical domain expert judges meaning and data (de
 
 ## `definitions.csv`
 
-One row per measure the NNI model gives (13). Columns: `measure` (code name), `means` (what it means), `leaves_out` (what it leaves out; empty when the definition already says it), `passages` (passage ids that define it, separated by "; "; empty when the corpus has none). Each reply's locked block shows them as "What it means: … What it leaves out: … See …". Passages are cited by id, not quoted.
+One row per measure the NNI model gives (15). Columns: `measure` (code name), `means` (what it means), `leaves_out` (what it leaves out; empty when the definition already says it), `passages` (passage ids that define it, separated by "; "; empty when the corpus has none). Each reply's locked block shows them as "What it means: … What it leaves out: … See …". Passages are cited by id, not quoted.
 
 | Date | Change | Decided by |
 |---|---|---|
@@ -13,6 +13,7 @@ One row per measure the NNI model gives (13). Columns: `measure` (code name), `m
 | 13 Nov 2026 | Unpaid work at home named in every measure it touches: "unpaid work at home, such as caring, cooking and cleaning, most of it done by women" (ILO, *Care work and care jobs for the future of decent work*, 2018: women do 76.2 per cent of unpaid care work hours). No corpus passage yet covers it. | Vertical domain expert |
 | 13 Nov 2026 | GNI total: "at the official exchange rate" removed; the World Bank's note for NY.GNP.MKTP.CD (sent by the vertical domain expert) does not say which rate converts it. Population checked against the World Bank's metadata (de facto, mid-year). | Vertical domain expert, the AI coding assistant |
 | 13 Nov 2026 | All 13 rows approved in chat ("i agree", 09:24), not in the spreadsheet. | Vertical domain expert |
+| 17 Dec 2026 | Two measures added: NNI as a share of GDP (asked for by q6-03) and growth in GDP at current prices, split into prices and volumes (asked for by q3-02). Definitions, formulas and ratings approved in chat (18:36). Ratings: no new reason. NNI as a share of GDP takes the weaker of GNI and NNI (purpose P4) and real GDP; the growth split takes real GDP (purpose P1). GDP at current prices and the GDP deflator have no rating of their own, so they follow real GDP, as the consumption deflator does (26 October 2026). | Vertical domain expert |
 
 ## `answers/ch14_support_judgements.csv`
 

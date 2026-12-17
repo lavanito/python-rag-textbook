@@ -1,9 +1,0 @@
-id,text,status
-figure,"Questions routed to the NNI model: replies showing a figure with its source, edition and data quality rating",approved
-quoted,"Definition questions: replies quoting passages word for word, each with its edition and licence",approved
-sent_back,Questions that cannot be answered as asked: replies that clarify or escalate,approved
-explained,"Explanations shown, other than the fixed sentence, out of the questions sent to the language model for an explanation",approved
-nothing,"All questions: replies with no figure, passage or explanation, although not clarified or escalated",approved
-uncited,All questions: replies with at least one sentence that cites no passage,approved
-not_supplied,All questions: replies citing a passage that was not supplied,approved
-cut,All questions: replies stopped at the reply limit,approved

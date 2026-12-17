@@ -1,90 +1,66 @@
-"""Build the comparison of Governed RAG with plain RAG (gate A6p).
+"""Build the comparison with and without definitions, rules and ratings.
 
-Run from the repository folder, after tools/build_bank_replies.py:
+Run from the repository folder:
     python tools/build_comparison.py
-It writes app/data/comparison.json: every bank question with a saved plain RAG
-reply (Chapter 11's run and the A6p run), that reply, and counts over the same
-questions for both. Each count is worked out from the saved replies with
-Chapter 11's citation check or by reading the reply's fixed parts; no reply is
-judged good or bad here. Two limits of the comparison are written beside it on
-the page: plain RAG was supplied with passages only, never with the figures,
-and 32 of the 42 questions are definition questions. The Governed RAG reply is
-read by the page from bank_replies.json, so it is kept in one place.
+It writes app/data/comparison.json from the outcome test of 17 December 2026
+(data/outcome_test/round-2/): the 12 questions, the marks agreed with the
+vertical domain expert, counts of each mark, and the Japan example, whose
+figures are added up from app/data/figures.json.
 
-Numbers in neither the question nor the passages are not counted: the four
-replies flagged by Chapter 14's check were read on 16 Dec 2026, and every one
-is a false alarm (a year in an edition's name, or part of a cut-off citation).
+The marking rules fixed before the runs had no mark "deflator": those replies
+were counted as wrong. The vertical domain expert changed the description
+afterwards (17 December 2026, 18:15); the page says so beside the table.
 """
 
+import csv
 import json
-import sys
+import re
+from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(REPO), str(REPO / "tools")]
-
-from build_concept_pages import plain_rag_replies, read_csv          # noqa: E402
-from ragbook.ch11_prompts import check_citations                     # noqa: E402
-from ragbook.ch14_answer_checks import NO_EXPLANATION                # noqa: E402
-
-BANK = REPO / "app" / "data" / "bank_replies.json"
-ROWS = REPO / "data" / "comparison_rows.csv"
+TEST = REPO / "data" / "outcome_test" / "round-2"
+FIGURES = REPO / "app" / "data" / "figures.json"
 OUT = REPO / "app" / "data" / "comparison.json"
-USE_MODE = "non-commercial"
-SHOWN = {"passed", "passed on retry"}
+MARKS = ("right", "deflator", "partly", "wrong")
+RUNS = ("claude_without", "claude_with", "gemini_without", "gemini_with")
 
 
-def governed_parts(reply):
-    """What one Governed RAG reply shows, read from its fixed parts."""
-    mode = reply["modes"][USE_MODE]
-    locked, explanation = mode["locked"], mode["explanation"]
-    parts = {
-        "figure": any("Source: " in line and "edition" in line and "DQR " in line for line in locked.split("\n")),
-        "quoted": "Edition: " in locked and "Licence: " in locked,
-        "sent_back": reply["route"] in {"clarify", "escalate"},
-        "explained": explanation["status"] in SHOWN and NO_EXPLANATION not in explanation["text"],
-    }
-    parts["nothing"] = not any(parts.values())
-    return parts
+def questions():
+    """The 12 questions, word for word as they were pasted into each chat."""
+    text = (TEST / "questions.txt").read_text(encoding="utf-8")
+    return dict(re.findall(r"^(\d+)\. (.+)$", text, re.M))
+
+
+def added_up(results, edition, last, parts):
+    """The sum of each part of Japan's yearly growth split from 2001 to `last`, in log points."""
+    rows = [results[f"JPN|{year}|nni_growth|{edition}"]["parts"] for year in range(2001, last + 1)]
+    return {part: sum(row[part] for row in rows) for part in parts}
+
+
+def japan():
+    """The example. Without the definitions, the reply left out the deflator mix (C2)."""
+    results = json.loads(FIGURES.read_text(encoding="utf-8"))["results"]
+    without = added_up(results, "archive", 2021, ("C4", "C1a"))
+    given = added_up(results, "latest", 2023, ("C4", "C1a", "C2"))
+    rows = [{"id": i, "without": without.get(i), "with": given[i]} for i in ("C4", "C1a", "C2")]
+    rows.append({"id": "total", "without": sum(without.values()), "with": sum(given.values())})
+    return [{**row, **{k: None if row[k] is None else round(row[k], 1) for k in ("without", "with")}} for row in rows]
 
 
 def build():
-    bank = {r["id"]: r for r in json.loads(BANK.read_text(encoding="utf-8"))["replies"]}
-    plain = {i: r for i, r in plain_rag_replies().items() if i in bank}
-    ids = [i for i in bank if i in plain]
-    governed = [governed_parts(bank[i]) for i in ids]
-    checks = [check_citations(plain[i]["answer"], plain[i]["passage_ids"]) for i in ids]
-    counts = {key: {"governed": sum(g[key] for g in governed)} for key in governed[0]}
-    counts["uncited"] = {"plain": sum(c["uncited_sentences"] > 0 for c in checks)}
-    counts["not_supplied"] = {"plain": sum(c["not_given"] != [] for c in checks)}
-    counts["cut"] = {"plain": sum(plain[i]["done_reason"] == "length" for i in ids)}
-    # Plain RAG has no such part: only passages were supplied, and the whole reply is the language model's output.
-    for key in ("figure", "quoted", "sent_back", "nothing"):
-        counts[key]["plain"] = 0 if key == "figure" else None
-    # An explanation is asked for only where the reply is neither quoted passages, a lookup nor sent back, so the
-    # count is out of those questions. In plain RAG the whole reply is the language model's output (Lavan, 16 Dec).
-    counts["explained"].update(plain=None, out_of=sum(
-        bank[i]["modes"][USE_MODE]["explanation"]["status"] in SHOWN | {"dropped"} for i in ids))
-    # The three checks read text from the language model; a Governed RAG reply here shows none (see "explained").
-    assert counts["explained"]["governed"] == 0, "count the three checks for Governed RAG too"
-    for key in ("uncited", "not_supplied", "cut"):
-        counts[key]["governed"] = None
-    # Each kind of question is counted out of its own number, by the route set in the question bank before any run.
-    routes = [bank[i]["route"] for i in ids]
-    kinds = {"figure": sum("R2" in r for r in routes), "quoted": sum(r == "R4" for r in routes),
-             "sent_back": sum(r in {"clarify", "escalate"} for r in routes)}
-    assert sum(kinds.values()) == len(ids), "a question belongs to no kind"
-    for key, number in kinds.items():
-        counts[key]["out_of"] = number
+    with open(TEST / "marks.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    asked = questions()
+    assert [r["question"] for r in rows] == list(asked), "every question has one row of marks"
+    assert all(r[run] in MARKS for r in rows for run in RUNS)
+    counts = {run: Counter(r[run] for r in rows) for run in RUNS}
     return {
-        "kinds": kinds,
         "note": "Generated by tools/build_comparison.py; do not edit by hand.",
-        "use_mode": USE_MODE,
-        "questions": len(ids),
-        "definition_questions": sum(bank[i]["class"] == "Q2" for i in ids),
-        "rows": [{"id": r["id"], "text": r["text"], "status": r["status"], **counts[r["id"]]} for r in read_csv(ROWS)],
-        "replies": [{"id": i, "class": bank[i]["class"], "plain": plain[i]["answer"],
-                     "passages": plain[i]["passage_ids"], "cut": plain[i]["done_reason"] == "length"} for i in ids],
+        "questions": len(rows),
+        "counts": [{"mark": mark, **{run: counts[run][mark] for run in RUNS}} for mark in MARKS],
+        "rows": [{**r, "text": asked[r["question"]]} for r in rows],
+        "japan": japan(),
     }
 
 

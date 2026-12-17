@@ -7,6 +7,8 @@ real_nni_per_hour,nni,per hour worked,constant PPPs,level,flow,annual,PPPs for h
 nni_growth,nni,per head,volume,growth split into parts,rate of change of a flow,annual,
 real_gdp_growth,gdp,total,volume,growth,rate of change of a flow,annual,GDP at constant local currency prices (NY.GDP.MKTP.KN); no PPPs used (checked 29 Nov)
 gni_total,gni,total,current US dollars,level,flow,annual,"NY.GNP.MKTP.CD: current US dollars at exchange rates, not PPPs"
+nni_share_of_gdp,nni,GDP,current local currency prices,level,flow,annual,a ratio of two flows is a flow (rule of 14 December 2026)
+gdp_growth_split,gdp,total,current local currency prices,growth split into parts,rate of change of a flow,annual,parts: GDP deflator (prices) and real GDP (volumes)
 population_total,,,,,stock,annual,"outside the grid: a population measure, not a national accounts aggregate"
 average_hours,,,,,flow,annual,"outside the grid: a labour measure, not a national accounts aggregate"
 employment_rate,,,,,stock,annual,outside the grid: stand-in measure

@@ -214,7 +214,7 @@ The prompt holds four things:
 - **The 17 series codes,** for R1.
 - **Eleven examples:** one bank question for each class, plus one R1 question, given as earlier turns of the conversation. None is in the test set, and the bank score leaves them out.
 
-The settings are Chapter 11's with temperature 0, so the same question gives the same reply, and a limit of 20 tokens.
+The settings are Chapter 11's with temperature 0 and a limit of 20 tokens. Different runs can still give different outcomes (14.6).
 
 ### 12.4.2 Code
 

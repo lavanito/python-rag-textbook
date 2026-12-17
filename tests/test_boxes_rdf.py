@@ -101,19 +101,19 @@ def test_every_scheme_has_a_title_and_every_concept_one_scheme():
         for prop in [DCTERMS.title, DCTERMS.publisher, DCTERMS.created, DCTERMS.modified]:
             assert CBOX.value(scheme, prop) is not None, (scheme, prop)
     concepts = set(CBOX.subjects(RDF.type, SKOS.Concept))
-    assert len(concepts) == 63          # 60 terms plus the three vague comparison choices (A6)
+    assert len(concepts) == 65          # 63 since A6; two measures added on 17 Dec 2026
     for concept in concepts:
         assert len(list(CBOX.objects(concept, SKOS.inScheme))) == 1, concept
         assert len(list(CBOX.objects(concept, SKOS.prefLabel))) == 1, concept
 
 
 def test_counts_in_the_abox():
-    # 119 typed facts, 57 generated from_manual facts (decision 3), 13 generated
-    # built_from facts (decision 15), all as of 9 Dec 2026
-    assert len(list(ABOX.subjects(RDF.type, RDF.Statement))) == 119 + 57 + 13
+    # 125 typed facts, 57 generated from_manual facts (decision 3), 15 generated
+    # built_from facts (decision 15), all as of 17 Dec 2026
+    assert len(list(ABOX.subjects(RDF.type, RDF.Statement))) == 125 + 57 + 15
     kinds = {"Concept", "Measure", "Manual", "Economy"}
     typed = {s for k in kinds for s in ABOX.subjects(RDF.type, tool.TB[k])}
-    assert len(typed) == 66            # the merged depreciation entity removed at A6
+    assert len(typed) == 68            # 66 since A6; two measures added on 17 Dec 2026
     assert len(list(ABOX.subjects(RDF.type, tool.TB["Passage"]))) == 57
 
 
@@ -129,7 +129,7 @@ def test_exports_follow_the_sources_not_the_values_kept_for_the_book():
 def test_facets_of_the_measures():
     aggregate = tool.CB["facet/aggregate"]
     with_aggregate = set(CBOX.subjects(aggregate, None))
-    assert len(with_aggregate) == 8
+    assert len(with_aggregate) == 10
     assert CBOX.value(tool.CB["real_gdp_growth"], tool.CB["facet/priceBasis"]) == Literal("volume", lang="en")
     assert CBOX.value(tool.CB["gdp_per_head_ppp"], aggregate) == tool.CB["gdp"]
     assert CBOX.value(tool.CB["population_total"], aggregate) is None

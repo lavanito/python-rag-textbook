@@ -23,7 +23,7 @@ from ragbook.ch12_routing import load_last_years
 from ragbook.ch13_model_tool import MEASURES, PARAMETER_FILE, ToolResult, bank_model_questions
 from ragbook.ch14_answer_checks import (
     CODE_WORDS, DEMONSTRATOR_WITHHELD, EXPLAIN_SETTINGS, DIRECTION_WORDS, EXPLANATION_HEADING, NO_EXPLANATION,
-    SIZE_CUTS, WITHHELD, between, check_explanation, check_sentences, comparisons,
+    EARLIER_REVISION, SIZE_CUTS, WITHHELD, between, check_explanation, check_sentences, comparisons,
     concepts_named, defining_passages, definition_line, direction, evidence_for, explain,
     invented_numbers, load_definitions, load_graph, load_judgements, locked_block, overlap,
     passed, premise_line, problems_in_words, recheck_passage_answers, reply_page, revision,
@@ -157,9 +157,15 @@ def test_comparisons_skip_economies_in_the_older_edition():
 
 
 def test_premise_line_names_a_false_premise_f16():
-    rise = [{"kind": "revision", "direction": "up"}]
+    rise = [{"kind": "time", "direction": "up"}]
     assert premise_line("Why did China's GDP per head fall?", rise) == \
         "The question assumes a fall; the figures show a rise."
+    # Two editions say nothing about a revision before the first of them (17 December 2026).
+    revised = [{"kind": "revision", "direction": "up"}]
+    assert premise_line("Why did China's GDP per head fall?", revised) == EARLIER_REVISION["down"]
+    assert premise_line("Why did it rise?", [{"kind": "revision", "direction": "down"}]) == EARLIER_REVISION["up"]
+    assert premise_line("Why did it rise?", revised) is None
+    assert premise_line("Why did it fall?", [{"kind": "revision", "direction": "none"}]) is None
     assert premise_line("How did China's GDP per head change?", rise) is None
 
 
@@ -172,7 +178,7 @@ def test_fallen_behind_is_a_comparison_not_a_fall():
 
 def test_locked_block_for_q4_02_corrects_the_premise(bank, expected, definitions):
     locked = locked_block(bank["q4-02"]["question"], expected["q4-02"], load_last_years(), definitions)
-    assert locked["text"].startswith("The question assumes a fall; the figures show a rise.")
+    assert locked["text"].startswith(EARLIER_REVISION["down"])
     assert sum("revised up" in line for line in locked["comparisons"]) == 2
     assert "What it leaves out" in locked["text"]
 
