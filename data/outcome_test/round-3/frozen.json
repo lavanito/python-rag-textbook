@@ -1,0 +1,8 @@
+{
+ "../round-2/file-1-data-and-passages.md": "b903d61b38e664d064c362bfbe30f89386313c0c44400d5a4dbdcd7e4c54ce2e",
+ "file-b-with-definitions-rules-ratings-no-results.md": "70f50046ffaf84faf513b00588f39dd109e091e589f04795ea5f5b3be800e29c",
+ "../round-2/file-2-with-definitions-rules-ratings.md": "78a085ef6a2f390122ee9a816eaf8ce16529513f8f341366e11f56651b59fa1e",
+ "plan.json": "f5231cc86c4a055ab14d3b3b99855d84f90acefd6d093bc4024c1a29dede0154",
+ "../mark_variation_test.py": "0b4f5cfdc34b0d1cfac3b0161f0ad72587e0947f0682a66a7740e25c3c575a8c",
+ "../run_variation_test.py": "8e62a8df674460d9c6c3ad9ab88e9e77160296c0a80354c0fb1d47176c717ff4"
+}
