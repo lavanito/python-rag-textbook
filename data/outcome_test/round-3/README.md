@@ -26,6 +26,8 @@ The test is 4 questions × 3 files × 6 language models × 5 rounds: 360 replies
 
 - `mark_variation_test.py` reads the answer from each reply's last line and calculates the agreement rate: the share of pairs of replies with the same answer. Replies it cannot read are counted.
 - Whether the basis of the answer is stated is checked with word lists. The vertical domain expert judges 36 replies without seeing the model, the file or the code's result, and the code's miss rate and false-alarm rate are reported.
+- Added on 18 December at 17:32, after the run and before any result had been seen: for the same 36 replies, the vertical domain expert also judges how the reply dealt with what the question left open (ignored it, just right, over-explained). It is not one of the three results below.
+- Also recorded then, as the vertical domain expert's expectation: the arithmetic in the replies is mostly right, and the answers differ because the concepts in the questions can be read in more than one way. The arithmetic is to be checked by code after the judging.
 
 ## What would count against us
 
