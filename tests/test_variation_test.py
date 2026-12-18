@@ -160,3 +160,19 @@ def test_only_cut_off_replies_are_repeated(tmp_path):
     result = repeat.combined(records, run.load_replies(path))
     assert len(result) == 360 and not any(repeat.cut_off(r) for r in result)
     assert sum(r.get("repeated", False) for r in result) == 43
+
+
+def test_the_free_check(tmp_path, capsys):
+    records, path = run.load_replies(repeat.FIRST_RUN), tmp_path / "replies-repeated.jsonl"
+    path.write_text(json.dumps({**repeat.to_repeat(records)[0], "reply": "x"}) + "\n", encoding="utf-8")
+    repeat.check("key", records, path, lambda key: {"limit_remaining": 20})
+    shown = capsys.readouterr().out
+    assert "1 of 43" in shown and "\nREADY" in shown
+    assert (tmp_path / "replies-repeated-copy.jsonl").read_bytes() == path.read_bytes()
+    with pytest.raises(SystemExit, match="limit is too low"):
+        repeat.check("key", records, path, lambda key: {"limit_remaining": 5})
+
+    def refused(key):
+        raise urllib.error.HTTPError("u", 401, "no", {}, io.BytesIO(b""))
+    with pytest.raises(SystemExit, match="refused the key"):
+        repeat.check("key", records, path, refused)
