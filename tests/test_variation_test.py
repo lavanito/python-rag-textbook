@@ -142,3 +142,21 @@ def test_the_sample_hides_the_model_and_the_file(tmp_path, monkeypatch):
     text = (tmp_path / "s.md").read_text()
     assert text.count("# Reply ") == 36
     assert not any(model in text for model in PLAN["models"])
+
+
+repeat = load("repeat_cut_off_replies")
+
+
+def test_only_cut_off_replies_are_repeated(tmp_path):
+    records = run.load_replies(repeat.FIRST_RUN)
+    assert len(records) == 360 and len({run.key_of(r) for r in records}) == 360
+    cut = repeat.to_repeat(records)
+    assert len(cut) == 43 and [r["round"] for r in cut] == sorted(r["round"] for r in cut)
+    path, limits = tmp_path / "r.jsonl", []
+    caller = lambda key, model, parts, longest: limits.append(longest) or answer("FINAL: 1 per cent")
+    repeat.run(PLAN, "key", records, path, caller)
+    repeat.run(PLAN, "key", records, path, caller)
+    assert limits == [80000] * 43
+    result = repeat.combined(records, run.load_replies(path))
+    assert len(result) == 360 and not any(repeat.cut_off(r) for r in result)
+    assert sum(r.get("repeated", False) for r in result) == 43

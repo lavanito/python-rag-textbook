@@ -35,6 +35,14 @@ The test is 4 questions × 3 files × 6 language models × 5 rounds: 360 replies
 
 Any of these is published, and the claim is changed.
 
+## A change after the first run (18 December 2026)
+
+The first run was complete at 12:37: 360 replies, 58.07 dollars, no technical failures. The unchanged replies are in `replies-first-run.jsonl`.
+
+43 of them gave no complete answer: 42 reached the limit of 24,000 tokens and one ended in an error. They were not spread evenly: 29 are from file B, 8 from file A and 6 from file C; 28 are from Gemini 4 Neon, 9 from DeepSeek V4 Pro and 6 from Qwen4 Max. Leaving them out would have made the comparison of files A and B unfair. The limit was our mistake, and it was not applied equally by the providers (some of Grok 4.7's replies are longer than it).
+
+Only these 43 are repeated, with the same wording and a limit of 80,000 tokens (`repeat_cut_off_replies.py`). This was decided from the length of the replies, by model, file and question, before any answer, mark or agreement rate had been looked at.
+
 ## Limits, known before the run
 
 - The questions and the rules come from the same expert. The test can show that the rules make answers agree and their basis visible. It cannot show that this basis is the only right one.
