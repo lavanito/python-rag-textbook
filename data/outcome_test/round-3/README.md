@@ -1,6 +1,6 @@
 # Variation test (round 3 of the outcome test)
 
-Fixed on 18 December 2026, before the first run. Questions, required answers and the three results against us: written or approved by the vertical domain expert, 08:12 and 08:14.
+The files, questions, models, marking rules and the results that would count against us were fixed on 18 December 2026, before the first run. The table of limits was rewritten after the run and before any result had been seen. Questions, required answers and the three results against us: written or approved by the vertical domain expert, 08:12 and 08:14.
 
 ## What is tested
 
@@ -35,21 +35,25 @@ The test is 4 questions × 3 files × 6 language models × 5 rounds: 360 replies
 
 Any of these is published, and the claim is changed.
 
-## A change after the first run (18 December 2026)
+## Limits, and whether they were chosen
 
-The first run was complete at 12:37: 360 replies, 58.07 dollars, no technical failures. The unchanged replies are in `replies-first-run.jsonl`.
+| Limit | Which | Why, or what was done |
+|---|---|---|
+| The models had no web access | Our choice | All had the same data, so different answers come from different choices, not from different sources |
+| File B has the rules but no results | Our choice | Otherwise an answer could be read from the results instead of worked out with the rules |
+| The answers to v-4 were known to differ | Our choice | It is the example shown to readers, so it is tested properly and reported separately. v-1 to v-3 were not tried on any language model before the test was fixed |
+| On v-1, only the worst economy is scored | Our choice | China is best on every measure checked, so the best cannot separate the files. This was calculated after the question was written, and the question was not changed |
+| The models were reached through OpenRouter, not the companies' own apps | Our choice | Every request has the same wording and settings, and others can repeat it |
+| 43 replies were cut off in the first run | Our mistake | The length limit was too low. Only those 43 were asked again, with a higher limit, before any result had been seen (details below) |
+| The same expert wrote the rules and the questions | A weakness that remains | The rules were fixed the day before the questions were written. A second expert would be better |
+| The programs were written with Claude, and a Claude model is one of the six | A weakness that remains | The programs were fixed before the first run and are public, and the vertical domain expert judges the sample |
+| Whether this basis is the only right one | Not what the test is for | The test asks whether written rules make answers agree and show their basis |
+| How well the Governed RAG answers as built | Not what the test is for | Each file is given to the model whole, without a search |
 
-43 of them gave no complete answer: 42 reached the limit of 24,000 tokens and one ended in an error. They were not spread evenly: 29 are from file B, 8 from file A and 6 from file C; 28 are from Gemini 4 Neon, 9 from DeepSeek V4 Pro and 6 from Qwen4 Max. Leaving them out would have made the comparison of files A and B unfair. The limit was our mistake, and it was not applied equally by the providers (some of Grok 4.7's replies are longer than it).
+### The 43 replies asked again
 
-Only these 43 are repeated, with the same wording and a limit of 80,000 tokens (`repeat_cut_off_replies.py`). This was decided from the length of the replies, by model, file and question, before any answer, mark or agreement rate had been looked at.
+The first run ended at 12:37 on 18 December 2026: 360 replies, 58.07 dollars (`replies-first-run.jsonl`). 42 replies reached the limit of 24,000 tokens and one ended in an error. 29 of them are from file B, 8 from file A and 6 from file C; 28 are from Gemini 4 Neon, 9 from DeepSeek V4 Pro and 6 from Qwen4 Max. Leaving them out would have made the comparison of files A and B unfair.
 
-## Limits, known before the run
-
-- The questions and the rules come from the same expert. The test can show that the rules make answers agree and their basis visible. It cannot show that this basis is the only right one.
-- The replies to v-4 differed in round 2, so it was chosen knowing that. It is reported separately. v-1 to v-3 are new and were not tried on any language model before this commit. Figures for them were calculated from the data after they were written, and they were not changed because of those figures.
-- On v-1, China is best on every measure checked, so only the worst is scored.
-- The models are tested through OpenRouter, not in the companies' own chat apps.
-- The test is not of the Governed RAG as built.
-- The program and the marking code were written with Claude, whose company's model is one of the six.
+They were asked again with the same wording and a limit of 80,000 tokens (`repeat_cut_off_replies.py`, `replies-repeated.jsonl`). `replies.jsonl` is the first run with those 43 replaced: 360 replies, all with an answer. The whole test cost 77.13 dollars.
 
 `frozen.json` has the SHA-256 of the three files, the plan and both programs.
