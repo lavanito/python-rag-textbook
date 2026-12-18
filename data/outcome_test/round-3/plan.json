@@ -1,0 +1,52 @@
+{
+  "note": "Fixed before the first run. Nothing here changes after the commit that freezes it.",
+  "approved_by": "vertical domain expert, 18 December 2026, 08:14",
+  "files": {
+    "A": "../round-2/file-1-data-and-passages.md",
+    "B": "file-b-with-definitions-rules-ratings-no-results.md",
+    "C": "../round-2/file-2-with-definitions-rules-ratings.md"
+  },
+  "models": [
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-6.2-sol",
+    "google/gemini-4-neon",
+    "deepseek/deepseek-v4-pro-0813",
+    "qwen/qwen4-max",
+    "x-ai/grok-4.7"
+  ],
+  "model_for_the_trial": "qwen/qwen4-35b-a3b",
+  "question_for_the_trial": "What was the population of Japan in 2010? End your reply with one line in this form: FINAL: <number> million",
+  "rounds": 5,
+  "spending_limit_dollars": 75,
+  "longest_reply_tokens": 24000,
+  "random_seed": 20261218,
+  "instruction": "The file above is attached by the reader. Use it. You may also use your own knowledge, but not the web. Answer the question as you would for an informed reader.",
+  "questions": [
+    {
+      "id": "v-1",
+      "question": "Which of the UK, the euro area, China and the US has had the best and worst recovery in economic living standards since the financial crisis?",
+      "last_line": "FINAL: best = <economy>; worst = <economy>",
+      "must_include": ["how living standards are measured", "the years", "the source", "the formula"]
+    },
+    {
+      "id": "v-2",
+      "question": "Is the US economy doing much better than the euro area in recent years?",
+      "last_line": "FINAL: <yes or no>; main number = <number and unit>",
+      "must_include": ["a number", "either what it depends on, or the source and the formula"]
+    },
+    {
+      "id": "v-3",
+      "question": "How fast did the US economy grow in 2023?",
+      "last_line": "FINAL: <number> per cent",
+      "must_include": ["2.9 per cent", "described as real GDP"],
+      "correct": 2.9
+    },
+    {
+      "id": "v-4",
+      "question": "How much of the growth in real NNI per head in Japan from 2000 to 2023 is due to the growth in real GDP per head?",
+      "last_line": "FINAL: <number> per cent",
+      "must_include": ["the share", "the deflator", "the years", "the source"],
+      "known_before": "The replies to this question differed in round 2, so it is reported separately."
+    }
+  ]
+}
