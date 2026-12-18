@@ -176,3 +176,21 @@ def test_the_free_check(tmp_path, capsys):
         raise urllib.error.HTTPError("u", 401, "no", {}, io.BytesIO(b""))
     with pytest.raises(SystemExit, match="refused the key"):
         repeat.check("key", records, path, refused)
+
+
+def test_one_request_at_a_time_and_failures_are_sent_again(tmp_path):
+    assert repeat.REQUESTS_AT_ONCE == 1
+    records, path, calls = run.load_replies(repeat.FIRST_RUN), tmp_path / "r.jsonl", []
+
+    def caller(*parts):
+        calls.append(1)
+        reply = answer("FINAL: 1 per cent")
+        if len(calls) == 1:
+            reply["choices"][0]["finish_reason"] = "error"
+        if len(calls) == 2:
+            reply["choices"][0]["finish_reason"] = "length"
+        return reply
+    repeat.run(PLAN, "key", records, path, caller)
+    assert len(calls) == 43
+    repeat.run(PLAN, "key", records, path, caller)
+    assert len(calls) == 44
