@@ -24,7 +24,7 @@ import run_variation_test as first  # noqa: E402
 FIRST_RUN = first.FOLDER / "replies-first-run.jsonl"
 REPEATED = first.FOLDER / "replies-repeated.jsonl"
 LONGEST_REPLY_TOKENS = 80000
-REQUESTS_AT_ONCE = 4
+REQUESTS_AT_ONCE = 1  # OpenRouter sets credit aside for every request under way
 
 
 def cut_off(record):
