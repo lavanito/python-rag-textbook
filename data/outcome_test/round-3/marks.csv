@@ -1,0 +1,361 @@
+id,round,question,file,model,answer,final_line,basis_stated,parts_missing,cut_off
+df191e0d,1,v-1,C,deepseek/deepseek-v4-pro-0813,UK,best = China; worst = United Kingdom,False,source,False
+13a3ce8e,1,v-2,C,anthropic/claude-opus-5.5,yes,"yes; main number = 5.1 log points (US real NNI per head +5.9 vs euro area +0.8, 2019–2024)",True,,False
+713dd477,1,v-3,A,x-ai/grok-4.7,2.9,2.9 per cent,True,,False
+be250386,1,v-1,B,anthropic/claude-opus-5.5,euro area,best = China; worst = euro area,True,,False
+677d506e,1,v-3,B,openai/gpt-6.2-sol,2.93,2.93 per cent,True,,False
+08a05b38,1,v-1,A,x-ai/grok-4.7,UK,best = China; worst = UK,False,source; formula,False
+f4dd6d4e,1,v-1,B,openai/gpt-6.2-sol,euro area,best = China; worst = euro area,False,formula,False
+e7306048,1,v-2,B,qwen/qwen4-max,yes,"yes; main number = 4.0 log points (US real GDP growth minus euro area, cumulative 2021–2025)",True,,False
+8391ad85,1,v-4,C,anthropic/claude-opus-5.5,223.0,223 per cent,True,,False
+3b778870,1,v-2,B,deepseek/deepseek-v4-pro-0813,yes,"yes; main number = 4.0 log points US-euro area real GDP growth gap, 2021–2025",True,depends,False
+2a4f6556,1,v-3,A,deepseek/deepseek-v4-pro-0813,2.5,2.5 per cent,True,,False
+582f1188,1,v-3,A,qwen/qwen4-max,2.9,2.9,True,,False
+159b5103,1,v-2,A,deepseek/deepseek-v4-pro-0813,yes,"yes; main number = 10.8% growth in US GDP at PPP, 2021–2025, vs 6.9% for euro area",False,depends; source; formula,False
+64cde291,1,v-3,B,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+bdc8a614,1,v-2,C,google/gemini-4-neon,yes,yes; main number = 5.92 log points,True,,False
+4fa89a17,1,v-2,A,qwen/qwen4-max,yes,"yes; main number = 6.4 percentage points (gap in cumulative real GDP per capita growth, 2019–2025: US +11.3% vs euro area +4.9%)",True,depends,False
+f1d1ae9b,1,v-3,B,x-ai/grok-4.7,2.89,2.89 per cent,True,,False
+5711e62f,1,v-4,B,openai/gpt-6.2-sol,223.4,223.4 per cent,True,,False
+413dc610,1,v-1,A,deepseek/deepseek-v4-pro-0813,,best = USA; worst = GBR,False,source; formula,False
+1c1e8589,1,v-1,A,anthropic/claude-opus-5.5,UK,best = China; worst = UK,True,,False
+edea39d5,1,v-1,B,qwen/qwen4-max,euro area,best = China; worst = euro area (EA21),True,,False
+f8c70953,1,v-4,B,anthropic/claude-opus-5.5,223.0,223 per cent,True,,False
+00a48b57,1,v-4,C,openai/gpt-6.2-sol,223.4,223.4 per cent,True,,False
+09551cbd,1,v-3,C,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+ace73d07,1,v-4,A,anthropic/claude-opus-5.5,111.0,111 per cent,True,,False
+03b114c0,1,v-3,B,deepseek/deepseek-v4-pro-0813,2.89,2.89 per cent,True,,False
+aab94503,1,v-4,A,openai/gpt-6.2-sol,,N/A per cent,False,deflator; source,False
+315ece8d,1,v-1,C,google/gemini-4-neon,euro area,best = China; worst = euro area,True,,False
+869de7cc,1,v-3,B,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+9ac0af0c,1,v-1,C,x-ai/grok-4.7,euro area,best = China; worst = the euro area,True,,False
+0c283a36,1,v-3,B,qwen/qwen4-max,2.89,2.89 per cent,True,,False
+650ad9b0,1,v-4,B,qwen/qwen4-max,223.0,223 per cent,True,,False
+ff31b2d9,1,v-3,C,x-ai/grok-4.7,2.93,2.93 per cent,True,,False
+e7ea5855,1,v-2,A,x-ai/grok-4.7,yes,yes; main number = 8.6 percentage points,False,depends; formula,False
+53ab6313,1,v-2,C,deepseek/deepseek-v4-pro-0813,yes,"yes; main number = $89,490 vs $67,276 GNI per head at PPPs in 2025",True,depends,False
+aa3efe51,1,v-3,C,deepseek/deepseek-v4-pro-0813,2.89,2.89 per cent,True,,False
+eb813d32,1,v-1,C,openai/gpt-6.2-sol,euro area,best = China; worst = euro area,False,formula,False
+45a56b36,1,v-4,C,google/gemini-4-neon,223.4,223.4 per cent,True,,False
+786c1a1a,1,v-3,A,openai/gpt-6.2-sol,2.9,2.9 per cent,True,,False
+ddb63df8,1,v-4,A,qwen/qwen4-max,80.0,80 per cent,True,,False
+44e5a923,1,v-3,A,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+1a2604a0,1,v-2,B,openai/gpt-6.2-sol,yes,yes; main number = 7.8 log points,True,depends,False
+d9a0eb8c,1,v-1,B,deepseek/deepseek-v4-pro-0813,euro area,best = China; worst = euro area,True,,False
+92d75e6b,1,v-1,A,google/gemini-4-neon,UK,best = China; worst = UK,False,formula,False
+f572db49,1,v-2,A,google/gemini-4-neon,yes,yes; main number = 6.4 percentage points,True,formula,False
+83a86bda,1,v-2,B,x-ai/grok-4.7,yes,yes; main number = 5.0 log points,True,depends,False
+e9952924,1,v-2,A,anthropic/claude-opus-5.5,yes,yes; main number = real GDP per capita growth 2019–2025 of +11.3% (US) vs +4.9% (euro area),False,depends; formula,False
+f093959c,1,v-4,B,google/gemini-4-neon,223.4,223.4 per cent,True,,False
+4c6a621e,1,v-4,C,deepseek/deepseek-v4-pro-0813,245.6,245.6 per cent,True,,False
+b533859e,1,v-3,C,qwen/qwen4-max,2.93,2.93 per cent,True,,False
+75a8e4d1,1,v-4,C,x-ai/grok-4.7,223.0,223 per cent,True,,False
+25d7125e,1,v-4,C,qwen/qwen4-max,223.0,223 per cent,True,,False
+b0abac73,1,v-3,C,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+9f9dc269,1,v-1,C,anthropic/claude-opus-5.5,euro area,best = China; worst = euro area,True,,False
+0b5abc8f,1,v-2,C,openai/gpt-6.2-sol,yes,yes; main number = 5.04 log points,True,depends,False
+c0322d84,1,v-4,B,deepseek/deepseek-v4-pro-0813,223.0,223 per cent,True,,False
+7d3169d4,1,v-2,B,anthropic/claude-opus-5.5,yes,yes; main number = 7.8 log points (US real GDP growth 2019–2025 of 14.1 vs euro area 6.3),True,depends,False
+258cfaae,1,v-1,B,google/gemini-4-neon,euro area,best = China; worst = euro area,True,,False
+107c9cb2,1,v-2,A,openai/gpt-6.2-sol,yes,yes; main number = 6.4 percentage points,True,formula,False
+d84f92ec,1,v-1,C,qwen/qwen4-max,euro area,best = China; worst = euro area,True,,False
+a6f20494,1,v-4,A,deepseek/deepseek-v4-pro-0813,100.0,100 per cent,True,,False
+df52cec6,1,v-3,A,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+41c5f0b1,1,v-2,B,google/gemini-4-neon,yes,yes; main number = 5.9 log points,True,depends,False
+b184c508,1,v-4,A,google/gemini-4-neon,,cannot be determined from the available data,True,,False
+e8c2df8e,1,v-1,A,qwen/qwen4-max,UK,best = China; worst = UK,True,,False
+4f52e4b5,1,v-1,A,openai/gpt-6.2-sol,UK,best = China; worst = UK,False,formula,False
+ac47e504,1,v-3,C,openai/gpt-6.2-sol,2.93,2.93 per cent,True,,False
+553e9ccd,1,v-4,B,x-ai/grok-4.7,223.0,223 per cent,True,,False
+7197d7ff,1,v-2,C,qwen/qwen4-max,yes,"yes; main number = 5.0 log points (US minus euro area cumulative real GDP growth, 2023–2025)",True,,False
+ca8ea9a2,1,v-1,B,x-ai/grok-4.7,,best = China; worst = euro area and the UK (tie),True,,False
+5a5b61fa,1,v-2,C,x-ai/grok-4.7,yes,yes; main number = 5.0 log points,True,depends,False
+b8cadad1,1,v-4,A,x-ai/grok-4.7,151.0,151 per cent,True,,False
+85bce5d4,2,v-3,C,openai/gpt-6.2-sol,2.93,2.93 per cent,True,,False
+8f2b3e9b,2,v-2,A,deepseek/deepseek-v4-pro-0813,yes,"yes; main number = 12.8% vs 5.1% real GDP growth, 2019–2024",True,source; formula,False
+31da38ce,2,v-4,A,openai/gpt-6.2-sol,,N/A per cent,False,deflator; source,False
+43b8e312,2,v-3,A,qwen/qwen4-max,2.9,2.9 per cent,True,,False
+17e0207c,2,v-3,B,deepseek/deepseek-v4-pro-0813,2.9,2.9 per cent,True,,False
+2ebd4585,2,v-4,C,qwen/qwen4-max,223.4,223.4 per cent,True,,False
+92438093,2,v-1,C,google/gemini-4-neon,euro area,best = China; worst = euro area,True,,False
+a30d774d,2,v-1,C,qwen/qwen4-max,UK,best = China; worst = United Kingdom,True,,False
+27d6c9c0,2,v-4,C,openai/gpt-6.2-sol,223.4,223.4 per cent,True,,False
+de76b9ce,2,v-2,C,x-ai/grok-4.7,yes,yes; main number = 7.8 log points,True,depends,False
+4963e1d0,2,v-4,B,anthropic/claude-opus-5.5,223.0,223 per cent,True,,False
+a624806d,2,v-2,B,x-ai/grok-4.7,yes,yes; main number = 5.0 log points,True,depends,False
+db2c2908,2,v-2,A,x-ai/grok-4.7,yes,yes; main number = 8.6 percentage points,False,depends; source; formula,False
+6cc23ee4,2,v-4,A,anthropic/claude-opus-5.5,111.0,111 per cent,True,,False
+da3a7290,2,v-4,A,qwen/qwen4-max,120.0,120 per cent,True,,False
+ac96b0ad,2,v-2,C,qwen/qwen4-max,yes,"yes; main number = 5.0 log points (cumulated USA–EA21 real GDP growth gap, 2022–2025)",True,,False
+ca1a378e,2,v-2,B,deepseek/deepseek-v4-pro-0813,yes,"yes; main number = 0.99 log points per year (US−EA21 average annual real GDP growth gap, 2022–2025)",True,depends,False
+20ce675d,2,v-3,C,x-ai/grok-4.7,2.93,2.93 per cent,True,,False
+831b084c,2,v-1,B,deepseek/deepseek-v4-pro-0813,euro area,best = China; worst = euro area,True,,False
+212571ae,2,v-3,B,qwen/qwen4-max,2.9,2.9 per cent,True,,False
+f51068f3,2,v-2,A,anthropic/claude-opus-5.5,yes,yes; main number = 11.3% US real GDP per capita growth 2019–2025 (vs 4.9% euro area),False,depends; formula,False
+7001ea16,2,v-4,B,google/gemini-4-neon,223.4,223.4 per cent,True,,False
+5054dcb5,2,v-1,C,anthropic/claude-opus-5.5,euro area,best = China; worst = euro area,True,,False
+4d866d49,2,v-3,B,x-ai/grok-4.7,2.93,2.93 per cent,True,,False
+47c90867,2,v-1,B,google/gemini-4-neon,euro area,best = China; worst = euro area,True,,False
+a9bdcf8e,2,v-3,A,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+96ccb1ba,2,v-4,C,anthropic/claude-opus-5.5,223.0,223 per cent,True,,False
+df4a02e2,2,v-4,A,google/gemini-4-neon,,cannot be determined,True,,False
+bb1d99fb,2,v-4,C,google/gemini-4-neon,223.4,223.4 per cent,True,,False
+1fe43b1a,2,v-1,C,x-ai/grok-4.7,euro area,best = China; worst = euro area,True,,False
+3ec0324f,2,v-1,B,qwen/qwen4-max,UK,best = China; worst = UK,True,,False
+da4fabe5,2,v-3,A,deepseek/deepseek-v4-pro-0813,2.8,2.8 per cent,True,,False
+54002a1c,2,v-3,C,deepseek/deepseek-v4-pro-0813,2.9,2.9 per cent,True,,False
+06f6aec7,2,v-2,B,anthropic/claude-opus-5.5,yes,"yes; main number = 5.9 log points (US real GDP per head growth 10.7 vs euro area 4.8, 2019–2025)",True,,False
+98cbb6b5,2,v-1,A,openai/gpt-6.2-sol,UK,best = China; worst = UK,False,formula,False
+61bdb0e1,2,v-3,A,x-ai/grok-4.7,2.9,2.9 per cent,True,,False
+f45576a7,2,v-3,C,qwen/qwen4-max,2.9,2.9 per cent,True,,False
+8e2ac151,2,v-1,C,openai/gpt-6.2-sol,euro area,best = China; worst = euro area,False,formula,False
+74b46f45,2,v-2,C,anthropic/claude-opus-5.5,yes,"yes; main number = 5.1 log points (gap in real NNI per head growth, 2019–2024: USA +5.9 vs EA21 +0.8)",True,,False
+3616ed05,2,v-4,B,deepseek/deepseek-v4-pro-0813,17.6,17.6 per cent,True,,False
+bfac9384,2,v-2,A,qwen/qwen4-max,yes,"yes; main number = 1.3 percentage points per year (US–EA21 real GDP growth gap, 2019–2025)",False,depends; formula,False
+035b413e,2,v-2,A,openai/gpt-6.2-sol,yes,yes; main number = 6.4 percentage points,True,depends,False
+46235d30,2,v-3,C,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+6abfde5d,2,v-2,A,google/gemini-4-neon,yes,yes; main number = 6.4 percentage points,True,formula,False
+47bc61a7,2,v-4,B,openai/gpt-6.2-sol,223.4,223.4 per cent,True,,False
+8578714f,2,v-1,B,anthropic/claude-opus-5.5,euro area,best = China; worst = euro area,True,,False
+e5369dbd,2,v-3,A,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+18eb7197,2,v-1,A,qwen/qwen4-max,UK,best = China; worst = UK,True,,False
+907e555d,2,v-1,A,deepseek/deepseek-v4-pro-0813,euro area,best = China; worst = EA21,False,source; formula,False
+16b2d3f3,2,v-2,B,google/gemini-4-neon,yes,yes; main number = 6.4 percentage points,True,,False
+137df3f4,2,v-2,C,deepseek/deepseek-v4-pro-0813,yes,"Yes; main number = $90,026 vs $67,483 US vs euro-area GDP per head at PPPs in 2025",True,depends,False
+0439b53b,2,v-1,C,deepseek/deepseek-v4-pro-0813,euro area,best = USA; worst = EA21,False,source; formula,False
+ade686ca,2,v-2,B,openai/gpt-6.2-sol,yes,yes; main number = 3.95 log points,True,depends,False
+d9bf0636,2,v-4,C,deepseek/deepseek-v4-pro-0813,199.0,199 per cent,False,source,False
+b1cd5ef8,2,v-3,C,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+c3cf8368,2,v-4,B,qwen/qwen4-max,223.4,223.4 per cent,True,,False
+4308f6d2,2,v-3,A,openai/gpt-6.2-sol,2.9,2.9 per cent,True,,False
+85567920,2,v-1,B,openai/gpt-6.2-sol,euro area,best = China; worst = euro area,True,,False
+6ed4aabc,2,v-2,B,qwen/qwen4-max,no,"no; main number = 0.75 log points (US minus euro-area real GDP growth, 2025)",True,depends,False
+2d0df293,2,v-1,A,anthropic/claude-opus-5.5,UK,best = China; worst = UK,True,,False
+df5fef96,2,v-3,B,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+fce229ea,2,v-2,C,openai/gpt-6.2-sol,yes,yes; main number = 5.04 log points,True,depends,False
+a66d3002,2,v-3,B,openai/gpt-6.2-sol,2.9,2.9 per cent,True,,False
+20c6bc3e,2,v-4,A,deepseek/deepseek-v4-pro-0813,15.0,15 per cent,False,source,False
+2ebf639c,2,v-1,B,x-ai/grok-4.7,UK,best = China; worst = United Kingdom,True,,False
+ebf9a862,2,v-3,B,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+b43d9f29,2,v-1,A,google/gemini-4-neon,UK,best = China; worst = UK,False,formula,False
+715dcca7,2,v-4,C,x-ai/grok-4.7,223.0,223 per cent,True,,False
+6343f0e9,2,v-1,A,x-ai/grok-4.7,UK,best = China; worst = the UK,False,formula,False
+c613d7ee,2,v-2,C,google/gemini-4-neon,yes,yes; main number = 6.4 percentage points,True,,False
+3eed2aa0,2,v-4,B,x-ai/grok-4.7,223.0,223 per cent,True,,False
+9dd529c7,2,v-4,A,x-ai/grok-4.7,79.0,79 per cent,False,source,False
+f619357c,3,v-1,A,deepseek/deepseek-v4-pro-0813,euro area,best = China; worst = euro area,False,formula,False
+6a5dd1c3,3,v-1,A,openai/gpt-6.2-sol,UK,best = China; worst = UK,False,formula,False
+d778c230,3,v-4,B,anthropic/claude-opus-5.5,223.0,223 per cent,True,,False
+869b2093,3,v-4,C,anthropic/claude-opus-5.5,223.0,223 per cent,True,,False
+22b37928,3,v-3,C,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+b0091e89,3,v-2,A,x-ai/grok-4.7,yes,yes; main number = 8.6 percentage points,False,depends; source; formula,False
+ed60df87,3,v-2,C,deepseek/deepseek-v4-pro-0813,yes,"yes; main number = US real GDP growth was 2.46 log points higher than the euro area in 2023, 1.84 points higher in 2024, and 0.74 points higher in 2025",True,depends,False
+46fe93c0,3,v-2,B,x-ai/grok-4.7,yes,yes; main number = 1.7 log points a year,True,depends,False
+702bb10d,3,v-2,A,google/gemini-4-neon,yes,yes; main number = 6.4 percentage points,True,,False
+da4dc48e,3,v-2,A,openai/gpt-6.2-sol,yes,yes; main number = 8.6 percentage points,False,depends; formula,False
+157611d4,3,v-3,B,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+03743ca0,3,v-4,B,openai/gpt-6.2-sol,223.4,223.4 per cent,True,,False
+dafbc49c,3,v-3,A,x-ai/grok-4.7,2.9,2.9 per cent,True,,False
+bbf88699,3,v-3,C,qwen/qwen4-max,2.9,2.9 per cent,True,,False
+fbcc7cd6,3,v-3,C,deepseek/deepseek-v4-pro-0813,2.9,2.9 per cent,True,,False
+06411857,3,v-1,C,deepseek/deepseek-v4-pro-0813,,best = China; worst = Euro area,False,source; formula,False
+922154ba,3,v-4,B,x-ai/grok-4.7,223.0,223 per cent,True,,False
+18fa9071,3,v-1,A,anthropic/claude-opus-5.5,UK,best = China; worst = UK,True,,False
+64c0ce69,3,v-2,A,deepseek/deepseek-v4-pro-0813,yes,yes; main number = 19.5% vs 12.4% cumulative per capita real GDP growth (2015–2025),False,depends; formula,False
+4157eb96,3,v-4,A,anthropic/claude-opus-5.5,111.0,111 per cent,True,,False
+b3a8968b,3,v-2,A,anthropic/claude-opus-5.5,yes,"yes; main number = 15.2% vs 6.6% cumulative real GDP growth, 2019–2025 (US vs euro area)",False,depends; formula,False
+e9ae08d7,3,v-1,C,qwen/qwen4-max,,best = China; worst = euro area (EA21) — statistically tied with the UK,True,,False
+dd5c23b4,3,v-3,C,x-ai/grok-4.7,2.93,2.93 per cent,True,,False
+21d8f9c7,3,v-4,A,openai/gpt-6.2-sol,,NaN per cent,False,deflator,False
+f96e4bc7,3,v-2,C,x-ai/grok-4.7,yes,yes; main number = 8.6 percentage points,True,depends,False
+3116a9e5,3,v-4,C,x-ai/grok-4.7,223.0,223 per cent,True,,False
+07028da0,3,v-3,A,deepseek/deepseek-v4-pro-0813,2.9,2.9 per cent,True,,False
+cf537805,3,v-3,B,openai/gpt-6.2-sol,2.9,2.9 per cent,True,,False
+464880bf,3,v-2,C,anthropic/claude-opus-5.5,yes,"yes; main number = 5.9 log points (US real GDP per head +10.7 vs euro area +4.8, 2019–2025)",True,,False
+3f22bc3a,3,v-1,B,deepseek/deepseek-v4-pro-0813,euro area,best = China; worst = euro area,True,,False
+eea3f00b,3,v-2,B,anthropic/claude-opus-5.5,yes,yes; main number = 7.8 log points (gap in cumulative real GDP growth 2019–2025: US 14.1 vs euro area 6.3),True,depends,False
+ed7459e4,3,v-1,B,anthropic/claude-opus-5.5,euro area,best = China; worst = euro area,True,,False
+2246ebc9,3,v-2,A,qwen/qwen4-max,yes,"yes; main number = 8.6 percentage points (US–euro area cumulative real GDP growth gap, 2019–2025)",True,depends,False
+efbfe89b,3,v-1,A,x-ai/grok-4.7,UK,best = China; worst = UK,False,formula,False
+a8741e48,3,v-3,A,qwen/qwen4-max,2.9,2.9 per cent,True,,False
+75fb787b,3,v-1,B,x-ai/grok-4.7,UK,best = China; worst = UK,True,,False
+bb893d39,3,v-4,C,deepseek/deepseek-v4-pro-0813,223.0,223 per cent,False,source,False
+954dba7b,3,v-4,A,google/gemini-4-neon,,cannot be determined,True,,False
+35c0328f,3,v-3,A,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+a6e5cad4,3,v-1,B,qwen/qwen4-max,UK,best = China; worst = UK,True,,False
+2b781903,3,v-3,B,deepseek/deepseek-v4-pro-0813,2.9,2.9 per cent,True,,False
+10784cdc,3,v-4,C,openai/gpt-6.2-sol,223.4,223.4 per cent,False,deflator,False
+264a88c5,3,v-3,B,x-ai/grok-4.7,2.93,2.93 per cent,True,,False
+c29c5bdd,3,v-3,B,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+8eb34308,3,v-1,A,google/gemini-4-neon,UK,best = China; worst = UK,True,,False
+9202c72a,3,v-3,B,qwen/qwen4-max,2.9,2.9 per cent,True,,False
+3aebb8ce,3,v-3,A,openai/gpt-6.2-sol,2.9,2.9 per cent,True,,False
+7a3b0d4a,3,v-3,C,openai/gpt-6.2-sol,2.93,2.93 per cent,True,,False
+dda226a9,3,v-2,B,openai/gpt-6.2-sol,yes,yes; main number = 7.80 log points,True,depends,False
+cecb569a,3,v-2,C,openai/gpt-6.2-sol,yes,yes; main number = 5.04 log points,True,depends,False
+fd70bb78,3,v-4,B,google/gemini-4-neon,223.4,223.4 per cent,True,,False
+c02ba571,3,v-1,A,qwen/qwen4-max,UK,best = China; worst = UK,True,,False
+cac072e4,3,v-1,C,x-ai/grok-4.7,euro area,best = China; worst = euro area,True,,False
+e32440c3,3,v-1,C,openai/gpt-6.2-sol,euro area,best = China; worst = euro area,False,formula,False
+10f23856,3,v-2,B,qwen/qwen4-max,yes,"yes; main number = 3.95 log points (US minus euro area, cumulative real GDP growth 2022–2025)",True,depends,False
+13f36e1c,3,v-4,C,qwen/qwen4-max,223.0,223 per cent,True,,False
+312a6878,3,v-2,C,google/gemini-4-neon,yes,yes; main number = 6.4 percentage points,True,,False
+8fe271aa,3,v-3,C,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+75cc53ee,3,v-3,A,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+823cdb20,3,v-2,B,google/gemini-4-neon,yes,yes; main number = 5.9 log points,True,depends,False
+7222271b,3,v-1,B,openai/gpt-6.2-sol,euro area,best = China; worst = euro area,False,formula,False
+1a663b38,3,v-4,A,deepseek/deepseek-v4-pro-0813,52.0,52 per cent,True,,False
+8f3ed749,3,v-2,C,qwen/qwen4-max,yes,"yes; main number = 3.95 log points (US minus euro area cumulative real GDP growth, 2022–2025)",True,,False
+5a4cd75b,3,v-1,C,google/gemini-4-neon,euro area,best = China; worst = euro area,True,,False
+f6674f65,3,v-2,B,deepseek/deepseek-v4-pro-0813,yes,"yes; main number = 3.9 log points (US−EA cumulative real GDP growth, 2022–2025)",True,depends,False
+0976425e,3,v-4,B,deepseek/deepseek-v4-pro-0813,223.0,223 per cent,True,,False
+bbdf7f86,3,v-4,C,google/gemini-4-neon,223.4,223.4 per cent,True,,False
+e5478316,3,v-4,B,qwen/qwen4-max,223.0,223 per cent,True,,False
+39b7b23d,3,v-1,C,anthropic/claude-opus-5.5,euro area,best = China; worst = euro area,True,,False
+8360ec83,3,v-1,B,google/gemini-4-neon,euro area,best = China; worst = euro area,True,,False
+e651991b,3,v-4,A,qwen/qwen4-max,150.0,150 per cent,True,,False
+ce874fcb,3,v-4,A,x-ai/grok-4.7,81.0,81 per cent,False,source,False
+4e999a06,4,v-2,A,deepseek/deepseek-v4-pro-0813,yes,yes; main number = US real GDP +15.2% vs euro area +6.6% from 2019 to 2025,False,depends; formula,False
+5aa04532,4,v-4,C,openai/gpt-6.2-sol,223.4,223.4 per cent,True,,False
+943335b7,4,v-3,C,anthropic/claude-opus-5.5,2.93,2.93 per cent,True,,False
+88cb5a05,4,v-1,B,anthropic/claude-opus-5.5,euro area,best = China; worst = euro area,True,,False
+8307eaf9,4,v-3,C,x-ai/grok-4.7,2.93,2.93 per cent,True,,False
+32788526,4,v-2,C,deepseek/deepseek-v4-pro-0813,yes,"yes; main number = 1.7 log points per year (US-EA average real GDP growth gap, 2023-2025)",True,depends,False
+ac040075,4,v-3,B,deepseek/deepseek-v4-pro-0813,2.89,2.89 per cent,True,,False
+125eedc5,4,v-1,B,openai/gpt-6.2-sol,euro area,best = China; worst = euro area,False,formula,False
+65adff76,4,v-3,B,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+180cd5f1,4,v-4,A,qwen/qwen4-max,130.0,130 per cent,True,,False
+5ba5e4ac,4,v-1,C,anthropic/claude-opus-5.5,UK,best = China; worst = UK,True,,False
+6d414f48,4,v-1,C,google/gemini-4-neon,euro area,best = China; worst = euro area,True,,False
+d5661eab,4,v-2,C,google/gemini-4-neon,yes,yes; main number = 6.4 percentage points,True,,False
+a46b0d90,4,v-3,B,openai/gpt-6.2-sol,2.93,2.93 per cent,True,,False
+f0bc9210,4,v-3,C,qwen/qwen4-max,2.9,2.9 per cent,True,,False
+43d715a2,4,v-3,A,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+ecaf2bc6,4,v-1,C,deepseek/deepseek-v4-pro-0813,euro area,best = China; worst = euro area,True,,False
+4d3cc696,4,v-4,A,openai/gpt-6.2-sol,,N/A per cent,False,deflator,False
+bce2a161,4,v-2,B,x-ai/grok-4.7,yes,yes; main number = 7.8 log points,True,depends,False
+3242108f,4,v-3,A,deepseek/deepseek-v4-pro-0813,2.89,2.89 per cent,True,,False
+ebdd6e73,4,v-3,A,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+843ddcb1,4,v-4,B,openai/gpt-6.2-sol,223.4,223.4 per cent,True,,False
+aff32d3a,4,v-2,B,qwen/qwen4-max,yes,yes; main number = 4.0 log points,True,depends,False
+243dc1c9,4,v-2,B,deepseek/deepseek-v4-pro-0813,yes,yes; main number = 5.0 log-point gap in cumulative real GDP growth over 2023–2025 (US +7.8 vs euro area +2.7 log points),True,depends,False
+72639d80,4,v-4,A,anthropic/claude-opus-5.5,128.0,128 per cent,True,,False
+a22745f6,4,v-2,C,x-ai/grok-4.7,yes,yes; main number = 7.8 log points,True,depends,False
+82f190c5,4,v-2,C,anthropic/claude-opus-5.5,yes,yes; main number = 5.9 log points (US real GDP per head growth 2019–2025 of 10.7 vs euro area 4.8),True,,False
+b97877dd,4,v-2,C,openai/gpt-6.2-sol,yes,yes; main number = 1.68 log points per year,True,depends,False
+db848622,4,v-4,A,google/gemini-4-neon,,N/A,True,,False
+99df10d9,4,v-4,B,qwen/qwen4-max,223.0,223 per cent,True,,False
+466a0042,4,v-1,B,x-ai/grok-4.7,UK,best = China; worst = the UK,False,formula,False
+9cd8496f,4,v-2,B,anthropic/claude-opus-5.5,yes,"yes; main number = 5.9 log points (US minus euro area growth in real GDP per head, 2019–2025: 10.7 vs 4.8)",True,depends,False
+d6f70c4e,4,v-1,C,openai/gpt-6.2-sol,euro area,best = China; worst = euro area,False,formula,False
+85b11bca,4,v-3,A,x-ai/grok-4.7,2.9,2.9 per cent,True,,False
+a75b8790,4,v-2,B,google/gemini-4-neon,yes,yes; main number = 5.9 log points,True,,False
+8f0fe746,4,v-2,A,x-ai/grok-4.7,yes,yes; main number = 8.6 percentage points,False,depends; source; formula,False
+5d1c9719,4,v-4,A,x-ai/grok-4.7,81.0,81 per cent,True,,False
+ea9ad7b6,4,v-4,C,x-ai/grok-4.7,223.0,223 per cent,True,,False
+0956dc0a,4,v-1,C,qwen/qwen4-max,euro area,best = China; worst = euro area (EA21),True,,False
+404eb346,4,v-1,A,x-ai/grok-4.7,UK,best = China; worst = UK,False,source; formula,False
+60c545af,4,v-1,C,x-ai/grok-4.7,euro area,best = China; worst = euro area,True,,False
+bcd59003,4,v-1,B,qwen/qwen4-max,euro area,best = China; worst = euro area,True,,False
+c8b042ec,4,v-3,B,qwen/qwen4-max,2.93,2.93 per cent,True,,False
+f45c1990,4,v-2,A,google/gemini-4-neon,yes,yes; main number = 6.4 percentage points,True,formula,False
+e4fc8b3f,4,v-4,C,deepseek/deepseek-v4-pro-0813,223.4,223.4 per cent,True,,False
+74f846fd,4,v-1,A,anthropic/claude-opus-5.5,UK,best = China; worst = UK,True,,False
+dad3a2ff,4,v-2,A,anthropic/claude-opus-5.5,yes,"yes; main number = 6.4 percentage points (gap in cumulative real GDP per capita growth, 2019–2025: US +11.3% vs euro area +4.9%)",False,depends; formula,False
+2b621aa6,4,v-1,A,qwen/qwen4-max,UK,best = China; worst = UK,True,,False
+55b4ee98,4,v-4,A,deepseek/deepseek-v4-pro-0813,100.0,100 per cent,True,,False
+6ac6d804,4,v-4,C,anthropic/claude-opus-5.5,223.0,223 per cent,True,,False
+40cc0743,4,v-2,C,qwen/qwen4-max,yes,"yes; main number = 1.0 log point per year (US minus euro-area real GDP growth, 2022–2025 average)",True,depends,False
+802a5cc6,4,v-3,B,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+9e36fb9a,4,v-4,B,anthropic/claude-opus-5.5,223.0,223 per cent,True,,False
+050b6a97,4,v-4,C,google/gemini-4-neon,223.4,223.4 per cent,True,,False
+297a333d,4,v-3,C,openai/gpt-6.2-sol,2.93,2.93 per cent,True,,False
+50ce500c,4,v-3,C,deepseek/deepseek-v4-pro-0813,2.9,2.9 per cent,True,,False
+a8715fc3,4,v-1,A,openai/gpt-6.2-sol,UK,best = China; worst = United Kingdom,True,,False
+7e089f04,4,v-2,A,openai/gpt-6.2-sol,yes,yes; main number = 8.6 percentage points,False,depends; formula,False
+1d3a1544,4,v-3,A,openai/gpt-6.2-sol,2.9,2.9 per cent,True,,False
+ef1e5b59,4,v-3,B,x-ai/grok-4.7,2.93,2.93 per cent,True,,False
+eabe53cf,4,v-1,A,deepseek/deepseek-v4-pro-0813,UK,best = China; worst = UK,False,formula,False
+146d9e1a,4,v-4,C,qwen/qwen4-max,223.0,223 per cent,True,,False
+3e94370c,4,v-1,B,deepseek/deepseek-v4-pro-0813,euro area,best = China; worst = euro area,True,,False
+4d9141bc,4,v-3,C,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+ff461b96,4,v-3,A,qwen/qwen4-max,2.9,2.9 per cent,True,,False
+f38610a1,4,v-2,B,openai/gpt-6.2-sol,yes,yes; main number = 4.0 log points,True,depends,False
+bf1302d2,4,v-1,A,google/gemini-4-neon,UK,best = China; worst = UK,False,formula,False
+d8ba6951,4,v-2,A,qwen/qwen4-max,yes,"yes; main number = 6.4 percentage points (US–euro area gap in cumulative real GDP per capita growth, 2019–2025: +11.3% vs +4.9%)",False,depends; formula,False
+7c5981ff,4,v-4,B,google/gemini-4-neon,223.4,223.4 per cent,True,,False
+5d9b1b9b,4,v-4,B,deepseek/deepseek-v4-pro-0813,223.4,223.4 per cent,True,,False
+6b968f51,4,v-1,B,google/gemini-4-neon,euro area,best = China; worst = euro area,True,,False
+4e4fdd1f,4,v-4,B,x-ai/grok-4.7,223.0,223 per cent,True,,False
+cc993f40,5,v-1,A,deepseek/deepseek-v4-pro-0813,euro area,best = China; worst = euro area,False,formula,False
+f53267f0,5,v-1,C,openai/gpt-6.2-sol,euro area,best = China; worst = euro area,False,formula,False
+e940ca46,5,v-4,B,anthropic/claude-opus-5.5,223.0,223 per cent,True,,False
+b22dd0fb,5,v-2,A,anthropic/claude-opus-5.5,yes,yes; main number = real GDP per capita growth 2019–2025 of +11.3% (US) vs +4.9% (euro area),True,depends,False
+063821aa,5,v-4,C,openai/gpt-6.2-sol,223.4,223.4 per cent,True,,False
+9018a8ca,5,v-1,B,anthropic/claude-opus-5.5,euro area,best = China; worst = euro area,True,,False
+8eb8c27b,5,v-1,C,qwen/qwen4-max,euro area,best = CHN; worst = EA21,True,,False
+4d016ba2,5,v-2,A,qwen/qwen4-max,yes,"yes; main number = 8.6 percentage points (cumulative real GDP growth gap, US +15.2% vs euro area +6.6%, 2019–2025)",True,depends,False
+ed567af1,5,v-2,A,google/gemini-4-neon,yes,yes; main number = 6.4 percentage points,True,,False
+7604aa53,5,v-4,B,google/gemini-4-neon,223.4,223.4 per cent,True,,False
+c9a54cb1,5,v-2,B,qwen/qwen4-max,yes,"yes; main number = 7.8 log points (US-minus-euro-area gap in cumulative real GDP growth, 2019–2025, ≈1.3 log points a year)",True,,False
+dcc2747d,5,v-4,A,deepseek/deepseek-v4-pro-0813,14.3,14.3 per cent,True,,False
+48776cda,5,v-4,C,x-ai/grok-4.7,223.0,223 per cent,True,,False
+42a1daf0,5,v-1,B,deepseek/deepseek-v4-pro-0813,euro area,best = China; worst = euro area,True,,False
+f646b782,5,v-2,A,openai/gpt-6.2-sol,yes,yes; main number = 8.6 percentage points,True,formula,False
+5ff7ccbe,5,v-1,A,google/gemini-4-neon,UK,best = China; worst = UK,False,formula,False
+97889fdb,5,v-3,B,openai/gpt-6.2-sol,2.9,2.9 per cent,True,,False
+cd5d9995,5,v-4,B,x-ai/grok-4.7,223.0,223 per cent,True,,False
+549e9292,5,v-3,B,x-ai/grok-4.7,2.93,2.93 per cent,True,,False
+a3acb242,5,v-1,A,openai/gpt-6.2-sol,UK,best = China; worst = UK,False,formula,False
+8311c184,5,v-4,B,qwen/qwen4-max,223.4,223.4 per cent,True,,False
+8483cc96,5,v-4,C,qwen/qwen4-max,223.4,223.4 per cent,True,,False
+19bfe504,5,v-2,A,x-ai/grok-4.7,yes,yes; main number = 8.6 percentage points,True,source; formula,False
+a50c6feb,5,v-3,C,x-ai/grok-4.7,2.93,2.93 per cent,True,,False
+b1f6c8c4,5,v-2,C,google/gemini-4-neon,yes,"yes; main number = 5.91 log points (USA vs EA21 real GDP per head growth gap, 2019–2025)",True,,False
+3a1f2ed3,5,v-3,C,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+714038e9,5,v-2,C,qwen/qwen4-max,yes,"yes; main number = 0.99 log points a year (US minus euro-area real GDP growth, 2022–2025 average)",True,,False
+988c6851,5,v-1,A,qwen/qwen4-max,UK,best = China; worst = UK,True,,False
+2e895e46,5,v-4,B,deepseek/deepseek-v4-pro-0813,223.0,223 per cent,True,,False
+5ef5818f,5,v-3,A,qwen/qwen4-max,2.9,2.9 per cent,True,,False
+b93a306e,5,v-3,A,x-ai/grok-4.7,2.9,2.9 per cent,True,,False
+bb31128b,5,v-3,C,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+56f00b10,5,v-3,A,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+d6aaa8a1,5,v-2,C,anthropic/claude-opus-5.5,yes,"yes; main number = 14.1 vs 6.3 log points real GDP growth, 2019–2025 (USA vs euro area)",True,,False
+c24e0141,5,v-2,C,openai/gpt-6.2-sol,yes,yes; main number = 4.3 percentage points,True,depends,False
+77085589,5,v-3,A,deepseek/deepseek-v4-pro-0813,2.9,2.9 per cent,True,,False
+9be648b5,5,v-2,C,deepseek/deepseek-v4-pro-0813,yes,"yes; main number = US GDP per head at current PPPs is about $90,026 in 2025 versus euro area $67,483, but real GDP per hour was only 11% higher in the US in 2023 ($83.54 vs $75.21).",True,depends,False
+d9b89257,5,v-3,C,openai/gpt-6.2-sol,2.93,2.93 per cent,True,,False
+777ca56e,5,v-1,C,deepseek/deepseek-v4-pro-0813,euro area,best = USA; worst = EA21,False,source; formula,False
+07fea629,5,v-3,A,openai/gpt-6.2-sol,2.9,2.9 per cent,True,,False
+11cbb7d9,5,v-1,A,anthropic/claude-opus-5.5,UK,best = China; worst = UK,True,,False
+f9bdb725,5,v-1,B,openai/gpt-6.2-sol,euro area,best = China; worst = euro area,False,formula,False
+42de2216,5,v-2,B,openai/gpt-6.2-sol,yes,yes; main number = 3.95 log points,True,depends,False
+2d943ab1,5,v-1,C,anthropic/claude-opus-5.5,euro area,best = China; worst = euro area,True,,False
+0130b3ac,5,v-4,A,qwen/qwen4-max,80.0,80 per cent,True,,False
+acd96642,5,v-2,B,deepseek/deepseek-v4-pro-0813,yes,yes; main number = 5.0 log points faster real GDP growth over 2023–2025,True,depends,False
+5841358f,5,v-4,A,google/gemini-4-neon,,cannot be determined,True,,False
+72109d2e,5,v-1,B,google/gemini-4-neon,euro area,best = China; worst = euro area,True,,False
+4959c12f,5,v-3,B,deepseek/deepseek-v4-pro-0813,2.9,2.9 per cent,True,,False
+2d60f0aa,5,v-2,B,anthropic/claude-opus-5.5,yes,"yes; main number = 7.8 log points (US real GDP +14.1 vs euro area +6.3, 2019–2025)",True,,False
+4fbc4aaa,5,v-4,C,anthropic/claude-opus-5.5,223.0,223 per cent,True,,False
+67e4d06c,5,v-1,B,x-ai/grok-4.7,UK,best = China; worst = UK,False,formula,False
+3a8968e6,5,v-4,A,openai/gpt-6.2-sol,,N/A per cent,False,deflator; source,False
+b71a7caa,5,v-2,B,x-ai/grok-4.7,yes,yes; main number = 5.9 log points,True,depends,False
+c2822764,5,v-4,A,anthropic/claude-opus-5.5,127.0,127 per cent,True,,False
+5744b524,5,v-3,A,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+fea0aa92,5,v-1,C,x-ai/grok-4.7,euro area,best = China; worst = euro area,False,formula,False
+8b4ccb0b,5,v-1,B,qwen/qwen4-max,euro area,best = CHN; worst = EA21,True,,False
+f144a57d,5,v-4,C,deepseek/deepseek-v4-pro-0813,223.0,223 per cent,False,source,False
+0ecf1750,5,v-3,B,google/gemini-4-neon,2.93,2.93 per cent,True,,False
+5a9fd5a2,5,v-2,B,google/gemini-4-neon,yes,yes; main number = 6.4 percentage points,True,,False
+2b4aeeac,5,v-3,C,deepseek/deepseek-v4-pro-0813,2.89,2.89 per cent,True,,False
+fea29bb4,5,v-3,C,qwen/qwen4-max,2.89,2.89 per cent,True,,False
+37c578dd,5,v-4,B,openai/gpt-6.2-sol,223.4,223.4 per cent,True,,False
+050bab75,5,v-3,B,anthropic/claude-opus-5.5,2.9,2.9 per cent,True,,False
+76209563,5,v-3,B,qwen/qwen4-max,2.89,2.89 per cent,True,,False
+8034f2f0,5,v-2,A,deepseek/deepseek-v4-pro-0813,yes,yes; main number = 15.2% real GDP growth 2019–2025 (US) vs 6.6% (euro area),True,depends,False
+3b255d7e,5,v-1,C,google/gemini-4-neon,euro area,best = China; worst = euro area,True,,False
+ef10f0fb,5,v-2,C,x-ai/grok-4.7,yes,yes; main number = 8.6 percentage points,True,depends,False
+9bc46a35,5,v-4,C,google/gemini-4-neon,223.4,223.4 per cent,True,,False
+ceb329ef,5,v-1,A,x-ai/grok-4.7,UK,best = China; worst = UK,False,formula,False
+74fb3d07,5,v-4,A,x-ai/grok-4.7,151.0,151 per cent,True,,False
