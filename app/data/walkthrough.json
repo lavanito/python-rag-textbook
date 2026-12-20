@@ -134,6 +134,18 @@
     {
      "in_this_build": "Productivity measured per hour worked and per head of population.",
      "at_full_scale": "Productivity also measured per person in work, with employment from a labour force survey, so the three measures of productivity can be compared."
+    },
+    {
+     "in_this_build": "56 questions in the question bank, written by the vertical domain expert from the questions users are expected to ask; four competency questions, written from what must be found in the knowledge graph to answer them.",
+     "at_full_scale": "Business questions collected from users, through interviews and questions logged in the product; each competency question linked to the business questions it is needed for; the question bank reviewed as users' questions change."
+    },
+    {
+     "in_this_build": "Each figure is calculated in one way, with the definition and formula stated.",
+     "at_full_scale": "A rule can require an alternative of a stated type, such as a different deflator, to be shown beside the figure."
+    },
+    {
+     "in_this_build": "One figure for each measure, economy, year and edition; a series with a duplicate row is blocked by a test.",
+     "at_full_scale": "The grain of each table stated, and tested on every load; a change of grain recorded as a new version."
     }
    ],
    "approved": "2026-11-24"

@@ -28,7 +28,8 @@ glossary = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(glossary)
 
 # Acronyms spelled out in the definition that uses them, or names of places and labels.
-DEFINED_IN_PLACE = {"AI", "GQL", "AMB", "OUT", "BM", "IRI", "PROV-O", "SQL", "US", "UK", "USA", "Q1", "Q8", "R1", "R6", "SDMX"}
+DEFINED_IN_PLACE = {"AI", "GQL", "AMB", "OUT", "BM", "IRI", "PROV-O", "SQL", "US", "UK", "USA", "Q1", "Q7", "Q8", "R1", "R6", "SDMX",
+                    "W3C", "R2RML", "KAG"}
 
 
 def test_stored_file_equals_the_rebuilt_file():
@@ -42,7 +43,7 @@ def test_appendix_c_equals_the_rebuilt_file():
 
 def test_every_term_is_approved_written_and_checked():
     rows = glossary.load()
-    assert len(rows) == 158            # Thick concept and Measure added at A6 (9 Dec 2026)
+    assert len(rows) == 159            # Grain added at B3c (20 Dec 2026)
     for row in rows:
         assert row["approved"], row["term"]
         assert row["written_by"] == "vertical domain expert", row["term"]
