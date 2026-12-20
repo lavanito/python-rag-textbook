@@ -22,6 +22,7 @@ The running example is a small corpus of passages on GDP statistics, quoted from
 | `tests/` | The checks for each chapter, and the rule that code is reused forward only |
 | `app/` | The demonstration version's page and its data, written by `tools/` (see `app/README.md`) |
 | `tools/` | The programs that build the data files and the page (see `tools/README.md`) |
+| `SOURCES.md` | The edition and full source of every figure in the pictures |
 | `data/corpus/` | Quoted passages, each with source, edition, paragraph reference and licence |
 | `data/question_bank/` | Test questions, each with the passages that should answer it |
 | `requirements.txt` | The packages to install, with fixed versions |
