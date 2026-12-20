@@ -3,11 +3,11 @@ Test: every count the book and the READMEs publish matches the data.
 
 What this checks
     The totals are recomputed from the data files: passages, sources, bank
-    questions, knowledge graph things, triplets, relations and kinds, and
+    questions, knowledge graph entities, triples, relations and kinds, and
     controlled vocabulary terms. Then:
     1. every statement in CURRENT_TOTALS is found in its file, with the
        recomputed number;
-    2. every "<number> things", "triplets", "relations" or "kinds" in any
+    2. every "<number> entities", "triples", "relations" or "kinds" in any
        text file equals the recomputed total, because these words are only
        used for the whole graph.
 
@@ -46,8 +46,8 @@ def recompute():
         "passages": len(passages),
         "sources": len({p["source_code"] for p in passages}),
         "bank questions": len(read_jsonl(DATA / "question_bank" / "questions.jsonl")),
-        "things": len(read_csv(DATA / "knowledge_graph" / "entities.csv")),
-        "triplets": len(read_csv(DATA / "knowledge_graph" / "triples.csv")),
+        "entities": len(read_csv(DATA / "knowledge_graph" / "entities.csv")),
+        "triples": len(read_csv(DATA / "knowledge_graph" / "triples.csv")),
         "relations": len(schema["relations"]),
         "kinds": len(schema["entity_types"]),
         "vocabulary terms": len(read_csv(DATA / "knowledge_graph" / "controlled_vocabulary.csv")),
@@ -64,8 +64,8 @@ CURRENT_TOTALS = [
     ("book/ch08_filters.md", r"Keeps all (\d+) passages", "passages"),
     ("book/ch08_filters.md", r"Commercial use keeps 41 of the (\d+) passages", "passages"),
     ("book/ch12_routing.md", r"The bank: (\d+) questions", "bank questions"),
-    ("book/ch05_hybrid_search.md", r"`entities\.csv` lists (\d+) things", "things"),
-    ("book/ch05_hybrid_search.md", r"With (\d+) triplets", "triplets"),
+    ("book/ch05_hybrid_search.md", r"`entities\.csv` lists (\d+) entities", "entities"),
+    ("book/ch05_hybrid_search.md", r"With (\d+) triples", "triples"),
     ("data/knowledge_graph/README.md", r"There are now (\d+) terms in the vocabulary", "vocabulary terms"),
 ]
 
@@ -73,7 +73,7 @@ CURRENT_TOTALS = [
 # "five things" in Chapter 6 counts what pypdf passes to a function, not the graph,
 # so "five" is checked only before "kinds" and "relations".
 GRAPH_WORDS = re.compile(r"\b(\d+|six|ten|twelve|thirteen|five(?= (?:kinds|relations))) "
-                         r"(things|triplets|relations|kinds)\b(?! of relation)")
+                         r"(entities|triples|relations|kinds)\b(?! of relation)")
 
 
 def number(text):
@@ -112,5 +112,5 @@ def test_counts_known_on_17_december_2026():
     # 63 since A6 (the three vague comparison choices). Graph: 67 things, 131 triplets,
     # 12 relations and 6 kinds until A6 (9 Dec 2026); 66 things, 130 triplets and 63 terms
     # until two measures were added (17 Dec 2026).
-    assert recompute() == {"passages": 57, "sources": 10, "bank questions": 56, "things": 68,
-                           "triplets": 136, "relations": 13, "kinds": 5, "vocabulary terms": 65}
+    assert recompute() == {"passages": 57, "sources": 10, "bank questions": 56, "entities": 68,
+                           "triples": 136, "relations": 13, "kinds": 5, "vocabulary terms": 65}

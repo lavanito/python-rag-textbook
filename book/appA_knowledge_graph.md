@@ -14,7 +14,7 @@ The first four stages make up the CBox, the ontology is the TBox, and the facts 
 6. **Knowledge graph** (A.7): 68 entities and 125 facts, from which the 136 triples of Chapter 5 are generated, and 72 more facts generated from the passage file and the formulas file. Relations outside the competency questions are shown with their own queries.
 7. **Passage retrieval** (A.8): the 57 passages with Chapter 4's saved embeddings and their metadata, and the 65 concepts linked to their passages.
 
-Questions about relations, such as which passages define GNI, are answered from the knowledge graph with SPARQL. In Weaviate, the vector database used for passage retrieval, passages are searched by meaning and filtered by source, edition, scope and licence, as in Chapter 8.
+Questions about relations, such as which passages define GNI, are answered from the knowledge graph with SPARQL. In Weaviate, the vector database used for passage retrieval, passages are found by semantic search and filtered by source, edition, scope and licence, as in Chapter 8.
 
 In Chapter 7, the same passages were stored in Chroma, a vector database that runs inside Python. Weaviate, also a vector database, runs as a separate server, as it would in a production version; in A.8, Weaviate's ranking for the 32 definition questions is tested against Chroma's, and the test is skipped on a computer without a Weaviate server.
 
@@ -626,7 +626,7 @@ def test_counts_in_the_abox():
 
 ### A.8.1 Principles
 
-Questions about relations are answered from the knowledge graph (A.6, A.7). Passages are found by meaning in a **vector database**: in Chapter 7, Chroma, which runs inside the Python program; here, Weaviate, which runs as a separate server, as it would in a production version, with many programs connected to it.
+Questions about relations are answered from the knowledge graph (A.6, A.7). Passages are found by semantic search in a **vector database**: in Chapter 7, Chroma, which runs inside the Python program; here, Weaviate, which runs as a separate server, as it would in a production version, with many programs connected to it.
 
 The Weaviate server runs in a **container**, here with Docker. The Weaviate Python client used here, version 4.25.1, needs Weaviate 1.27 or later.
 
@@ -798,9 +798,9 @@ The meanings are copied from the book's glossary (`data/glossary.csv`).
 | ABox | The third and last of the three parts of a knowledge graph, built after the CBox and the TBox: the facts about individual entities, such as 'Ireland is a member of the euro area', made in the knowledge graph stage of the pipeline. Kept apart from the ontology so that facts can be added or changed without changing the rules, and written only with the classes and properties that the TBox defines. |
 | Fact | A statement taken as true. In a knowledge graph, each fact is stated as one triple in the ABox, with its evidence. The evidence is attached by reification: the triple is also written as an RDF statement (rdf:Statement), a resource of its own, so that facts about the triple, such as its evidence and a note, can be recorded. Recorded so that a question is answered from statements checked against the TBox's rules, not from a language model's memory. |
 | SPARQL | The standard language for asking questions of RDF data, as SQL (structured query language) is for database tables. The name is a recursive acronym: SPARQL Protocol and RDF Query Language. |
-| Vector database | A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. Used for search by meaning over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus. |
+| Vector database | A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. Used for semantic search over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus. |
 | Collection | In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Appendix A) both use the term; in Appendix A the collections are Passage and Concept. |
-| Exact nearest-neighbour search | Search by meaning in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in A.8. |
+| Exact nearest-neighbour search | Semantic search in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in A.8. |
 | Container | A program run as a separate process on a computer, with its own files and settings, started from an image, which is itself a read-only package holding the program and everything it needs to run. Used so that the same server, such as Weaviate, runs in the same way on any computer without being installed by hand. Containers follow an open standard (the Open Container Initiative), so one image can be run with different software, such as Docker or Podman. Docker Desktop is free for a company of under 250 employees and under $10 million revenue. |
 
 ### A.9.3 Links

@@ -170,7 +170,7 @@ def scoring_time(file_path=SCORE_FILE):
 
 def saved_scorer(questions, scores):
     """
-    A function that returns a bank question's saved scores, so the chapter
+    A function that returns the saved scores of a question in the question bank, so the chapter
     runs without the model. Questions outside the bank are refused.
 
     Example:

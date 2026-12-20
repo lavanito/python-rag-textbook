@@ -494,7 +494,7 @@ def build_corpus_store(client):
 
 ### 7.6.3 Annotations
 
-- `semantic_index.embed_question` is Chapter 5's `saved_question_embedder`: it returns a bank question's saved embedding, so both searches get exactly the same numbers.
+- `semantic_index.embed_question` is Chapter 5's `saved_question_embedder`: it returns the saved embedding of a question in the question bank, so both searches get exactly the same numbers.
 - `chroma_ids == exact_ids` compares two lists: equal only if they contain the same ids in the same order.
 - `build_corpus_store` builds both from one copy of the saved embeddings, so any difference comes from the search, not the data.
 
