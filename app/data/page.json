@@ -498,8 +498,8 @@
    "approved": "2026-11-28"
   },
   "dn_size": {
-   "text": "Demonstrator note: this demonstration version covers the economies, passages and questions counted above, for one user on a laptop. In a full-scale production version, the catalogue would hold thousands of series and every document that could answer a question, for many users.",
-   "approved": "2026-11-28"
+   "text": "Demonstrator note: this demonstration version covers the economies, passages and questions counted above, for one user on a laptop. In a full-scale production version, the catalogue would list thousands of series and every document in scope, for many users.",
+   "approved": "2026-12-20"
   },
   "dn_owners": {
    "text": "Demonstrator note: in this demonstration version, one person writes each definition and rating reason as the vertical domain expert and checks it as the horizontal domain expert. In a full-scale production version, each definition and rating reason would have a named owner in the team that produces the data, and a different person would check it.",

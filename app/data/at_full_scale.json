@@ -22,8 +22,8 @@
   },
   {
    "in_this_build": "57 passages from 10 sources.",
-   "at_full_scale": "Every report, manual and note held by the organisation that could answer a question.",
-   "agreed": "2026-11-27"
+   "at_full_scale": "Every document in scope, with a named role that may add or remove documents.",
+   "agreed": "2026-12-20"
   },
   {
    "in_this_build": "Hybrid search: keyword search and search by meaning, combined.",
@@ -42,8 +42,8 @@
   },
   {
    "in_this_build": "A question bank of 56 questions.",
-   "at_full_scale": "A governed bank of hundreds of test questions, run again after every change to the data or the code.",
-   "agreed": "2026-11-27"
+   "at_full_scale": "A governed bank of hundreds of test questions, run again after every change to the data, the rules, the code or the language model.",
+   "agreed": "2026-12-20"
   },
   {
    "in_this_build": "Questions sorted into question types by keyword rules; a typed question read in parts, with each part open to correction by the user.",
@@ -91,7 +91,7 @@
    "agreed": "2026-12-09"
   },
   {
-   "in_this_build": "56 questions in the question bank, written by the vertical domain expert from the questions users are expected to ask; four competency questions, written from what must be found in the knowledge graph to answer them.",
+   "in_this_build": "56 questions in the question bank, written by the horizontal domain expert from the questions users are expected to ask; four competency questions, written from what must be found in the knowledge graph to answer them.",
    "at_full_scale": "Business questions collected from users, through interviews and questions logged in the product; each competency question linked to the business questions it is needed for; the question bank reviewed as users' questions change.",
    "agreed": "2026-12-11"
   },
