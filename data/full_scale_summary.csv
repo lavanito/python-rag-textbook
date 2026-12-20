@@ -1,5 +1,5 @@
-id,result,what_was_measured,what_needs_to_scale,what_gets_scale_working,approved
-reading,32 of 78,new questions read correctly in every part,"Reading questions from many users, about thousands of series","More aliases for each measure, written by the vertical domain expert, and a classifier trained on thousands of real users’ questions.",2026-12-20
-errors,40 days,to find one error,Finding errors when there are too many replies to read each one,A check that each reply answers the question. The vertical domain expert reads dropped explanations by rule or by sample.,2026-12-20
-passages,31 of 32,"questions with a correct passage in the top three, from 57 passages (training score)",Finding passages in every document in scope,A vector index with reranking. A named role that may add or remove documents. The question bank run again after every change.,2026-12-20
-measures,8 rows,in six files for each new measure,Adding measures to a catalogue of thousands of series,"A definition, source and owner for each series. A budget for the vertical domain expert’s time.",2026-12-20
+id,stage,built_and_tested,outcome_to_measure,accountable,approved
+words,1. Agree the words,"A controlled vocabulary: 65 terms, each with one approved name, a definition and its source",How often is the right measure found for a user’s question?,Vertical domain expert,2026-12-20
+questions,2. Test with questions,134 questions written; 26 failures found and recorded; over 600 automated tests,"How many answers are wrong, and how soon is each failure detected?",Horizontal domain expert,2026-12-20
+knowledge,3. Connect the knowledge,"An ontology and a knowledge graph, used with keyword and semantic search: a correct passage found for 31 of 32 of our questions",Can a user see where every figure and statement comes from?,Named owner of each source,2026-12-20
+volume,4. Add volume,"The passage search also run on a separate database server, as in production, and all its tests passed","What does each answer cost, and how long does it take, as use grows?",Horizontal domain expert,2026-12-20
