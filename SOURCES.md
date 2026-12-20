@@ -38,3 +38,9 @@ Results of the demonstration version on 20 December 2026. `tests/test_full_scale
 | Over 600 automated tests | `tests/`, run on every change |
 | A correct passage in the top three for 31 of 32 questions, from 57 passages | Chapter 15. A training score: the search was built while reading these questions |
 | The passage search on a separate database server (Weaviate) | Appendix A, A.8: nine tests, run on 17 December 2026 |
+
+## What it takes to add a measure or a country
+
+- **A measure:** eight rows in six files for each of the two measures added on 17 December 2026 ([commit 5b481bf](https://github.com/lavanito/python-rag-textbook/commit/5b481bfb48b453e19df2b7c82b5efe09af9661dd)).
+- **Rows are counted, not hours or money (our choice).** Hours in a small demonstration would mislead a budget holder about a full-scale version.
+- **No seventh country has been added to test the count (a weakness that remains).** The count for a country is read from the six economies already there.
