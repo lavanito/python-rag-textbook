@@ -155,4 +155,4 @@ def test_glossary_counts_of_the_concept_schemes():
     count = {scheme: sum(t["scheme"] == scheme for t in TERMS) for scheme in tool.SCHEMES}
     assert (f"five concept schemes: measures ({count['measure']} terms), economies ({count['economy']}), "
             f"input flags ({count['input_flag']}), concepts ({count['concept']}) and vague comparison "
-            f"choices ({count['comparison_choice']})") in entry["definition"]
+            f"choices ({count['comparison_choice']})") in entry["in_this_book"]

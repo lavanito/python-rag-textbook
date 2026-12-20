@@ -113,7 +113,8 @@ def build():
             "answer": (row["opening"] if row["opening_status"] == "approved"
                        else first_sentence(glossary[terms[0]]["definition"])),
             "answer_from": "Lavan" if row["opening_status"] == "approved" else "glossary: " + terms[0],
-            "terms": [{"term": t, "definition": glossary[t]["definition"]} for t in terms],
+            "terms": [{"term": t, "definition": glossary[t]["definition"],
+                       "in_this_book": glossary[t]["in_this_book"]} for t in terms],
         }
         if row["example_question"]:
             qid = row["example_question"]

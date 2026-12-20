@@ -29,7 +29,7 @@ spec.loader.exec_module(glossary)
 
 # Acronyms spelled out in the definition that uses them, or names of places and labels.
 DEFINED_IN_PLACE = {"AI", "GQL", "AMB", "OUT", "BM", "IRI", "PROV-O", "SQL", "US", "UK", "USA", "Q1", "Q7", "Q8", "R1", "R6", "SDMX",
-                    "W3C", "R2RML", "KAG"}
+                    "W3C", "R2RML", "KAG", "KPI"}
 
 
 def test_stored_file_equals_the_rebuilt_file():
@@ -43,12 +43,20 @@ def test_appendix_c_equals_the_rebuilt_file():
 
 def test_every_term_is_approved_written_and_checked():
     rows = glossary.load()
-    assert len(rows) == 159            # Grain added at B3c (20 Dec 2026)
+    assert len(rows) == 162            # Grain, False alarm, Pilot and Metrics dashboard added at B3c (20 Dec 2026)
     for row in rows:
         assert row["approved"], row["term"]
         assert row["written_by"] == "vertical domain expert", row["term"]
         assert row["checked_by"] == "horizontal domain expert", row["term"]   # Lavan's approval of all rows, 27 and 28 Nov
         assert row["definition"] == row["definition"].strip(), row["term"]
+
+
+def test_a_definition_is_general():
+    """What is true only of the demonstration version is in in_this_book (Lavan, 20 Dec 2026)."""
+    about_it = {"Demonstration version", "Full-scale production version", "Demonstrator note", "Pilot"}
+    for row in glossary.load():
+        if row["term"] not in about_it:
+            assert "demonstration" not in row["definition"].lower(), row["term"]
 
 
 def test_one_term_per_label_and_per_linked_form():
@@ -72,7 +80,7 @@ def test_no_undefined_acronym():
     known = {name for t in terms for name in [t["preferred_label"], *t["alternative_labels"]]}
     known |= {name + "s" for name in known}
     for t in terms:
-        for token in re.findall(r"\b[A-Z][A-Z0-9-]*[A-Z0-9]\b", t["definition"]):
+        for token in re.findall(r"\b[A-Z][A-Z0-9-]*[A-Z0-9]\b", t["definition"] + " " + t["in_this_book"]):
             assert token in known or token in DEFINED_IN_PLACE, (t["term"], token)
 
 
