@@ -13,3 +13,5 @@ We expected more agreement on the answers to two of three questions, but only on
 We also expected the source, years and formula to be shown more often with the rules. This could not be settled: our word lists and the expert's judgement of 36 answers did not agree.
 
 A third set of answers, with our own results supplied as well, is in the files. The method and its limits are in `README.md`.
+
+The tests use data frozen as of 8 October 2026, from published editions of the World Bank WDI and the Penn World Table. They test the methods, so they are not run again when the data is revised. The files supplied to the models rate growth in 2024 and 2025 High; since 20 December 2026 it is rated Medium.

@@ -48,5 +48,5 @@ def test_spreadsheet_shows_the_same_figures():
     recalculated = [sheet[f"D{r}"].value for r in range(6, 12)]
     assert shown == page
     for value, figure in zip(recalculated, page):
-        decimals = 2 if figure < 10 else 0
+        decimals = 1 if figure < 10 else 0
         assert round(value, decimals) == figure

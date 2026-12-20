@@ -356,6 +356,8 @@ The rerun of 22 November 2026 gives 107 rows.
 
 One table gathers the scores of Chapters 8 to 14. Nothing new is measured. A **training score** comes from questions the code or rules were written or chosen while reading; a **fair score** comes from questions written before the code they score and opened once.
 
+The tests use data frozen as of 8 October 2026, from published editions of the World Bank WDI and the Penn World Table. They test the methods, so they are not run again when the data is revised.
+
 ### 15.6.2 Results
 
 | Chapter | Score | Result | Label |

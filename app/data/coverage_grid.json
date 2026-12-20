@@ -216,28 +216,28 @@
      "first": 2001,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "EA21": {
      "kind": "exact",
      "first": 2001,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "GBR": {
      "kind": "exact",
      "first": 2001,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "JPN": {
      "kind": "exact",
      "first": 2001,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "CHN": {
      "kind": "exact",
@@ -314,7 +314,7 @@
      "first": 2000,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "EA21": {
      "kind": "exact",
@@ -328,28 +328,28 @@
      "first": 2000,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "JPN": {
      "kind": "exact",
      "first": 2000,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "CHN": {
      "kind": "exact",
      "first": 2000,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "IND": {
      "kind": "exact",
      "first": 2000,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     }
    }
   },
@@ -712,28 +712,28 @@
      "first": 2001,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "EA21": {
      "kind": "exact",
      "first": 2001,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "GBR": {
      "kind": "exact",
      "first": 2001,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "JPN": {
      "kind": "exact",
      "first": 2001,
      "last": 2025,
      "nowcast_from": null,
-     "dqr_last_year": "High"
+     "dqr_last_year": "Medium"
     },
     "CHN": {
      "kind": "exact",

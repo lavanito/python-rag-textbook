@@ -2423,11 +2423,13 @@ book/ch13_model_tool.md,13.5.3,prose,0,7,1
 book/ch13_model_tool.md,13.5.4,prose,0,0,1
 book/ch13_model_tool.md,13.5.4,prose,0,1,4
 book/ch13_model_tool.md,13.5.4,prose,0,2,1
-book/ch13_model_tool.md,13.5.4,prose,0,2024,1
-book/ch13_model_tool.md,13.5.4,prose,0,2026,1
+book/ch13_model_tool.md,13.5.4,prose,0,20,1
+book/ch13_model_tool.md,13.5.4,prose,0,2024,2
+book/ch13_model_tool.md,13.5.4,prose,0,2025,1
+book/ch13_model_tool.md,13.5.4,prose,0,2026,2
 book/ch13_model_tool.md,13.5.4,prose,0,7,1
 book/ch13_model_tool.md,13.5.4,table 1,1,2024,1
-book/ch13_model_tool.md,13.5.4,table 1,2,2.75,1
+book/ch13_model_tool.md,13.5.4,table 1,2,2.8,1
 book/ch13_model_tool.md,13.5.4,table 1,3,2016,1
 book/ch13_model_tool.md,13.5.4,table 1,4,14157,1
 book/ch13_model_tool.md,13.5.4,table 1,5,13483,1
@@ -2877,7 +2879,8 @@ book/ch15_token_cost.md,15.5.3,table 1,10,10,1
 book/ch15_token_cost.md,15.5.3,table 1,11,2,1
 book/ch15_token_cost.md,15.5.3,table 1,12,2,1
 book/ch15_token_cost.md,15.6.1,prose,0,14,1
-book/ch15_token_cost.md,15.6.1,prose,0,8,1
+book/ch15_token_cost.md,15.6.1,prose,0,2026,1
+book/ch15_token_cost.md,15.6.1,prose,0,8,2
 book/ch15_token_cost.md,15.6.2,prose,0,13,1
 book/ch15_token_cost.md,15.6.2,prose,0,19,1
 book/ch15_token_cost.md,15.6.2,prose,0,2,1
@@ -2989,8 +2992,10 @@ book/ch15_token_cost.md,What worked,prose,0,7,1
 book/ch15_token_cost.md,What worked,prose,0,8,1
 book/ch15_token_cost.md,What worked,prose,0,9,1
 book/front_matter.md,About this book,prose,0,13,1
+book/front_matter.md,About this book,prose,0,2026,1
 book/front_matter.md,About this book,prose,0,40,1
 book/front_matter.md,About this book,prose,0,60,1
+book/front_matter.md,About this book,prose,0,8,1
 book/front_matter.md,"Building, maintaining and monitoring the system",prose,0,15,1
 book/front_matter.md,Chapter template,prose,0,1,2
 book/front_matter.md,Chapter template,prose,0,2,2

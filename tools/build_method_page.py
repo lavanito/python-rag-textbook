@@ -139,7 +139,8 @@ def caveats(c):
         {"title": "First releases cannot be identified",
          "text": "WDI republishes producers' figures, so comparing two WDI editions does not tell us "
                  "which values are first releases. We can only mark a value as provisional if we know "
-                 "the producer's own release dates."},
+                 "the producer's own release dates. So a figure for one of the last two years in the edition "
+                 "(2024 and 2025) is rated at most Medium, population apart. Two years is our choice."},
         {"title": "Sources disagree more on levels than editions do",
          "text": f"Real GDP in 2021 from WDI and from the Penn World Table agree within a typical "
                  f"revision for {level['agree']} of {level['total']} economies; the others differ by "

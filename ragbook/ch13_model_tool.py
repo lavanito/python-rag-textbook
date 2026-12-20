@@ -324,6 +324,11 @@ def rating(measure, code, flags=(), chk=None):
 # High 2, Medium 1, Low "about" and 1 (the horizontal domain expert, 7 November 2026).
 RATE_DECIMALS = {dqr.HIGH: 2, dqr.MEDIUM: 1, dqr.LOW: 1}
 
+# A figure for one of the last two years in the latest edition is rated at most
+# Medium, population apart (Lavan, 20 December 2026). Two years is our choice.
+RECENT_YEARS = (2024, 2025)
+RECENT_REASON = "recent year: later releases may revise it"
+
 
 def is_rate(unit):
     """A growth rate or a share: its unit is log points or per cent."""
@@ -522,6 +527,9 @@ def call_model(economy, year, measure, edition="latest"):
                          f"in the {reply.edition} edition.")
         return reply
     reply.dqr_band, reply.dqr_reason = rating(measure, code, reply.flags, chk)
+    if (reply.dqr_band == "High" and edition == "latest" and year in RECENT_YEARS
+            and measure != "population"):
+        reply.dqr_band, reply.dqr_reason = "Medium", RECENT_REASON
     band = {"High": dqr.HIGH, "Medium": dqr.MEDIUM, "Low": dqr.LOW}[reply.dqr_band]
     reply.shown = show(reply.value, band, MEASURES[measure].get("count", False),
                        is_rate(MEASURES[measure]["unit"]))

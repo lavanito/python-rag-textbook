@@ -11,17 +11,18 @@ Figures from the stored reply `amb-01` in `app/data/bank_replies.json`.
 | Measure | United States | Euro area | Unit | Source | Data quality rating |
 |---|---|---|---|---|---|
 | Real NNI per head, 2024 | 61759 | 40440 | dollars, at constant 2021 household-consumption PPPs | NNI model, from WDI; PPP series PA.NUS.PRVT.PP | Medium |
-| Growth in real GDP, 2024 | 2.75 | 0.92 | log points | WDI, series NY.GDP.MKTP.KN | High |
+| Growth in real GDP, 2024 | 2.8 | 0.9 | log points | WDI, series NY.GDP.MKTP.KN | Medium |
 | Real GDP per hour worked, 2023 | 84 | 75 | dollars, at constant 2021 PPPs | WDI, series NY.GDP.MKTP.PP.KD; hours from PWT 11.0 | Medium |
 
 - **Real NNI per head** is gross national income less depreciation and less depletion of natural resources, as the World Bank defines adjusted net national income. Standard net national income does not deduct depletion. The 2024 figures are nowcasts: the ratio of NNI to GNI is held at its last published value.
-- **Growth in real GDP: later official revisions, not in this edition.** United States: 2.75 log points is 2.8%; the US Bureau of Economic Analysis revised it to 3.0% on 30 September 2026 ([FRED, series A191RL1A225NBEA](https://fred.stlouisfed.org/series/A191RL1A225NBEA)). Euro area: 0.92 log points is 0.9%; Eurostat now gives 1.3% (updated 18 December 2026, dataset nama_10_gdp).
+- **Growth in real GDP: later official revisions, not in this edition.** United States: 2.8 log points is 2.8%; the US Bureau of Economic Analysis revised it to 3.0% on 30 September 2026 ([FRED, series A191RL1A225NBEA](https://fred.stlouisfed.org/series/A191RL1A225NBEA)). Euro area: 0.9 log points is 0.9%; Eurostat now gives 1.3% (updated 18 December 2026, dataset nama_10_gdp).
+- **Recent years:** a figure for 2024 or 2025 is rated Medium at most, because later releases may revise it. Two years is our choice.
 - **The euro area** is built from its 21 members, because WDI does not publish the series needed for the euro area as a whole.
 - **Definitions** cite ESA 2010, paragraph 8.89, and the passages listed with the stored reply.
 
 **Check against outside sources:** [data/figures_check.xlsx](data/figures_check.xlsx) has the raw data and the calculation of each figure, ours and an outside one (US Bureau of Economic Analysis, Eurostat, OECD), read on 20 December 2026. The United States is ahead on all three measures in both.
 
-**The data is frozen at this edition.** The book, the tests and the pictures all use it, so they agree with each other. Later revisions are stated here.
+**The data is frozen at this edition.** The book, the tests and the pictures all use it, so they agree with each other. The tests check the methods, so they are not run again when the data is revised. Later revisions are stated here.
 
 The model and its data are at [nni-model](https://github.com/lavanito/nni-model): `nni_model/measures.py`, `nni_model/dqr.py`, `nni_model/data/`.
 
