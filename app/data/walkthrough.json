@@ -142,6 +142,10 @@
     {
      "in_this_build": "Each figure is calculated in one way, with the definition and formula stated.",
      "at_full_scale": "A rule can require an alternative of a stated type, such as a different deflator, to be shown beside the figure."
+    },
+    {
+     "in_this_build": "One figure for each measure, economy, year and edition; a series with a duplicate row is blocked by a test.",
+     "at_full_scale": "The grain of each table stated, and tested on every load; a change of grain recorded as a new version."
     }
    ],
    "approved": "2026-11-24"

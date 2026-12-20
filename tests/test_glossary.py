@@ -28,7 +28,7 @@ glossary = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(glossary)
 
 # Acronyms spelled out in the definition that uses them, or names of places and labels.
-DEFINED_IN_PLACE = {"AI", "GQL", "AMB", "OUT", "BM", "IRI", "PROV-O", "SQL", "US", "UK", "USA", "Q1", "Q8", "R1", "R6", "SDMX",
+DEFINED_IN_PLACE = {"AI", "GQL", "AMB", "OUT", "BM", "IRI", "PROV-O", "SQL", "US", "UK", "USA", "Q1", "Q7", "Q8", "R1", "R6", "SDMX",
                     "W3C", "R2RML", "KAG"}
 
 

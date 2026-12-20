@@ -124,7 +124,7 @@
    "term": "Bitemporal (table)",
    "preferred_label": "Bitemporal",
    "alternative_labels": [],
-   "definition": "A table in which two dates are recorded for each value: the period it describes and the edition it came from, so that any past edition can be rebuilt.",
+   "definition": "Describes data in which two dates are recorded for each value: the period it describes and the edition it came from, so that any past edition can be rebuilt.",
    "cite": "",
    "link_forms": [
     "Bitemporal",
@@ -132,7 +132,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-29"
+   "approved": "2026-12-20"
   },
   {
    "id": "bm25",
@@ -1203,7 +1203,7 @@
    "alternative_labels": [
     "indicator"
    ],
-   "definition": "A number used to capture a concept but with a formula linking it to data. For example, GNI per head at PPPs or growth in real GDP at constant local currency prices. A concept is measured by one or more measures, and a measure can be a measure of several concepts; a measure can be built from other measures by a stated formula. Used so that every figure in an answer relates to a concept. The World Bank calls these indicators. In SDMX (Statistical Data and Metadata eXchange), the statistical data exchange standard, \"measure\" has a narrower meaning: the recorded value itself.",
+   "definition": "A number used to capture a concept but with a formula linking it to data. For example, GNI per head at PPPs or growth in real GDP at constant local currency prices. A concept is measured by one or more measures, and a measure can be a measure of several concepts; a measure can be built from other measures by a stated formula. Used so that every figure in an answer relates to a concept. The World Bank calls these indicators. In SDMX (Statistical Data and Metadata eXchange), the statistical data exchange standard, \"measure\" has a narrower meaning: the recorded value itself. Each measure can have both a time type and a frequency. The time type is whether the measure is a stock, counted at a point in time, such as population; a flow, added up over a period, such as GNI; or a rate of change between two periods, such as growth in real GDP. The frequency is how often a figure is recorded, such as every year, quarter or month.",
    "cite": "",
    "link_forms": [
     "Measure",
@@ -1211,7 +1211,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-09"
+   "approved": "2026-12-20"
   },
   {
    "id": "metadata",
@@ -1589,7 +1589,7 @@
     "class of a question",
     "question class"
    ],
-   "definition": "The kind of question: in our demonstration version, one of Q1 to Q8, AMB (too vague to answer as asked) or OUT (outside what the demonstration version answers). It decides which route answers the question.",
+   "definition": "The kind of question: in our demonstration version, one of Q1 to Q8, AMB (too vague to answer as asked) or OUT (outside what the demonstration version answers). It decides which route answers the question. For example, Q7 is a what-if question (scenario).",
    "cite": "",
    "link_forms": [
     "Question type",
@@ -1598,7 +1598,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-20"
   },
   {
    "id": "rag-retrieval-augmented-generation",
@@ -1881,14 +1881,14 @@
    "term": "Semantic layer",
    "preferred_label": "Semantic layer",
    "alternative_labels": [],
-   "definition": "One shared set of definitions of measures and of how to calculate them, used by every query and report, so that the same name always gives the same number. In Talisman's terms, built from the controlled vocabulary, the taxonomy and the ontology.",
+   "definition": "One shared set of definitions of measures and of how to calculate them, used by every query and report, so that the same name always gives the same number. In Talisman's terms, built from the controlled vocabulary, the taxonomy and the ontology. Some writers call the definitions the semantic model, and the service that supplies them the semantic layer (Dahiya 2026).",
    "cite": "",
    "link_forms": [
     "Semantic layer"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-29"
+   "approved": "2026-12-20"
   },
   {
    "id": "semantic-search",
