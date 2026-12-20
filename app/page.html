@@ -500,6 +500,9 @@ $("what-body").innerHTML = `<h2>${esc(W("nav_what"))}</h2><p class="lead">${esc(
   table([W("what_question"), W("what_terms")], C.pages.map((p) => [conceptLink(p), esc(p.terms.map((t) => t.term).join("; "))]), "stack concepts");
 function showConcept(p) {
   let html = `<p><a href="#what">← ${esc(W("concept_back"))}</a></p><h2>${esc(p.title)}</h2><p class="lead">${esc(p.answer)}</p>`;
+  if (p.summary) html += `<h3>${esc(W("summary_title"))}</h3>` + table([W("summary_measured"), W("summary_needs"), W("summary_works")],
+    p.summary.map((r) => [`<strong style="font-size:22px;white-space:nowrap">${esc(r.result)}</strong><br>${esc(r.what_was_measured)}`, esc(r.what_needs_to_scale), esc(r.what_gets_scale_working)])) +
+    `<p><strong>${esc(W("summary_value"))}</strong></p><p class="meta">${esc(W("summary_note"))}</p>`;
   html += `<h3>${esc(H.terms)}</h3><dl class="glossary">` + p.terms.map((t) => `<dt>${esc(t.term)}</dt><dd>${linkify(t.definition)}</dd>${t.in_this_book ? `<dd class="meta">${esc(W("glossary_in_this_book"))}: ${linkify(t.in_this_book)}</dd>` : ""}`).join("") + "</dl>";
   if (p.example) html += `<h3>${esc(H.example)}</h3><p class="q">${esc(p.example.question)}</p>` +
     twoReplies(p.example.governed_rag, p.example.plain_rag, p.example.plain_rag_passages, p.example.plain_rag_note);
