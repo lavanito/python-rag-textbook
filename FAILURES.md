@@ -1,6 +1,6 @@
-# Failure log: 26 failures, how each was detected and what was done
+# Failure log: 27 failures, how each was detected and what was done
 
-Failures found while building and testing the Governed RAG, 7 November to 17 December 2026. Numbers 1 to 25 were recorded by 16 November, while Chapters 13 and 14 were built. The roles are defined in the [glossary](book/appB_glossary.md).
+Failures found while building and testing the Governed RAG, 7 November to 20 December 2026. Numbers 1 to 25 were recorded by 16 November, while Chapters 13 and 14 were built. The roles are defined in the [glossary](book/appB_glossary.md).
 
 **What they show.** Few were plain coding errors. Each needed someone to set a test, read the output, or change the rules of the work.
 
@@ -13,6 +13,7 @@ Failures found while building and testing the Governed RAG, 7 November to 17 Dec
 | A score, a check or a test in code | 11, 12, 14, 15, 17, 21, 22, 25 |
 | The AI coding assistant, reading results | 4, 5, 8, 9, 10, 13, 16, 18, 19, 20, 23, 24 |
 | Every reply compared with its question | 26 |
+| The AI coding assistant, comparing the data quality statement with the code | 27 |
 
 ## Reading the question (Chapter 13)
 
@@ -59,3 +60,4 @@ Failures found while building and testing the Governed RAG, 7 November to 17 Dec
 | # | Failure | Evidence | What was done |
 |---|---|---|---|
 | 26 | Three labels named a nearby measure, not the one asked for | Written on 7 November, found on 17 December | Every reply was compared with its question; two measures were added |
+| 27 | The code rated Ireland's GNI and NNI Medium; the data quality statement rates them Low | The statement was signed off on 21 November; found on 20 December. 153 stored ratings were wrong | The code now follows the statement, and a test checks this rating |
