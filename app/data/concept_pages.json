@@ -1379,6 +1379,40 @@
      "agreed": "2026-12-20"
     }
    ],
+   "summary": [
+    {
+     "id": "reading",
+     "result": "32 of 78",
+     "what_was_measured": "new questions read correctly in every part",
+     "what_needs_to_scale": "Reading questions from many users, about thousands of series",
+     "what_gets_scale_working": "More aliases for each measure, written by the vertical domain expert, and a classifier trained on thousands of real users’ questions.",
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "errors",
+     "result": "40 days",
+     "what_was_measured": "to find one error",
+     "what_needs_to_scale": "Finding errors when there are too many replies to read each one",
+     "what_gets_scale_working": "A check that each reply answers the question. The vertical domain expert reads dropped explanations by rule or by sample.",
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "passages",
+     "result": "31 of 32",
+     "what_was_measured": "questions with a correct passage in the top three, from 57 passages (training score)",
+     "what_needs_to_scale": "Finding passages in every document in scope",
+     "what_gets_scale_working": "A vector index with reranking. A named role that may add or remove documents. The question bank run again after every change.",
+     "approved": "2026-12-20"
+    },
+    {
+     "id": "measures",
+     "result": "8 rows",
+     "what_was_measured": "in six files for each new measure",
+     "what_needs_to_scale": "Adding measures to a catalogue of thousands of series",
+     "what_gets_scale_working": "A definition, source and owner for each series. A budget for the vertical domain expert’s time.",
+     "approved": "2026-12-20"
+    }
+   ],
    "book": [
     {
      "section": "15.7 Lessons for a production version",

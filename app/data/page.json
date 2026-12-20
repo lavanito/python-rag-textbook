@@ -912,6 +912,30 @@
   "use_cases_thesis": {
    "text": "Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing this metadata adds more value than is spent on delivering it. Where that is so, the relative net value of preventing wrong answers versus preventing unanswered questions helps to decide where to spend. Governed RAG matters most when the net value of preventing a wrong answer is high.",
    "approved": "2026-12-17"
+  },
+  "summary_title": {
+   "text": "At full scale, you design for measurement and accountability.",
+   "approved": "2026-12-20"
+  },
+  "summary_measured": {
+   "text": "What we measured in the demo",
+   "approved": "2026-12-20"
+  },
+  "summary_needs": {
+   "text": "What needs to scale",
+   "approved": "2026-12-20"
+  },
+  "summary_works": {
+   "text": "What gets scale working",
+   "approved": "2026-12-20"
+  },
+  "summary_value": {
+   "text": "Spend first where preventing a wrong answer or an unanswered question gives more value than cost.",
+   "approved": "2026-12-20"
+  },
+  "summary_note": {
+   "text": "Rows in order of priority. Training score: the questions were used to build the demonstration version.",
+   "approved": "2026-12-20"
   }
  },
  "reply_wording": {

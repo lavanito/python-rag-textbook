@@ -32,6 +32,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PAGES = REPO / "data" / "concept_pages.csv"
 GLOSSARY = REPO / "data" / "glossary.csv"
+SUMMARY = REPO / "data" / "full_scale_summary.csv"  # gate V3, Lavan, 20 December 2026
 BANK = REPO / "app" / "data" / "bank_replies.json"
 CH11 = REPO / "data" / "answers" / "ch11_answers.jsonl"
 PLAIN = REPO / "data" / "answers" / "a6p_plain_rag.jsonl"
@@ -133,6 +134,7 @@ def build():
             page["faq"] = faq[int(row["faq"]) - 1]
         if row["full_scale_rows"] == "all":
             page["full_scale"] = full_scale
+            page["summary"] = read_csv(SUMMARY)
         elif row["full_scale_rows"]:
             page["full_scale"] = [full_scale[int(n) - 1] for n in split(row["full_scale_rows"])]
         page["book"] = []

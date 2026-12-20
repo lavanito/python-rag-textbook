@@ -1,0 +1,5 @@
+id,result,what_was_measured,what_needs_to_scale,what_gets_scale_working,approved
+reading,32 of 78,new questions read correctly in every part,"Reading questions from many users, about thousands of series","More aliases for each measure, written by the vertical domain expert, and a classifier trained on thousands of real users’ questions.",2026-12-20
+errors,40 days,to find one error,Finding errors when there are too many replies to read each one,A check that each reply answers the question. The vertical domain expert reads dropped explanations by rule or by sample.,2026-12-20
+passages,31 of 32,"questions with a correct passage in the top three, from 57 passages (training score)",Finding passages in every document in scope,A vector index with reranking. A named role that may add or remove documents. The question bank run again after every change.,2026-12-20
+measures,8 rows,in six files for each new measure,Adding measures to a catalogue of thousands of series,"A definition, source and owner for each series. A budget for the vertical domain expert’s time.",2026-12-20
