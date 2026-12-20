@@ -281,14 +281,14 @@
    "term": "Competency question",
    "preferred_label": "Competency question",
    "alternative_labels": [],
-   "definition": "A question in plain language with a definite answer that the knowledge graph must be able to return; used to test the ontology. Not a business objective or a target.",
+   "definition": "A question in plain language with a definite answer that the knowledge graph must be able to return; used to test the ontology. Not a business objective or a target. In the demonstration project, the 56 questions in the question bank are what others may refer to as business questions: questions that users need answered, such as \"Is the United States doing better than the euro area?\", written by the vertical domain expert. Each competency question asks for something that must be found in the knowledge graph so that some of the questions in the question bank can be answered. Sequeda (2026) calls for competency questions to be business questions; here the two are kept apart, because one competency question is needed for many questions in the question bank. In a full-scale production version, the business questions are collected from users, and each competency question is linked to the questions it is needed for.",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "Competency question"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-11"
   },
   {
    "id": "concept",
@@ -336,14 +336,14 @@
    "term": "Controlled vocabulary",
    "preferred_label": "Controlled vocabulary",
    "alternative_labels": [],
-   "definition": "A governed list of approved terms. Each concept gets one preferred label, with a definition, a stable identifier and guidance on how to write it; the other words people use are kept as alternative labels pointing to it, and can only be changed by the owner of the list. Its purpose is that the same word is used for the same concept by people, in search and in code. The first stage of Talisman's ontology pipeline: deliberately small and pragmatic.",
+   "definition": "A governed list of approved terms. Each concept gets one preferred label, with a definition, a stable identifier and guidance on how to write it; the other words people use are kept as alternative labels pointing to it, and can only be changed by the owner of the list. Its purpose is that the same word is used for the same concept by people, in search and in code. The first stage of Talisman's ontology pipeline: deliberately small and pragmatic. In this demonstration project, each new economy or concept is added using the same controlled vocabulary, so that its figures can be compared with those already there. Kimball (1998) argues for building in this way: one part at a time, on a shared framework, rather than all at once or as separate parts that cannot be compared.",
    "cite": "",
    "link_forms": [
     "Controlled vocabulary"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-29"
+   "approved": "2026-12-14"
   },
   {
    "id": "corpus",
@@ -598,7 +598,7 @@
    "alternative_labels": [
     "escalation"
    ],
-   "definition": "Mark a question as passed to the vertical domain expert, with the reason: what was missing, or the decision that needs a person. Used when no reliable answer can be given using code.",
+   "definition": "Mark a question as passed to the vertical domain expert, with the reason: what was missing, or the decision that needs a person. Used when no reliable answer can be given using code. Often called human in the loop: a person decides on the single question. Where a person watches summary figures and reads a sample, the usual name is human on the loop.",
    "cite": "",
    "link_forms": [
     "Escalate",
@@ -607,7 +607,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-17"
   },
   {
    "id": "exact-nearest-neighbour-search",
@@ -874,32 +874,49 @@
    "approved": "2026-12-15"
   },
   {
+   "id": "grain",
+   "term": "Grain",
+   "preferred_label": "Grain",
+   "alternative_labels": [
+    "granularity"
+   ],
+   "definition": "In a database or a data file, figures are stored in tables, one figure to a row. The grain states exactly what kind of real-world thing or event each row in a table stands for, by naming what each figure is for, such as an economy, a year and an edition; Kimball calls these the dimensions of the figure. Kimball (2016) argues that the grain should be stated first, in the words of the business, before any data are stored. In this demonstration project, a stored figure is the value of one measure, for one economy, in one year, in one edition, written measure[e,t,r]: for example, real NNI per hour worked for the United States in 2023, in the latest edition. The grain is annual and national; figures estimated beyond what is published, such as nowcasts, keep that grain but carry a lower data quality rating. There can be only one figure for each combination of measure, economy, year and edition, and every figure in the same table should have the same grain. Grain is used so that figures of different grains are never mixed, such as an annual figure added to a quarterly one. The data quality rating is not part of the grain: it is not stored with the figure but worked out for each answer, for its purpose. Not everything recorded with a figure is a dimension: its unit, its flags and its source describe the figure, not what it is for. Kimball argues the grain should be the finest detail possible. But detail is measured more or less well, not simply measured or not: finer detail can often be estimated, at lower quality. Another word used for grain is granularity.",
+   "cite": "",
+   "link_forms": [
+    "Grain",
+    "granularity"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-14"
+  },
+  {
    "id": "graph-database",
    "term": "Graph database",
    "preferred_label": "Graph database",
    "alternative_labels": [],
-   "definition": "A database management system in which entities and the relations between them are recorded, built for following chains of relations quickly. There are two kinds: a triple store holds RDF triples and is queried with SPARQL; a property graph database, such as Neo4j, holds a property graph and is queried with Cypher or GQL (Graph Query Language).",
+   "definition": "A database management system in which entities and the relations between them are recorded, built for following chains of relations quickly. There are two kinds: a triple store holds RDF triples and is queried with SPARQL; a property graph database, such as Neo4j, holds a property graph and is queried with Cypher or GQL (Graph Query Language). A knowledge graph does not have to be stored in a graph database (Sequeda 2026). There are two alternatives: keep the knowledge graph in files, such as RDF files, and load it into memory to query it with SPARQL, using a library such as rdflib; or leave the data in an existing relational database, and translate each query on the knowledge graph into SQL (a virtual knowledge graph). A graph database suits large knowledge graphs and queries that follow long chains of relations. In this demonstration project, no graph database is used: the knowledge graph is kept in RDF files (the CBox, TBox and ABox) and queried with SPARQL using rdflib.",
    "cite": "",
    "link_forms": [
     "Graph database"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-30"
+   "approved": "2026-12-11"
   },
   {
    "id": "graphrag",
    "term": "GraphRAG",
    "preferred_label": "GraphRAG",
    "alternative_labels": [],
-   "definition": "A version of retrieval-augmented generation (RAG) in which the relations between entities in a knowledge graph are followed using code, and the facts found are sent to the language model with the question. Used for questions that follow chains of relations such as mathematical logic.",
+   "definition": "A version of retrieval-augmented generation (RAG) in which the relations between entities in a knowledge graph are followed using code, and the facts found are sent to the language model with the question. Used for questions that follow chains of relations such as mathematical logic. Knowledge-augmented generation (KAG) is the name of one framework of this kind (Liang et al., 2024).",
    "cite": "Microsoft GraphRAG, https://microsoft.github.io/graphrag/",
    "link_forms": [
     "GraphRAG"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-17"
   },
   {
    "id": "hedonic-price-index",
@@ -956,14 +973,14 @@
    "term": "Horizontal domain expert",
    "preferred_label": "Horizontal domain expert",
    "alternative_labels": [],
-   "definition": "A specialist who works across subjects, turning knowledge into rules and code with maths, statistics and language; builds, maintains and monitors the automated steps. Not a developer, even though the work spans subjects: the role needs a deep understanding of the product, its context and the business's needs (others call it data scientist, business analyst or modeller).",
+   "definition": "A specialist who works across subjects, turning knowledge into rules and code with maths, statistics and language; builds, maintains and monitors the automated steps. Not a developer, even though the work spans subjects: the role needs a deep understanding of the product, its context and the business's needs (others call it data scientist, business analyst or modeller; Sequeda (2026) calls it knowledge engineer or knowledge scientist, a role that also gathers definitions from experts. In this demonstration project that work is split: the vertical domain expert writes the definitions and the horizontal domain expert checks them.)",
    "cite": "",
    "link_forms": [
     "Horizontal domain expert"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-11"
   },
   {
    "id": "household-consumption-ppp",
@@ -1172,12 +1189,12 @@
    "term": "Mapping (to another vocabulary)",
    "preferred_label": "Mapping",
    "alternative_labels": [],
-   "definition": "A link from a concept to a concept in another vocabulary: exact match when they mean the same, close match when nearly so (skos:exactMatch, skos:closeMatch). Exact matches are rare. Used to connect our terms to standard vocabularies, so that other systems can use our data.",
+   "definition": "A link from a concept to a concept in another vocabulary: exact match when they mean the same, close match when nearly so (skos:exactMatch, skos:closeMatch). Exact matches are rare. Used to connect our terms to standard vocabularies, so that other systems can use our data. Not the same as a mapping in the sense of Sequeda (2026) or of W3C's R2RML, which links a concept to the data, usually through a database query. In this demonstration project, a concept is linked to the data through a measure's formula, recorded with the relation built_from and checked by a test on every stored figure.",
    "cite": "After Talisman (2026)",
    "link_forms": [],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-11"
   },
   {
    "id": "measure",
@@ -1262,7 +1279,9 @@
    "id": "nni-model",
    "term": "NNI model",
    "preferred_label": "NNI model",
-   "alternative_labels": [],
+   "alternative_labels": [
+    "decomposition"
+   ],
    "definition": "The method that calculates real NNI per head at constant 2021 PPPs and splits its growth exactly into five parts.",
    "cite": "",
    "link_forms": [
@@ -1270,7 +1289,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-29"
+   "approved": "2026-12-14"
   },
   {
    "id": "nowcast-flag",

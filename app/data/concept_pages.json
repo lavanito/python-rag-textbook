@@ -858,7 +858,7 @@
    "terms": [
     {
      "term": "Controlled vocabulary",
-     "definition": "A governed list of approved terms. Each concept gets one preferred label, with a definition, a stable identifier and guidance on how to write it; the other words people use are kept as alternative labels pointing to it, and can only be changed by the owner of the list. Its purpose is that the same word is used for the same concept by people, in search and in code. The first stage of Talisman's ontology pipeline: deliberately small and pragmatic."
+     "definition": "A governed list of approved terms. Each concept gets one preferred label, with a definition, a stable identifier and guidance on how to write it; the other words people use are kept as alternative labels pointing to it, and can only be changed by the owner of the list. Its purpose is that the same word is used for the same concept by people, in search and in code. The first stage of Talisman's ontology pipeline: deliberately small and pragmatic. In this demonstration project, each new economy or concept is added using the same controlled vocabulary, so that its figures can be compared with those already there. Kimball (1998) argues for building in this way: one part at a time, on a shared framework, rather than all at once or as separate parts that cannot be compared."
     },
     {
      "term": "Alias",
@@ -999,7 +999,7 @@
    "terms": [
     {
      "term": "Escalate",
-     "definition": "Mark a question as passed to the vertical domain expert, with the reason: what was missing, or the decision that needs a person. Used when no reliable answer can be given using code."
+     "definition": "Mark a question as passed to the vertical domain expert, with the reason: what was missing, or the decision that needs a person. Used when no reliable answer can be given using code. Often called human in the loop: a person decides on the single question. Where a person watches summary figures and reads a sample, the usual name is human on the loop."
     },
     {
      "term": "Ragged edge",
@@ -1157,7 +1157,7 @@
     },
     {
      "term": "Horizontal domain expert",
-     "definition": "A specialist who works across subjects, turning knowledge into rules and code with maths, statistics and language; builds, maintains and monitors the automated steps. Not a developer, even though the work spans subjects: the role needs a deep understanding of the product, its context and the business's needs (others call it data scientist, business analyst or modeller)."
+     "definition": "A specialist who works across subjects, turning knowledge into rules and code with maths, statistics and language; builds, maintains and monitors the automated steps. Not a developer, even though the work spans subjects: the role needs a deep understanding of the product, its context and the business's needs (others call it data scientist, business analyst or modeller; Sequeda (2026) calls it knowledge engineer or knowledge scientist, a role that also gathers definitions from experts. In this demonstration project that work is split: the vertical domain expert writes the definitions and the horizontal domain expert checks them.)"
     },
     {
      "term": "Review list",
@@ -1312,6 +1312,16 @@
      "in_this_build": "Known measurement problems of each measure recorded in the knowledge graph, each with the passage that states it, but not shown with the answer.",
      "at_full_scale": "Its data quality metadata is shown with each answer: the data quality rating of each figure, the known measurement problems of each measure, and how closely each measure captures the concept asked about, also written in W3C's Data Quality Vocabulary (DQV).",
      "agreed": "2026-12-09"
+    },
+    {
+     "in_this_build": "56 questions in the question bank, written by the vertical domain expert from the questions users are expected to ask; four competency questions, written from what must be found in the knowledge graph to answer them.",
+     "at_full_scale": "Business questions collected from users, through interviews and questions logged in the product; each competency question linked to the business questions it is needed for; the question bank reviewed as users' questions change.",
+     "agreed": "2026-12-11"
+    },
+    {
+     "in_this_build": "Each figure is calculated in one way, with the definition and formula stated.",
+     "at_full_scale": "A rule can require an alternative of a stated type, such as a different deflator, to be shown beside the figure.",
+     "agreed": "2026-12-19"
     }
    ],
    "book": [
