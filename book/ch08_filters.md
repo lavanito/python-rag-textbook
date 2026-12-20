@@ -316,7 +316,7 @@ def reachable(questions, passages, use_mode):
 
 Hybrid search with query expansion, on the 32 definition questions:
 
-| Use mode | Passages kept | Answerable questions | Hits at 1 | Hits at 3 | Hits at 10 |
+| Use mode | Passages kept | Answerable questions | Hit rate at 1 (number of questions) | Hit rate at 3 (number of questions) | Hit rate at 10 (number of questions) |
 | --- | --- | --- | --- | --- | --- |
 | No filter (Chapter 5) | 57 | 32 | 24 | 31 | 32 |
 | non-commercial | 55 | 32 | 25 | 31 | 32 |

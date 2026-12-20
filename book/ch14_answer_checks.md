@@ -2,7 +2,7 @@
 
 ## 14.1 What this chapter builds
 
-Every reply now has two parts. Python functions produce the first part, the **template part** (called the locked block in the code), from the figures with fixed templates: the figures, the differences and directions between them, what each measure means and leaves out, the source, edition, DQR, flags and escalation. The template is a bit like a mathematical formula or a function. The language model's output is the second, the **explanation**, and the user who asked the question sees that explanation only if it passes every check in this chapter.
+Every reply now has two parts. Python functions produce the first part, the **template part** (called `locked_block` in the code), from the figures with fixed templates: the figures, the differences and directions between them, what each measure means and leaves out, the source, edition, DQR, flags and escalation. The template is a bit like a mathematical formula or a function. The language model's output is the second, the **explanation**, and the user who asked the question sees that explanation only if it passes every check in this chapter.
 
 In Chapter 13, the whole reply was the language model's output, based on the figures worked out in code. Of 14 replies, one reply said a figure rose by 140 when it fell by 140 (failing F15); one said two figures fell when both rose (F16); seven ended with "Passed to an analyst." although the escalation rule in the Python code said no (F17); and seven called figures "estimated" or "proxy" although no such flag was set (F18). None of these sentences needed the language model. Each could be produced by a subtraction, a comparison of two numbers, the escalation rule or the list of flags. This chapter does that: a Python function builds each such sentence from the figures with a fixed template, and a test checks each template.
 
@@ -22,7 +22,7 @@ The checks, one section each:
 - **Flags, DQR and escalation (14.4):** only in the template part, never in the explanation.
 - **Citations (14.5):** every sentence cites a passage it was given, the passage supports it, and no other passage given supports it better.
 
-The decisions in this chapter are the horizontal domain expert's, made on 13 November 2026 with the AI coding assistant's proposals and examples. The result of the laptop run (14.7) is plain: under these checks, no explanation with content passed. The template part answered every question by itself.
+The decisions in this chapter are the horizontal domain expert's, made on 13 November 2026 with the AI coding assistant's proposals and examples. The result of the laptop run (14.7) is plain: under these checks, no explanation passed, other than the fixed sentence. The template part answered every question by itself.
 
 ## 14.2 The template part
 
@@ -442,7 +442,7 @@ Against the vertical domain expert's 20 judgements (training), the check passes 
 
 So every explanation has evidence to cite, even for a question routed only to the NNI model.
 
-**Lookups get no explanation.** A question in class Q1 (one figure) is answered fully by the template part.
+**Lookup questions (question type Q1) get no explanation.** Such a question (one figure) is answered fully by the template part.
 
 **One retry, then the fall-back** (the horizontal domain expert, 13 November 2026). If the first explanation fails any check, the problems are added to the prompt in plain words for one more try. If the second also fails, the page shows the template part, then:
 
@@ -501,7 +501,7 @@ def explain(question, question_class, locked, evidence, must_cite_first, ask):
 
 Three of the fair-test questions asked for a measure the NNI model does not have: real GDP per head (f-03) and revisions to the GDP level (f-04, f-06). The vertical domain expert agreed the nearest measures in advance: GDP per head at PPP, and revisions to real GDP growth, with the answer stated in those terms. The template part names the measure it used, but it does not yet say that this differs from the one asked for.
 
-*Demonstrator note: when the data do not have the measure you asked for, this demonstrator answers with a near one chosen in advance. A product would find the nearest measure by meaning, say how near it is, and tell you plainly that it is not the measure you asked for.*
+*Demonstrator note: when the data do not have the measure you asked for, this demonstrator answers with a near one chosen in advance. A product would find the nearest measure by semantic search, say how near it is, and tell you plainly that it is not the measure you asked for.*
 
 ## 14.7 Results
 
@@ -510,15 +510,15 @@ Three of the fair-test questions asked for a measure the NNI model does not have
 The checks were frozen in a commit (`9b1e82e`, 14 November 2026) before the AI coding assistant saw the vertical domain expert's 10 new questions. The vertical domain expert agreed their labels on 16 November, and one laptop run (qwen3:4b-instruct, temperature 0) answered 24 questions in 30.9 minutes:
 
 - **Training:** the bank's 14 questions routed to the NNI model, from which failings F15 to F18 came.
-- **Fair:** the vertical domain expert's 10 new questions (3 compare, 3 revision, 3 why, 1 lookup).
+- **Fair:** the vertical domain expert's 10 new questions (3 compare, 3 revision, 3 why, 1 lookup question).
 
 Command: `python -m ragbook.ch14_answer_checks --explain`. Saved run: `data/answers/ch14_explanations.jsonl`.
 
 ### 14.7.2 Results
 
-**No explanation with content passed.** Every explanation shown is the fixed sentence "No explanation is available from the passages." The template part answered every question by itself.
+**No explanation passed, other than the fixed sentence.** Every explanation shown is the fixed sentence "No explanation is available from the passages." The template part answered every question by itself.
 
-| Set | Questions | Lookup | Passed | Passed on retry | Dropped | Explanations with content shown |
+| Set | Questions | Lookup questions | Passed | Passed on retry | Dropped | Explanations shown, other than the fixed sentence |
 | --- | --- | --- | --- | --- | --- | --- |
 | Training (bank) | 14 | 2 | 2 | 0 | 10 | 0 |
 | Fair (new) | 10 | 1 | 4 | 1 | 4 | 0 |
@@ -546,7 +546,7 @@ Three fair-test explanations came close. f-07 failed on one misspelt id and an i
 - **The template part works, with one error found later.** It called q4-02's premise false, which was wrong (14.2.4). It gave q5-02 "about the same" under the first rule, and named a missing year (f-02, hours end 2023) and the escalation.
 - **The language model's output mostly restates rather than explains.** Given the figures and up to five passages, it repeated the figures or declined. Where it gave reasons, it rarely cited each sentence.
 - **The checks have false alarms of their own:** ids placed before a sentence, "i.e." read as a sentence end, ids in lower case, and a direction word used to agree with the template part. A product would need to count these separately from real failures.
-- **The fair score and the training score tell the same story:** zero explanations with content in both.
+- **The fair score and the training score tell the same story:** zero explanations, other than the fixed sentence, in both.
 
 Possible changes: show the language model an example of where ids go; accept an id at the start of a sentence; treat "i.e." and "e.g." as part of a sentence; compare ids without regard to capitals; reject restated figures outright. The horizontal domain expert chose four of them on 16 November 2026; 14.8 reports the rerun.
 
@@ -587,13 +587,13 @@ He chose the second row and an instruction with an example:
 
 One laptop run on 16 November 2026 answered the same 24 questions in 32.4 minutes. Every score here is a training score: the fixes were chosen with f-08 and f-09 in view.
 
-| Set | Questions | Lookup | Passed | Passed on retry | Dropped | Shown with content |
+| Set | Questions | Lookup questions | Passed | Passed on retry | Dropped | Explanations shown, other than the fixed sentence |
 | --- | --- | --- | --- | --- | --- | --- |
 | Training (bank) | 14 | 2 | 3 | 2 | 7 | 0 |
 | The vertical domain expert's 10 | 10 | 1 | 5 | 2 | 2 | 2 |
 
-- **Two explanations with content passed:** f-07 (depletion), three sentences, each citing its passage at the end; and f-08 (modified NNI), four sentences close to their passages, saying nothing about Ireland.
-- **The other passes are the fixed sentence.** Why, compare and revision questions still get no explanation with content.
+- **Two explanations passed, other than the fixed sentence:** f-07 (depletion), three sentences, each citing its passage at the end; and f-08 (modified NNI), four sentences close to their passages, saying nothing about Ireland.
+- **The other passes are the fixed sentence.** Why, compare and revision questions still get no explanation, other than the fixed sentence.
 - **The example id was copied.** The instruction's example cited esa10-8.94, and the language model's output cited it when it was not given (q3-01, q6-02). The example now uses a made-up id, [example-1.1]; that change has not been run.
 
 Command: `python -m ragbook.ch14_answer_checks --explain --review`. Saved run: `data/answers/ch14_explanations_review.jsonl`.
@@ -614,7 +614,7 @@ Command: `python -m ragbook.ch14_answer_checks --explain --review`. Saved run: `
 
 ## Glossary additions
 
-- **Template part (of the reply):** the part of a reply made by filling fixed templates with the calculated figures and approved passages; the same question always gives the same text. Called the locked block in the code.
+- **Template part (of the reply):** the part of a reply made by filling fixed templates with the calculated figures and approved passages; the same question always gives the same text. Called `locked_block` in the code.
 - **Template:** a fixed sentence with blanks for figures and names, such as "[economy], [measure]: [value] in [year]".
 - **Explanation:** the reasons, as text generated by the language model, shown under the template part only if it passes every check.
 - **Governed RAG:** a version of RAG in which the passages are chosen and every figure is calculated with fixed rules before the language model is called; the language model's output is used only for an explanation, which is checked.

@@ -39,7 +39,7 @@ Each class has a usual route:
 
 | Class | Kind of question | Usual route |
 | --- | --- | --- |
-| Q1 | Lookup: one value, or a series' exact name | R2 (R1 for a series name) |
+| Q1 | Lookup question: one value, or a series' exact name | R2 (R1 for a series name) |
 | Q2 | Definition | R4 |
 | Q3 | Compute, such as what drove growth | R2 |
 | Q4 | Revision: how an estimate changed between editions | R2, or R4+R2 if it asks why |
@@ -179,7 +179,7 @@ def route_question(question, known_words, titles):
 
 ### 12.3.3 Annotations
 
-- **Order matters.** The check for words outside the corpus is the last rule. Placed first, it escalated three bank questions whose words are mostly codes or economy names (amb-03, q6-01, q1-03).
+- **Order matters.** The check for words outside the corpus is the last rule. Placed first, it escalated three questions in the question bank whose words are mostly codes or economy names (amb-03, q6-01, q1-03).
 - **"Should" alone is not advice.** "Should annual price and volume indices be chained?" is a definition question, so the advice rule also needs a policy word.
 - **R1 needs a known code.** The series-name rule fires only for one of the 17 World Bank codes in `data/series/wdi_titles.csv`, whose titles were copied from the World Bank's own data service.
 
@@ -199,7 +199,7 @@ def route_question(question, known_words, titles):
     - A series code inside a link (t-32) is missed, because the rule needs the word "name".
     - "During its lost decade" (t-28) gives no two dates.
     - Naming the UK and the US made a definition question (t-05) a comparison.
-    - A year and an economy made t-04 (a 2026 poll) and t-26 (spending components) value lookups.
+    - A year and an economy made t-04 (a 2026 poll) and t-26 (spending components) lookup questions.
 
 ## 12.4 A small language model as router
 
@@ -212,7 +212,7 @@ The prompt holds four things:
 - **The labels:** each class and route, in one line.
 - **The limits of the data:** six economies plus the 21 euro area members, 2000 to 2025, and no exports, imports or spending components other than household consumption.
 - **The 17 series codes,** for R1.
-- **Eleven examples:** one bank question for each class, plus one R1 question, given as earlier turns of the conversation. None is in the test set, and the bank score leaves them out.
+- **Eleven examples:** one question from the question bank for each class, plus one R1 question, given as earlier turns of the conversation. None is in the test set, and the score on the question bank leaves them out.
 
 The settings are Chapter 11's with temperature 0 and a limit of 20 tokens. Different runs can still give different outcomes (14.6).
 
@@ -234,7 +234,7 @@ def router_messages(question, examples, titles):
     Build the messages that ask the model to route one question.
 
     The instructions name the classes, the routes and the limits of the
-    data; the examples are pairs of a bank question and its labels, given
+    data; the examples are pairs of a question in the question bank and its labels, given
     as earlier turns of the conversation.
 
     Example:
@@ -300,7 +300,7 @@ def route_with_model(questions, examples, titles, ask=ask_model_with_details, te
 
 ### 12.4.4 Results
 
-The horizontal domain expert ran the language model on 5 November 2026: 77 replies (45 bank questions and the 32 test questions) in 3.3 minutes, 2.6 seconds each.
+The horizontal domain expert ran the language model on 5 November 2026: 77 replies (45 questions in the question bank and the 32 test questions) in 3.3 minutes, 2.6 seconds each.
 
 | Questions | Class right | Route right | Both right |
 | --- | --- | --- | --- |
@@ -372,7 +372,7 @@ The seven questions both routers missed point to six checks the rules lacked. Th
 - **An economy not in the data,** such as Switzerland: out of scope.
 - **"If … had":** a scenario.
 - **A year after 2025, the last year of the data:** out of scope.
-- **Ireland or "Irish" with a year:** a value lookup, since Ireland is a euro area member in the data.
+- **Ireland or "Irish" with a year:** a lookup question, since Ireland is a euro area member in the data.
 - **"Components" with an economy:** compute.
 
 `ragbook/ch12_routing.py`, the word lists and the function `route_question_revised`:
@@ -431,7 +431,7 @@ def route_question_revised(question, known_words, titles):
 | Revised rules | 56 | 26, a training score |
 
 - **26 of 32 is not a fair score.** The checks were written after reading these misses, so the test set is now training data for them. A fair score needs new questions.
-- **The bank score did not change.** None of the six checks fires wrongly on the 56 bank questions.
+- **The score on the question bank did not change.** None of the six checks fires wrongly on its 56 questions.
 - **Six misses remain.** t-05 (the UK and the US in a definition question), t-08 and t-17, t-19 (the corpus check), t-28 ("lost decade" gives no years), and t-31. For t-31, "2022 to 2026" is now escalated as beyond the data; the label says multi-step (Q8, R6). This is the first wording; see 12.5.6.
 - **The list of other economies is short.** It names 18 places; a question about Chile still passes it.
 - **The fair score is 6 of 16.** The vertical domain expert wrote 16 more questions on 6 November 2026, after the revised rules, without seeing them (`data/question_bank/routing_test_6_november.jsonl`). Scored once, unchanged, the revised rules route 6 of 16 as labelled, the same as the first-round rules. Two of the 16 ask about years beyond the data (u-03, Japan to 2025; u-13, Ireland's revisions to 2025) and are labelled for escalation; the revised rules miss both, because they check one last year, 2025, for every economy and every release. The main misses: "USA" and "euroarea" are not in the economy names; "if we had to use" fires the new "if … had" scenario check; "What is … of Japan" reads as a definition and a figure.
@@ -618,9 +618,9 @@ The cause was four lists of economy names:
 | `ECONOMIES` (12.3) | the six names, with "us" and "uk" | the routing rules |
 | `ECONOMY_NAMES` (12.5.6) | the same, with "usa", "euroarea", "chinese", "japanese" and others | the ragged-edge check only |
 | `EURO_MEMBER_NAMES` (12.5.4) | "ireland", "irish" | the member rule |
-| Economy things in the knowledge graph (Chapter 5) | the label and aliases of each economy | nothing in routing |
+| Economy entities in the knowledge graph (Chapter 5) | the label and aliases of each economy | nothing in routing |
 
-The fourth round keeps the names in one place: the knowledge graph. Each economy's label and aliases in `data/knowledge_graph/entities.csv` are its names. Ireland is an economy with one triplet, `ireland member_of euro_area`, which replaces the list of member names; `member_of` is a new relation in the schema. `DATA_CODES` links each economy in the graph to its code in the data, and contains no names.
+The fourth round keeps the names in one place: the knowledge graph. Each economy's label and aliases in `data/knowledge_graph/entities.csv` are its names. Ireland is an economy with one triple, `ireland member_of euro_area`, which replaces the list of member names; `member_of` is a new relation in the schema. `DATA_CODES` links each economy in the graph to its code in the data, and contains no names.
 
 Five more changes, each for one question that showed a gap:
 
@@ -791,7 +791,7 @@ The file `tests/test_ch12_routing.py` has 29 tests. None needs the language mode
 | Series name | R1 only for a code in the list |
 | Vague | "Falling behind" is AMB without a year and Q5 with one |
 | Outside the corpus | Escalated only when no other rule matches |
-| Bank score | 56 of 56 |
+| Score on the question bank | 56 of 56 |
 | Test set file | 32 questions, 5 of them OUT |
 | Test set score | The rules' first score: 19 of 32 |
 | Labels | Every class and route in both sets is an agreed code |
@@ -802,7 +802,7 @@ The file `tests/test_ch12_routing.py` has 29 tests. None needs the language mode
 | Stand-in model | The pipeline with a stand-in that always replies "Q2 R4" |
 | Saved replies | 77 replies; the scores in 12.4.4; the seven questions both routers miss |
 | Combined | Language model's route used for 21; 16 of 32 |
-| Revised rules | A series code in a link is R1; an unknown code, another economy or a year after 2025 is escalated; "Irish" with a year is a lookup; everything else goes to the first-round rules |
+| Revised rules | A series code in a link is R1; an unknown code, another economy or a year after 2025 is escalated; "Irish" with a year is a lookup question; everything else goes to the first-round rules |
 | Revised scores | 56 of 56 on the bank; 26 of 32 on the test set; the six misses |
 | Escalation messages | Every rule that escalates has a reason and a message; "beyond the data" names 2025; "economy not in the data" lists the economies in the data |
 | Second test set | 16 questions: 6 of 16 with either set of rules |

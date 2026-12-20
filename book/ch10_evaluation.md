@@ -140,7 +140,7 @@ def f1(precision, recall):
 
 A gold passage in first place scores far more than one lower down. Moving from second to first adds 0.5; moving from tenth to ninth adds 0.01. That suits a reader who looks at the first passage and stops.
 
-It is close to hits at 1: a question scores 1 exactly when it is a hit at 1, so the count of questions with reciprocal rank 1 equals Chapter 5's hits at 1 (a test checks this), but a miss at first place still scores something if the gold passage is near the top.
+It is close to the hit rate at 1: a question scores 1 exactly when it is a hit at 1, so the count of questions with reciprocal rank 1 equals the number of questions in Chapter 5's hit rate at 1 (a test checks this), but a miss at first place still scores something if the gold passage is near the top.
 
 In q2-30 the filtered search's first gold passage, wb13-mccarthy-space-time, is fourth: reciprocal rank 0.25. The other gold passages below it do not change the score.
 
@@ -334,7 +334,7 @@ def build_searches(use_mode="non-commercial", questions=None, passages=None,
 
 The five measures, corpus and gold lists of 28 October 2026 with supporting passages counted, non-commercial use for the last two rows. Hits from earlier chapters are shown for comparison.
 
-| Search | Precision at 3 | Recall at 3 | F1 at 3 | MRR | MAP | Hits at 1, 3, 10 |
+| Search | Precision at 3 | Recall at 3 | F1 at 3 | MRR | MAP | Hit rate at 1, 3, 10 (number of questions) |
 | --- | --- | --- | --- | --- | --- | --- |
 | BM25 (Chapter 3) | 0.41 | 0.72 | 0.50 | 0.87 | 0.76 | 26, 30, 31 |
 | BM25 + query expansion | 0.40 | 0.73 | 0.49 | 0.80 | 0.68 | 22, 28, 32 |
@@ -512,7 +512,7 @@ def gold_only(questions):
 
 ### 10.7.4 Results
 
-MRR, MAP and hits at 1 on the four sets of lists:
+MRR, MAP and hit rate at 1 (number of questions) on the four sets of lists:
 
 | Search | Before 26 Oct | 26 Oct | 28 Oct | 28 Oct, gold only |
 | --- | --- | --- | --- | --- |
@@ -653,8 +653,8 @@ The file `tests/test_ch10_evaluation.py` has 20 tests. None needs a model. Run t
 | Ties | Equal scores are counted as ties, not as higher scores |
 | Earlier gold lists | Rebuilt without changing the question bank |
 | Revision of 27 October | Rebuilds the lists of 26 October, including the old q2-03; 71, 62 and 56 gold passages |
-| MRR and hits at 1 | Questions with reciprocal rank 1 = Chapter 5's hits at 1, for every search |
-| Recall and hits at 3 | Questions with recall above 0 = hits at 3, for every search |
+| MRR and hit rate at 1 | Questions with reciprocal rank 1 = the number of questions in Chapter 5's hit rate at 1, for every search |
+| Recall and hit rate at 3 | Questions with recall above 0 = the number of questions in the hit rate at 3, for every search |
 | Results, 28 October | The table in 10.6.4 |
 | Results, gold only | The last column of 10.7.4 |
 | Results, 26 October | The 26 October column of 10.7.4 |

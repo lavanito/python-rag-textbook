@@ -31,7 +31,7 @@ Uses
 
 Run the worked example
     python -m ragbook.ch12_routing --model
-        Asks the model to route the 56 bank questions and the 32 test
+        Asks the model to route the 56 questions in the question bank and the 32 test
         questions, and saves the replies to
         data/answers/ch12_router_replies.jsonl. Needs Ollama running.
     python -m ragbook.ch12_routing --model-second
@@ -683,7 +683,7 @@ def route_bank_graph(questions, known_words, titles, last_years, economies):
 CLASSES = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "AMB", "OUT"]
 ROUTES = ["R1", "R2", "R4", "R4+R2", "R5>R2", "R6", "clarify", "escalate"]
 
-# One bank question for each class, shown to the model as an example. None
+# One question from the question bank for each class, shown to the model as an example. None
 # is in the test set.
 EXAMPLE_IDS = ["q1-02", "q1-03", "q2-13", "q3-01", "q4-01", "q5-01", "q6-01",
                "q7-01", "q8-01", "amb-03", "out-03"]
@@ -730,7 +730,7 @@ def router_messages(question, examples, titles):
     Build the messages that ask the model to route one question.
 
     The instructions name the classes, the routes and the limits of the
-    data; the examples are pairs of a bank question and its labels, given
+    data; the examples are pairs of a question in the question bank and its labels, given
     as earlier turns of the conversation.
 
     Example:

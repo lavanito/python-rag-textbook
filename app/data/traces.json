@@ -8930,7 +8930,7 @@
   },
   {
    "chapter": "12",
-   "score": "Bank questions given the question type and route in their label, with the keyword rules for the ragged edge",
+   "score": "Questions in the question bank given the question type and route in their label, with the keyword rules for the ragged edge",
    "result": "56 of 56",
    "label": "training",
    "name_in_book": "Questions routed as labelled, bank, ragged-edge rules"

@@ -1,7 +1,7 @@
 table,name_in_book,page_name,approved
 scores,"Definition questions with a gold passage in the top three, filtered search","Definition questions with a gold passage among the first three passages found, after the filters",2026-11-27
 scores,"Chroma's filtered top three equal to the hand-written filter, both use modes","First three passages found after the filters the same in the vector database (Chroma) as with the filters written by hand, in both use modes",2026-11-27
-scores,"Questions routed as labelled, bank, ragged-edge rules","Bank questions given the question type and route in their label, with the keyword rules for the ragged edge",2026-11-27
+scores,"Questions routed as labelled, bank, ragged-edge rules","Questions in the question bank given the question type and route in their label, with the keyword rules for the ragged edge",2026-11-27
 scores,"Questions routed as labelled, first test set, first-round rules","First test set: questions given the question type and route in their label, with the first round of keyword rules",2026-11-27
 scores,"Questions routed as labelled, second test set, revised rules","Second test set: questions given the question type and route in their label, with the revised keyword rules",2026-11-27
 scores,"Questions routed as labelled, Chapter 14 fair questions, fourth-round rules","Chapter 14's ten fair-test questions given the question type and route in their label, with the fourth round of keyword rules",2026-11-27

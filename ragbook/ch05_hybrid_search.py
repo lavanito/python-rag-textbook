@@ -368,7 +368,7 @@ def hits_at(rank_function, questions, depth):
 
 def saved_question_embedder(questions, saved):
     """
-    A function that returns a bank question's saved embedding, so the
+    A function that returns the saved embedding of a question in the question bank, so the
     chapter runs without the model. Questions outside the bank are refused.
 
     Example:

@@ -2,7 +2,7 @@
 
 ## 4.1 What this chapter builds
 
-Chapter 3 found passages by the words they share with the question. This chapter finds them by meaning: a passage can match a question with which it shares no words.
+Chapter 3 found passages by the words they share with the question. This chapter finds them by semantic search: a passage can match a question with which it shares no words.
 
 1. **Embeddings** (4.2): an embedding model turns each text into a list of 384 numbers, so that texts with similar meanings get similar lists.
 2. **Cosine similarity** (4.3): a measure of how closely two lists point the same way, written by hand and then with numpy.
@@ -263,11 +263,11 @@ def load_embeddings(file_path=EMBEDDING_FILE):
 - `np.float32` stores each number in 4 bytes rather than 8. The embedding model itself works at this precision, so nothing is lost, and the file is half the size.
 - `str(item_id)` turns numpy's text type back into an ordinary Python string, so ids match those in the corpus.
 
-## 4.6 Ranking passages by meaning
+## 4.6 Ranking passages by semantic search
 
 ### 4.6.1 Principles
 
-Ranking by meaning has three steps: embed the question, compute its cosine similarity with every passage, and keep the highest.
+Ranking by semantic search has three steps: embed the question, compute its cosine similarity with every passage, and keep the highest.
 
 Two differences from keyword search (Chapter 3, 3.6):
 

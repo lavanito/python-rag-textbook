@@ -90,11 +90,11 @@ def reciprocal_rank_fusion(rankings, k=60, how_many=3):
 
 The **knowledge graph** is a small, hand-built record of the ideas in the corpus and how they relate, kept in `data/knowledge_graph/`. Its design is in that folder's `README.md`; this chapter is its first use.
 
-It has two parts: an **ontology**, the rules that say which kinds of thing exist and which relations may link them, and the facts that follow those rules. The glossary (5.8.2) defines both terms strictly and says how a knowledge graph differs from a concept map.
+It has two parts: an **ontology**, the rules that say which kinds of entity exist and which relations may link them, and the facts that follow those rules. The glossary (5.8.2) defines both terms strictly and says how a knowledge graph differs from a concept map.
 
-- `entities.csv` lists 68 things: concepts, manuals, economies and measures. Each has an id, a kind, a label and other names (**aliases**). For example, the concept `gni` has the label "gross national income" and the aliases "GNI" and "national income".
-- `triples.csv` contains 136 facts, each in three parts: subject, relation, object. These are **triplets**. For example, `nni, defined_in, sna08-2.144` says that paragraph 2.144 of the 2008 SNA defines net national income. Every triplet records its evidence: a passage, or `author` for the author's own framing.
-- `schema.json` lists the five kinds of thing and the thirteen relations allowed between them: the ontology.
+- `entities.csv` lists 68 entities: concepts, manuals, economies and measures. Each has an id, a kind, a label and other names (**aliases**). For example, the concept `gni` has the label "gross national income" and the aliases "GNI" and "national income".
+- `triples.csv` contains 136 facts, each in three parts: subject, relation, object. These are **triples**. For example, `nni, defined_in, sna08-2.144` says that paragraph 2.144 of the 2008 SNA defines net national income. Every triple records its evidence: a passage, or `author` for the author's own framing.
+- `schema.json` lists the five kinds of entity and the thirteen relations allowed between them: the ontology.
 
 To use the knowledge graph, the code must first find which concepts a question names. It cleans each name exactly as Chapter 3 cleans questions (`search_words`), then looks for it word by word in the question.
 
@@ -269,7 +269,7 @@ class KnowledgeGraph:
 - `re.sub(r"\s*\([^)]*\)$", "", ...)` removes a note in brackets at the end of a label. `re` is Python's module for **regular expressions**, patterns that describe text: `\(` is an opening bracket, `[^)]*` any characters except a closing bracket, `$` the end of the text.
 - `words[start:start + size] == phrase_words` compares a slice of the question's words with the phrase, one position at a time.
 - `matches` maps each concept to every place its names were found, as (start, end) pairs; `always_inside_longer_name` then applies the longer-name rule.
-- `linked` reads the triplets each time it is called. With 136 triplets that takes no noticeable time; a larger graph would be indexed once, as `KeywordIndex` does for words.
+- `linked` reads the triples each time it is called. With 136 triples that takes no noticeable time; a larger graph would be indexed once, as `KeywordIndex` does for words.
 
 ## 5.4 Widening the keyword search with aliases
 
@@ -360,7 +360,7 @@ class HybridIndex:
 
 ### 5.5.1 Principles
 
-Searching finds passages that look like the question. The knowledge graph can also say which passages are about a concept, in each manual, without searching at all. This is **traversal**: following links from one thing to the next.
+Searching finds passages that look like the question. The knowledge graph can also say which passages are about a concept, in each manual, without searching at all. This is **traversal**: following links from one entity to the next.
 
 From a concept, the code follows:
 
@@ -373,7 +373,7 @@ Two examples show what traversal adds:
 - **Consumption of fixed capital.** The 2025 SNA renames it depreciation. A search for "consumption of fixed capital" does not find sna25-3.145, which writes only "depreciation"; the `same_as` link does.
 - **GDI.** BEA's gross domestic income is GDP measured from incomes. Real gross domestic income in the SNA is a different measure: it adds the trading gain. The letters are the same. The `differs_from` link brings back the ESA 2010 passage on real income and the terms of trade, with a note, so the answer can say which GDI it means.
 
-Traversal returns only what the knowledge graph records. It cannot find a passage no triplet points to, which is why it complements search rather than replacing it. Chapter 12 uses the same links to route questions.
+Traversal returns only what the knowledge graph records. It cannot find a passage no triple points to, which is why it complements search rather than replacing it. Chapter 12 uses the same links to route questions.
 
 ### 5.5.2 Code
 
@@ -487,7 +487,7 @@ def hits_at(rank_function, questions, depth):
 ```python
 def saved_question_embedder(questions, saved):
     """
-    A function that returns a bank question's saved embedding, so the
+    A function that returns the saved embedding of a question in the question bank, so the
     chapter runs without the model. Questions outside the bank are refused.
 
     Example:
@@ -623,13 +623,13 @@ The file `tests/test_ch05_hybrid_search.py` has 17 tests. The first fourteen use
 | --- | --- |
 | Hybrid search | Ranking passages with keyword and semantic search together and combining the results |
 | Reciprocal rank fusion (RRF) | Combining rankings by adding 1 / (k + place) for each passage across rankings |
-| Ontology | The rules for a knowledge graph: which kinds of thing exist, and which links may join which kinds. In this book: `schema.json`, five kinds and thirteen relations |
-| Knowledge graph | Facts stored as links between named things (subject, relation, object), each checked against fixed rules about which links are allowed. In this book: `data/knowledge_graph/`, 68 things and 136 triplets |
+| Ontology | The rules for a knowledge graph: which kinds of entity exist, and which links may join which kinds. In this book: `schema.json`, five kinds and thirteen relations |
+| Knowledge graph | Facts stored as links between named entities (subject, relation, object), each checked against fixed rules about which links are allowed. In this book: `data/knowledge_graph/`, 68 entities and 136 triples |
 | Concept map | A diagram of concepts joined by labelled arrows, with no fixed rules on kinds or links. A knowledge graph differs from it by checking every fact against fixed rules. This book does not use one |
 | Alias | Another name for a concept, such as "GNI" for gross national income |
-| Triplet | One fact in three parts: subject, relation, object |
+| Triple | One fact in three parts: subject, relation, object |
 | Query expansion | Adding words to a question before searching, here the names of the concepts it names |
-| Traversal | Following links in the knowledge graph from one thing to the next |
+| Traversal | Following links in the knowledge graph from one entity to the next |
 | Regular expression | A pattern that describes text, used with Python's `re` module |
 | Closure | A function defined inside another and returned, which keeps the values it was built with |
 

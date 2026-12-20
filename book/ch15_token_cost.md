@@ -9,9 +9,9 @@ A **token** is a word or part of a word: the unit of a language model's input an
 The canvas, from the saved runs:
 
 - The language model uses every token and almost all the time. For the 24 questions of Chapter 14, rerun on 22 November 2026, the language model's 36 calls took 34.9 minutes and 66,917 tokens; the steps in Python took under a tenth of a second.
-- Lookups, series titles, clarifying and escalation cost no tokens. They are answered by code.
+- Lookup questions, series titles, clarifying and escalation cost no tokens. They are answered by code.
 - A question with figures and an explanation (route R2) cost about 3,600 tokens in and 120 seconds on the laptop.
-- Retries were 15 of the 36 calls and 45 per cent of the tokens. They gave one more explanation with content (f-08), which the vertical domain expert judged a fault.
+- Retries were 15 of the 36 calls and 45 per cent of the tokens. They gave one more explanation that was not the fixed sentence (f-08), which the vertical domain expert judged a fault.
 
 What the chapter builds:
 
@@ -34,7 +34,7 @@ A study of agent costs in large firms counts the language model as one of 13 cos
 
 Each saved run records, for every language model call, `prompt_tokens` (tokens in), `reply_tokens` (tokens out) and `seconds`. A Chapter 14 record has one call per attempt: one, or two with a retry.
 
-The cost of a route is the sum over its questions, divided by the number of questions. A question that makes no call counts with zero, so a route of lookups costs nothing per question.
+The cost of a route is the sum over its questions, divided by the number of questions. A question that makes no call counts with zero, so a route of lookup questions costs nothing per question.
 
 ### 15.2.2 Code
 
@@ -121,7 +121,7 @@ By route, on the laptop (qwen3:4b-instruct). The rows for R2, R4+R2, R5>R2 and R
 | Route | What answers it | Questions | Tokens in per question | Tokens out per question | Seconds per question |
 | --- | --- | --- | --- | --- | --- |
 | R1 | Code copies the published series title | — | 0 | 0 | 0 |
-| R2, lookup (class Q1) | Code calculates the figure; no explanation | 3 | 0 | 0 | 0 |
+| R2, lookup question (question type Q1) | Code calculates the figure; no explanation | 3 | 0 | 0 | 0 |
 | R2 | Code; the language model's explanation | 11 | 3,573 | 150 | 119.7 |
 | R4+R2 | Code and passages; the language model's explanation | 6 | 3,286 | 165 | 99.1 |
 | R5>R2 | Code; the language model's explanation | 1 | 289 | 9 | 3.3 |
@@ -347,7 +347,7 @@ The rerun of 22 November 2026 gives 107 rows.
 | Escalated | 2 | 2 |
 
 - Citation problems are most of the list: a sentence with no id, an id not given, a sentence its passage does not support, or a miscitation.
-- Retries: 15 questions were retried, for 30,087 tokens and 7.3 minutes. Five passed on retry; four of them wrote only the fixed sentence ("No explanation is available from the passages."). One retry gave an explanation with content: f-08, judged a fault by the vertical domain expert.
+- Retries: 15 questions were retried, for 30,087 tokens and 7.3 minutes. Five passed on retry; four of them wrote only the fixed sentence ("No explanation is available from the passages."). One retry gave an explanation that was not the fixed sentence: f-08, judged a fault by the vertical domain expert.
 - The two escalations (q5-03, f-02) are written by code and cost no tokens.
 
 ## 15.6 The scores already measured
@@ -370,9 +370,9 @@ One table gathers the scores of Chapters 8 to 14. Nothing new is measured. A **t
 | 13 | Parameters read right (same figures), language model round 2, new questions | 9 of 20 | Fair |
 | 13 | Replies with no unsupported number (language model output used as the whole reply) | 13 of 14 | Training |
 | 14 | The vertical domain expert's sentences judged supported; the check agreed on 16 | 19 of 20 | Training |
-| 14 | Explanations with content shown, first run, new questions | 0 of 10 | Fair |
-| 14 | Explanations with content shown, after the review, the vertical domain expert's 10 | 2 of 10 | Training |
-| 14 | Explanations with content shown, rerun of 22 November 2026, the vertical domain expert's 10 | 2 of 10 | Training |
+| 14 | Explanations shown, other than the fixed sentence, first run, new questions | 0 of 10 | Fair |
+| 14 | Explanations shown, other than the fixed sentence, after the review, the vertical domain expert's 10 | 2 of 10 | Training |
+| 14 | Explanations shown, other than the fixed sentence, rerun of 22 November 2026, the vertical domain expert's 10 | 2 of 10 | Training |
 
 - The fair scores are lower than the training scores wherever both exist: routing 56 of 56 against 19 of 32; reading parameters 21 of 28 against 2 of 20 (keyword rules, Chapter 13).
 - Retrieval scores are training scores: the searches were chosen while reading the 32 definition questions.
@@ -386,16 +386,16 @@ One table gathers the scores of Chapters 8 to 14. Nothing new is measured. A **t
 3. The four kinds of mistake in the language model's output in Chapter 13 (wrong sign, swapped editions, added flags, escalation not called for; F15 to F18) cannot occur in the template part: each of those lines comes from a tested function.
 4. In the run of 16 November, the checks dropped all 28 faulty explanations and showed none.
 5. The vertical domain expert judged 19 of 20 cited sentences supported; the word-overlap check agreed on 16.
-6. Routing: 56 of 56 bank questions (training); 19 of 32 new questions in the first fair test.
+6. Routing: 56 of 56 questions in the question bank (training); 19 of 32 new questions in the first fair test.
 7. Definition questions: a correct passage in the top three for 31 of 32.
 8. The licence filter in the vector database kept the same passages as the hand-written filter on all 32 questions.
 9. Every score is labelled training or fair; fair tests were frozen in a commit before the questions were opened.
-10. After the review, two explanations with content passed (f-07, f-08), training scores. In the rerun of 22 November, the vertical domain expert judged f-09 good.
-11. Only the steps that call the language model use tokens: the explanation and, for definition questions, the answer extracted from passages. Lookups, series titles, clarifying and escalation are answered by code at no cost in tokens, and the steps in Python took under a tenth of a second for 24 questions.
+10. After the review, two explanations passed, other than the fixed sentence (f-07, f-08), training scores. In the rerun of 22 November, the vertical domain expert judged f-09 good.
+11. Only the steps that call the language model use tokens: the explanation and, for definition questions, the answer extracted from passages. Lookup questions, series titles, clarifying and escalation are answered by code at no cost in tokens, and the steps in Python took under a tenth of a second for 24 questions.
 
 ### What a production version needs
 
-1. More accurate reading of typed questions in parts (economy, measure, year and edition). With keyword rules alone, the right figures were found for 2 of 20 new questions, and with a small language model for 9 of 20. In the page, each part is read separately, with rules and, for the measure, search by meaning, and the reading is shown for the user to correct: every part was right for 32 of 78 new questions, and the measure for 39 of 78. This can be improved by many more aliases for each measure in the controlled vocabulary, written by the vertical domain expert; and by a classifier trained on thousands of real users' questions, each labelled part by part. The demonstration version has only 134 questions written by us.
+1. More accurate reading of typed questions in parts (economy, measure, year and edition). With keyword rules alone, the right figures were found for 2 of 20 new questions, and with a small language model for 9 of 20. In the page, each part is read separately, with rules and, for the measure, semantic search, and the reading is shown for the user to correct: every part was right for 32 of 78 new questions, and the measure for 39 of 78. This can be improved by many more aliases for each measure in the controlled vocabulary, written by the vertical domain expert; and by a classifier trained on thousands of real users' questions, each labelled part by part. The demonstration version has only 134 questions written by us.
 2. A larger language model, with sentence and id requested as separate fields.
 3. Counts of both kinds of check error: good replies dropped and bad replies shown.
 4. A check that a reply answers the question and that its conclusion follows from the passages. On 16 November f-09's retry did not answer the question; on 22 November the checks showed f-08, whose last sentence draws a conclusion about Ireland that no passage given supports.
@@ -413,7 +413,7 @@ One table gathers the scores of Chapters 8 to 14. Nothing new is measured. A **t
 `tests/test_ch15_token_cost.py`, 19 tests; with the earlier chapters, 348 pass. No language model is called. They check:
 
 - tokens and seconds are counted from every saved run, retries counted apart, and the rerun of the Chapter 14 questions totals 36 calls and 34.9 minutes;
-- lookups cost no tokens;
+- lookup questions cost no tokens;
 - short replies have fewer than half the tokens out of full replies;
 - unknown settings stop with an error;
 - the trace has one line per step, the steps with no language model reproduce the saved template parts and evidence, and only the language model uses tokens;

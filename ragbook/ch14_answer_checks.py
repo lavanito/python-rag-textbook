@@ -1015,7 +1015,7 @@ def main():
     if run_file.exists():
         records = load_answers(run_file)
         bank_ids = {q["id"] for q in bank}
-        report_explanations("14.7  Bank questions (training)", [r for r in records if r["id"] in bank_ids])
+        report_explanations("14.7  Questions in the question bank (training)", [r for r in records if r["id"] in bank_ids])
         fair_records = [r for r in records if r["id"] not in bank_ids]
         if fair_records:
             report_explanations("14.7  New questions (fair)", fair_records)

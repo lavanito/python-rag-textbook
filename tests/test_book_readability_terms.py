@@ -9,7 +9,8 @@ What this checks
     data/review/terms_for_readability_edit.csv (57 on 28 November 2026).
     This test fails if the book has a use that is not in the record, and if
     the record has a row whose use has gone: delete the row when the sentence
-    is fixed, so the record stays the list still to fix.
+    is fixed, so the record stays the list still to fix. All 67 uses were
+    replaced on 20 December 2026 (gate B3c), so the record is now empty.
 
 Chapter: none (gate B3s). Runs on every change.
 """
@@ -35,5 +36,4 @@ def test_every_row_names_its_replacement_and_decision():
     import csv
     with open(readability_terms.RECORD, encoding="utf-8", newline="") as file:
         rows = list(csv.DictReader(file))
-    assert rows
     assert all(row["replaced_by"] and row["decision"] for row in rows)

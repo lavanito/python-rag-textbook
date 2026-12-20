@@ -44,7 +44,7 @@ TERMS = [
     ("locked block", r"\blocked blocks?\b", "template part", "glossary rule 7"),
     ("hits at", r"\bhits at (?:\d+|k)\b", "hit rate at k", "9g"),
     ("by meaning", r"\bby meaning\b", "by semantic search", "9g"),
-    ("lookup", r"\blookups?\b", "lookup question (question type Q1)", "9g"),
+    ("lookup", r"\blookups?\b(?! questions?\b)", "lookup question (question type Q1)", "9g"),
     ("with content", r"\bwith content\b", "explanations shown, other than the fixed sentence", "9g"),
     ("bank question", r"\bbank questions?\b", "question in the question bank", "11 Dec, option (b)"),
 ]

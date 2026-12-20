@@ -8,7 +8,7 @@
 2. **The cross-encoder** (9.3): the reranking model that takes a question and a passage as one text and returns one score.
 3. **Saving the scores** (9.4): the reranking model scores every pair of definition question and passage once, on the laptop; the chapter and the tests read the saved file.
 4. **Reranking the pool** (9.5): sort the pool by score; equal scores keep their first-stage order.
-5. **Measuring** (9.6): hits at 1, 3 and 10 on the 32 definition questions, against Chapter 8's 25, 31 and 32, for pools of 5, 10 and 20.
+5. **Measuring** (9.6): hit rate at 1, 3 and 10 (number of questions) on the 32 definition questions, against Chapter 8's 25, 31 and 32, for pools of 5, 10 and 20.
 6. **What it costs** (9.7): time per pair on the target laptop, and per question for each pool size.
 7. **Late interaction** (9.8): ColBERT, a third design between the two, described but not built.
 
@@ -194,7 +194,7 @@ def scoring_time(file_path=SCORE_FILE):
 ```python
 def saved_scorer(questions, scores):
     """
-    A function that returns a bank question's saved scores, so the chapter
+    A function that returns the saved scores of a question in the question bank, so the chapter
     runs without the model. Questions outside the bank are refused.
 
     Example:
@@ -313,7 +313,7 @@ The reranker puts the same passage first and gives it a score far above the rest
 
 On this corpus the reranker gives a mixed result. It puts a gold passage first for 26 of the 32 definition questions, one more than the first stage's 25, but finds one in the top three for 30, one fewer.
 
-Hits at 1, 3 and 10, non-commercial use:
+Hit rate at 1, 3 and 10 (number of questions), non-commercial use:
 
 | Search | First place | Top three | Top ten | Ceiling |
 | --- | --- | --- | --- | --- |
