@@ -1,0 +1,35 @@
+"""
+Test: the figures in SOURCES.md equal the stored reply behind the pictures.
+
+What this checks
+    SOURCES.md gives the source of each figure in the pictures (Lavan,
+    20 December 2026: always state the edition and where the full sources
+    are). Its six figures, years, edition and ratings are compared with the
+    three replies to question amb-01.
+
+Chapter: none (pictures, gates V2 and V3).
+"""
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).parent.parent
+
+
+def test_figures_equal_the_stored_reply():
+    text = (ROOT / "SOURCES.md").read_text(encoding="utf-8")
+    bank = json.loads((ROOT / "app/data/bank_replies.json").read_text(encoding="utf-8"))["replies"]
+    options = {o["aspect"]: o for r in bank if r["id"] == "amb-01"
+               for o in r["modes"]["non-commercial"]["options"]}
+    for aspect, name in {"living standards": "Real NNI per head", "growth": "Growth in real GDP",
+                         "productivity": "Real GDP per hour worked"}.items():
+        reply = options[aspect]["locked"].split("Comparisons")[0]
+        year = options[aspect]["parameters"]["years"][0]
+        values = re.findall(r": ([\d.]+) (?:constant|log points)", reply)
+        rating = re.search(r"DQR (\w+)", reply).group(1)
+        row = next(line for line in text.splitlines() if line.startswith(f"| {name}, {year} |"))
+        assert [c.strip() for c in row.split("|")[2:4]] == values
+        assert row.rstrip(" |").endswith(rating)
+        assert "edition WDI 2026-10-08" in reply
+    assert "edition of 8 October 2026" in text
