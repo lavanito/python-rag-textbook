@@ -1562,16 +1562,17 @@
    "alternative_labels": [
     "purchasing power parity"
    ],
-   "definition": "A rate that converts one currency into another so that the same amount buys the same goods and services in both. Used to compare incomes across economies without the swings of exchange rates.",
+   "definition": "A rate that converts one currency into another so that the same amount buys the same goods and services in both. Used to compare incomes across economies without the swings of exchange rates. Figures converted with PPPs are in international dollars: the amount that one US dollar buys in the United States can be bought with one international dollar in any economy.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
     "PPP",
-    "purchasing power parity"
+    "purchasing power parity",
+    "international dollar"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-20"
   },
   {
    "id": "ppp-benchmark",
