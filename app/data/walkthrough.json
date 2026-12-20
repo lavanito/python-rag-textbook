@@ -59,7 +59,7 @@
    "at_full_scale": [
     {
      "in_this_build": "A question bank of 56 questions.",
-     "at_full_scale": "A governed bank of hundreds of test questions, run again after every change to the data or the code."
+     "at_full_scale": "A governed bank of hundreds of test questions, run again after every change to the data, the rules, the code or the language model."
     },
     {
      "in_this_build": "Questions sorted into question types by keyword rules; a typed question read in parts, with each part open to correction by the user.",
@@ -105,7 +105,7 @@
     },
     {
      "in_this_build": "57 passages from 10 sources.",
-     "at_full_scale": "Every report, manual and note held by the organisation that could answer a question."
+     "at_full_scale": "Every document in scope, with a named role that may add or remove documents."
     },
     {
      "in_this_build": "Hybrid search: keyword search and search by meaning, combined.",
@@ -136,7 +136,7 @@
      "at_full_scale": "Productivity also measured per person in work, with employment from a labour force survey, so the three measures of productivity can be compared."
     },
     {
-     "in_this_build": "56 questions in the question bank, written by the vertical domain expert from the questions users are expected to ask; four competency questions, written from what must be found in the knowledge graph to answer them.",
+     "in_this_build": "56 questions in the question bank, written by the horizontal domain expert from the questions users are expected to ask; four competency questions, written from what must be found in the knowledge graph to answer them.",
      "at_full_scale": "Business questions collected from users, through interviews and questions logged in the product; each competency question linked to the business questions it is needed for; the question bank reviewed as users' questions change."
     },
     {
