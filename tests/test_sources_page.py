@@ -14,6 +14,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).parent.parent
 
 
@@ -33,3 +35,18 @@ def test_figures_equal_the_stored_reply():
         assert row.rstrip(" |").endswith(rating)
         assert "edition WDI 2026-10-08" in reply
     assert "edition of 8 October 2026" in text
+
+
+def test_spreadsheet_shows_the_same_figures():
+    """Our figures in data/figures_check.xlsx equal the six on the page."""
+    openpyxl = pytest.importorskip("openpyxl")
+    sheet = openpyxl.load_workbook(ROOT / "data/figures_check.xlsx", data_only=True)["Summary"]
+    text = (ROOT / "SOURCES.md").read_text(encoding="utf-8")
+    page = [float(c) for line in text.splitlines() if re.match(r"\| (Real|Growth).*, \d{4} \|", line)
+            for c in line.split("|")[2:4]]
+    shown = [sheet[f"C{r}"].value for r in range(6, 12)]
+    recalculated = [sheet[f"D{r}"].value for r in range(6, 12)]
+    assert shown == page
+    for value, figure in zip(recalculated, page):
+        decimals = 2 if figure < 10 else 0
+        assert round(value, decimals) == figure
