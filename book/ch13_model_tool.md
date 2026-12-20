@@ -101,6 +101,12 @@ The NNI model is installed as a package, `nni-model`, pinned to one commit (the 
 # Assumption agreed by the horizontal domain expert, 6 November 2026.
 MEMBER_ASSUMPTION = ("Assumption: rated as the euro area, because its members "
                      "follow one standard (ESA 2010)")
+# One exception, from S3's statement per series: Ireland's GNI and NNI are Low
+# (the vertical domain expert, 21 November 2026; applied here 20 December 2026).
+MEMBER_EXCEPTIONS = {("IRL", "gni_nni"): (dqr.LOW, dqr.why(
+    "C-concept", "Agree with Real-world",
+    "unadjusted Irish GNI includes multinational companies' profits; "
+    "modified GNI (GNI*) is the measure of domestic income"))}
 
 
 def rating(measure, code, flags=(), chk=None):
@@ -120,6 +126,10 @@ def rating(measure, code, flags=(), chk=None):
         band, reason = dqr.LOW, f"proxy, rated at most Low; also {reason}"
     if rated_as != code:
         reason = f"{MEMBER_ASSUMPTION}; {reason}"
+    for series in [s for p in [m["inputs"]] + [i for _, i in m.get("also", [])] for s in p]:
+        if (code, series) in MEMBER_EXCEPTIONS:
+            band, why = MEMBER_EXCEPTIONS[code, series]
+            reason = f"{code} {series}: {why}"
     return dqr.NAMES[band], reason
 ```
 
@@ -219,7 +229,7 @@ def call_model(economy, year, measure, edition="latest"):
 ### 13.3.3 Annotations
 
 - **Two editions.** "latest" is WDI of 8 October 2026 with PWT 11.0, and euro area GDP at PPPs summed from its members. "archive" is WDI of March 2024, with no euro area. Q4 questions compare the two: India's GNI per head at PPP for 2016 differs between them.
-- **Euro area members are rated as the euro area.** S3 rates only the six economies. The members' statistical offices follow one standard, ESA 2010, so a member is given the euro area's band, and the reason states this as an assumption (the horizontal domain expert, 6 November 2026). Ireland's GNI per head at PPP for 2024 is 105767, rated Medium: the euro area's rating, whose reason is Ireland's multinational profits.
+- **Euro area members are rated as the euro area.** S3 rates only the six economies. The members' statistical offices follow one standard, ESA 2010, so a member is given the euro area's band, and the reason states this as an assumption (the horizontal domain expert, 6 November 2026). Ireland's GNI and NNI are the exception. S3 rates them Low, because unadjusted GNI there includes multinational companies' profits; Ireland's GNI per head at PPP for 2024 is about 105767, rated Low (applied in the code on 20 December 2026).
 - **The NNI model builds euro area GNI per head at PPP** (the horizontal domain expert, 6 November 2026). Each member's GNI in euros, divided by its PPP conversion factor, is in current international dollars, so the members add up; the total is divided by euro area population. For the United States, United Kingdom, Japan and China the same formula reproduces WDI's published figure within WDI's rounding to 10 dollars. The euro area's value for 2024 is 65935, rated Medium because its total includes Ireland's multinational profits.
 
 ### 13.3.4 Results
@@ -557,7 +567,7 @@ def escalate(calls, problems):
 | --- | --- | --- | --- |
 | United States, 2024 | Real GDP growth | 2.8 log points | Medium |
 | China, 2016 | GDP per head at PPP, latest / archive edition | about 14157 / about 13483 current international dollars | Low |
-| Ireland, 2008 | GNI | 238433636292 current US dollars | Medium |
+| Ireland, 2008 | GNI | about 238433636292 current US dollars | Low |
 | China, 2021 | Average hours worked | about 2292 hours a year | Low |
 | Japan, 2024 | Real NNI per head | 31756 constant 2021 international dollars | Medium (estimated) |
 | United States, 2023 | Real NNI per hour worked | 68 constant 2021 international dollars an hour | Medium (estimated) |
@@ -656,9 +666,9 @@ The horizontal domain expert ran the language model on 7 November 2026: 14 repli
 
 ## Tests
 
-`tests/test_ch13_model_tool.py`, 45 tests. They check properties and saved results, never wording.
+`tests/test_ch13_model_tool.py`, 46 tests. They check properties and saved results, never wording.
 
-- **The tool:** values match the NNI model's own data; ratings match the NNI model's rule; the parts of NNI growth add up to the total; flags and breaks appear where they should; euro area members are rated as the euro area; counts and rates show the agreed digits.
+- **The tool:** values match the NNI model's own data; ratings match the NNI model's rule; the parts of NNI growth add up to the total; flags and breaks appear where they should; euro area members are rated as the euro area, apart from Ireland's GNI and NNI, which are Low; counts and rates show the agreed digits.
 - **The added measures:** real GDP growth equals growth per head plus population growth; real NNI per head grows exactly as the decomposition says; a proxy is flagged and rated Low; a figure not in the data names the best data and escalates.
 - **Reading parameters:** every question routed to code has a list of expected inputs; years such as "latest" come from the ragged edge; spans fetch every year; a stand-in model that copies the key scores 28.
 - **Saved runs:** each laptop run scores as reported (12, 15, 2 and 6, and the reply checks).

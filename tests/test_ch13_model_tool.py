@@ -63,12 +63,22 @@ def test_a_break_is_flagged_and_rated_low():
 
 def test_a_euro_area_member_is_rated_as_the_euro_area():
     # Assumption agreed by the horizontal domain expert, 6 November 2026: members follow one standard.
-    for measure in ["population", "gni_per_head_ppp"]:
-        member = call_model("IRL", 2024, measure)
+    for country, measure in [("IRL", "population"), ("DEU", "gni_per_head_ppp")]:
+        member = call_model(country, 2024, measure)
         euro_area = call_model("euro area", 2024, measure)
         assert member.value is not None
         assert member.dqr_band == euro_area.dqr_band
         assert member.dqr_reason.endswith(euro_area.dqr_reason)
+
+
+def test_irish_gni_and_nni_are_rated_low_as_the_data_quality_statement_says():
+    for measure, year in [("gni_per_head_ppp", 2024), ("gni", 2015), ("nni_growth", 2015),
+                          ("nni_share_of_gdp", 2021), ("real_nni_per_head_ppp", 2021),
+                          ("real_nni_per_hour", 2021)]:
+        reply = call_model("IRL", year, measure)
+        assert reply.dqr_band == "Low", measure
+        assert reply.dqr_reason.startswith("IRL gni_nni: C-concept"), measure
+    assert call_model("IRL", 2015, "real_gdp_growth").dqr_band == "High"
 
 
 def test_the_two_editions_give_different_values_for_the_same_year():

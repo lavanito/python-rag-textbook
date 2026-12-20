@@ -298,6 +298,12 @@ def economy_code(economy):
 # Assumption agreed by the horizontal domain expert, 6 November 2026.
 MEMBER_ASSUMPTION = ("Assumption: rated as the euro area, because its members "
                      "follow one standard (ESA 2010)")
+# One exception, from S3's statement per series: Ireland's GNI and NNI are Low
+# (the vertical domain expert, 21 November 2026; applied here 20 December 2026).
+MEMBER_EXCEPTIONS = {("IRL", "gni_nni"): (dqr.LOW, dqr.why(
+    "C-concept", "Agree with Real-world",
+    "unadjusted Irish GNI includes multinational companies' profits; "
+    "modified GNI (GNI*) is the measure of domestic income"))}
 
 
 def rating(measure, code, flags=(), chk=None):
@@ -317,6 +323,10 @@ def rating(measure, code, flags=(), chk=None):
         band, reason = dqr.LOW, f"proxy, rated at most Low; also {reason}"
     if rated_as != code:
         reason = f"{MEMBER_ASSUMPTION}; {reason}"
+    for series in [s for p in [m["inputs"]] + [i for _, i in m.get("also", [])] for s in p]:
+        if (code, series) in MEMBER_EXCEPTIONS:
+            band, why = MEMBER_EXCEPTIONS[code, series]
+            reason = f"{code} {series}: {why}"
     return dqr.NAMES[band], reason
 
 
