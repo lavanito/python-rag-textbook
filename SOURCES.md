@@ -34,7 +34,7 @@ Results of the demonstration version on 20 December 2026. `tests/test_full_scale
 |---|---|
 | 65 terms, each with one approved name, a definition and its source | `data/knowledge_graph/controlled_vocabulary.csv` |
 | 134 questions | `data/question_bank/`: 56 in the question bank and 78 new questions |
-| 26 failures found and recorded | [FAILURES.md](FAILURES.md) |
+| 27 failures found and recorded | [FAILURES.md](FAILURES.md) |
 | Over 600 automated tests | `tests/`, run on every change |
 | A correct passage in the top three for 31 of 32 questions, from 57 passages | Chapter 15. A training score: the search was built while reading these questions |
 | The passage search on a separate database server (Weaviate) | Appendix A, A.8: nine tests, run on 17 December 2026 |
