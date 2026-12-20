@@ -21,6 +21,9 @@ and Vector database, Graph database and Data warehouse reworded (151).
 On 1 December, for Appendix A: Facet, Top concept, Container, Collection and
 Exact nearest-neighbour search added; SHACL (shapes), Fact (reification) and
 Reasoner reworded (156).
+On 20 December: a definition gives the general meaning only, and what is true of
+the demonstration version is in the column in_this_book; Grain, False alarm,
+Pilot and Metrics dashboard added (162).
 
 No text is typed here: change data/glossary.csv, then run this tool. A test
 (tests/test_glossary.py) rebuilds the file and fails if it differs.
@@ -62,6 +65,7 @@ def build():
     for row in sorted(load(), key=lambda r: r["term"].lower()):
         terms.append({"id": term_id(row["term"]), "term": row["term"], "preferred_label": row["preferred_label"],
                       "alternative_labels": split(row["alternative_labels"]), "definition": row["definition"],
+                      "in_this_book": row["in_this_book"],
                       "cite": row["cite_on_page"], "link_forms": split(row["link_forms"]),
                       "written_by": row["written_by"], "checked_by": row["checked_by"], "approved": row["approved"]})
     return {"note": "Written by tools/build_glossary.py from data/glossary.csv; do not edit by hand.",
@@ -84,7 +88,10 @@ def appendix(data):
         name = f"**{cell(t['preferred_label'])}**"
         if t["alternative_labels"]:
             name += " (also: " + cell(", ".join(t["alternative_labels"])) + ")"
-        lines.append(f"| {name} | {cell(t['definition'])} | {cell(sources[t['term']])} |")
+        meaning = cell(t["definition"])
+        if t["in_this_book"]:
+            meaning += " *In this book:* " + cell(t["in_this_book"])
+        lines.append(f"| {name} | {meaning} | {cell(sources[t['term']])} |")
     return "\n".join(lines) + "\n"
 
 

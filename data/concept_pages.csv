@@ -5,7 +5,7 @@ page,title,priority,glossary_terms,example_question,faq,full_scale_rows,book_sec
 4,How is a measure linked to the data?,,Measure;Concept,q6-02,,1;15,5.3;A.4,7;11;12,,,measures;vocabulary,,not written,,
 5,How do I know if this figure is of sufficient quality for what I need?,yes,DQR (data quality rating);Proxy,q1-01,1,17,13.5,3;6,,,ratings;bands;criteria;ratings_by_edition,,not written,,
 6,Which edition is this figure from?,,Edition;Edition filter;Bitemporal (table),q4-01,,2;14,8.3,5;20,,,editions;ratings_by_edition,,not written,,
-7,"Which economy, year, edition and measure is a figure for?",,Measure;Facet,q1-01,,1,A.4,4;21,,,economies;measures;years;editions;frequency,,not written,,
+7,"Which economy, year, edition and measure is a figure for?",,Measure;Facet;Grain,q1-01,,1,A.4,4;21,,,economies;measures;years;editions;frequency,,not written,,
 8,Where does each sentence come from?,,Support;Trace;Provenance,q2-02,,11,14.5,1;2,,,governed_passages;retries,,not written,,
 9,Who may see which passages?,yes,Entitlements;Licence filter;Use mode;Withheld passage,q6-01,,7,8.2;8.4,8,,,use_modes;passages,,not written,,
 10,What happens when a question can be read in more than one way?,yes,Thick concept;Route;Question type,amb-01,,9,12.1,11;13,,,types;memory,,not written,,
