@@ -16,6 +16,8 @@ File B is file C with the section of model results removed and rule 1 shortened 
 
 The test is 4 questions × 3 files × 6 language models × 5 rounds: 360 replies. One model is taken from each of six companies: the main version that fits the spending limit. They are in `plan.json` with the exact wording.
 
+The tests use data frozen as of 8 October 2026, from published editions of the World Bank WDI and the Penn World Table. They test the methods, so they are not run again when the data is revised.
+
 ## How it is run
 
 - `run_variation_test.py` sends each request through OpenRouter as a new conversation, with the same wording, each model's default settings and no web access.

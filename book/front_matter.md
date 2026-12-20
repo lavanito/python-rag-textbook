@@ -18,6 +18,8 @@ The same corpus, questions and NNI model drive the online demonstration *Demonst
 
 **What this book is not.** The code is not production software. It runs on an ordinary laptop with free, open-source tools: Python, Ollama with the Qwen3 model, sentence-transformers, bm25s, Chroma and pytest. Nothing is sent to a paid or cloud service.
 
+**The data.** The tests use data frozen as of 8 October 2026, from published editions of the World Bank WDI and the Penn World Table. They test the methods, so they are not run again when the data is revised.
+
 ## Governed RAG
 
 **RAG (retrieval-augmented generation):** a search finds passages that match the question, and they are sent to a language model with the question. The answer is the language model's output, numbers included, and nothing checks it against the data.

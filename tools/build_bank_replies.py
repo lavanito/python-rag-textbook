@@ -29,6 +29,7 @@ The wording below was drafted by Claude and approved by the vertical domain
 expert on 23 November 2026. Change the wording here, not in the JSON.
 """
 
+import datetime
 import json
 import sys
 from pathlib import Path
@@ -37,6 +38,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from ragbook.ch01_python_basics import load_passages                 # noqa: E402
+from ragbook import ch13_model_tool                                  # noqa: E402
 from ragbook.ch08_filters import USE_MODES, licence_filter, load_corpus  # noqa: E402
 from ragbook.ch11_prompts import load_answers                        # noqa: E402
 from ragbook.ch12_routing import (ESCALATION_MESSAGES, ECONOMIES_IN_DATA, beyond_the_edge_graph,  # noqa: E402
@@ -57,6 +59,9 @@ COMMERCIAL_FILE = DATA / "answers" / "a5_explanations_commercial.jsonl"
 # tools/run_corrected_explanations.py.
 CORRECTED_RUN = DATA / "answers" / "corrected_explanations.jsonl"
 AWAITING_CORRECTED = "awaiting the corrected run"
+# Stored explanations are test data: they are not written again when only a rating changes
+# (Lavan, 20 December 2026). One whose reply now has the recent-year rating shows its date.
+WRITTEN_ON = "Written on {date}, from the figures as shown on that date."
 MODES = ("non-commercial", "commercial")
 assert set(MODES) == set(USE_MODES)
 
@@ -177,6 +182,24 @@ def with_comparison_line(locked_text):
     return "\n\n".join(parts)
 
 
+def block_before_recent_rating(question, parameters, context):
+    """The locked block without the recent-year rating of 20 December 2026."""
+    years, ch13_model_tool.RECENT_YEARS = ch13_model_tool.RECENT_YEARS, ()
+    try:
+        return locked_block(question, parameters, context["last_years"], context["definitions"])
+    finally:
+        ch13_model_tool.RECENT_YEARS = years
+
+
+def dated(explanation, record):
+    """A stored explanation with the date it was written."""
+    if explanation["status"] not in ("passed", "passed on retry"):
+        return explanation
+    date = datetime.date.fromisoformat(record["date"])
+    line = WRITTEN_ON.format(date=f"{date.day} {date:%B %Y}")
+    return dict(explanation, text=f"{explanation['text']}\n{line}")
+
+
 def load_corrections():
     import csv
     if not CORRECTIONS_FILE.exists():
@@ -203,7 +226,9 @@ def code_reply(question, saved, commercial, context):
     modes = {}
     parameters = context["parameters"][question["id"]]
     now = locked_block(question["question"], parameters, context["last_years"], context["definitions"])
-    changed = now["text"] != saved["locked"]["text"]
+    before = block_before_recent_rating(question["question"], parameters, context)
+    rated_again = before["text"] != now["text"]
+    changed = before["text"] != saved["locked"]["text"]
     if changed:
         saved = dict(saved, locked=now)
     locked_text = now["text"]
@@ -225,6 +250,8 @@ def code_reply(question, saved, commercial, context):
         elif mode == "commercial" and ids != saved["evidence"] and saved["status"] != "lookup":
             record = commercial.get(question["id"])
             explanation = explanation_part(record) if record else {"status": AWAITING, "text": None}
+        if rated_again and record:
+            explanation = dated(explanation, record)
         correction = context["corrections"].get((question["id"], mode))
         if correction:
             explanation = {"status": "corrected", "text": f"{CORRECTED_HEADING}\n{correction['text']}",

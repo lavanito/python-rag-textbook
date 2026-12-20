@@ -31,6 +31,10 @@ The running example is a small corpus of passages on GDP statistics, quoted from
 
 A chapter's file may import functions from earlier chapters, never from the same or later ones. Chapter 5 may use Chapter 3; Chapter 3 never uses anything from Chapter 5. The test `tests/test_import_direction.py` checks every import on every change, and also checks that it catches a deliberate mistake.
 
+## The language model tests
+
+The tests use data frozen as of 8 October 2026, from published editions of the World Bank WDI and the Penn World Table. They test the methods, so they are not run again when the data is revised. They are run again only when the method changes: the rules, the code, the language model or the questions.
+
 ## Running the tests
 
 On your own computer, from this folder:

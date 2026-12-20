@@ -128,6 +128,11 @@ def rating(measure, code, flags=(), chk=None):
 # High 2, Medium 1, Low "about" and 1 (the horizontal domain expert, 7 November 2026).
 RATE_DECIMALS = {dqr.HIGH: 2, dqr.MEDIUM: 1, dqr.LOW: 1}
 
+# A figure for one of the last two years in the latest edition is rated at most
+# Medium, population apart (Lavan, 20 December 2026). Two years is our choice.
+RECENT_YEARS = (2024, 2025)
+RECENT_REASON = "recent year: later releases may revise it"
+
 
 def is_rate(unit):
     """A growth rate or a share: its unit is log points or per cent."""
@@ -202,6 +207,9 @@ def call_model(economy, year, measure, edition="latest"):
                          f"in the {reply.edition} edition.")
         return reply
     reply.dqr_band, reply.dqr_reason = rating(measure, code, reply.flags, chk)
+    if (reply.dqr_band == "High" and edition == "latest" and year in RECENT_YEARS
+            and measure != "population"):
+        reply.dqr_band, reply.dqr_reason = "Medium", RECENT_REASON
     band = {"High": dqr.HIGH, "Medium": dqr.MEDIUM, "Low": dqr.LOW}[reply.dqr_band]
     reply.shown = show(reply.value, band, MEASURES[measure].get("count", False),
                        is_rate(MEASURES[measure]["unit"]))
@@ -547,7 +555,7 @@ def escalate(calls, problems):
 
 | Economy, year | Figure | Shown | DQR band |
 | --- | --- | --- | --- |
-| United States, 2024 | Real GDP growth | 2.75 log points | High |
+| United States, 2024 | Real GDP growth | 2.8 log points | Medium |
 | China, 2016 | GDP per head at PPP, latest / archive edition | about 14157 / about 13483 current international dollars | Low |
 | Ireland, 2008 | GNI | 238433636292 current US dollars | Medium |
 | China, 2021 | Average hours worked | about 2292 hours a year | Low |
@@ -557,6 +565,8 @@ def escalate(calls, problems):
 | United Kingdom, 2025 | GDP per head against the 2000 to 2007 trend (proxy) | about -23.3 per cent | Low |
 
 Rates (log points, per cent) show one more decimal place than levels: High 2, Medium 1, Low "about" and 1 (the horizontal domain expert, 7 November 2026). Under the first rule, Japan's 2024 growth read "1 log point" with parts of 0 and 1.
+
+A figure for 2024 or 2025, the last two years in the edition, is rated Medium at most, because later releases may revise it (20 December 2026). Population is left out, and two years is our choice: official revisions can go back further.
 
 ### 13.5.5 Beyond the data
 
