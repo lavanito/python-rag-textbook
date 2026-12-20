@@ -1,0 +1,61 @@
+# Failure log: 26 failures, how each was detected and what was done
+
+Failures found while building and testing the Governed RAG, 7 November to 17 December 2026. Numbers 1 to 25 were recorded by 16 November, while Chapters 13 and 14 were built. The roles are defined in the [glossary](book/appB_glossary.md).
+
+**What they show.** Few were plain coding errors. Each needed someone to set a test, read the output, or change the rules of the work.
+
+**Number 26 took 40 days to detect.** Every automated test passed, because each reply was compared with its label and the label was wrong.
+
+| How it was detected | Failures |
+|---|---|
+| The vertical or horizontal domain expert, reviewing | 1, 3, 6, 7 |
+| New questions, written after the rules were fixed | 2 |
+| A score, a check or a test in code | 11, 12, 14, 15, 17, 21, 22, 25 |
+| The AI coding assistant, reading results | 4, 5, 8, 9, 10, 13, 16, 18, 19, 20, 23, 24 |
+| Every reply compared with its question | 26 |
+
+## Reading the question (Chapter 13)
+
+| # | Failure | Evidence | What was done |
+|---|---|---|---|
+| 1 | The AI coding assistant wrote the rules and also the labels they were scored against | 5 of 28 labels were changed on review | The vertical domain expert approves the labels |
+| 2 | The rules worked only on the questions they were written for | 21 of 28 known questions read right, 1 of 20 new ones | Scores on known and new questions are reported side by side |
+| 3 | Growth was confused with levels | "How much has real NNI per head grown" was read as a question about the level | The language model is told to decide first between level and growth. 7 of 78 new questions were still read this way on 24 November |
+| 4 | Terms used by economists were missing | "Deflator mix" was read as "other" | The terms were added |
+| 5 | The name of a measure was misleading | `trend_gap_2007` was chosen because the question said "since 2007" | The measure was renamed |
+| 6 | "Not available" was the reply to any question outside four measures | 12 of 28 questions | The reply gives an exact figure, a stand-in or the best data to use, and passes the question to an analyst |
+| 7 | A stand-in looked like the real figure | Employment ÷ total population looks like the employment rate | Flagged as a proxy, rated Low at most, with the difference stated |
+| 8 | "The last 20 years" gave 21 years of growth | Growth in a year starts from the year before | A span of growth starts one year later |
+| 9 | The code stopped on a euro area member with no row of its own | The archive edition | The euro area's last year is used |
+| 10 | Too many digits | Ireland's population shown as 5395790.0 | Counts are whole numbers |
+| 11 | Years were read loosely | "The latest data" was read as no year | A second score: were the same figures found? |
+| 12 | Questions about revisions were missed | "Revised up" was read as the latest edition only | Words about revisions mean both editions |
+| 13 | Too few digits | Japan's growth in 2024 shown as 1 log point, with parts of 0 and 1 | Rates have one more decimal place than levels |
+
+## Writing the reply (Chapter 13)
+
+| # | Failure | Evidence | What was done |
+|---|---|---|---|
+| 14 | A total was listed beside its own parts | Real GDP per head next to output per hour, hours and workers | Parts are shown as "of which" |
+| 15 | The language model calculated, with the wrong sign | "Increased by 140", when the figure fell from 5710 to 5570 | Every difference is calculated in code |
+| 16 | The language model accepted a false premise | Asked why two figures fell, it explained a fall; both had risen | The reply opens with a correction, from code |
+| 17 | The language model passed questions to an analyst when it should not | 7 of 14 replies | Decided in code |
+| 18 | The language model added flags that were not in the data | 7 of 14 replies called a figure "estimated" or "proxy" | Flags come from code |
+| 19 | With no year in the question, a year with no data was used | Hours data end in 2023; 2024 was tried | The last year with data is used |
+
+## Checking the explanation (Chapter 14)
+
+| # | Failure | Evidence | What was done |
+|---|---|---|---|
+| 20 | The language model repeated the figures instead of explaining them | 6 of 21 explanations | Open. The explanation is dropped if it fails the checks |
+| 21 | The language model cited the figures as if they were a passage | 2 explanations | Open. The citation check drops them |
+| 22 | All citations were put at the end | 4 explanations | An example of where to put them was added to the instructions |
+| 23 | The checks dropped good explanations | "i.e." was read as the end of a sentence | Three of the checks were corrected on 16 November |
+| 24 | The AI coding assistant said that work had started when it had not | The repository had not changed | Reported to the horizontal domain expert; the test questions were not opened until the code was fixed |
+| 25 | A new threshold changed an earlier answer | A revision of 2.5 log points became "about the same" | Size bands based on past revisions |
+
+## Found later
+
+| # | Failure | Evidence | What was done |
+|---|---|---|---|
+| 26 | Three labels named a nearby measure, not the one asked for | Written on 7 November, found on 17 December | Every reply was compared with its question; two measures were added |

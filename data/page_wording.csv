@@ -227,9 +227,10 @@ audit_assistant,Use a general AI assistant,2026-12-16
 audit_assistant_text,The text is checked by the reader before it is used. Example: the draft of an email.,2026-12-16
 audit_action,"List the jobs your data product is used for, place each one here, then score 50 to 100 real questions for the job with the highest value.",2026-12-16
 use_cases_thesis,"Governed RAG suits questions where an answer cannot be used without its source, edition and stated quality, and where showing this metadata adds more value than is spent on delivering it. Where that is so, the relative net value of preventing wrong answers versus preventing unanswered questions helps to decide where to spend. Governed RAG matters most when the net value of preventing a wrong answer is high.",2026-12-17
-summary_title,"At full scale, you design for measurement and accountability.",2026-12-20
-summary_measured,What we measured in the demo,2026-12-20
-summary_needs,What needs to scale,2026-12-20
-summary_works,What gets scale working,2026-12-20
-summary_value,Spend first where preventing a wrong answer or an unanswered question gives more value than cost.,2026-12-20
-summary_note,"Rows in order of priority. Training score: the questions were used to build the demonstration version.",2026-12-20
+summary_title,"To get to full scale, work in stages and design for measurement and accountability.",2026-12-20
+summary_subtitle,"Get to full scale by stages, always measure outcomes and always make a role accountable for those outcomes.",2026-12-20
+summary_stage,Stage,2026-12-20
+summary_built,Built and tested,2026-12-20
+summary_outcome,Outcome to measure,2026-12-20
+summary_accountable,Accountable,2026-12-20
+summary_value,"Start with one use case, where preventing a wrong answer or an unanswered question gives more value than cost.",2026-12-20

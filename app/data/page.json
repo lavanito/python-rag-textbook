@@ -914,27 +914,31 @@
    "approved": "2026-12-17"
   },
   "summary_title": {
-   "text": "At full scale, you design for measurement and accountability.",
+   "text": "To get to full scale, work in stages and design for measurement and accountability.",
    "approved": "2026-12-20"
   },
-  "summary_measured": {
-   "text": "What we measured in the demo",
+  "summary_subtitle": {
+   "text": "Get to full scale by stages, always measure outcomes and always make a role accountable for those outcomes.",
    "approved": "2026-12-20"
   },
-  "summary_needs": {
-   "text": "What needs to scale",
+  "summary_stage": {
+   "text": "Stage",
    "approved": "2026-12-20"
   },
-  "summary_works": {
-   "text": "What gets scale working",
+  "summary_built": {
+   "text": "Built and tested",
+   "approved": "2026-12-20"
+  },
+  "summary_outcome": {
+   "text": "Outcome to measure",
+   "approved": "2026-12-20"
+  },
+  "summary_accountable": {
+   "text": "Accountable",
    "approved": "2026-12-20"
   },
   "summary_value": {
-   "text": "Spend first where preventing a wrong answer or an unanswered question gives more value than cost.",
-   "approved": "2026-12-20"
-  },
-  "summary_note": {
-   "text": "Rows in order of priority. Training score: the questions were used to build the demonstration version.",
+   "text": "Start with one use case, where preventing a wrong answer or an unanswered question gives more value than cost.",
    "approved": "2026-12-20"
   }
  },

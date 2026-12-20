@@ -487,7 +487,7 @@ Any answer that is not exact is also escalated: the trace marks it "passed to an
 | --- | --- | --- |
 | q6-02: real GDP per hour worked at constant 2021 PPPs in India, and its change in 2023 | The level only | The level, and the change (3.0 log points) |
 | q6-03: the size of the gap between GDP and NNI, euro area | The effect of the gap on growth | NNI as a share of GDP: 79.3 per cent in 2025, so a gap of 20.7 per cent |
-| q3-02: United Kingdom growth from prices or volumes | The split of growth in real NNI per head | Growth in GDP at current prices in 2025: 5.01 log points, made up of prices 3.63 and volumes 1.38 |
+| q3-02: United Kingdom growth from prices or volumes | The split of growth in real NNI per head | Growth in GDP at current prices in 2025: 5.0 log points, made up of prices 3.6 and volumes 1.4 |
 
 The income gap (C1a) is the yearly log change in NNI as a share of GDP. The two measures use ratings already approved for their inputs. GDP at current prices follows the rating of real GDP. The saved runs of 13.4 and 13.6 keep the labels of 7 November.
 
