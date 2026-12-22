@@ -166,7 +166,7 @@ q("q6-01", "Q6", "R4+R2", "What is the deflator mix, and how large was it for Ja
   "Should link it to the terms of trade without calling it the trading gain.")
 q("q6-02", "Q6", "R4+R2", "What is output per hour worked, and how did it change for India in 2023?",
   ["esa10-11.27", "sna25-16.95"],
-  "Definition plus the C4a value. The DQR is Low: India's hours rest on weak underlying data, and its employment source changed in 2019.",
+  "Definition plus the C4a value. The DQR is Low: India's hours are estimated from indirect sources, and its employment source changed in 2019.",
   "Must report the Low DQR and its reason.")
 q("q6-03", "Q6", "R4+R2", "What is the gap between GDP and national income, and how large is it for the euro area?",
   ["esa10-8.94", "sna25-23.68", "cso-gnistar-2"],
