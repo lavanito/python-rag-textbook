@@ -1330,18 +1330,15 @@
    "approved": "2026-11-27"
   },
   {
-   "id": "metadata-application-profile-map",
-   "term": "Metadata application profile (MAP)",
+   "id": "metadata-application-profile",
+   "term": "Metadata application profile",
    "preferred_label": "Metadata application profile",
-   "alternative_labels": [
-    "MAP"
-   ],
+   "alternative_labels": [],
    "definition": "A record of the metadata fields an organisation uses, how it uses each, and its rules in a given setting: whether a field is required, how many times it may appear and how it is written. Used so that every system fills the same fields in the same way.",
    "in_this_book": "",
    "cite": "After Talisman (2026)",
    "link_forms": [
-    "Metadata application profile",
-    "MAP"
+    "Metadata application profile"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
