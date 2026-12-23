@@ -1767,7 +1767,7 @@
    "alternative_labels": [
     "retrieval-augmented generation"
    ],
-   "definition": "A search finds passages that match the question, usually from a set of documents chosen for the subject (the corpus), and they are sent to a language model with the question; the answer is then the language model's final output. Used so that answers draw on stored passages, not only on what the language model learned in training.",
+   "definition": "Passages that match the question are found by a search, usually from a set of documents chosen for the subject (the corpus), and sent to a language model with the question; the answer is then the language model's final output. Used so that answers are based on stored passages, not only on what the language model learned in training.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
