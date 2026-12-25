@@ -1,5 +1,5 @@
 id,stage,built_and_tested,outcome_to_measure,accountable,approved
 words,1. Agree the words,"A controlled vocabulary: 65 terms, each with one approved name, a definition and its source",How often is the right measure found for a user’s question?,Vertical domain expert,2026-12-20
-questions,2. Test with questions,134 questions written; 27 failures found and recorded; over 600 automated tests,"How many answers are wrong, and how soon is each failure detected?",Horizontal domain expert,2026-12-20
+questions,2. Test with questions,134 questions written; 28 failures found and recorded; over 600 automated tests,"How many answers are wrong, and how soon is each failure detected?",Horizontal domain expert,2026-12-20
 knowledge,3. Connect the knowledge,"An ontology and a knowledge graph, used with keyword and semantic search: a correct passage found for 31 of 32 of our questions",Can a user see where every figure and statement comes from?,Named owner of each source,2026-12-20
 volume,4. Add volume,"The passage search also run on a separate database server, as in production, and all its tests passed","What does each answer cost, and how long does it take, as use grows?",Horizontal domain expert,2026-12-20

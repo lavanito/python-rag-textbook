@@ -1391,7 +1391,7 @@
     {
      "id": "questions",
      "stage": "2. Test with questions",
-     "built_and_tested": "134 questions written; 27 failures found and recorded; over 600 automated tests",
+     "built_and_tested": "134 questions written; 28 failures found and recorded; over 600 automated tests",
      "outcome_to_measure": "How many answers are wrong, and how soon is each failure detected?",
      "accountable": "Horizontal domain expert",
      "approved": "2026-12-20"
