@@ -8,7 +8,7 @@ numpy==2.3.5         # cosine similarity for every passage at once (Chapter 4)
 sentence-transformers==6.1.0   # embedding models (Chapter 4); installs torch
 pypdf==5.9.0         # reads text from PDF files (Chapter 6)
 chromadb==1.5.9      # vector database, runs inside Python (Chapter 7)
-nni-model @ git+https://github.com/lavanito/nni-model@77385bb8960317595ae3e1b864d03f2a621e2f62  # the NNI model, called as a tool (Chapter 13)
+nni-model @ git+https://github.com/lavanito/nni-model@59ab99a2e700a91d13ade6a0ba617c6919d01ce0  # the NNI model, called as a tool (Chapter 13)
 rdflib==7.6.0        # the three boxes as RDF in Turtle (Appendix A); same version as the laptop's SKOS validator
 pyshacl==0.40.1      # checks the ABox against the SHACL shapes (Appendix A)
 weaviate-client==4.25.1  # client for Weaviate, a vector database run as a server in Docker (Appendix A, A.8)

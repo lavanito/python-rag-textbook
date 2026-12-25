@@ -113,7 +113,8 @@ def test_steps_with_no_model_reproduce_the_saved_run(lines):
     evidence = [line for line in lines if line["step"] == "evidence"]
     # q4-02's false-premise correction was reworded on 17 December 2026, after the run.
     # q5-03 and f-04 have the recent-year rating of 20 December 2026.
-    assert [line["question_id"] for line in locked if not line["outputs"]["same_as_saved_run"]] == ["q5-03", "q4-02", "f-04"]
+    # f-01 and f-05 have the corrected reason for China's real GDP rating of 25 December 2026.
+    assert [line["question_id"] for line in locked if not line["outputs"]["same_as_saved_run"]] == ["q5-03", "q4-02", "f-01", "f-04", "f-05"]
     assert all(line["outputs"]["same_as_saved_run"] for line in evidence)
 
 

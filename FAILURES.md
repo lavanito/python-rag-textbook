@@ -1,6 +1,6 @@
-# Failure log: 27 failures, how each was detected and what was done
+# Failure log: 28 failures, how each was detected and what was done
 
-Failures found while building and testing the Governed RAG, 7 November to 20 December 2026. Numbers 1 to 25 were recorded by 16 November, while Chapters 13 and 14 were built. The roles are defined in the [glossary](book/appB_glossary.md).
+Failures found while building and testing the Governed RAG, 7 November to 25 December 2026. Numbers 1 to 25 were recorded by 16 November, while Chapters 13 and 14 were built. The roles are defined in the [glossary](book/appB_glossary.md).
 
 **What they show.** Few were plain coding errors. Each needed someone to set a test, read the output, or change the rules of the work.
 
@@ -8,7 +8,7 @@ Failures found while building and testing the Governed RAG, 7 November to 20 Dec
 
 | How it was detected | Failures |
 |---|---|
-| The vertical or horizontal domain expert, reviewing | 1, 3, 6, 7 |
+| The vertical or horizontal domain expert, reviewing | 1, 3, 6, 7, 28 |
 | New questions, written after the rules were fixed | 2 |
 | A score, a check or a test in code | 11, 12, 14, 15, 17, 21, 22, 25 |
 | The AI coding assistant, reading results | 4, 5, 8, 9, 10, 13, 16, 18, 19, 20, 23, 24 |
@@ -61,3 +61,4 @@ Failures found while building and testing the Governed RAG, 7 November to 20 Dec
 |---|---|---|---|
 | 26 | Three labels named a nearby measure, not the one asked for | Written on 7 November, found on 17 December | Every reply was compared with its question; two measures were added |
 | 27 | The code rated Ireland's GNI and NNI Medium; the data quality statement rates them Low | The statement was signed off on 21 November; found on 20 December. 153 stored ratings were wrong | The code now follows the statement, and a test checks this rating |
+| 28 | The reason for China's real GDP rating gave the figure for nominal GDP growth | Written on 26 October, found on 25 December, when the vertical domain expert read the source. The source gives about 1.8 points for nominal growth and about 2 for real growth | The reason now gives the real figure; no rating changed. Saved replies and test files keep the old wording, as a record |
