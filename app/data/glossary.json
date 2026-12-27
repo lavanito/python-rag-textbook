@@ -1515,7 +1515,7 @@
    "term": "Prompt",
    "preferred_label": "Prompt",
    "alternative_labels": [],
-   "definition": "The text sent to a language model to get a reply: the instructions, the question and, in RAG, the passages. Used to state the task and to supply the facts for the answer. The language model's output does not always follow the instructions.",
+   "definition": "The text sent to a language model to get a reply: the instructions, the question and, in RAG, the passages. Used to state the task and to supply the facts for the answer. The language model's output does not always follow the instructions. Not the same as a query, which is sent to a search or a database.",
    "in_this_book": "In Chapter 2, the prompt is made up of two messages: a system message with the rules, and a user message with the question and the passages.",
    "cite": "",
    "link_forms": [
