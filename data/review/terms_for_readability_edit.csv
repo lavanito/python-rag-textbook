@@ -1,1 +1,46 @@
 file,term,found,replaced_by,decision
+book/ch02_minimal_pipeline.md,the system,the system,the Governed RAG,"9o, 16 Dec"
+book/ch08_filters.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch09_reranking.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch09_reranking.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
+book/ch11_prompts.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch11_prompts.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch11_prompts.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch11_prompts.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch12_routing.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch12_routing.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch12_routing.md,the system,the system,the Governed RAG,"9o, 16 Dec"
+book/ch12_routing.md,vague,Vague,a question that can be read in more than one way,"9o, 14 Dec"
+book/ch12_routing.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
+book/ch12_routing.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
+book/ch12_routing.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
+book/ch12_routing.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
+book/ch12_routing.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
+book/ch13_model_tool.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch14_answer_checks.md,a product,A product,a full-scale production version,27 Dec
+book/ch14_answer_checks.md,a product,A product,a full-scale production version,27 Dec
+book/ch14_answer_checks.md,a product,A product,a full-scale production version,27 Dec
+book/ch14_answer_checks.md,a product,A product,a full-scale production version,27 Dec
+book/ch14_answer_checks.md,a product,A product,a full-scale production version,27 Dec
+book/ch14_answer_checks.md,a product,A product,a full-scale production version,27 Dec
+book/ch14_answer_checks.md,a product,a product,a full-scale production version,27 Dec
+book/ch14_answer_checks.md,a product,a product,a full-scale production version,27 Dec
+book/ch14_answer_checks.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch14_answer_checks.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch14_answer_checks.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch14_answer_checks.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch14_answer_checks.md,failing,failing F15,failure,"9q, 20 Dec"
+book/ch14_answer_checks.md,failing,failing F16,failure,"9q, 20 Dec"
+book/ch14_answer_checks.md,failing,failing F3,failure,"9q, 20 Dec"
+book/ch14_answer_checks.md,failing,failings F15,failure,"9q, 20 Dec"
+book/ch14_answer_checks.md,failing,failings F17,failure,"9q, 20 Dec"
+book/ch15_token_cost.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch15_token_cost.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch15_token_cost.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch15_token_cost.md,the system,the system,the Governed RAG,"9o, 16 Dec"
+book/ch15_token_cost.md,the system,the system,the Governed RAG,"9o, 16 Dec"
+book/front_matter.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/front_matter.md,the system,the system,the Governed RAG,"9o, 16 Dec"
+book/front_matter.md,the system,the system,the Governed RAG,"9o, 16 Dec"
+book/front_matter.md,the system,the system,the Governed RAG,"9o, 16 Dec"
+book/front_matter.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
