@@ -340,6 +340,21 @@
    "approved": "2026-12-27"
   },
   {
+   "id": "context-window",
+   "term": "Context window",
+   "preferred_label": "Context window",
+   "alternative_labels": [],
+   "definition": "The most tokens a language model can process at once, prompt and reply together. It limits how many passages can be sent with a question.",
+   "in_this_book": "Set to 4,096 tokens, and to 8,192 for the explanations in Chapter 14.",
+   "cite": "",
+   "link_forms": [
+    "Context window"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-27"
+  },
+  {
    "id": "controlled-vocabulary",
    "term": "Controlled vocabulary",
    "preferred_label": "Controlled vocabulary",
@@ -1496,6 +1511,21 @@
    "approved": "2026-11-29"
   },
   {
+   "id": "prompt",
+   "term": "Prompt",
+   "preferred_label": "Prompt",
+   "alternative_labels": [],
+   "definition": "The text sent to a language model to get a reply: the instructions, the question and, in RAG, the passages. Used to state the task and to supply the facts for the answer. The language model's output does not always follow the instructions.",
+   "in_this_book": "In Chapter 2, the prompt is made up of two messages: a system message with the rules, and a user message with the question and the passages.",
+   "cite": "",
+   "link_forms": [
+    "Prompt"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-27"
+  },
+  {
    "id": "property",
    "term": "Property",
    "preferred_label": "Property",
@@ -2065,6 +2095,21 @@
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
    "approved": "2026-11-29"
+  },
+  {
+   "id": "temperature",
+   "term": "Temperature",
+   "preferred_label": "Temperature",
+   "alternative_labels": [],
+   "definition": "A setting for how much chance there is in a language model's output. Each token is drawn from the likely next ones: at a low temperature the most likely is drawn more often, and at a high temperature less often. At 0, the most likely is always chosen. Used to make output more predictable or more varied; a predictable answer can still be wrong.",
+   "in_this_book": "0.7 in Chapters 2 and 11, the value that Qwen recommends, and 0 in Chapters 12 to 14. Replies can still differ between runs.",
+   "cite": "",
+   "link_forms": [
+    "Temperature"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-27"
   },
   {
    "id": "template-part-of-the-reply",
