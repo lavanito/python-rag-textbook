@@ -2,16 +2,16 @@
 
 *Retrieval-augmented generation in which every figure is shown with its source, edition and data quality rating*
 
-This repository holds the tested Python code for *The Governed RAG*, a textbook on retrieval-augmented generation (RAG). RAG means finding the right passages in your own documents first, then asking a language model to answer from those passages only.
+This repository holds the tested Python code for *The Governed RAG*, a textbook on retrieval-augmented generation (RAG). In RAG, a search first finds passages that match the question; they are sent to a language model with the question, and the answer is the language model's output, based on those passages.
 
-The running example is a small corpus of passages on GDP statistics, quoted from published national accounts manuals, and a bank of test questions. The same material drives the online demonstration *Demonstrating AI readiness: what it takes*.
+The running example is a small corpus of passages on GDP statistics, quoted from published national accounts manuals, and a bank of test questions. The same material is used in the demonstration version, a page that opens in a browser (`app/index.html`).
 
 ## What the code is, and is not
 
 - **Written to be read.** Plain loops, full names, one step per line, results printed between steps. It is slower than it could be, on purpose.
 - **Tested.** Every function the book shows is checked automatically on every change.
 - **Not production software.** It shows how each part works; it does not handle scale, security or failure the way a live system must.
-- **Local and open source.** It runs on an ordinary laptop. Nothing is sent to a paid or cloud service.
+- **Local and open source.** It runs on an ordinary laptop. No paid service is needed to run the book's code or the demonstration version.
 
 ## Layout
 
@@ -73,3 +73,7 @@ Use "Cite this repository" on GitHub, or `CITATION.cff`. The DOI of version 0.9.
 ## Author
 
 Lavan Mahadeva. Copyright (c) 2026 Lavan Mahadeva Limited.
+
+An AI coding assistant wrote the code with the author's guidance. It wrote the first draft of the book and continually checked for consistency and obvious errors. The author wrote the final version, made the decisions and checked the results.
+
+The book began from the author's notes on DeepLearning.AI's course [Retrieval Augmented Generation (RAG)](https://www.deeplearning.ai/courses/retrieval-augmented-generation), taught by Zain Hasan. The code in the book was written separately.

@@ -4,7 +4,7 @@
 
 This chapter answers a question about national accounts from quoted passages, in five steps. Each step is one function; later chapters replace one step at a time with a better one.
 
-**RAG** (retrieval-augmented generation) means: find passages that bear on a question, then give them to a language model with the question, so the answer comes from those passages. The answer is the language model's output; the passages supply the facts.
+**RAG** (retrieval-augmented generation) means: find passages that bear on a question, then give them to a language model with the question, so the answer is based on those passages. The answer is the language model's output; the passages supply the facts.
 
 1. Load the corpus: read the 57 quoted passages from file (2.2).
 2. Find matching passages: keep the few that share most words with the question (2.3).
