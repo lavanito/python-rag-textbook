@@ -71,7 +71,7 @@
   {
    "step": 3,
    "title": "Fetch evidence",
-   "process": "Passages the use mode does not allow are removed, the matching passages are found, and the figures are calculated from the data, all using code.",
+   "process": "Passages the use mode does not allow are removed, the matching passages are found, and the figures are read from the stored results, all using code.",
    "chapters": [
     "3-10",
     "13"
