@@ -1,6 +1,6 @@
 # Sources for the pictures
 
-Every picture states the edition of its figures. This page gives the full source of each one.
+Here you will find the edition and full source of every figure in the pictures published with the articles on the Governed RAG. The sources of the quoted passages are in the [list of corpus sources](data/corpus/SOURCES.md).
 
 **Edition of the data:** World Bank, World Development Indicators (WDI), edition of 8 October 2026; Penn World Table (PWT) 11.0. Licences: CC BY 4.0.
 
@@ -15,20 +15,20 @@ Figures from the stored reply `amb-01` in `app/data/bank_replies.json`.
 | Real GDP per hour worked, 2023 | 84 | 75 | dollars, at constant 2021 PPPs | WDI, series NY.GDP.MKTP.PP.KD; hours from PWT 11.0 | Medium |
 
 - **Real NNI per head** is gross national income less depreciation and less depletion of natural resources, as the World Bank defines adjusted net national income. Standard net national income does not deduct depletion. The 2024 figures are nowcasts: the ratio of NNI to GNI is held at its last published value.
-- **Growth in real GDP: later official revisions, not in this edition.** United States: 2.8 log points is 2.8%; the US Bureau of Economic Analysis revised it to 3.0% on 30 September 2026 ([FRED, series A191RL1A225NBEA](https://fred.stlouisfed.org/series/A191RL1A225NBEA)). Euro area: 0.9 log points is 0.9%; Eurostat now gives 1.3% (updated 18 December 2026, dataset nama_10_gdp).
-- **Recent years:** a figure for 2024 or 2025 is rated Medium at most, because later releases may revise it. Two years is our choice.
+- **Growth in real GDP: later official revisions, not in this edition.** United States: 2.8 log points is 2.8%; the US Bureau of Economic Analysis revised it to 3.0% on 30 September 2026 ([FRED, series A191RL1A225NBEA](https://fred.stlouisfed.org/series/A191RL1A225NBEA)). Euro area: 0.9 log points is 0.9%; Eurostat gave 1.3% on 18 December 2026 (dataset nama_10_gdp).
+- **Recent years:** a figure for 2024 or 2025 is rated Medium at most, because later releases may revise it. Two years is the author's choice.
 - **The euro area** is built from its 21 members, because WDI does not publish the series needed for the euro area as a whole.
 - **Definitions** cite ESA 2010, paragraph 8.89, and the passages listed with the stored reply.
 
-**Check against outside sources:** [data/figures_check.xlsx](data/figures_check.xlsx) has the raw data and the calculation of each figure, ours and an outside one (US Bureau of Economic Analysis, Eurostat, OECD), read on 20 December 2026. The United States is ahead on all three measures in both.
+**Check against outside sources:** [data/figures_check.xlsx](data/figures_check.xlsx) has the raw data and the calculation of each figure, the book's and an outside one (US Bureau of Economic Analysis, Eurostat, OECD), read on 20 December 2026. The United States is ahead on all three measures in both.
 
-**The data is frozen at this edition.** The book, the tests and the pictures all use it, so they agree with each other. The tests check the methods, so they are not run again when the data is revised. Later revisions are stated here.
+**The data is frozen at this edition.** The book, the tests and the pictures all use it, so they agree with each other. The language model tests check the methods, so the language model is not run again when the data is revised. Later revisions are stated here.
 
 The model and its data are at [nni-model](https://github.com/lavanito/nni-model): `nni_model/measures.py`, `nni_model/dqr.py`, `nni_model/data/`.
 
-## To get to full scale, work in stages
+## Results of the demonstration version (picture "To get to full scale, work in stages")
 
-Results of the demonstration version on 20 December 2026. `tests/test_full_scale_summary.py` counts each one again.
+Results of the demonstration version on 25 December 2026. `tests/test_full_scale_summary.py` counts each one again.
 
 | Result | Source |
 |---|---|
@@ -42,5 +42,5 @@ Results of the demonstration version on 20 December 2026. `tests/test_full_scale
 ## What it takes to add a measure or a country
 
 - **A measure:** eight rows in six files for each of the two measures added on 17 December 2026 ([commit 5b481bf](https://github.com/lavanito/python-rag-textbook/commit/5b481bfb48b453e19df2b7c82b5efe09af9661dd)).
-- **Rows are counted, not hours or money (our choice).** Hours in a small demonstration would mislead a budget holder about a full-scale version.
+- **Rows are counted, not hours or money (the author's choice).** Hours in a small demonstration would mislead a budget holder about a full-scale version.
 - **No seventh country has been added to test the count (a weakness that remains).** The count for a country is read from the six economies already there.
