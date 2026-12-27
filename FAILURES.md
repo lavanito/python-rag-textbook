@@ -2,7 +2,7 @@
 
 Failures found while building and testing the Governed RAG, 7 November to 25 December 2026. Numbers 1 to 25 were recorded by 16 November, while Chapters 13 and 14 were built. The roles are defined in the [glossary](book/appB_glossary.md).
 
-**What they show.** About a quarter were errors in the code. Most, 19 of 28, were found by reading, reviewing or comparing, not by a test. Each needed someone to set a test, read the output, or change the rules of the work.
+**What they show.** About a quarter were errors in the code. Most, 19 of 28, were found by reading, reviewing or comparing, not by a test.
 
 **Numbers 26, 27 and 28 took 40, 29 and 60 days to detect.** Every automated test passed, because no test compared the label, the rating or the reason with its source.
 
@@ -27,7 +27,7 @@ In the demonstration version, the author did the work of both domain experts, an
 | 3 | Growth was confused with levels | "How much has real NNI per head grown" was read as a question about the level | In Chapter 13, the prompt asks first for level or growth. In the demonstration version, where the question is read using code, 7 of 78 new questions were still read this way on 24 November |
 | 4 | Terms used by economists were missing | "Deflator mix" was read as "other" | The terms were added |
 | 5 | The name of a measure was misleading | `trend_gap_2007` was chosen because the question said "since 2007" | The measure was renamed |
-| 6 | "Not available" was the reply to any question outside four measures | 12 of 28 questions | The reply gives a proxy or the best data to use, and escalates the question to the vertical domain expert |
+| 6 | "Not available" was the reply to any question outside four measures | 12 of 28 questions | The reply gives an exact figure, a proxy or the best data to use, and escalates the question to the vertical domain expert |
 | 7 | A proxy looked like the real figure | Employment ÷ total population looks like the employment rate | Flagged as a proxy, rated Low at most, with the difference stated |
 | 8 | "The last 20 years" gave 21 years of growth | Growth in a year starts from the year before | A span of growth starts one year later |
 | 9 | The code stopped on a euro area member with no row of its own | The archive edition | The euro area's last year is used |
