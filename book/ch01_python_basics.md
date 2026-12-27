@@ -2,7 +2,7 @@
 
 ## 1.1 What this chapter builds
 
-This chapter builds eight small functions for handling text. Every later chapter uses them: to clean passages taken from PDFs, to split text into words for keyword search, to keep each passage together with its source, and to lay passages out for the prompt sent to a language model.
+This chapter builds eight small functions for handling text. Later chapters use them: to clean passages taken from PDFs, to split text into words for keyword search, to keep each passage together with its source, and to lay passages out for the prompt sent to a language model. If you already read Python, run the example in 1.8 and go to Chapter 2.
 
 **Code file:** `ragbook/ch01_python_basics.py`
 
@@ -55,11 +55,11 @@ def clean_text(text):
 ### 1.2.3 Annotations
 
 - `def clean_text(text):` defines a **function**: a named, reusable set of steps. `text` is its **argument**, the value given to it each time it runs.
-- The text between the triple quotation marks is the **docstring**: a plain-English description with a worked example. Every function in this book has one.
+- The text between the triple quotation marks is the **docstring**: a plain-English description, usually with a worked example. Most functions in this book have one.
 - Lines starting with `#` are **comments**. Python ignores them; they are for the reader.
 - `text.split()` breaks the text wherever there is space of any kind and returns the pieces as a list (see 1.3).
 - `" ".join(pieces)` does the reverse: it joins the pieces into one string with a single space between each.
-- `return cleaned` hands the result back to whoever called the function.
+- `return cleaned` gives the result back to the code that called the function.
 - `\n` inside a string means a line break. Inside a docstring it is written with two backslashes, so the example shows those characters instead of starting a new line.
 
 ## 1.3 Lists: splitting text into words
@@ -105,10 +105,10 @@ def split_into_words(text):
 ### 1.3.3 Annotations
 
 - `text.lower()` returns a copy of the text in lower case. The original is unchanged.
-- `string.punctuation` comes from Python's `string` module, loaded by the line `import string` at the top of the file. It contains every common punctuation mark: `!"#$%&'()*+,-./:;<=>?@[\]^_{|}~` and the backtick.
+- `string.punctuation` comes from Python's `string` module, loaded by the line `import string` at the top of the file. It contains the punctuation marks on a keyboard: `!"#$%&'()*+,-./:;<=>?@[\]^_{|}~` and the backtick. Curly quotation marks and long dashes are dealt with in Chapter 3.
 - `for character in lower_text:` is a **loop**. It runs the indented lines once for each character in the text, in order.
 - `if … else …` is a **condition**. A punctuation mark is replaced by a space; any other character is kept.
-- Replacing punctuation with a space, not with nothing, keeps words apart: "non-financial" becomes two words, "non" and "financial". Chapter 3 returns to whether that is what we want.
+- Replacing punctuation with a space, not with nothing, keeps words apart: "non-financial" becomes two words, "non" and "financial".
 - Building a string one character at a time is slow for very long texts. It is used here because each step can be read; speed is not the aim of this book.
 
 ## 1.4 Dictionaries: a passage as a record
@@ -126,7 +126,7 @@ In this book every passage is a dictionary with the same four keys:
 | `reference` | Where in that publication: paragraph, section or page | `sentence 1` |
 | `text` | The passage itself, cleaned | `Gross domestic product measures …` |
 
-Keeping the source and reference in the same record as the text matters. Whatever later chapters do with a passage, its origin goes with it, so every answer can cite exactly where its evidence came from.
+The source and reference are kept in the same record as the text, so that every answer can cite where its evidence came from.
 
 ### 1.4.2 Code
 
@@ -168,7 +168,7 @@ def make_passage(passage_id, source, reference, text):
 
 The simplest possible search goes through every passage in turn and keeps those that contain a given word. It needs two ideas already met in 1.3: a **loop**, to visit each passage, and a **condition**, to decide whether to keep it.
 
-This search matches whole words only. "income" finds "Income," but not "incomes". That is a real weakness, and Chapters 3 to 5 deal with it. It is still worth building, because every better search in the book is a refinement of this one.
+This search matches whole words only. "income" finds "Income," but not "incomes". This is a weakness, and it is dealt with in Chapters 3 to 5. Keyword search in Chapter 3 starts from the same idea.
 
 ### 1.5.2 Code
 
@@ -207,7 +207,7 @@ def find_passages_containing(passages, word):
 
 ### 1.6.1 Principles
 
-A language model's input is plain text, not dictionaries. Before passages are sent to a language model (Chapter 2), each record must be laid out as text. The layout puts the passage's id, source and reference on a heading line above its words, so the language model can cite them.
+A language model's input is plain text, not dictionaries. Before passages are sent to a language model (Chapter 2), each record must be laid out as text. The layout puts the passage's id, source and reference on a heading line above its words, so that they can be cited in the answer by the language model.
 
 Two tools do this. An **f-string** is a string with an `f` in front, in which anything inside curly brackets is replaced by its value. `join` puts a list of strings together with a chosen separator between them.
 
@@ -276,7 +276,7 @@ Passages are kept in a file so that every chapter starts from the same corpus. T
 {"id": "ex-001", "source": "Example written for this book", "reference": "sentence 1", "text": "Gross domestic product measures the value of goods and services produced in an economy in a period."}
 ```
 
-The format has three advantages here. It opens in any text editor. Each line stands alone, so one damaged line does not spoil the rest. And Python reads and writes it with its own `json` module, with nothing to install.
+The format has three advantages here. It opens in any text editor. Each line can be read alone, so a damaged line is easy to find and correct. And Python reads and writes it with its own `json` module, with nothing to install.
 
 ### 1.7.2 Code
 
@@ -325,13 +325,13 @@ def load_passages(file_path):
 
 - `Path(file_path)` turns a file name into a `Path` object from Python's `pathlib` module, which works the same way on Windows, Mac and Linux.
 - `json.dumps(passage)` turns one dictionary into one line of JSON text; `json.loads(line)` does the reverse.
-- `encoding="utf-8"` fixes how characters are stored, so accented letters in French or Spanish passages survive the round trip. Windows uses a different default, so the book always states it.
+- `encoding="utf-8"` fixes how characters are stored, so accented letters in French or Spanish passages are the same after saving and loading. Before Python 3.15, Windows used a different default, so the book always states it.
 - `continue` skips the rest of the loop for that line and moves to the next one; here it skips blank lines.
 - The test in 1.9 saves passages and loads them back, and checks that nothing changed.
 
 ## 1.8 Running the worked example
 
-The end of the code file has a short worked example that runs each function on the sample passages and prints the result. From the repository folder, run:
+The end of the code file has a short worked example that runs each function on the sample passages and prints the result. Download the repository from [GitHub](https://github.com/lavanito/python-rag-textbook) (Code, then Download ZIP) and install Python; this chapter needs nothing else. The book's code is tested with Python 3.12. From the repository folder, run:
 
 ```text
 python -m ragbook.ch01_python_basics
@@ -361,13 +361,13 @@ Gross domestic product measures the value of goods and services produced in an e
 Net national income starts from gross domestic product, adds income received from abroad, subtracts income paid abroad, and subtracts the wear and tear on capital.
 ```
 
-Only ex-002 contains the word "income". Ex-003 does not, although purchasing power parities are used to compare incomes across countries. A reader asking about income would want it; word matching cannot see that. This is the weakness noted in 1.5.
+Only ex-002 contains the word "income". The following example, ex-003, does not. It reads: "Purchasing power parities convert values in national currencies into a common unit, so that price differences between countries do not distort comparisons." A reader asking about income would want it, because purchasing power parities are used to compare incomes across countries, but it is not found by matching words. This is the weakness noted in 1.5.
 
 ## 1.9 Tests for this chapter
 
 The file `tests/test_ch01_python_basics.py` has ten tests. Each checks one function against a worked example. They run on every change to the repository; run them yourself with `python -m pytest tests/test_ch01_python_basics.py -v`.
 
-| Test | What it proves |
+| Test | What is checked |
 | --- | --- |
 | `clean_text` removes extra spaces and line breaks | Untidy PDF text becomes one tidy line |
 | `clean_text` leaves tidy text unchanged | Cleaning twice does no harm |
@@ -389,7 +389,7 @@ The repository also runs the rule from the front matter on every change: a chapt
 | String | A piece of text, written between quotation marks |
 | Function | A named, reusable set of steps; it takes arguments and returns a result |
 | Argument | A value given to a function when it runs |
-| Docstring | The plain-English description at the top of a function, with a worked example |
+| Docstring | The plain-English description at the top of a function, usually with a worked example |
 | Comment | A line starting with `#`, written for the reader and ignored by Python |
 | List | An ordered collection of values, between square brackets |
 | Dictionary | Values stored under names called keys, between curly brackets |
@@ -404,7 +404,7 @@ The repository also runs the rule from the front matter on every change: a chapt
 
 **Links**
 
-- [Python tutorial: strings, lists, dictionaries, loops](https://docs.python.org/3/tutorial/introduction.html)
+- [Python tutorial: strings, lists, dictionaries, loops](https://docs.python.org/3/tutorial/)
 - [Python `json` module](https://docs.python.org/3/library/json.html)
 - [Python `pathlib` module](https://docs.python.org/3/library/pathlib.html)
 - [JSON Lines format](https://jsonlines.org/)

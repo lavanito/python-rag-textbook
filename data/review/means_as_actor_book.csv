@@ -1,5 +1,4 @@
 file,phrase,sentence
-book/ch01_python_basics.md,the language model can cite,"The layout puts the passage's id, source and reference on a heading line above its words, so the language model can cite them."
 book/ch01_python_basics.md,A language model reads,"A language model reads text, not dictionaries."
 book/ch02_minimal_pipeline.md,model reads,A chat model reads a list of messages.
 book/ch02_minimal_pipeline.md,code sends,The code sends the messages as **JSON** (Chapter 1) to Ollama's chat address and reads the reply from the JSON that comes back.
