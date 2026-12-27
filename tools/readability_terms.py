@@ -23,6 +23,8 @@ Decisions (claude/decision-log.md)
     Glossary rule 7, 18 Nov: "template part" replaces "locked block".
     11 Dec (Lavan, option (b)): "bank question" is not a glossary term;
     write "question in the question bank" (glossary: Question bank).
+    27 Dec (Lavan): five more words, so that the readability edit keeps to the
+    glossary. "Demonstrator note" is the name of a device and stays.
 
 Chapter: none (gate B3s).
 """
@@ -47,6 +49,11 @@ TERMS = [
     ("lookup", r"\blookups?\b(?! questions?\b)", "lookup question (question type Q1)", "9g"),
     ("with content", r"\bwith content\b", "explanations shown, other than the fixed sentence", "9g"),
     ("bank question", r"\bbank questions?\b", "question in the question bank", "11 Dec, option (b)"),
+    ("demonstrator", r"\bdemonstrators?\b(?! note)", "demonstration version", "27 Dec"),
+    ("the system", r"\bthe system\b(?! messages?| and user messages?)", "the Governed RAG", "9o, 16 Dec"),
+    ("failing", r"\bfailings? F\d+", "failure", "9q, 20 Dec"),
+    ("a product", r"\ba product\b", "a full-scale production version", "27 Dec"),
+    ("vague", r"\bvague\b(?! comparison)", "a question that can be read in more than one way", "9o, 14 Dec"),
 ]
 
 
