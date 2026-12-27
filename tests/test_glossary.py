@@ -43,7 +43,7 @@ def test_appendix_c_equals_the_rebuilt_file():
 
 def test_every_term_is_approved_written_and_checked():
     rows = glossary.load()
-    assert len(rows) == 162            # Grain, False alarm, Pilot and Metrics dashboard added at B3c (20 Dec 2026)
+    assert len(rows) == 151            # eight unused terms removed and three merged at B3c (27 Dec 2026)
     for row in rows:
         assert row["approved"], row["term"]
         assert row["written_by"] == "vertical domain expert", row["term"]
@@ -123,3 +123,5 @@ def test_every_term_cites_a_published_source():
         rows = list(csv.DictReader(file))
     assert all(row["source"].strip() for row in rows)
     assert not [row["term"] for row in rows if row["source"].startswith("New draft by Claude")]
+    notes = ("Ladder draft", "decision R", "gold rule", "check the book")    # project notes (rule 7)
+    assert not [row["term"] for row in rows if any(note in row["source"] for note in notes)]

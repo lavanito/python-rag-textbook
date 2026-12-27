@@ -24,6 +24,9 @@ Reasoner reworded (156).
 On 20 December: a definition gives the general meaning only, and what is true of
 the demonstration version is in the column in_this_book; Grain, False alarm,
 Pilot and Metrics dashboard added (162).
+On 27 December, after a check against the glossary rules: eight terms used in neither
+the book nor the page removed; Object property, Vector index and Property graph
+merged into Relation, Vector database and Graph database (151).
 
 No text is typed here: change data/glossary.csv, then run this tool. A test
 (tests/test_glossary.py) rebuilds the file and fails if it differs.

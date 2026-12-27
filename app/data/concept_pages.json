@@ -973,7 +973,7 @@
     },
     {
      "term": "Relation",
-     "definition": "A connection between two entities, stated as a property in a triple. Our knowledge graph has thirteen kinds of relation. Questions that follow chains of relations can be answered from tables of structured data, one join per step, but the query grows with every step and becomes hard to write and maintain: one reason for GraphRAG.",
+     "definition": "A connection between two entities, stated as a property in a triple. In OWL, a relation is called an object property. Our knowledge graph has thirteen kinds of relation. Questions that follow chains of relations can be answered from tables of structured data, one join per step, but the query grows with every step and becomes hard to write and maintain: one reason for GraphRAG.",
      "in_this_book": ""
     }
    ],
@@ -1133,7 +1133,7 @@
     },
     {
      "term": "Fair score",
-     "definition": "A score on questions written after the rules or instructions being tested were fixed, and scored once. Used to judge how well the rules work on questions they were not built from; but then does not affect the model.",
+     "definition": "A score on questions written after the rules or instructions being tested were fixed, and scored once. Used to judge how well the rules work on questions they were not built from. If the rules are changed after those questions are read, a new score on them is a training score.",
      "in_this_book": ""
     },
     {
