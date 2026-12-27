@@ -382,25 +382,9 @@ The file `tests/test_ch01_python_basics.py` has ten tests. Each checks one funct
 
 The repository also runs the rule from the front matter on every change: a chapter may import only from earlier chapters.
 
-## 1.10 Glossary additions and links
+## 1.10 Glossary and links
 
-| Term | Meaning |
-| --- | --- |
-| String | A piece of text, written between quotation marks |
-| Function | A named, reusable set of steps; it takes arguments and returns a result |
-| Argument | A value given to a function when it runs |
-| Docstring | The plain-English description at the top of a function, usually with a worked example |
-| Comment | A line starting with `#`, written for the reader and ignored by Python |
-| List | An ordered collection of values, between square brackets |
-| Dictionary | Values stored under names called keys, between curly brackets |
-| Key | The name under which a dictionary stores a value |
-| Loop | Lines that run once for each item in a collection |
-| Condition | An `if` test that decides which lines run |
-| f-string | A string with `f` in front, in which values in curly brackets are filled in |
-| JSON | A standard text format for dictionaries and lists |
-| JSON Lines | A text file with one JSON record per line |
-| Passage | One short piece of text, stored with its id, source and reference |
-| Corpus | The full set of passages a system searches |
+Terms are defined in [Appendix B](appB_glossary.md), the glossary. Python terms are explained where they are first used.
 
 **Links**
 

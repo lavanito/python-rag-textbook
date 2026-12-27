@@ -160,7 +160,7 @@ Every chapter has the same sections.
     2. **Code** — the file name and function name above a code block copied from the tested file.
     3. **Annotations** — what each step does and why; every new term explained.
 3. **Tests for this chapter** — the checks that run on every change, and what is being checked.
-4. **Glossary additions** and **Links**.
+4. **Glossary** and **Links**.
 
 **Numbering.** Sections are numbered chapter.section.part, for example 3.2.1. Cross-references use those numbers: "see 4.3.2".
 
