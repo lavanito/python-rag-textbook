@@ -2,18 +2,21 @@
 
 Failures found while building and testing the Governed RAG, 7 November to 25 December 2026. Numbers 1 to 25 were recorded by 16 November, while Chapters 13 and 14 were built. The roles are defined in the [glossary](book/appB_glossary.md).
 
-**What they show.** Few were plain coding errors. Each needed someone to set a test, read the output, or change the rules of the work.
+**What they show.** About a quarter were errors in the code. Most, 19 of 28, were found by reading, reviewing or comparing, not by a test.
 
-**Number 26 took 40 days to detect.** Every automated test passed, because each reply was compared with its label and the label was wrong.
+**Numbers 26, 27 and 28 took 40, 29 and 60 days to detect.** Every automated test passed, because no test compared the label, the rating or the reason with its source.
 
 | How it was detected | Failures |
 |---|---|
-| The vertical or horizontal domain expert, reviewing | 1, 3, 6, 7, 28 |
-| New questions, written after the rules were fixed | 2 |
+| Reading the results | 4, 5, 8, 9, 10, 13, 16, 18, 19, 20, 23, 24 |
 | A score, a check or a test in code | 11, 12, 14, 15, 17, 21, 22, 25 |
-| The AI coding assistant, reading results | 4, 5, 8, 9, 10, 13, 16, 18, 19, 20, 23, 24 |
-| Every reply compared with its question | 26 |
-| The AI coding assistant, comparing the data quality statement with the code | 27 |
+| Reviewing the labels, rules and sources | 1, 3, 6, 7, 28 |
+| Comparing one record with another | 26, 27 |
+| New questions, written after the rules were fixed | 2 |
+
+Often the author noticed something odd, the AI coding assistant investigated, and the error was found.
+
+In the demonstration version, the author did the work of both domain experts, and no software developer reviewed the code.
 
 ## Reading the question (Chapter 13)
 
@@ -21,15 +24,15 @@ Failures found while building and testing the Governed RAG, 7 November to 25 Dec
 |---|---|---|---|
 | 1 | The AI coding assistant wrote the rules and also the labels they were scored against | 5 of 28 labels were changed on review | The vertical domain expert approves the labels |
 | 2 | The rules worked only on the questions they were written for | 21 of 28 known questions read right, 1 of 20 new ones | Scores on known and new questions are reported side by side |
-| 3 | Growth was confused with levels | "How much has real NNI per head grown" was read as a question about the level | The language model is told to decide first between level and growth. 7 of 78 new questions were still read this way on 24 November |
+| 3 | Growth was confused with levels | "How much has real NNI per head grown" was read as a question about the level | In Chapter 13, the prompt asks first for level or growth. In the demonstration version, where the question is read using code, 7 of 78 new questions were still read this way on 24 November |
 | 4 | Terms used by economists were missing | "Deflator mix" was read as "other" | The terms were added |
 | 5 | The name of a measure was misleading | `trend_gap_2007` was chosen because the question said "since 2007" | The measure was renamed |
-| 6 | "Not available" was the reply to any question outside four measures | 12 of 28 questions | The reply gives an exact figure, a stand-in or the best data to use, and passes the question to an analyst |
-| 7 | A stand-in looked like the real figure | Employment ÷ total population looks like the employment rate | Flagged as a proxy, rated Low at most, with the difference stated |
+| 6 | "Not available" was the reply to any question outside four measures | 12 of 28 questions | The reply gives an exact figure, a proxy or the best data to use, and escalates the question to the vertical domain expert |
+| 7 | A proxy looked like the real figure | Employment ÷ total population looks like the employment rate | Flagged as a proxy, rated Low at most, with the difference stated |
 | 8 | "The last 20 years" gave 21 years of growth | Growth in a year starts from the year before | A span of growth starts one year later |
 | 9 | The code stopped on a euro area member with no row of its own | The archive edition | The euro area's last year is used |
 | 10 | Too many digits | Ireland's population shown as 5395790.0 | Counts are whole numbers |
-| 11 | Years were read loosely | "The latest data" was read as no year | A second score: were the same figures found? |
+| 11 | A reading was scored as wrong although it gave the right figures | For "the latest data", the year was left blank; a blank year fetches the latest figures | A second score was added to count a reading as correct if the same figures are retrieved |
 | 12 | Questions about revisions were missed | "Revised up" was read as the latest edition only | Words about revisions mean both editions |
 | 13 | Too few digits | Japan's growth in 2024 shown as 1 log point, with parts of 0 and 1 | Rates have one more decimal place than levels |
 
@@ -40,7 +43,7 @@ Failures found while building and testing the Governed RAG, 7 November to 25 Dec
 | 14 | A total was listed beside its own parts | Real GDP per head next to output per hour, hours and workers | Parts are shown as "of which" |
 | 15 | The language model calculated, with the wrong sign | "Increased by 140", when the figure fell from 5710 to 5570 | Every difference is calculated in code |
 | 16 | The language model accepted a false premise | Asked why two figures fell, it explained a fall; both had risen | The reply opens with a correction, from code |
-| 17 | The language model passed questions to an analyst when it should not | 7 of 14 replies | Decided in code |
+| 17 | The language model escalated questions to the vertical domain expert when it should not | 7 of 14 replies | Decided in code |
 | 18 | The language model added flags that were not in the data | 7 of 14 replies called a figure "estimated" or "proxy" | Flags come from code |
 | 19 | With no year in the question, a year with no data was used | Hours data end in 2023; 2024 was tried | The last year with data is used |
 

@@ -2,9 +2,9 @@
 
 *Retrieval-augmented generation in which every figure is shown with its source, edition and data quality rating*
 
-This repository holds the tested Python code for *The Governed RAG*, a textbook on retrieval-augmented generation (RAG). In RAG, a search first finds passages that match the question; they are sent to a language model with the question, and the answer is the language model's output, based on those passages.
+This repository holds the tested Python code for *The Governed RAG*, a textbook on retrieval-augmented generation (RAG). In RAG, a search first finds passages that match the question. They are sent to a language model with the question. The answer is the language model's output, based on those passages.
 
-The running example is a small corpus of passages on GDP statistics, quoted from published national accounts manuals, and a bank of test questions. The same material is used in the demonstration version, a page that opens in a browser (`app/index.html`).
+The running example is a corpus of 57 short passages on GDP statistics, quoted from published manuals and statistical offices, and a bank of test questions. The same material is used in the demonstration version, a page that opens in a browser (`app/index.html`).
 
 ## What the code is, and is not
 
@@ -30,11 +30,11 @@ The running example is a small corpus of passages on GDP statistics, quoted from
 
 ## Code is reused forward only
 
-A chapter's file may import functions from earlier chapters, never from the same or later ones. Chapter 5 may use Chapter 3; Chapter 3 never uses anything from Chapter 5. The test `tests/test_import_direction.py` checks every import on every change, and also checks that it catches a deliberate mistake.
+A chapter's file may import functions from earlier chapters, never from later ones. Chapter 5 may use Chapter 3; Chapter 3 never uses anything from Chapter 5. The test `tests/test_import_direction.py` checks every import on every change, and also checks that it catches a deliberate mistake.
 
 ## The language model tests
 
-The tests use data frozen as of 8 October 2026, from published editions of the World Bank WDI and the Penn World Table. They test the methods, so they are not run again when the data is revised. They are run again only when the method changes: the rules, the code, the language model or the questions.
+The language model tests use data frozen as of 8 October 2026, from published editions of the World Bank WDI and the Penn World Table. They test the methods, so the language model is not run again when the data is revised. It is run again only when the method changes: the rules, the code, the language model or the questions.
 
 ## Running the tests
 
@@ -45,16 +45,9 @@ pip install -r requirements.txt
 python -m pytest -v
 ```
 
-GitHub runs the same tests on every change. The **Actions** tab shows each run; each step's name says what it proved.
+GitHub runs the same tests on every change. The **Actions** tab shows each run; each step is named to say what was checked.
 
-## Tools
-
-| Tool | Job | Licence |
-| --- | --- | --- |
-| Python | The language | PSF licence |
-| pytest | Runs the tests | MIT |
-
-The chapters also use Ollama and Qwen3 (the local language model), sentence-transformers, bm25s and Chroma; `requirements.txt` lists every package and version.
+The chapters use Python, pytest, Ollama and Qwen3 (the local language model), sentence-transformers, bm25s and Chroma; `requirements.txt` lists every package and version.
 
 ## Licences
 
