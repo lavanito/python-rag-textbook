@@ -48,7 +48,7 @@
      "means": "Code"
     },
     {
-     "step": "Ask the user to clarify a vague question",
+     "step": "Ask the user to clarify a question that can be read in more than one way",
      "means": "Code"
     },
     {
@@ -162,6 +162,10 @@
     {
      "step": "Fill the template part",
      "means": "Code"
+    },
+    {
+     "step": "Quote the passages that answer a definition question",
+     "means": "Code"
     }
    ],
    "at_full_scale": [
@@ -181,10 +185,6 @@
     "14"
    ],
    "means": [
-    {
-     "step": "Answer a definition question from passages",
-     "means": "Language model"
-    },
     {
      "step": "Explain the figures",
      "means": "Language model"

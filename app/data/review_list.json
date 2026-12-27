@@ -688,11 +688,12 @@
     "Write each definition: measures, economies, input flags",
     "Write each data quality rating and its reason",
     "Choose the passages for the corpus",
-    "Agree the formulae",
+    "Agree the formulas",
     "Agree the quality rules and size bands",
     "Agree the wording of the templates",
     "Write the fair-test questions",
-    "Judge whether a cited sentence is supported"
+    "Judge whether a cited sentence is supported",
+    "Read dropped explanations, by rule or by sample"
    ]
   },
   {
@@ -701,16 +702,16 @@
     "Check each definition and reason against the controlled vocabulary rules",
     "Maintain the controlled vocabulary",
     "Check each passage's licence and format",
-    "Write the formulae",
+    "Write the formulas",
     "Write the quality rules, checks and size bands",
     "Write the routing rules, prompts and templates",
     "Direct and review the code",
-    "Write the questions in the question bank",
+    "Collect questions from users for the question bank",
     "Score routing, retrieval and checks",
     "Label each score training or fair",
     "Read the review list",
     "Change the rules after a review",
-    "Monitor routing accuracy and token cost"
+    "Monitor routing accuracy, token cost and the time people spend"
    ]
   }
  ]
