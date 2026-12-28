@@ -1,5 +1,5 @@
 """
-Test: the competency questions of Appendix A (sections A.6 and A.7).
+Test: the competency questions of the Appendix (sections A.6 and A.7).
 
 What this checks
     - Each of the four competency questions, asked in SPARQL of the RDF
@@ -15,7 +15,7 @@ Why it matters
     disagreed outside the listed values, the boxes would no longer describe
     the graph the pipeline uses.
 
-Chapter: Appendix A (planned). Runs on every change.
+Chapter: Appendix (planned). Runs on every change.
 """
 
 import csv

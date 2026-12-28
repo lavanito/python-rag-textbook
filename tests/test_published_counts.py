@@ -69,7 +69,7 @@ CURRENT_TOTALS = [
     ("data/knowledge_graph/README.md", r"There are now (\d+) terms in the vocabulary", "vocabulary terms"),
 ]
 
-# "twelve kinds of relation" (Appendix B, Relation) counts relations, not kinds
+# "twelve kinds of relation" (glossary, Relation) counts relations, not kinds
 # "five things" in Chapter 6 counts what pypdf passes to a function, not the graph,
 # so "five" is checked only before "kinds" and "relations".
 GRAPH_WORDS = re.compile(r"\b(\d+|six|ten|twelve|thirteen|five(?= (?:kinds|relations))) "

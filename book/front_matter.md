@@ -191,7 +191,7 @@ Fifteen chapters in four parts, then two appendices.
 | 13 | [Calling the NNI model instead of writing numbers](ch13_model_tool.md) | Generating answers | `ch13_model_tool.py` |
 | 14 | [Checking answers](ch14_answer_checks.md) | Generating answers | `ch14_answer_checks.py` |
 | 15 | [Monitoring token cost](ch15_token_cost.md) | Generating answers | `ch15_token_cost.py` |
-| A | [From controlled vocabulary to knowledge graph including vector database retrieval](appA_knowledge_graph.md) | Appendix | `appA_competency_questions.py`, `appA_weaviate.py` |
-| B | [Glossary](appB_glossary.md) | Appendix | — |
+| Appendix | [From controlled vocabulary to knowledge graph including vector database retrieval](appA_knowledge_graph.md) | Appendix | `appA_competency_questions.py`, `appA_weaviate.py` |
+| Glossary | [Glossary](appB_glossary.md) | Glossary | — |
 
 

@@ -98,7 +98,7 @@ def found():
     preferred = preferred_labels()
     uses = Counter()
     for path in sorted((ROOT / "book").glob("*.md")):
-        if path.name in ("README.md", "appB_glossary.md"):  # Appendix B shows the labels on purpose
+        if path.name in ("README.md", "appB_glossary.md"):  # the glossary shows the labels on purpose
             continue
         for line in prose_lines(path.read_text(encoding="utf-8")):
             line = without_quotations(line)

@@ -34,7 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 RECORD = ROOT / "data" / "review" / "book_figures.csv"
-SKIPPED = ("README.md", "appB_glossary.md")  # Appendix B is built from data/glossary.csv
+SKIPPED = ("README.md", "appB_glossary.md")  # the glossary is built from data/glossary.csv
 
 FIGURE = re.compile(r"(?<![\w@./\-−])(?:[−-](?=\d))?\d+(?:[.,]\d+)*%?(?![\w@])")
 HEADING = re.compile(r"^(#+)\s+(.*)$")

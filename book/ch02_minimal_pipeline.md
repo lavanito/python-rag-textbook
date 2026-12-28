@@ -424,7 +424,7 @@ The corpus has its own tests (`tests/test_corpus.py`): every passage has all its
 
 ## 2.10 Glossary and links
 
-Terms are defined in [Appendix B](appB_glossary.md), the glossary. Python terms and language model settings are explained where they are first used.
+Terms are defined in the [glossary](appB_glossary.md). Python terms and language model settings are explained where they are first used.
 
 **Links**
 

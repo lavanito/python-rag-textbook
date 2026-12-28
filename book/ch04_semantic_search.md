@@ -420,7 +420,7 @@ The file `tests/test_ch04_semantic_search.py` has 12 tests. The first eight use 
 
 ### 4.9.2 Glossary
 
-Terms are defined in [Appendix B](appB_glossary.md), the glossary. Terms about vectors and numpy are explained where they are first used.
+Terms are defined in the [glossary](appB_glossary.md). Terms about vectors and numpy are explained where they are first used.
 
 ### 4.9.3 Links
 

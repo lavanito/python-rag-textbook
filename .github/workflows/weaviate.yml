@@ -1,4 +1,4 @@
-# Appendix A, section A.8: the tests that need a Weaviate server.
+# Appendix, section A.8: the tests that need a Weaviate server.
 # GitHub's machine starts Weaviate in a container beside the tests, so no
 # laptop with Docker is needed (Lavan, 1 Dec 2026). Runs when the Weaviate
 # code or tests change, or by hand (GitHub, Actions, "Weaviate", Run workflow).

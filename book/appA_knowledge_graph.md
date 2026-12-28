@@ -1,4 +1,4 @@
-# Appendix A — From controlled vocabulary to knowledge graph including vector database retrieval
+# Appendix — From controlled vocabulary to knowledge graph including vector database retrieval
 
 ## A.1 What this appendix builds
 
@@ -752,7 +752,7 @@ def concept_passages(collection, concept_id):
 
 ### A.9.1 Tests
 
-Seven test files cover Appendix A: 105 tests, of which 5 run only where a Weaviate server is running. Run them with `python -m pytest tests/test_vocabulary.py tests/test_metadata_profile.py tests/test_graph_files.py tests/test_boxes_rdf.py tests/test_knowledge_graph.py tests/test_appA_competency_questions.py tests/test_appA_weaviate.py -v`.
+Seven test files cover the Appendix: 105 tests, of which 5 run only where a Weaviate server is running. Run them with `python -m pytest tests/test_vocabulary.py tests/test_metadata_profile.py tests/test_graph_files.py tests/test_boxes_rdf.py tests/test_knowledge_graph.py tests/test_appA_competency_questions.py tests/test_appA_weaviate.py -v`.
 
 | Test file | Tests | Section | What the tests prove |
 | --- | --- | --- | --- |
@@ -799,7 +799,7 @@ The meanings are copied from the book's glossary (`data/glossary.csv`).
 | Fact | A statement taken as true. In a knowledge graph, each fact is stated as one triple in the ABox, with its evidence. The evidence is attached by reification: the triple is also written as an RDF statement (rdf:Statement), a resource of its own, so that facts about the triple, such as its evidence and a note, can be recorded. Recorded so that a question is answered from statements checked against the TBox's rules, not from a language model's memory. |
 | SPARQL | The standard language for asking questions of RDF data, as SQL (structured query language) is for database tables. The name is a recursive acronym: SPARQL Protocol and RDF Query Language. |
 | Vector database | A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. Used for semantic search over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus. |
-| Collection | In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Appendix A) both use the term; in Appendix A the collections are Passage and Concept. |
+| Collection | In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Appendix) both use the term; in the Appendix the collections are Passage and Concept. |
 | Exact nearest-neighbour search | Semantic search in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in A.8. |
 | Container | A program run as a separate process on a computer, with its own files and settings, started from an image, which is itself a read-only package holding the program and everything it needs to run. Used so that the same server, such as Weaviate, runs in the same way on any computer without being installed by hand. Containers follow an open standard (the Open Container Initiative), so one image can be run with different software, such as Docker or Podman. Docker Desktop is free for a company of under 250 employees and under $10 million revenue. |
 
@@ -820,5 +820,5 @@ The meanings are copied from the book's glossary (`data/glossary.csv`).
 - [Weaviate Python client](https://docs.weaviate.io/weaviate/client-libraries/python)
 - [Docker, "What is Docker?"](https://docs.docker.com/get-started/docker-overview/)
 - [Knowledge graph files on GitHub](https://github.com/lavanito/python-rag-textbook/tree/main/data/knowledge_graph)
-- [Appendix A code on GitHub: competency questions](https://github.com/lavanito/python-rag-textbook/blob/main/ragbook/appA_competency_questions.py)
-- [Appendix A code on GitHub: Weaviate](https://github.com/lavanito/python-rag-textbook/blob/main/ragbook/appA_weaviate.py)
+- [Appendix code on GitHub: competency questions](https://github.com/lavanito/python-rag-textbook/blob/main/ragbook/appA_competency_questions.py)
+- [Appendix code on GitHub: Weaviate](https://github.com/lavanito/python-rag-textbook/blob/main/ragbook/appA_weaviate.py)

@@ -541,7 +541,7 @@ The file `tests/test_ch03_keyword_search.py` has 13 tests. Retrieval is tested e
 
 ### 3.10.2 Glossary
 
-Terms are defined in [Appendix B](appB_glossary.md), the glossary. Python terms and the parts of each score are explained where they are first used.
+Terms are defined in the [glossary](appB_glossary.md). Python terms and the parts of each score are explained where they are first used.
 
 ### 3.10.3 Links
 

@@ -2,8 +2,8 @@
 
 Run from the repository folder:
     python tools/build_glossary.py
-It writes app/data/glossary.json and book/appB_glossary.md (Appendix B,
-1 December 2026) from data/glossary.csv. The JSON file has one entry per term,
+It writes app/data/glossary.json and book/appB_glossary.md (the glossary,
+called Appendix B until 28 December 2026) from data/glossary.csv. The JSON file has one entry per term,
 in alphabetical order, with its id, preferred label, alternative labels,
 definition, the citation shown on the page, who wrote and who checked it,
 and the forms of the term that are linked where they first appear in each
@@ -18,7 +18,7 @@ Glossary tab of the review Sheet: 144 on 27 November 2026; on 28 November,
 five added, "Document estate" removed and "routing" added to "Router" (148);
 on 30 November, Fact, Property graph and Database management system added,
 and Vector database, Graph database and Data warehouse reworded (151).
-On 1 December, for Appendix A: Facet, Top concept, Container, Collection and
+On 1 December, for the Appendix: Facet, Top concept, Container, Collection and
 Exact nearest-neighbour search added; SHACL (shapes), Fact (reification) and
 Reasoner reworded (156).
 On 20 December: a definition gives the general meaning only, and what is true of
@@ -40,6 +40,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 GLOSSARY = REPO / "data" / "glossary.csv"
+VOCABULARY = REPO / "data" / "knowledge_graph" / "controlled_vocabulary.csv"
 OUT = REPO / "app" / "data" / "glossary.json"
 BOOK = REPO / "book" / "appB_glossary.md"
 TALISMAN = ("Talisman, J. (2026). Ontology Pipeline: A Framework for Knowledge Engineering. "
@@ -64,6 +65,12 @@ def load():
         return list(csv.DictReader(f))
 
 
+def vocabulary_size():
+    """The number of terms in the Governed RAG's own controlled vocabulary."""
+    with open(VOCABULARY, encoding="utf-8", newline="") as f:
+        return sum(1 for _ in csv.DictReader(f))
+
+
 def build():
     terms = []
     for row in sorted(load(), key=lambda r: r["term"].lower()):
@@ -81,11 +88,13 @@ def cell(text):
 
 
 def appendix(data):
-    """Appendix B: one row per term, in the order of the page's glossary."""
-    lines = ["# Appendix B — Glossary", "",
+    """The book's glossary: one row per term, in the order of the page's glossary."""
+    lines = ["# Glossary", "",
              f"One entry per term, {len(data['terms'])} terms in alphabetical order. The same entries appear in the "
-             "page's glossary; both come from `data/glossary.csv` through `tools/build_glossary.py`. Where a term has "
-             "other names, they follow the term as alternative labels.", "",
+             "page's glossary; both come from `data/glossary.csv` through `tools/build_glossary.py`. "
+             "The glossary is run like a controlled vocabulary: each term has one preferred label and one definition, "
+             "and other names are recorded beside it. It is separate from the Governed RAG's own controlled "
+             f"vocabulary, which has {vocabulary_size()} terms.", "",
              "| Term | Meaning | Source |", "| --- | --- | --- |"]
     sources = {row["term"]: row["source"] for row in load()}
     for t in data["terms"]:

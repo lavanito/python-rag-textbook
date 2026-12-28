@@ -1,5 +1,5 @@
 """
-Write the knowledge graph's three boxes as RDF in Turtle (gate A4c, Appendix A).
+Write the knowledge graph's three boxes as RDF in Turtle (gate A4c, Appendix).
 
 Inputs (data/knowledge_graph/)
     controlled_vocabulary.csv, thesaurus.csv,

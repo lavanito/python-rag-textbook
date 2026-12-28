@@ -384,7 +384,7 @@ The repository also runs the rule from the front matter on every change: a chapt
 
 ## 1.10 Glossary and links
 
-Terms are defined in [Appendix B](appB_glossary.md), the glossary. Python terms are explained where they are first used.
+Terms are defined in the [glossary](appB_glossary.md). Python terms are explained where they are first used.
 
 **Links**
 

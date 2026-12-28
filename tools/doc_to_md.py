@@ -1,6 +1,6 @@
 """Convert a Claude Docs prose read (saved JSON) to Markdown for book/.
 
-Appendix A (1 December 2026) was converted with
+Appendix (1 December 2026) was converted with
     python tools/doc_to_md.py <saved read> book/appA_knowledge_graph.md "**Outline for Lavan"
 so that the working notes kept at the end of its tab are left out.
 """

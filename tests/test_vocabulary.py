@@ -14,7 +14,7 @@ Why it matters
     Code, search and the router read these names. Written in one place, they
     cannot drift apart.
 
-Chapter: Appendix A (planned). Runs on every change.
+Chapter: Appendix (planned). Runs on every change.
 """
 
 import csv
