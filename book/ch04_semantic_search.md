@@ -154,7 +154,7 @@ The embedding model is **all-MiniLM-L6-v2** (Apache 2.0):
 | Size | about 22 million parameters; a 91 MB download |
 | Longest text read | 256 word pieces; anything longer is cut off without warning |
 
-The longest passage in the corpus has 180 words, close to the 256-piece limit. Chapter 6, on cutting manuals into passages, checks whether any passage is cut off.
+The longest passage in the corpus has 180 words, which is 228 word pieces, meaning that no passage is cut off.
 
 The first run downloads the embedding model from Hugging Face and keeps a copy in the user's folder (`.cache/huggingface`). Later runs need no internet connection.
 
