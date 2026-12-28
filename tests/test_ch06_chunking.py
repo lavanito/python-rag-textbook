@@ -252,9 +252,10 @@ def test_chunk_sizes():
 
 
 def test_chunk_limit_fits_the_embedding_model():
-    # 90 words is the largest limit at which no recursive chunk of the
-    # example passes all-MiniLM-L6-v2's 256 word pieces (checked on the
-    # laptop, 24 Oct 2026: 243 pieces at most; 100 words gave 260).
+    # Of the six limits tried (80 to 130 words, in steps of 10), 90 words
+    # is the largest at which no recursive chunk of the example passes
+    # all-MiniLM-L6-v2's 256 word pieces (checked on the laptop,
+    # 24 Oct 2026: 243 pieces at most; 100 words gave 260).
     assert CHUNK_WORDS == 90
 
 

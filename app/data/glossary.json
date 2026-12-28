@@ -1417,7 +1417,7 @@
    "term": "Passage",
    "preferred_label": "Passage",
    "alternative_labels": [],
-   "definition": "One short piece of text, stored with its id, source and reference.",
+   "definition": "One short piece of text, stored with its id, source and reference. A piece cut from a document with code is called a chunk; it becomes a passage when its id, source and reference are stored with it.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -1425,7 +1425,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-28"
   },
   {
    "id": "pilot",

@@ -60,7 +60,7 @@ So the method can be used in other domains and at full scale, but this exercise 
 - With k = 60, first place scores 1/61 and second 1/62, which is almost the same. So a passage ranked high by both methods scores more than one ranked first by one method and low by the other.
 - A passage missing from one ranking scores nothing from it. Keyword search leaves out passages that share no word with the question (3.6); they can still score from semantic search.
 
-An election has the same problem: how strongly two voters feel cannot be compared, but you can compare the order of their choices. RRF is like an election decided on points: each search is a voter, each place in its ranking scores points, and the points are added. Naoero (called Nauru until July 2026) elects its parliament in this way: a first choice scores 1, a second 1/2 and a third 1/3, which is RRF with k = 0. Thus, RRF only combines rankings. It does not measure how good they are.
+An election has the same problem: how strongly two voters feel cannot be compared, but the order of their choices can be. RRF is like an election decided on points: each search is a voter, each place in its ranking scores points, and the points are added. Thus, RRF only combines rankings. It does not measure how good they are. Naoero (called Nauru until July 2026) elects its parliament on points: a first choice scores 1, a second 1/2 and a third 1/3, which is RRF with k = 0.
 
 RRF is simple and needs no training examples. In a full-scale production version, adding weighted scores is also worth testing (Bruch, Gai and Ingber, 2023).
 

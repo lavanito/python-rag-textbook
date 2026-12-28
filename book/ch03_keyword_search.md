@@ -338,7 +338,7 @@ bm25s's "lucene" method follows **Lucene**, the search library inside **Elastics
 
 In this chapter, every passage is scored for every question. With 57 passages this takes a fraction of a second. With millions of documents it would be slow, and most of the work would be wasted, because most documents contain none of the question's words and score zero.
 
-Elasticsearch works like the index at the back of a book. For each word, it stores a list of the documents that contain it, called an **inverted index**. Only the documents on the lists for the question's words are scored. For "What is the GDP deflator?", that would be 19 of our 57 passages. The documents can also be divided between several computers, which search at the same time.
+Elasticsearch works like the index at the back of a book. For each word, it stores a list of the documents that contain it, called an **inverted index**. Only the documents on the lists for the question's words are scored. For "What is the GDP deflator?", that would be 19 of the 57 passages in the corpus. The documents can also be divided between several computers, which search at the same time.
 
 BM25 is Elasticsearch's default way of scoring text, so its scores are calculated with nearly the same formula as in this section. There are three small differences. First, Lucene leaves out the (k1 + 1) at the top of the fraction in 3.5; that scales every score by the same number, so the order of passages does not change. Second, Elasticsearch's default k1 is 1.2, not 1.5, which can change the order slightly. Third, Lucene stores passage lengths approximately, which can also change the order slightly.
 
