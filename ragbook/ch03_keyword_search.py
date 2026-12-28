@@ -52,8 +52,8 @@ def search_words(text):
 
     Curly quotation marks, dashes and the ellipsis are replaced by spaces
     first, so “GDP deflator” gives "gdp" and "deflator", not "“gdp" and
-    "deflator”". Words are kept every time they appear: counting them is
-    the point of this chapter.
+    "deflator”". Words are kept every time they appear,
+    because repeats are counted in all three scores.
 
     Example:
         search_words("What is the “GDP deflator”?")
@@ -155,7 +155,7 @@ def tf_idf_score(question_words, passage_words, frequencies, number_of_passages)
 def bm25_score(question_words, passage_words, frequencies, number_of_passages,
                average_length, k1=1.5, b=0.75):
     """
-    Score a passage with BM25, the method most search engines use by default.
+    Score a passage with BM25, the default method in Elasticsearch.
 
     Two changes from TF-IDF:
       - Repeats count for less and less. The term-frequency part rises with
@@ -293,7 +293,7 @@ def load_questions(file_path=QUESTION_FILE, question_class="Q2"):
     Read the questions of one class from the question bank.
 
     Class Q2 is the definition questions, each with its gold passages:
-    the passages that state what a correct answer says. Retrieval is
+    the passages containing the facts of the expected answer. Retrieval is
     measured on the 32 numbered q2-01 to q2-32. A question relabelled Q2
     later keeps its own id and is routed as Q2 but not measured, so the
     figures in Chapters 3 to 11 stay comparable (the horizontal domain expert,

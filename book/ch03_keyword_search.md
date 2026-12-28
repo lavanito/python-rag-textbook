@@ -2,13 +2,13 @@
 
 ## 3.1 What this chapter builds
 
-Chapter 2 found passages by counting how many of the question's words they contain. This chapter replaces that step with three better scores, each built by hand, and measures how much each one helps.
+The purpose of this chapter is to show three better ways to score a passage by the words it shares with the question. In Chapter 2, passages were found by counting how many of the question's words they contain. Here that step is replaced with each of three scores in turn. Each is built by hand and measured on the same 32 questions.
 
 1. **Word counts** (3.3): add up how often the question's words appear.
 2. **TF-IDF** (3.4): weight each word by how rare it is in the corpus.
-3. **BM25** (3.5): also stop repeated words from piling up, and allow for passage length.
+3. **BM25** (3.5): as TF-IDF, but repeats count for less and less, and long passages are marked down.
 
-All three need the same first step: splitting text into words properly (3.2). BM25 is then checked against a published library (3.7), and all three are measured on the 32 definition questions in the question bank (3.8).
+All three methods begin with the same step: splitting text into words, with typographic marks removed as well as ordinary punctuation (3.2). BM25 is then checked against a published library (3.7), and all three end with the same step: they are measured on the 32 definition questions in the question bank (3.8).
 
 | Method | Definition questions with a correct passage in the top three |
 | --- | --- |
@@ -27,9 +27,9 @@ All three need the same first step: splitting text into words properly (3.2). BM
 
 Every score in this chapter compares words, so the words must be split the same way in the question and in the passage.
 
-Chapter 1's `split_into_words` removes the punctuation on a keyboard. The manuals' PDFs also use typographic marks: curly quotation marks (“ ” ‘ ’), long dashes (– —) and the ellipsis (…). These stayed attached to words. One passage writes “GDP deflator”, which split into “gdp and deflator”, so the question "What is the GDP deflator?" could not match it (Chapter 2, 2.8).
+Chapter 1's `split_into_words` removes the punctuation on a keyboard. The manuals' PDFs also use typographic marks: curly quotation marks (“ ” ‘ ’), long dashes (– —) and the ellipsis (…). These stayed attached to words. One passage writes “GDP deflator”, which split into “gdp and deflator”, so the word "deflator" in the question "What is the GDP deflator?" did not match it (Chapter 2, 2.8).
 
-This chapter's `search_words` replaces those marks with spaces first. It also drops common words, as Chapter 2 did, but keeps every repeat: counting repeats is the point of this chapter.
+Questions can contain these marks too: an iPhone, for example, normally types a curly apostrophe. This fault remains in the code of Chapters 1 and 2, which is kept simple. It is corrected in this chapter's search: `search_words` first replaces those marks with spaces. It also drops common words, as in Chapter 2, but keeps every repeat, because repeats are counted in all three scores.
 
 ### 3.2.2 Code
 
@@ -48,8 +48,8 @@ def search_words(text):
 
     Curly quotation marks, dashes and the ellipsis are replaced by spaces
     first, so “GDP deflator” gives "gdp" and "deflator", not "“gdp" and
-    "deflator”". Words are kept every time they appear: counting them is
-    the point of this chapter.
+    "deflator”". Words are kept every time they appear,
+    because repeats are counted in all three scores.
 
     Example:
         search_words("What is the “GDP deflator”?")
@@ -95,7 +95,7 @@ def count_words(words):
 
 The simplest improvement on Chapter 2 is to count every appearance. A passage that uses "deflator" three times scores three for it, not one.
 
-Two faults remain. Every word counts the same, so "income", found in many passages, weighs as much as "deflator", found in two. And long passages collect more appearances simply by being long.
+Two faults remain. First, every word counts the same, so "income", found in 13 of the 57 passages, weighs as much as "deflator", found in two. This is a fault because "income" is used in passages on many subjects, so finding it says little about whether a passage answers the question; finding "deflator" says much more. The other fault is that a long passage has more words, so the question's words are likely to appear in it more often, even if it is not about the question.
 
 ### 3.3.2 Code
 
@@ -134,7 +134,7 @@ def count_score(question_words, passage_words):
 - **Term frequency (TF):** how often the word appears in the passage.
 - **Inverse document frequency (IDF):** how rare the word is across the corpus, log(N ÷ n), where N is the number of passages and n the number that contain the word.
 
-In this corpus, "deflator" is in 2 of the 57 passages and "gdp" in 18. One "deflator" adds log(57 ÷ 2) = 3.35 to a passage's score; one "gdp" adds log(57 ÷ 18) = 1.15. A word found in every passage adds log(1) = 0: it tells the passages apart not at all.
+In this corpus, "deflator" is in 2 of the 57 passages and "gdp" in 18. One "deflator" adds log(57 ÷ 2) = 3.35 to a passage's score; one "gdp" adds log(57 ÷ 18) = 1.15. A word found in every passage adds log(1) = 0, because it does not distinguish one passage from another.
 
 The **document frequency** n counts passages, not appearances: a passage that says "gdp" five times adds one to n.
 
@@ -192,10 +192,10 @@ def tf_idf_score(question_words, passage_words, frequencies, number_of_passages)
 
 ### 3.5.1 Principles
 
-**BM25** keeps TF-IDF's idea and fixes its two remaining faults.
+**BM25** also gives rare words more weight, as TF-IDF does, with two changes.
 
 - **Repeats count for less and less.** The term-frequency part rises with each extra appearance but levels off. The setting k1 (1.5 here) decides how fast: a passage that says "deflator" five times scores more than one that says it once, but less than five times as much.
-- **Long passages are marked down.** A passage's length is compared with the average (62.5 words after common words are dropped). A longer passage needs more appearances for the same score. The setting b (0.75 here) decides how much: 0 ignores length, 1 adjusts fully.
+- **Long passages are marked down.** A passage's length is compared with the average (64.6 words after common words are dropped). A longer passage needs more appearances for the same score. The setting b (0.75 here) decides how much: 0 ignores length, 1 adjusts fully.
 
 BM25 also uses a slightly different IDF, log(1 + (N − n + 0.5) ÷ (n + 0.5)), which never falls below zero.
 
@@ -215,7 +215,7 @@ The passage's score is the sum over the question's words.
 def bm25_score(question_words, passage_words, frequencies, number_of_passages,
                average_length, k1=1.5, b=0.75):
     """
-    Score a passage with BM25, the method most search engines use by default.
+    Score a passage with BM25, the default method in Elasticsearch.
 
     Two changes from TF-IDF:
       - Repeats count for less and less. The term-frequency part rises with
@@ -251,7 +251,7 @@ def bm25_score(question_words, passage_words, frequencies, number_of_passages,
 
 ### 3.6.1 Principles
 
-Scoring needs every passage split into words, the document frequencies and the average length. Working these out again for every question repeats the same work. An **index** does it once, when the corpus is loaded, and keeps the results.
+The BM25 scores are calculated from three things: the list of words in each passage, the document frequencies and the average passage length. These are the same for every question. An **index** is a record of them, made once when the corpus is loaded, so that they are not calculated again for each question.
 
 Here the index is a **class**: a bundle of data and the functions that use it. The data are the passages, their word lists and the counts; the functions score and rank.
 
@@ -323,18 +323,24 @@ class KeywordIndex:
 - `self` is the object itself. `self.word_lists` is data stored in the object, so `rank` can use it later without splitting the passages again.
 - A function inside a class is called a **method**: `index.rank(question, "bm25")`.
 - The argument `method` (not to be confused with a class's methods) names the score to use. One `rank` function serves all three scores, so 3.8 can compare them on equal terms.
-- `raise ValueError(...)` stops with an error message if the name is not one of the three. A misspelt name fails loudly instead of returning nothing.
-- `range(self.number_of_passages)` counts 0, 1, 2 … up to 47: the position of each passage.
+- `raise ValueError(...)` stops with an error message if the name is not one of the three. A misspelt name gives an error, not an empty result.
+- `range(self.number_of_passages)` counts 0, 1, 2 … up to 56: the position of each passage.
 
 ## 3.7 Checking against bm25s, and what Elasticsearch does
 
 ### 3.7.1 Principles
 
-A formula typed by hand can hide a mistake. One check is to compare it with a published library that implements the same formula. **bm25s** is a small Python library for BM25 under the MIT licence.
+A formula typed by hand can contain a mistake. One check is to compare it with a published library that implements the same formula. **bm25s** is a small Python library for BM25 under the MIT licence.
 
 Given the same words, the hand-built BM25 and bm25s put the same three passages in the same order for all 32 definition questions. A test checks this on every change (3.10).
 
-bm25s's "lucene" method follows **Lucene**, the search library inside **Elasticsearch**. BM25 is Elasticsearch's default way of scoring text. So this section is, at small scale, what Elasticsearch does over millions of documents. There are two small differences. Lucene leaves out the (k1 + 1) at the top of the fraction in 3.5; that scales every score by the same number, so the order of passages does not change. And Elasticsearch's default k1 is 1.2, not 1.5, which can change the order slightly.
+bm25s's "lucene" method follows **Lucene**, the search library inside **Elasticsearch**, a search engine for large collections of documents.
+
+In this chapter, every passage is scored for every question. With 57 passages this takes a fraction of a second. With millions of documents it would be slow, and most of the work would be wasted, because most documents contain none of the question's words and score zero.
+
+Elasticsearch works like the index at the back of a book. For each word, it stores a list of the documents that contain it, called an **inverted index**. Only the documents on the lists for the question's words are scored. For "What is the GDP deflator?", that would be 19 of our 57 passages. The documents can also be divided between several computers, which search at the same time.
+
+BM25 is Elasticsearch's default way of scoring text, so its scores are calculated with nearly the same formula as in this section. There are three small differences. First, Lucene leaves out the (k1 + 1) at the top of the fraction in 3.5; that scales every score by the same number, so the order of passages does not change. Second, Elasticsearch's default k1 is 1.2, not 1.5, which can change the order slightly. Third, Lucene stores passage lengths approximately, which can also change the order slightly.
 
 ### 3.7.2 Code
 
@@ -391,27 +397,27 @@ def bm25s_rank(passages, question, how_many=3):
 
 ### 3.8.1 Principles
 
-Each definition question (class Q2) in the question bank lists its **gold passages**: the passages that state what a correct answer says. The measure used since Chapter 2 counts the questions for which at least one gold passage is in the top three.
+Each definition question (class Q2) in the question bank lists its **gold passages**: the passages containing the facts of the expected answer. The measure, as in Chapter 2, is the number of questions for which at least one gold passage is in the top three. As a share of all questions, it is called "the hit rate at three".
 
-| Method | Questions with a gold passage in the top three | Questions missed |
+| Method | Questions with a gold passage in the top three | Questions missed (no gold passage in the top three) |
 | --- | --- | --- |
-| Chapter 2: shared *topic words* | 25 of 32 | 7 |
+| Chapter 2: shared *topic words* | 25 of 32 | q2-01, q2-04, q2-10, q2-16, q2-21, q2-25, q2-30 |
 | Word counts | 27 of 32 | q2-02, q2-04, q2-21, q2-26, q2-30 |
 | TF-IDF | 29 of 32 | q2-02, q2-04, q2-30 |
 | BM25 | 30 of 32 | q2-04, q2-30 |
 
-Each step fixes a fault named earlier, and word counts also show the fault they bring:
+With each score, a fault named earlier is corrected, but with word counts two questions are also lost:
 
-- **Word counts** find four questions Chapter 2 missed, among them the GDP deflator (q2-16, helped by the curly-quote fix) and consumption of fixed capital (q2-01). But they lose two Chapter 2 found: GNI to net national income (q2-02) and double deflation (q2-26). Passages that repeat some of the question's everyday words many times now crowd out the right ones.
-- **TF-IDF** wins back double deflation and adds remittances (q2-21): the rare word "remittances" now outweighs "national" and "income". It still misses q2-02: the two SNA definitions of net national income come fourth and fifth.
-- **BM25** finds q2-02: the two definitions, both short, come first and second. Marking down long passages also shows for labour input (q2-31), where the definition esa10-11.27 rises from fifth place to second.
+- **Word counts** find four questions Chapter 2 missed, among them the GDP deflator (q2-16, helped by the curly-quote fix) and consumption of fixed capital (q2-01). But they lose two Chapter 2 found: GNI to net national income (q2-02) and double deflation (q2-26). Passages that repeat some of the question's words many times now score more than the gold passages: for q2-02, esa10-8.94 contains "income" nine times.
+- With **TF-IDF**, double deflation is found again, and remittances (q2-21) is found for the first time: one "remittances" adds 3.35 to a passage's score, while one "national" and one "income" add 2.43 together. q2-02 is still missed: the two SNA definitions of net national income come fourth and fifth.
+- **BM25** finds q2-02: the two definitions, both short, come first and second. The other change, repeats counting for less, raises the definition esa10-11.27 from fifth place to second for labour input (q2-31).
 
 The two questions BM25 still misses show the limit of matching words:
 
-- **What is the difference between GDP and GNI? (q2-04).** The gold passage, esa10-8.94, writes "gross national income" in full; the letters "GNI" never appear in it. Asked with the full name, the same passage comes second. Matching words cannot know that GNI and gross national income are the same thing. Chapter 5 adds that knowledge from the knowledge graph.
-- **Why can real GDP growth and comparisons at PPP tell different stories about two economies? (q2-30).** The question is long and most of its words ("tell", "stories", "different", "two") are not about national accounts. The answer depends on links between ideas (the terms of trade, and how PPPs are carried forward between benchmark years), not on shared words.
+- **What is the difference between GDP and GNI? (q2-04).** Neither gold passage contains the letters "GNI": esa10-8.94 writes "gross national income" in full, and bea-ch2-gnp is about gross national product (GNP). BM25 ranks them 29th and 19th. Asked with "gross national income" in place of "GNI", esa10-8.94 comes second. GNI is an alias of gross national income, but when only words are matched, the two are different. In Chapter 5, aliases from the knowledge graph are added to the question.
+- **Why can real GDP growth and comparisons at PPP tell different stories about two economies? (q2-30).** The question is long, and five of the eleven words searched ("tell", "different", "stories", "about", "two") are not about national accounts. The answer depends on links between ideas (the terms of trade, and how PPPs are carried forward between benchmark years), not on shared words.
 
-Three points about this measure. It checks only the top three, not whether the answer is right. It uses gold passages judged by the author. And 32 questions are few: one question is about three percentage points. Chapter 10 adds stricter measures.
+Three points about this measure. It checks only the top three, not whether the answer is correct. The gold passages were judged by the author. And 32 questions are few: one question is about three percentage points. Stricter measures are added in Chapter 10.
 
 ### 3.8.2 Code
 
@@ -423,7 +429,7 @@ def load_questions(file_path=QUESTION_FILE, question_class="Q2"):
     Read the questions of one class from the question bank.
 
     Class Q2 is the definition questions, each with its gold passages:
-    the passages that state what a correct answer says. Retrieval is
+    the passages containing the facts of the expected answer. Retrieval is
     measured on the 32 numbered q2-01 to q2-32. A question relabelled Q2
     later keeps its own id and is routed as Q2 but not measured, so the
     figures in Chapters 3 to 11 stay comparable (the horizontal domain expert,
@@ -467,7 +473,7 @@ def top_three_hits(rank_function, questions):
 
 ### 3.8.3 Annotations
 
-- `load_passages` (Chapter 1) reads any JSON Lines file, so it reads the question bank as well as the corpus.
+- `load_passages` (Chapter 1) reads any file in the JSON Lines format (1.7.1), one record per line, so it reads the question bank as well as the corpus.
 - `rank_function` is a function passed as an argument, as `ask` was in Chapter 2 (2.6.3). Any ranking method can be measured the same way.
 - `lambda q: index.rank(q, "bm25")`, in the docstring above, is a one-line function that ranks a question by BM25.
 - `break` leaves the inner loop at the first gold passage found, so a question counts once however many gold passages it finds.
@@ -509,7 +515,7 @@ The output (no language model is used in this chapter, so it is the same on ever
      bm25    30
 ```
 
-For the GDP deflator question, word counts put the right passage first, but fill the other places with passages that merely say "GDP" often: five times in bea-ch4-chained, four in wb13-mccarthy-ipd. TF-IDF lets esa10-10.47 overtake it, because that passage uses the rare word "deflator" three times. BM25 limits the reward for repeats, so the passage written about the GDP deflator is first again.
+For the GDP deflator question, the correct passage (una14-ch1-deflator) and bea-ch4-chained both score 5 with word counts; the correct one comes first only because it is earlier in the corpus file. The second and third passages do not contain "deflator": they use "GDP" five and four times. With TF-IDF, esa10-10.47 comes first, because it contains the rare word "deflator" three times. With BM25, repeats count for less and long passages are marked down (esa10-10.47 has 105 words, una14-ch1-deflator 80), so the passage about the GDP deflator is first again.
 
 ## 3.10 Tests, glossary and links
 
@@ -517,11 +523,11 @@ For the GDP deflator question, word counts put the right passage first, but fill
 
 The file `tests/test_ch03_keyword_search.py` has 13 tests. Retrieval is tested exactly: if a change to the code or the corpus moves a ranking or a count reported in this chapter, a test fails. Run them with `python -m pytest tests/test_ch03_keyword_search.py -v`.
 
-| Test | What it proves |
+| Test | What is checked |
 | --- | --- |
 | `search_words` removes curly quotes and common words | “GDP deflator” gives `gdp`, `deflator`; "country’s" gives `country` |
 | `search_words` keeps repeats | "GDP and GDP" gives `gdp` twice |
-| `count_words` counts each word | The dictionary of counts is right |
+| `count_words` counts each word | The dictionary of counts is correct |
 | `count_score` adds each question word once | A repeated question word does not count twice |
 | `document_frequencies` counts passages, not appearances | Five uses in one passage add one |
 | TF-IDF gives nothing to a word in every passage | IDF is log(1) = 0 |
@@ -531,28 +537,17 @@ The file `tests/test_ch03_keyword_search.py` has 13 tests. Retrieval is tested e
 | BM25 ranks the deflator passage first | The ranking shown in 3.9 |
 | Hand-built BM25 matches bm25s on all 32 questions | The formula in 3.5 is typed correctly |
 | Top-three counts reported in 3.8 | 27, 29 and 30 of 32 |
-| An unknown method is refused | A misspelt method name fails loudly |
+| An unknown method is refused | A misspelt method name gives an error |
 
-### 3.10.2 Glossary additions
+### 3.10.2 Glossary
 
-| Term | Meaning |
-| --- | --- |
-| Term frequency (TF) | How often a word appears in one passage |
-| Document frequency | How many passages contain a word at least once |
-| Inverse document frequency (IDF) | A weight that is large for rare words and zero for words in every passage: log(N ÷ n) |
-| TF-IDF | A score that multiplies term frequency by inverse document frequency |
-| BM25 | A score that refines TF-IDF: repeats count for less and less, and long passages are marked down |
-| Index | Data about the corpus worked out once and kept, so each search is quick |
-| Class (Python) | A bundle of data and the functions that use it |
-| Object | One example of a class, built with its data |
-| Method (of a class) | A function that belongs to a class |
-| Lucene | The open-source search library inside Elasticsearch and OpenSearch |
-| Elasticsearch | A search engine for large collections of documents; scores text with BM25 by default |
+Terms are defined in [Appendix B](appB_glossary.md), the glossary. Python terms and the parts of each score are explained where they are first used.
 
 ### 3.10.3 Links
 
 - [bm25s on GitHub (MIT licence)](https://github.com/xhluca/bm25s)
 - [Robertson and Zaragoza (2009), "The Probabilistic Relevance Framework: BM25 and Beyond"](https://doi.org/10.1561/1500000019)
+- [Kamphuis and others (2020), "Which BM25 Do You Mean?"](https://pmc.ncbi.nlm.nih.gov/articles/PMC7148026)
 - [Elasticsearch: similarity settings (BM25 is the default)](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-similarity.html)
 - [Python `math` module](https://docs.python.org/3/library/math.html)
 - [Python tutorial: classes](https://docs.python.org/3/tutorial/classes.html)
