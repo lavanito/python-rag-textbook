@@ -478,7 +478,7 @@ $("bank").innerHTML = `<option value="">—</option>` + classes.map((c) => `<opt
 $("bank").addEventListener("change", () => { if ($("bank").value) showBank($("bank").value); });
 function markChips(id) { for (const b of $("suggested").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.id === id)); }
 $("typed").addEventListener("focus", loadModel, { once: true });
-$("typed-form").addEventListener("submit", (e) => { e.preventDefault(); const q = $("typed").value.trim(); if (q) askTyped(q); });
+$("typed-form").addEventListener("submit", (e) => { e.preventDefault(); const q = globalThis.answerTypedCode.straightMarks($("typed").value.trim()); if (q) askTyped(q); });
 $("typed").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("typed-form").requestSubmit(); } });
 function rerender() {
   const s = state.shown;
