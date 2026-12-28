@@ -27,6 +27,8 @@
 // Output
 //   { route, kind, parameters, readAs, text, found, aspects, steps }.
 //
+// straightMarks(text) is called on the typed text before anything reads it.
+//
 // Tested by tests/test_answer_typed_js.py.
 
 const load = (file, name) => (typeof require !== "undefined" ? require(file) : globalThis[name]);
@@ -36,6 +38,12 @@ const { readAs } = load("./read_as.js", "readAsCode");
 const { reply, beyondTheEdgeMessage } = load("./locked_block.js", "lockedBlockCode");
 const { withOutsideTopics } = load("./outside_topics.js", "outsideTopicsCode");
 const { findPassages } = load("./search.js", "searchCode");
+
+// Phones often type curly quotation marks and apostrophes, and long dashes. The
+// rules look for the marks on a keyboard, so the typed text is changed to those.
+function straightMarks(text) {
+  return text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/…/g, "...");
+}
 
 // Chapter 8's passage_lines and the bank builder's passage_block.
 function passageLines(p) {
@@ -103,6 +111,6 @@ function answerTyped(data, question, useMode, meaning = null, corrected = null) 
   return { route: { class: questionClass, route, rule }, kind, parameters, readAs: shown, text, found, aspects, steps };
 }
 
-const api = { answerTyped, passageBlock };
+const api = { answerTyped, passageBlock, straightMarks };
 if (typeof module !== "undefined") module.exports = api;
 else globalThis.answerTypedCode = api;

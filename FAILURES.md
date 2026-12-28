@@ -1,16 +1,16 @@
-# Failure log: 28 failures, how each was detected and what was done
+# Failure log: 29 failures, how each was detected and what was done
 
-Failures found while building and testing the Governed RAG, 7 November to 25 December 2026. Numbers 1 to 25 were recorded by 16 November, while Chapters 13 and 14 were built. The roles are defined in the [glossary](book/appB_glossary.md). Small errors in wording and counts are corrected without being listed here.
+Failures found while building and testing the Governed RAG, 7 November to 28 December 2026. Numbers 1 to 25 were recorded by 16 November, while Chapters 13 and 14 were built. The roles are defined in the [glossary](book/appB_glossary.md). Small errors in wording and counts are corrected without being listed here.
 
-**What they show.** About a quarter were errors in the code. Most, 19 of 28, were found by reading, reviewing or comparing, not by a test.
+**What they show.** About a quarter were errors in the code. Most, 20 of 29, were found by reading, reviewing or comparing, not by a test.
 
-**Numbers 26, 27 and 28 took 40, 29 and 60 days to detect.** Every automated test passed, because no test compared the label, the rating or the reason with its source.
+**Numbers 26 to 29 took 40, 29, 60 and 32 days to detect.** Every automated test passed, because no test compared the label, the rating or the reason with its source, or gave the same question with straight and curly marks.
 
 | How it was detected | Failures |
 |---|---|
 | Reading the results | 4, 5, 8, 9, 10, 13, 16, 18, 19, 20, 23, 24 |
 | A score, a check or a test in code | 11, 12, 14, 15, 17, 21, 22, 25 |
-| Reviewing the labels, rules and sources | 1, 3, 6, 7, 28 |
+| Reviewing the labels, rules and sources | 1, 3, 6, 7, 28, 29 |
 | Comparing one record with another | 26, 27 |
 | New questions, written after the rules were fixed | 2 |
 
@@ -65,3 +65,4 @@ In the demonstration version, the author did the work of both domain experts, an
 | 26 | Three labels named a nearby measure, not the one asked for | Written on 7 November, found on 17 December | Every reply was compared with its question; two measures were added |
 | 27 | The code rated Ireland's GNI and NNI Medium; the data quality statement rates them Low | The statement was signed off on 21 November; found on 20 December. 153 stored ratings were wrong | The code now follows the statement, and a test checks this rating |
 | 28 | The reason for China's real GDP rating gave the figure for nominal GDP growth | Written on 26 October, found on 25 December, when the vertical domain expert read the source. The source gives about 1.8 points for nominal growth and about 2 for real growth | The reason now gives the real figure; no rating changed. Saved replies and test files keep the old wording, as a record |
+| 29 | A question typed with a curly apostrophe, as phones often type it, could be read as the wrong type of question | "What was Japan’s GNI per head in 2019?" was read as a question about a definition. Written on 26 November, found on 28 December, when the vertical domain expert asked about curly marks in Chapter 3. Of 34 stored questions with an apostrophe or quotation marks, 17 were read differently with curly ones | The page now changes curly marks to straight ones before the question is read, and a test checks this. The code in Chapters 12 and 13 is kept simple and still has the fault |

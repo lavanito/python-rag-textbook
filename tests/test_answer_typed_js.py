@@ -11,6 +11,8 @@ What this checks
       Python finds with the filters, query expansion and BM25;
     - a code reply is the locked block for the parts read from the question;
     - every reply has text and a trace starting with the route.
+    A question typed with curly marks, as on a phone, is changed to the marks on
+    a keyboard before it is routed (failure 29 in FAILURES.md).
     app/data/page.json equals a rebuild, and its wording ids are unique.
 
 Chapter: none (demonstrator, gate A5). The JavaScript tests are skipped
@@ -121,3 +123,27 @@ def test_typed_replies_follow_the_bank_builder():
         assert js["text"] == expected, (question, mode)
         kinds.add(route)
     assert {"escalate", "R1", "R6", "R4", "clarify", "R2", "outside topic"} <= kinds, kinds
+
+
+@NEEDS_NODE
+def test_curly_marks_are_changed_before_the_question_is_read():
+    """Phones type a curly apostrophe; without the change, "Japan’s" is not read as Japan."""
+    questions = [q["question"] for name in QUESTION_FILES
+                 for q in load_passages(ROOT / "data" / "question_bank" / name)] + MADE_UP
+    pairs = [(q.replace("'", "’"), q.replace("—", "-").replace("–", "-"))
+             for q in questions if "'" in q]
+    pairs += [("What is the “GDP deflator”?", 'What is the "GDP deflator"?'),
+              ("India – growth — why…", "India - growth - why...")]
+    assert len(pairs) > 30
+    script = ("const a=require(process.argv[1]);const q=JSON.parse(require('fs').readFileSync(0,'utf-8'));"
+              "process.stdout.write(JSON.stringify(q.map(a.straightMarks)));")
+    out = subprocess.run(["node", "-e", script, str(ROOT / "app" / "js" / "answer_typed.js")],
+                         input=json.dumps([curly for curly, _ in pairs]), capture_output=True, text=True,
+                         encoding="utf-8", check=True).stdout
+    assert json.loads(out) == [straight for _, straight in pairs]
+
+
+def test_the_page_changes_the_marks_when_a_question_is_typed():
+    page = (ROOT / "app" / "page.html").read_text(encoding="utf-8")
+    assert page.count('straightMarks($("typed").value.trim())') == 1
+    assert page.count('$("typed").value') == 1
