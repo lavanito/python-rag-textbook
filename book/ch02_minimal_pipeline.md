@@ -268,7 +268,7 @@ def ask_model(messages, model=MODEL, url=OLLAMA_URL):
 - `top_k` 20 keeps only the 20 most likely tokens. `top_p` 0.8 keeps, from those, the most likely tokens whose probabilities add up to 0.8. `min_p` 0 makes no further cut.
 - `temperature` sets how strongly the draw favours the most likely token: 0 always takes it; higher values spread the choice. 0.7, with the three settings above, is what [Qwen's model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) suggests for this model.
 - `seed` fixes the random draws, so results repeat without temperature 0. In Chapter 11's trials the same prompt and seed gave the same reply every time except on the first request after the language model loaded (11.4.4), so a rerun of 2.7 can give a different first answer from the one printed there.
-- There is no reason for the number 42; any whole number would do. An answer that repeats can still be wrong.
+- `seed` is set to 42 here. Any whole number would do, as long as the same one is used each time. If we start from the same seed, the same reply is given each time and that may seem reliable, but if that reply is wrong, it is wrong every time. Programmers often choose 42 as a joke: in *The Hitchhiker's Guide to the Galaxy*, it is the answer to the ultimate question of life.
 - `num_ctx` is the **context window**: the most tokens the language model can process at once, prompt and reply together. Ollama's default has changed between versions and depends on the graphics card's memory; therefore it is set by the code. This chapter's three prompts are about 280 to 500 words long, well inside 4,096 tokens; more passages are sent in later chapters.
 - `num_predict` caps the reply at 400 **tokens**. A token is a word or part of a word; 400 tokens is roughly 300 English words.
 - `"stream": False` asks for the whole reply at once rather than word by word.
@@ -376,7 +376,7 @@ When calculating GDP per head, a country's population includes all persons, nati
 What the answers show:
 
 - The first two are correct, one sentence each, and cite the correct passage. Neither cites the passages that matched on words alone.
-- The third is correct and comes from esa10-11.05 and esa10-11.06 (the one-year rule is in 11.06). But it cites no passage, although the rules ask for an id after every sentence. This is an example of a rule that was not followed (2.4.1). In this minimal RAG pipeline, only a reader would notice; in Chapter 14, citations are checked using code.
+- The third is correct and comes from esa10-11.05 and esa10-11.06 (the one-year rule is in 11.06). But it cites no passage, although the rules ask for an id after every sentence. This is an example where the language model did not follow the rule (see 2.4.1). That can always happen, because a rule in the prompt is only text. It makes an output that follows the rule more likely, but each token is still drawn from probabilities (2.5.1), so the rule can be broken. In this minimal RAG pipeline, only a reader would notice; in Chapter 14, citations are checked using code.
 - Another language model version may word the answers differently; the passages matched will not change.
 
 What the matches show:

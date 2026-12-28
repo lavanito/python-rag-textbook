@@ -227,7 +227,7 @@
    "term": "Classifier",
    "preferred_label": "Classifier",
    "alternative_labels": [],
-   "definition": "A program by which each input is put into one of a fixed set of classes, such as a question into a question type, so that each input can be handled in the right way.",
+   "definition": "A program by which each input is put into one of a fixed set of classes, such as a question into a question type, so that each input can be handled in the correct way.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -257,7 +257,7 @@
    "term": "Closed-world check",
    "preferred_label": "Closed-world check",
    "alternative_labels": [],
-   "definition": "A check made under the closed world assumption: anything that cannot be matched to the template part or a passage counts as false. Used so that a statement with no support is treated as wrong, not as possibly right.",
+   "definition": "A check made under the closed world assumption: anything that cannot be matched to the template part or a passage counts as false. Used so that a statement with no support is treated as wrong, not as possibly correct.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -374,7 +374,7 @@
    "term": "Corpus",
    "preferred_label": "Corpus",
    "alternative_labels": [],
-   "definition": "The full set of passages a system searches.",
+   "definition": "The full set of passages that is searched.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -482,7 +482,7 @@
    "term": "Domain (of a property)",
    "preferred_label": "Domain",
    "alternative_labels": [],
-   "definition": "The class whose instances may be the subject of a property. Used to check that relations link the right kinds of entity.",
+   "definition": "The class whose instances may be the subject of a property. Used to check that relations link the correct kinds of entity.",
    "in_this_book": "",
    "cite": "After Talisman (2026)",
    "link_forms": [],
@@ -864,7 +864,7 @@
    "term": "Gold passage",
    "preferred_label": "Gold passage",
    "alternative_labels": [],
-   "definition": "A passage containing the facts of the expected answer to a question. Used to score how well a search finds the right passages.",
+   "definition": "A passage containing the facts of the expected answer to a question. Used to score how well a search finds the correct passages.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -1690,7 +1690,7 @@
    "term": "Range (of a property)",
    "preferred_label": "Range",
    "alternative_labels": [],
-   "definition": "The class, or kind of value, that may be the object of a property. Used to check that relations link the right kinds of entity.",
+   "definition": "The class, or kind of value, that may be the object of a property. Used to check that relations link the correct kinds of entity.",
    "in_this_book": "",
    "cite": "After Talisman (2026)",
    "link_forms": [],
@@ -1908,7 +1908,7 @@
    "term": "Routing accuracy",
    "preferred_label": "Routing accuracy",
    "alternative_labels": [],
-   "definition": "The share of questions sent to the right route.",
+   "definition": "The share of questions sent to the correct route.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
