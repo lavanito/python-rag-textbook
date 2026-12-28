@@ -272,7 +272,7 @@
    "term": "Collection",
    "preferred_label": "Collection",
    "alternative_labels": [],
-   "definition": "In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Appendix A) both use the term; in Appendix A the collections are Passage and Concept.",
+   "definition": "In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Appendix) both use the term; in the Appendix the collections are Passage and Concept.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [],
@@ -1120,13 +1120,13 @@
    "alternative_labels": [],
    "definition": "Facts stored as triples about entities, following an ontology. In Talisman's terms it is made of the controlled vocabularies and taxonomies (CBox), the ontology (TBox) and the facts (ABox), with a reasoner for drawing new facts. Used to answer questions about how entities are connected.",
    "in_this_book": "This demonstration version has 68 entities, 136 triples and no reasoner.",
-   "cite": "",
+   "cite": "After Talisman (2026)",
    "link_forms": [
     "Knowledge graph"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-20"
+   "approved": "2026-12-28"
   },
   {
    "id": "knowledge-organization-system",
@@ -1604,15 +1604,15 @@
    "term": "Query expansion",
    "preferred_label": "Query expansion",
    "alternative_labels": [],
-   "definition": "Adding words to a question before searching, so that passages using other words for the same idea are found. The words added are usually synonyms, acronyms spelled out, alternative labels, or narrower and related terms; some systems ask a language model to suggest them. Here the words added are the alternative labels of each concept the question names, and of the concepts mapped to it as exact matches.",
-   "in_this_book": "",
+   "definition": "Adding words to a question before searching, so that passages using other words for the same idea are found. The words added are usually synonyms, acronyms spelled out, alternative labels, or narrower and related terms; some systems ask a language model to suggest them.",
+   "in_this_book": "In this demonstration version, the words added are the alternative labels of each concept the question names.",
    "cite": "",
    "link_forms": [
     "Query expansion"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-28"
   },
   {
    "id": "question-bank",
@@ -1830,7 +1830,7 @@
    "term": "Reranking",
    "preferred_label": "Reranking",
    "alternative_labels": [],
-   "definition": "Sorting a short list from a first search again, with a slower and more careful scorer. Used to improve the order of the best few results, at extra cost.",
+   "definition": "Sorting a short list from a first search again, with a slower and more careful scorer, called a reranking model or reranker. Used to improve the order of the best few results, at extra cost.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -2267,7 +2267,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-28"
   },
   {
    "id": "turtle",

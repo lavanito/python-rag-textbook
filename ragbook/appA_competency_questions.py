@@ -1,5 +1,5 @@
 """
-Appendix A, sections A.6 and A.7: competency questions on the three boxes.
+Appendix, sections A.6 and A.7: competency questions on the three boxes.
 
 A competency question is a question with a definite answer that the knowledge
 graph must be able to return. Ours are the four questions the pipeline's code

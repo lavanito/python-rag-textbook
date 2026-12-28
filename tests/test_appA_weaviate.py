@@ -1,5 +1,5 @@
 """
-Test: passage retrieval with Weaviate (Appendix A, section A.8).
+Test: passage retrieval with Weaviate (Appendix, section A.8).
 
 What this checks
     Without a server:
@@ -22,7 +22,7 @@ Why it matters
     A second vector database must give the same passages as the first, or
     the book's measured results would depend on the database chosen.
 
-Chapter: Appendix A (planned), section A.8. Runs on every change; the
+Chapter: Appendix (planned), section A.8. Runs on every change; the
 server tests run only where a Weaviate server is running (Docker).
 """
 

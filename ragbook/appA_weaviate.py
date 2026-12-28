@@ -1,5 +1,5 @@
 """
-Appendix A, section A.8: passage retrieval with Weaviate.
+Appendix, section A.8: passage retrieval with Weaviate.
 
 What this file does
     Stores the 57 passages in Weaviate, a vector database that runs as a
@@ -22,7 +22,7 @@ Outputs
     the passages linked to a concept.
 
 Used by
-    Nothing yet. Appendix A, section A.8.
+    Nothing yet. Appendix, section A.8.
 
 Uses
     Chapter 2 (load_corpus); Chapter 3 (load_questions); Chapter 4

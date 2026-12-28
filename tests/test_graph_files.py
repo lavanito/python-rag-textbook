@@ -17,7 +17,7 @@ Why it matters
     A concept, its names and its links are written once, in the CBox; facts
     once, in the ABox. Generated files cannot drift from them.
 
-Chapter: Appendix A (planned). Runs on every change.
+Chapter: Appendix (planned). Runs on every change.
 """
 
 import csv

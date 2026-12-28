@@ -2,27 +2,47 @@
 
 ## 5.1 What this chapter builds
 
-Chapter 3's keyword search and Chapter 4's semantic search succeed on different questions: semantic search finds the two BM25 misses, but puts a gold passage first less often. This chapter combines their rankings, then adds the knowledge graph so that a question can find passages written under another manual's name.
+The purpose of this chapter is to show how to combine keyword search and semantic search, and then to add aliases from a knowledge graph. Keyword search finds passages that use the question's own words. Semantic search can also find passages that say the same thing in other words, but may rank a passage with the exact term lower. Combining them uses both kinds of match. The knowledge graph adds the other names of a concept (aliases), because manuals can differ: "consumption of fixed capital" in the 2008 SNA is "depreciation" in the 2025 SNA.
 
-1. **Reciprocal rank fusion** (5.2): two rankings become one, using only positions, not scores.
-2. **The knowledge graph** (5.3): the code reads the knowledge graph built for this book and finds the concept that is named in a concept.
-3. **Query expansion** (5.4): the keyword search is widened with each concept's other names, so "GNI" also finds "gross national income".
-4. **Moving between manuals** (5.5): from a concept to its passages in each manual, following the links that say two names mean the same thing, or that two similar names must not be mixed.
+There are four steps:
 
-Each step is measured on the same 32 definition questions (5.6), at three depths: first place, top three, top ten.
+1. **Reciprocal rank fusion** (5.2): the two rankings are combined into one, using each passage's place in each ranking (first, second, third and so on, as in an Olympic race) instead of its score.
+2. **The knowledge graph** (5.3): the concepts named in a question are found with the knowledge graph built for this book.
+3. **Query expansion** (5.4): the other names of each concept are added to the question before the keyword search. A question about "GNI" can then find passages that say only "gross national income", for example.
+4. **From a concept to its passages** (5.5): the passages about a concept are found in each manual without a search, by following the relations in the knowledge graph. Some relations record which passages define or discuss a concept; another records that two similar names mean different concepts.
 
-| Method | First place | Top three | Top ten |
+Each method is tested on the 32 definition questions in this book. What matters for each question is how high the first gold passage (a passage that contains facts of the expected answer) is in the ranking. A good method puts one high up for as many questions as possible, so for each of the three measures a higher count is better, and 32 is the highest possible.
+
+- **Questions with a gold passage in the top three.** This matters most here, because the first three passages are given to the language model (Chapters 2 and 11). If no gold passage is among them, the language model does not have the facts it needs.
+- **Questions with a gold passage in first place.** This shows how often the best-ranked passage is a gold one.
+- **Questions with a gold passage in the top ten.** This matters when the first ten passages are ranked again by a second method (Chapter 9). A passage outside them cannot be moved up.
+
+A difference of one or two questions is small: with 32 questions it could be chance (Chapter 10).
+
+| Method | Gold passage in first place | Gold passage in the top three | Gold passage in the top ten |
 | --- | --- | --- | --- |
 | BM25 (Chapter 3) | 26 | 30 | 31 |
 | Semantic search (Chapter 4) | 18 | 32 | 32 |
 | Hybrid search | 27 | 30 | 32 |
 | Hybrid search with query expansion | 24 | 31 | 32 |
 
-Combining the two methods puts a correct passage first more often and finds one for every question within ten places. In the top three it finds two questions fewer than semantic search alone; query expansion brings one back, and costs three first places. Section 5.6 shows why.
+No method is best on all three measures. Semantic search puts a gold passage in the top three for all 32 questions, but in first place for only 18. Hybrid search puts one in first place for 27 questions, the most of any method, but in the top three for only 30. Hybrid search with query expansion is between the two on both measures: 31 questions in the top three and 24 in first place. It is the method used in Chapter 8. The questions behind these differences are discussed in 5.6.
+
+All four methods do well in this test: each puts a gold passage in the top three for at least 30 of the 32 questions. But 32 questions and 57 passages are too few to show which method would be best for new questions at full scale. Moreover, the best method may be domain specific, and the costs of different types of errors might matter. For example, a wrong answer can lead to a wrong decision, while a question left unanswered takes an expert's time.
+
+Hybrid search is still used in this book, for three reasons:
+
+- **The two searches miss different passages.** Keyword search can miss a passage that uses other words. Semantic search can rank a passage with the exact term too low. When both are used, a passage missed by one can still be found by the other.
+- **Combining rankings has worked in much larger tests.** The authors of reciprocal rank fusion combined the rankings of many search methods on standard test collections. The combined ranking was nearly always better than the best single one (Cormack, Clarke and Büttcher, 2009).
+- **The best single method changes with the domain.** In a test on 18 collections from different domains, BM25 did well across them, while semantic search often did less well (Thakur and others, 2021). In this small test, semantic search does best in the top three. With hybrid search, there is no need to know in advance which of the two will suit a domain.
+
+Query expansion is added because the manuals use different names for the same concept. It is worth testing in any domain where this happens, and it needs a list of aliases.
+
+So the method can be used in other domains and at full scale, but this exercise should be repeated: new counts made, with many more questions from that domain, and then interpreted again.
 
 **Code file:** `ragbook/ch05_hybrid_search.py`
 
-**Uses:** Chapter 2 (`load_corpus`); Chapter 3 (`search_words`, `KeywordIndex`, `load_questions`); Chapter 4 (`SemanticIndex`, `load_embeddings`); Python's `csv` and `re` modules. The chapter reads Chapter 4's saved embeddings, so it needs no embedding model and no internet connection.
+**Uses:** Chapter 2 (`load_corpus`); Chapter 3 (`search_words`, `KeywordIndex`, `load_questions`); Chapter 4 (`SemanticIndex`, `load_embeddings`); Python's `csv` and `re` modules. The embeddings saved in Chapter 4 are used, so no embedding model or internet connection is needed.
 
 ## 5.2 Reciprocal rank fusion
 
@@ -30,17 +50,19 @@ Combining the two methods puts a correct passage first more often and finds one 
 
 **Hybrid search** runs keyword search and semantic search on the same question and combines the two rankings. The difficulty is the scores: a BM25 score has no upper limit, while a cosine similarity runs from −1 to 1, so the two cannot simply be added.
 
-**Reciprocal rank fusion** (RRF) uses positions instead. A passage in place r of a ranking scores 1 / (k + r); its scores from each ranking are added:
+**Reciprocal rank fusion** (RRF) uses each passage's place in the ranking instead of its score. A ranking is the whole list in order; a place is where one passage is in that list. In economists' terms, a score is cardinal (its size matters) and a place is ordinal (only the order matters). A passage in place r of a ranking scores 1 / (k + r); its scores from each ranking are added:
 
 ```latex
 \text{RRF}(p) = \sum_{\text{rankings}} \frac{1}{k + r(p)}
 ```
 
 - **k** is a constant, set to 60 as in the paper that proposed the method (Cormack, Clarke and Büttcher, 2009; 5.8.3).
-- With k = 60, first place scores 1/61 and second 1/62: close. A passage ranked well by both methods beats one ranked first by one method and low by the other.
+- With k = 60, first place scores 1/61 and second 1/62, which is almost the same. So a passage ranked high by both methods scores more than one ranked first by one method and low by the other.
 - A passage missing from one ranking scores nothing from it. Keyword search leaves out passages that share no word with the question (3.6); they can still score from semantic search.
 
-RRF is not a measure of quality. Some notes call it an evaluation metric; it only combines rankings.
+An election has the same problem: how strongly two voters feel cannot be compared, but you can compare the order of their choices. RRF is like an election decided on points: each search is a voter, each place in its ranking scores points, and the points are added. Naoero (called Nauru until July 2026) elects its parliament in this way: a first choice scores 1, a second 1/2 and a third 1/3, which is RRF with k = 0. Thus, RRF only combines rankings. It does not measure how good they are.
+
+RRF is simple and needs no training examples. In a full-scale production version, adding weighted scores is also worth testing (Bruch, Gai and Ingber, 2023).
 
 ### 5.2.2 Code
 
@@ -52,7 +74,7 @@ def reciprocal_rank_fusion(rankings, k=60, how_many=3):
     Combine several rankings of passages into one.
 
     Each passage scores 1 / (k + rank) in each ranking it appears in, and the
-    scores are added. Only positions count, not the original scores, so BM25
+    scores are added. Only places count, not the original scores, so BM25
     scores and cosine similarities can be combined although their scales
     differ. k = 60 is the value used in the method's original paper; it stops
     first place from counting for much more than second or third.
@@ -90,20 +112,21 @@ def reciprocal_rank_fusion(rankings, k=60, how_many=3):
 
 The **knowledge graph** is a small, hand-built record of the ideas in the corpus and how they relate, kept in `data/knowledge_graph/`. Its design is in that folder's `README.md`; this chapter is its first use.
 
-It has two parts: an **ontology**, the rules that say which kinds of entity exist and which relations may link them, and the facts that follow those rules. The glossary (5.8.2) defines both terms strictly and says how a knowledge graph differs from a concept map.
+It has two parts: an **ontology**, the rules that say which kinds of entity exist and which relations are allowed between them, and the facts that follow those rules. Both terms are defined in the [glossary](appB_glossary.md).
 
 - `entities.csv` lists 68 entities: concepts, manuals, economies and measures. Each has an id, a kind, a label and other names (**aliases**). For example, the concept `gni` has the label "gross national income" and the aliases "GNI" and "national income".
-- `triples.csv` contains 136 facts, each in three parts: subject, relation, object. These are **triples**. For example, `nni, defined_in, sna08-2.144` says that paragraph 2.144 of the 2008 SNA defines net national income. Every triple records its evidence: a passage, or `author` for the author's own framing.
-- `schema.json` lists the five kinds of entity and the thirteen relations allowed between them: the ontology.
+- `triples.csv` contains 136 **triples**. A triple is one statement in three parts: subject, relation and object. For example, `nni, defined_in, sna08-2.144` says that paragraph 2.144 of the 2008 SNA defines net national income. Every triple records its evidence: a passage, or `author` for the author's own framing.
+- `schema.json` is the ontology. It lists the five kinds of entity (the four above, and passages, which are in the corpus file) and the thirteen relations allowed between them.
 
-To use the knowledge graph, the code must first find which concepts a question names. It cleans each name exactly as Chapter 3 cleans questions (`search_words`), then looks for it word by word in the question.
+To use the knowledge graph, the concepts that a question names must be found first. The question and each name in the knowledge graph (the latter being a concept's label or one of its aliases) are split into lower-case words, without common words such as "of" (`search_words`, Chapter 3). A concept is found if all the words of one of its names are in the question, next to each other and in the same order. This is an exact match: no BM25 score or embedding is used, so a name with a spelling mistake is not found. For example, "What is the consumption of fixed capital?" becomes "consumption", "fixed", "capital", which are the words of one of the names.
 
-Two rules keep the matching accurate:
+In three cases, an exact match alone would find the wrong concept or miss the correct one, so a rule is needed:
 
-- **The longer name wins.** "Net national income" contains "national income", an alias of GNI. When one concept's name lies inside a longer name found in the same place, only the longer one counts.
-- **A note in brackets is not part of a name.** The label "gross domestic income (BEA)" says whose term it is; the code drops "(BEA)" before matching.
+- **One concept inside another.** "Net national income" contains "national income", which can also mean GNI. A question about net national income would find both concepts. So where one match is inside a longer one, only the longer one is used.
+- **Notes in brackets.** The concept "gross domestic income (BEA)" has a note to show whose term it is. A question will rarely include the note, so "(BEA)" is left out of the match.
+- **The asterisk in GNI\*.** This is Ireland's modified GNI. The asterisk is lost when the text is split into words, so every question about GNI would also find modified GNI. So "GNI*" is matched only if the question has the asterisk too.
 
-Cleaning can also make two names identical. The alias "GNI*" (Ireland's modified GNI) became "gni" once the asterisk was removed, so every question about GNI also matched modified GNI. The alias was dropped ("GNI star" remains), and a test now checks that no two unrelated concepts share a cleaned name (5.8.1).
+Apart from the asterisk, a test checks that the same words never lead to two unrelated concepts (5.8.1).
 
 ### 5.3.2 Code
 
@@ -154,7 +177,7 @@ TWO_WAY_RELATIONS = ["same_as", "differs_from", "related_to"]
 ```python
 class KnowledgeGraph:
     """
-    The knowledge graph: what each concept is called, and how things are linked.
+    The knowledge graph: what each concept is called, and how entities are related.
 
     Example:
         knowledge_graph = KnowledgeGraph(load_corpus())
@@ -243,7 +266,7 @@ class KnowledgeGraph:
 
     def linked(self, concept_id, relation):
         """
-        Everything linked to a concept by one relation, with the note on the link.
+        Everything with a given relation to a concept, and the note on each relation.
 
         same_as, differs_from and related_to read both ways, so they are
         followed from either end.
@@ -268,20 +291,20 @@ class KnowledgeGraph:
 - `csv.DictReader` reads a CSV file row by row, each row a dictionary keyed by the column names in the first line.
 - `re.sub(r"\s*\([^)]*\)$", "", ...)` removes a note in brackets at the end of a label. `re` is Python's module for **regular expressions**, patterns that describe text: `\(` is an opening bracket, `[^)]*` any characters except a closing bracket, `$` the end of the text.
 - `words[start:start + size] == phrase_words` compares a slice of the question's words with the phrase, one position at a time.
-- `matches` maps each concept to every place its names were found, as (start, end) pairs; `always_inside_longer_name` then applies the longer-name rule.
+- `matches` maps each concept to every place its names were found, as (start, end) pairs; `always_inside_longer_name` is then used to keep only the longer match.
 - `linked` reads the triples each time it is called. With 136 triples that takes no noticeable time; a larger graph would be indexed once, as `KeywordIndex` does for words.
 
 ## 5.4 Widening the keyword search with aliases
 
 ### 5.4.1 Principles
 
-**Query expansion** adds words to a question before searching. Here the added words are the names of each concept the question names, and of any concept linked to it by `same_as` (the same concept under another manual's name).
+**Query expansion** adds words to a question before searching. Here the added words are the names of each concept the question names: its label and its aliases, including those used in other manuals.
 
 Chapter 4 showed why this might help (4.7.1). The question "What is the difference between GDP and GNI?" failed with BM25 because the passage that defines GNI writes "gross national income" in full. Query expansion adds that phrase.
 
 The expanded question is used for keyword search only. Semantic search keeps the original question, for two reasons: its saved embedding can be reused, and the embedding model already places many synonyms close together (4.2.1).
 
-Query expansion has a cost. Every question about GDP gains "gross domestic product" and "domestic product": words found in 10 to 11 of the 57 passages. Section 5.6 measures the trade.
+Query expansion has a disadvantage. "Gross domestic product" and "domestic product" are added to every question about GDP, and each of these words is in 10 or 11 of the 57 passages, so many passages that do not answer the question score higher. The effect is measured in 5.6.
 
 `HybridIndex` puts the parts together: it ranks every passage both ways, optionally with the expanded question for BM25, then combines the two rankings with RRF.
 
@@ -294,8 +317,8 @@ def expand_question(knowledge_graph, question):
     """
     Add the other names of each concept the question names to the question.
 
-    Names of concepts linked by same_as are added too: they are the same
-    concept under another manual's name. The longer question is then used
+    Names of concepts with the relation same_as are added too: they are
+    second entries for the same concept. The longer question is then used
     for keyword search only; semantic search keeps the original.
 
     Example:
@@ -360,20 +383,22 @@ class HybridIndex:
 
 ### 5.5.1 Principles
 
-Searching finds passages that look like the question. The knowledge graph can also say which passages are about a concept, in each manual, without searching at all. This is **traversal**: following links from one entity to the next.
+A search ranks passages by how well they match the question. In the knowledge graph, the passages about each concept are already recorded, manual by manual, so they can be found without a search. This is **traversal**: following relations from one entity to the next.
 
-From a concept, the code follows:
+From a concept, these relations are followed:
 
 - `defined_in` and `discussed_in` to its passages, grouped by the manual each passage comes from (definitions first);
-- `same_as` to the same concept under another name, and on to that concept's passages;
+- `same_as` to a second entry for the same concept, and on to its passages;
 - `differs_from` to a concept with a similar name that an answer must not mix up with this one.
+
+The relation `same_as` is supported by the code but not used in the demonstration version: each concept has one entry, and the names used in other manuals are recorded as its aliases. In a full-scale production version the relation is important. Several teams or data providers may each have their own entry for the same concept. The relation records that the entries mean the same, so that the names and passages of all of them are used.
 
 Two examples show what traversal adds:
 
-- **Consumption of fixed capital.** The 2025 SNA renames it depreciation. A search for "consumption of fixed capital" does not find sna25-3.145, which writes only "depreciation"; the `same_as` link does.
-- **GDI.** BEA's gross domestic income is GDP measured from incomes. Real gross domestic income in the SNA is a different measure: it adds the trading gain. The letters are the same. The `differs_from` link brings back the ESA 2010 passage on real income and the terms of trade, with a note, so the answer can say which GDI it means.
+- **Consumption of fixed capital.** The 2025 SNA renames it depreciation. With the question "What is consumption of fixed capital?", keyword search does not find sna25-3.145, which writes only "depreciation", and semantic search ranks it thirteenth. In the knowledge graph this passage is recorded under the concept, with the relation `discussed_in`, so it is found directly.
+- **GDI.** BEA's gross domestic income is GDP measured from incomes. Real gross domestic income in the SNA is a different measure: it adds the trading gain. The letters are the same. The `differs_from` relation leads to the ESA 2010 passage on real income and the terms of trade, with a note, so the answer can say which GDI it means.
 
-Traversal returns only what the knowledge graph records. It cannot find a passage no triple points to, which is why it complements search rather than replacing it. Chapter 12 uses the same links to route questions.
+Only what is recorded in the knowledge graph can be found by traversal. A passage that is in no triple is missed, so traversal is used with search, not in its place. The `defined_in` relations are used again in Chapter 14, to choose the passages for an explanation.
 
 ### 5.5.2 Code
 
@@ -410,7 +435,7 @@ def concept_trail(knowledge_graph, concept_id):
     differs from.
 
     Returns a list of (concept id, relation that led there, note, passages
-    by manual). same_as leads to the same idea under another manual's name;
+    by manual). same_as leads to a second entry for the same concept;
     differs_from leads to a concept an answer must not mix up with this one.
 
     Example:
@@ -431,30 +456,34 @@ def concept_trail(knowledge_graph, concept_id):
 - The loop over `["defined_in", "discussed_in"]` puts definitions first within each manual.
 - `concept_trail` returns a list of four-part tuples; the worked example (5.7) prints them.
 
-## 5.6 Measuring at three depths
+## 5.6 Measuring the first place, the top three and the top ten
 
 ### 5.6.1 Principles
 
-Chapter 3's measure counts questions with a gold passage in the top three. This chapter adds two depths: first place, and the top ten. The new function `hits_at` takes the depth as an argument.
+In Chapters 3 and 4, the measure was the number of questions with a gold passage in the top three. Here it is also measured as the number in first place and in the top ten, and in all cases the maximum is 32. As shares, these are called "the hit rates at one, three and ten". For example, hybrid search has a gold passage in first place for 27 of the 32 questions, so its hit rate at one is 84%. The questions are counted with the function `hits_at`; its argument `depth` is the number of passages checked from the top of the ranking.
 
-| Method | First place | Top three | Top ten | Missed in the top three |
+| Method | Gold passage in first place | Gold passage in the top three | Gold passage in the top ten | Questions missed (no gold passage in the top three) |
 | --- | --- | --- | --- | --- |
 | BM25 (Chapter 3) | 26 | 30 | 31 | q2-04, q2-30 |
 | Semantic search (Chapter 4) | 18 | 32 | 32 | None |
 | Hybrid search | 27 | 30 | 32 | q2-04, q2-30 |
 | Hybrid search with query expansion | 24 | 31 | 32 | q2-30 |
 
-**Hybrid search helps at first place and at ten.** Hybrid search puts a gold passage first for 27 questions, more than either method alone, and finds one within ten places for all 32.
+**Hybrid search puts a gold passage in first place for the most questions.** It does so for 27 questions, more than either method alone. In the top ten it finds one for all 32, the same as semantic search and one more than BM25.
 
-**Hybrid search loses two questions in the top three.** RRF rewards passages both methods rank fairly well. A passage one method ranks second and the other far down ends up between them. For "What is the difference between GDP and GNI?" (q2-04), semantic search ranks a gold passage second and BM25 nineteenth; the hybrid ranking puts it ninth, so semantic search alone finds the question and hybrid search does not. For q2-30, the long question on real GDP growth and PPPs, McCarthy's passage on extrapolating PPPs (wb13-mccarthy-ipd) comes second; it is not in q2-30's gold list. The gold passage on comparisons across countries and across time comes fifth.
+**Hybrid search puts a gold passage in the top three for two questions fewer than semantic search.** This is the measure that matters most for the answer. With RRF, a passage ranked fairly high by both methods scores more than a passage ranked second by one method and far down by the other. For "What is the difference between GDP and GNI?" (q2-04), semantic search ranks a gold passage second and BM25 nineteenth; the hybrid ranking puts it ninth, so semantic search alone finds the question and hybrid search does not. For q2-30, the long question on real GDP growth and PPPs, McCarthy's passage on extrapolating PPPs (wb13-mccarthy-ipd) comes second; it is not in q2-30's gold list. The gold passage on comparisons across countries and across time comes fifth.
 
-**Query expansion brings q2-04 back, and can also push passages down.** With query expansion, BM25 ranks a gold passage for q2-04 fifth instead of nineteenth, and the hybrid ranking third. For "Why are GDP estimates revised?" (q2-17), hybrid search ranks bea-ch1-revisions, BEA's account of why it revises, fourth, behind Deaton's passage on the 2005 revisions of PPPs; query expansion adds "gross domestic product" and "domestic product", words found in 10 to 11 of the 57 passages, which push it down to sixth. q2-17 counts as found either way, because qna17-10.48 comes first. Query expansion also costs three first places (27 to 24), and does not win back q2-30: its gold passages rise to fourth and fifth.
+**With query expansion, q2-04 is found, but some gold passages rank lower.** BM25 now ranks a gold passage for q2-04 fifth instead of nineteenth, and hybrid search ranks it third. For "Why are GDP estimates revised?" (q2-17), hybrid search ranks bea-ch1-revisions, BEA's account of why it revises, fourth, behind Deaton's passage on the 2005 revisions of PPPs. Query expansion adds "gross domestic product" and "domestic product", words which are in other passages too, so bea-ch1-revisions falls to sixth. q2-17 counts as found either way, because qna17-10.48 comes first. With query expansion, first places also fall from 27 to 24: four questions lose a gold passage in first place and one gains it. q2-30 is still missed: its gold passages rise only to fourth and fifth.
 
-These figures are for the corpus of 57 passages and the gold lists of 28 October 2026. Adding passages, or gold passages, moves results, which is why Chapter 10 measures retrieval again whenever either changes.
+These figures are for the corpus of 57 passages and the gold lists of 28 October 2026. The results change when passages or gold passages are added, so in Chapter 10 retrieval is measured again after each such change.
 
-Several rules to limit query expansion were tried: expanding only concepts named in few passages, and giving added words less weight. Each fixed one question and broke another. With 32 questions, one question is about three percentage points, and choosing a rule because it scores best on these same questions would only fit these questions. The chapter keeps the plain rule and reports what it does.
+Several rules to limit query expansion were tried: expanding only concepts named in few passages, and giving added words less weight. With each of these rules, one more question was found and another was lost. If a rule is chosen because it scores best on these 32 questions, it may not work on new ones. So the plain rule is kept, and its results are reported. These difficulties are not particular to national accounts. In any domain, added words can bring up the passage that answers the question, but also others that do not (Manning, Raghavan and Schütze, 2008). So query expansion should be tested before it is used.
 
-Chapter 10 measures query expansion separately, with more measures. The caveats of Chapter 3 (3.8.1) still apply.
+Query expansion is measured separately, with more measures, in Chapter 10. Three points from Chapter 3 (3.8.1) apply here too:
+
+- The counts show whether a gold passage was found, not whether the answer is correct.
+- The gold passages were judged by the author.
+- There are only 32 questions, so one question is about three percentage points.
 
 ### 5.6.2 Code
 
@@ -544,7 +573,7 @@ From the repository folder:
 python -m ragbook.ch05_hybrid_search
 ```
 
-The output from the test laptop (Windows), 23 October 2026, identical to the run used to write this chapter:
+The output on 28 December 2026:
 
 ```text
 5.2  Reciprocal rank fusion on two short rankings
@@ -567,7 +596,6 @@ The output from the test laptop (Windows), 23 October 2026, identical to the run
      asked: consumption_of_fixed_capital
        ESA10: esa10-3.139 [defined_in]
        SNA08: sna08-2.144 [discussed_in]
-     same_as: depreciation_2025  (The 2025 SNA renames consumption of fixed capital as depreciation)
        SNA25: sna25-3.145 [discussed_in]
 
 5.5  From 'gross domestic income' to its passages
@@ -587,9 +615,9 @@ Three points stand out.
 
 - **RRF on two short rankings.** In [a, b, c] and [b, c, a], b is second and first: 1/62 + 1/61. a is first and third: 1/61 + 1/63. The passage both rankings place well comes first.
 - **The GDP and GNI question.** Without query expansion, all three places go to passages from the CSO's page on modified GNI, which use "GNI" often. With query expansion, BEA's passages on GDP, GNP and GNI enter, including bea-ch2-gnp, a gold passage.
-- **The trails.** Consumption of fixed capital leads to the 2025 SNA through `same_as`. BEA's GDI leads to the ESA 2010 passage on real income through `differs_from`, with the note that says why the two must not be mixed.
+- **The trails.** Consumption of fixed capital leads directly to its passages in three manuals, including the 2025 SNA, which calls it depreciation. BEA's GDI leads to the ESA 2010 passage on real income through `differs_from`, with the note that says why the two must not be mixed.
 
-The chapter reads only saved files, so every computer gives the same output.
+Only saved files are used, so every computer gives the same output.
 
 ## 5.8 Tests, glossary and links
 
@@ -597,46 +625,38 @@ The chapter reads only saved files, so every computer gives the same output.
 
 The file `tests/test_ch05_hybrid_search.py` has 17 tests. The first fourteen use small examples or the knowledge graph; the last three read the saved embeddings and fix the results reported in this chapter. Run them with `python -m pytest tests/test_ch05_hybrid_search.py -v`.
 
-| Test | What it proves |
+| Test | What is checked |
 | --- | --- |
-| RRF rewards agreement | [a, b, c] and [b, c, a] give b, a, c |
+| RRF scores passages higher when both rankings agree | [a, b, c] and [b, c, a] give b, a, c |
 | RRF counts a passage missing from one ranking | A passage still scores from the other ranking |
 | RRF keeps first-met order for equal totals | Ties are broken the same way every time |
 | Phrase positions | A phrase is cleaned like the question and found word by word |
 | Bracket note dropped | "gross domestic income (BEA)" is matched as "gross domestic income" |
-| Longer name wins | "net national income" gives NNI only |
+| Only the longer match is used | "net national income" gives NNI only |
 | Label with a bracket note is found | Real gross domestic income is recognised |
-| No two unrelated concepts share a cleaned name | Catches errors such as "GNI*" becoming "gni" |
-| Two-way relations | `same_as` is followed from either end |
+| The same words never lead to two unrelated concepts | Names with an asterisk are left out; they have their own rule (5.3.1) |
+| Two-way relations | `related_to` is followed from either end |
 | Query expansion adds full names | "GNI" adds "gross national income"; a question with no concept is unchanged |
-| Query expansion follows `same_as` | Consumption of fixed capital adds "depreciation" |
+| Query expansion adds the name used in another manual | Consumption of fixed capital adds "depreciation" |
 | Passages grouped by manual | Net national income: 2008 SNA, 2025 SNA, ESA 2010, definitions first |
 | Trail crosses manuals and flags differences | BEA's GDI leads to real GDI through `differs_from` |
-| Hits within a depth | `hits_at` counts only the first `depth` places |
-| Measured hits at depths 1, 3 and 10 | The table in 5.6 |
-| Misses in the top three | The question ids in 5.6 |
+| Only the first places are counted | `hits_at` counts only the first `depth` places |
+| Counts for first place, the top three and the top ten | The table in 5.6 |
+| Questions missed | The question ids in 5.6 |
 | GDP and GNI ranking | The two rankings shown in 5.7 |
 
-### 5.8.2 Glossary additions
+### 5.8.2 Glossary
 
-| Term | Meaning |
-| --- | --- |
-| Hybrid search | Ranking passages with keyword and semantic search together and combining the results |
-| Reciprocal rank fusion (RRF) | Combining rankings by adding 1 / (k + place) for each passage across rankings |
-| Ontology | The rules for a knowledge graph: which kinds of entity exist, and which links may join which kinds. In this book: `schema.json`, five kinds and thirteen relations |
-| Knowledge graph | Facts stored as links between named entities (subject, relation, object), each checked against fixed rules about which links are allowed. In this book: `data/knowledge_graph/`, 68 entities and 136 triples |
-| Concept map | A diagram of concepts joined by labelled arrows, with no fixed rules on kinds or links. A knowledge graph differs from it by checking every fact against fixed rules. This book does not use one |
-| Alias | Another name for a concept, such as "GNI" for gross national income |
-| Triple | One fact in three parts: subject, relation, object |
-| Query expansion | Adding words to a question before searching, here the names of the concepts it names |
-| Traversal | Following links in the knowledge graph from one entity to the next |
-| Regular expression | A pattern that describes text, used with Python's `re` module |
-| Closure | A function defined inside another and returned, which keeps the values it was built with |
+Terms are defined in the [glossary](appB_glossary.md). Reciprocal rank fusion, traversal and the Python terms are explained where they are first used.
 
 ### 5.8.3 Links
 
 - [Cormack, Clarke and Büttcher (2009), "Reciprocal rank fusion outperforms Condorcet and individual rank learning methods", SIGIR 2009 (DOI 10.1145/1571941.1572114)](https://dl.acm.org/doi/10.1145/1571941.1572114)
 - [The same paper, free copy from the University of Waterloo](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf)
+- [Thakur, Reimers, Rücklé, Srivastava and Gurevych (2021), "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models", NeurIPS 2021 (arXiv 2104.08663)](https://arxiv.org/abs/2104.08663)
+- [Bruch, Gai and Ingber (2023), "An Analysis of Fusion Functions for Hybrid Retrieval", ACM Transactions on Information Systems (arXiv 2210.11934)](https://arxiv.org/abs/2210.11934)
+- ["An evaluation of Borda count variations using ranked choice voting data", Social Choice and Welfare (2025), on the voting system of Nauru](https://link.springer.com/article/10.1007/s00355-025-01638-2)
+- [Manning, Raghavan and Schütze (2008), Introduction to Information Retrieval, chapter 9, on query expansion](https://nlp.stanford.edu/IR-book/html/htmledition/query-expansion-1.html)
 - [Python `csv` module](https://docs.python.org/3/library/csv.html)
 - [Python `re` module](https://docs.python.org/3/library/re.html)
 - [Knowledge graph files on GitHub](https://github.com/lavanito/python-rag-textbook/tree/main/data/knowledge_graph)

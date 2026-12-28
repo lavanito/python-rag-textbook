@@ -2,7 +2,7 @@
 
 ## 4.1 What this chapter builds
 
-Chapter 3 found passages by the words they share with the question. This chapter finds them by semantic search: a passage can match a question with which it shares no words.
+The purpose of this chapter is to show how a passage can be found when it has the same meaning as the question but uses different words. In Chapter 3, passages were found by the words they share with the question. Here they are found by semantic search.
 
 1. **Embeddings** (4.2): an embedding model turns each text into a list of 384 numbers, so that texts with similar meanings get similar lists.
 2. **Cosine similarity** (4.3): a measure of how closely two lists point the same way, written by hand and then with numpy.
@@ -16,7 +16,7 @@ Semantic search is measured on the same 32 definition questions as Chapter 3 (4.
 | Chapter 3: BM25 | 30 of 32 |
 | Semantic search | 32 of 32 |
 
-Semantic search finds the two questions BM25 misses, but puts a gold passage first less often (Chapter 5, 5.6). Chapter 5 combines them.
+With semantic search, the two questions that BM25 misses are found, but a gold passage comes first for only 18 questions, against 26 with BM25 (5.6). The two are combined in Chapter 5.
 
 **Code file:** `ragbook/ch04_semantic_search.py`
 
@@ -28,7 +28,7 @@ Semantic search finds the two questions BM25 misses, but puts a gold passage fir
 
 An **embedding** is a fixed-length list of numbers that stands for a piece of text. The embedding model used here gives 384 numbers for any text, whether three words or two hundred.
 
-The numbers are not chosen by hand. The embedding model was trained on many pairs of texts that mean the same thing, such as a question and its answer. Training adjusted it until the two texts of a pair got similar lists, and unrelated texts got different ones.
+The numbers are not chosen by hand. The embedding model was trained on over a billion pairs of texts that belong together, such as a question and its answer. Training adjusted it until the two texts of a pair got similar lists, and unrelated texts got different ones.
 
 So each list can be read as an arrow in a space with 384 directions. Texts with similar meanings point roughly the same way. No single number means anything on its own: meaning is in the direction of the whole list.
 
@@ -36,8 +36,8 @@ This is why semantic search can match words that differ. A question about "GNI" 
 
 Two limits follow from how embeddings are made:
 
-- **The embedding model reflects its training text.** all-MiniLM-L6-v2 was trained on general English text, not on national accounts manuals. It may treat two technical terms as close because they appear in similar sentences, not because they mean the same thing.
-- **An embedding is a summary.** Two hundred words become 384 numbers. Detail is lost, and a passage that says many things is pulled towards its average.
+- **The embedding model reflects its training text.** all-MiniLM-L6-v2 was trained on text such as online comments, questions with answers, and scientific papers. National accounts manuals are not among the sources listed. It may treat two technical terms as close because they appear in similar sentences, not because they mean the same thing.
+- **An embedding is a summary.** Two hundred words become 384 numbers. Naturally, detail is lost, and a passage that says many things is pulled towards its average, but what we gain is the speed of automated methods.
 
 There is no code in this section: 4.3 measures direction, and 4.4 makes the embeddings.
 
@@ -55,7 +55,7 @@ To compare two embeddings, measure the angle between their arrows. **Cosine simi
 - The **length** of a list, written ‖a‖, is the square root of its dot product with itself (Pythagoras, in 384 directions).
 - Dividing by both lengths removes length, so only direction counts.
 
-The result runs from −1 to 1. Arrows pointing the same way give 1; at right angles, 0; opposite, −1. A score is a ranking aid, not a probability: 0.62 does not mean "62% relevant", and no threshold stops a language model from inventing an answer.
+The result runs from −1 to 1. Arrows pointing the same way give 1; at right angles, 0; opposite, −1. A score is used only to rank passages; it is not a probability. 0.62 does not mean "62% relevant". Nor does a minimum score guarantee a correct answer: a passage can be close in meaning to the question and still not be a good answer for it.
 
 The hand-written version loops over 384 numbers for each passage. numpy, a library for tables of numbers, does the same for all 57 passages in one step, and the two give the same answers (a test checks this, 4.9).
 
@@ -140,11 +140,11 @@ def cosine_similarities(passage_vectors, question_vector):
 
 ### 4.4.1 Principles
 
-A **transformer** is the kind of model behind both language models and embedding models. It reads text as **word pieces** (whole words, or parts of rarer words) and produces one list of numbers per piece.
+A **transformer** is the kind of model behind both language models and embedding models. Its input is text cut into tokens (2.5.3), which for this embedding model are called **word pieces**. Its output is one list of numbers per word piece.
 
 A **sentence transformer** adds one step: it averages the pieces' lists into a single list for the whole text, and is trained so that whole texts with the same meaning get close lists. The method was published by Reimers and Gurevych in 2019 (4.9.3).
 
-**sentence-transformers** is the Python library that loads and runs these models. It is open source (Apache 2.0) and now maintained by Hugging Face. It also provides the reranker used in Chapter 9, so it is installed once for both chapters. It needs **torch**, the library that does the arithmetic inside the embedding model; on a laptop without a graphics card, torch runs on the main processor (CPU).
+**sentence-transformers** is the Python library that loads and runs these models. It is open source (Apache 2.0) and now maintained by Hugging Face, a company whose website is widely used to publish and download language models, embedding models and data. It also provides the reranking model used in Chapter 9 to sort a short list of passages again, so it is installed once for both chapters. It needs **torch**, the library that does the arithmetic inside the embedding model; on a laptop without a graphics card, torch runs on the main processor (CPU).
 
 The embedding model is **all-MiniLM-L6-v2** (Apache 2.0):
 
@@ -153,8 +153,6 @@ The embedding model is **all-MiniLM-L6-v2** (Apache 2.0):
 | Numbers per text (dimensions) | 384 |
 | Size | about 22 million parameters; a 91 MB download |
 | Longest text read | 256 word pieces; anything longer is cut off without warning |
-
-Some notes say this embedding model gives 768 numbers. It gives 384; 768 belongs to larger models.
 
 The longest passage in the corpus has 180 words, close to the 256-piece limit. Chapter 6, on cutting manuals into passages, checks whether any passage is cut off.
 
@@ -210,9 +208,9 @@ def embed_texts(model, texts):
 
 A passage's embedding changes only if the passage or the embedding model changes. So the embeddings are worked out once and saved in one file, `data/embeddings/all-MiniLM-L6-v2.npz`, with the id of each passage and question beside its numbers.
 
-The file also records the embedding model's name. Embeddings from different models cannot be compared: each model has its own space, and a question embedded by one model means nothing against passages embedded by another.
+The file also records the embedding model's name. Embeddings from different embedding models cannot be compared. Each embedding model was trained separately, so each gives a different list of numbers for the same text, and even the length of the list can differ. If a question is embedded with one and a passage with another, the similarity between them has no meaning. This is why a data provider that sells embeddings must say which embedding model was used, and the customer must use the same one for each question. If the provider runs the search itself, the customer sends only the text of the question.
 
-The saved file has two further uses. The tests (4.9) read it, so they check the reported results without running the embedding model. And Chapter 7 loads it into a vector database instead of embedding the corpus again.
+The saved file has two further uses. It is read by the code in the tests (4.9), so the reported results can be checked without running the embedding model. In Chapter 7, the same embeddings are put into a vector database, so the corpus does not have to be embedded again.
 
 ### 4.5.2 Code
 
@@ -271,7 +269,7 @@ Ranking by semantic search has three steps: embed the question, compute its cosi
 
 Two differences from keyword search (Chapter 3, 3.6):
 
-- **Every passage gets a score.** A passage sharing no word with the question still has an angle to it. Keyword search left out passages scoring zero; semantic search always returns three, even for a question the corpus cannot answer. Chapter 14 deals with that.
+- **Every passage gets a score.** A passage sharing no word with the question still has an angle to it. Keyword search left out passages scoring zero; semantic search always returns three, even for a question the corpus cannot answer. Questions that the corpus cannot answer are dealt with in Chapter 12, and answers are checked against their passages in Chapter 14.
 - **The question needs the embedding model too.** `SemanticIndex` takes a function, `embed_question`, that turns a question into an embedding. In use it calls the embedding model; in the tests it reads the saved file. The ranking code is the same in both.
 
 ### 4.6.2 Code
@@ -320,10 +318,10 @@ class SemanticIndex:
 ### 4.6.3 Annotations
 
 - `self.embed_question` stores a function in the object, as data. `self.embed_question(question)` then calls it.
-- `sorted(range(...), key=...)` sorts the passage positions 0 to 47 by their scores. `-scores[position]` puts the highest score first.
+- `sorted(range(...), key=...)` sorts the passage positions 0 to 56 by their scores. `-scores[position]` puts the highest score first.
 - `sorted` keeps the original order of items with equal keys, so equal scores keep corpus order, as in Chapter 3.
 - `order[:how_many]` keeps the first three positions; the loop turns them back into passages.
-- `rank` takes a question and returns passages, the same shape as Chapter 3's rankings, so `top_three_hits` measures it unchanged (4.7).
+- `rank` takes a question and returns passages, as in Chapter 3, so `top_three_hits` can measure it without any change (4.7).
 
 ## 4.7 Measuring: 32 of 32
 
@@ -331,22 +329,22 @@ class SemanticIndex:
 
 The measure is Chapter 3's: the number of definition questions with at least one gold passage in the top three. `top_three_hits` takes any ranking function, so it measures `SemanticIndex.rank` unchanged.
 
-| Method | Questions with a gold passage in the top three | Questions missed |
+| Method | Questions with a gold passage in the top three | Questions missed (no gold passage in the top three) |
 | --- | --- | --- |
 | BM25 (Chapter 3) | 30 of 32 | q2-04, q2-30 |
 | Semantic search | 32 of 32 | None |
 
 Semantic search finds a gold passage in the top three for every question, including the two BM25 misses.
 
-**What is the difference between GDP and GNI? (q2-04).** BM25 missed it because the gold passages never write "GNI". Semantic search ranks bea-ch2-gnp second (similarity 0.728). That passage says GNP equals GDP minus net income paid abroad: it answers the question without sharing its key word. But the other gold passage, esa10-8.94, which writes "gross national income" in full, comes only twelfth (0.495). The embedding model did not reliably treat "GNI" and "gross national income" as the same thing. Chapter 5 adds that knowledge from the knowledge graph.
+**What is the difference between GDP and GNI? (q2-04).** BM25 missed it because the gold passages never write "GNI". Semantic search ranks bea-ch2-gnp second (similarity 0.728). That passage does not mention GNI. It says that gross national product (GNP) equals GDP minus net income payments to the rest of the world, which is the difference the question asks about. But the other gold passage, esa10-8.94, which writes "gross national income" in full, comes only twelfth (0.495). So the embeddings of an alias, "GNI", and of the full name are not always close. In Chapter 5, aliases from the knowledge graph are added to the question.
 
 **Why can real GDP growth and comparisons at PPP tell different stories about two economies? (q2-30).** Semantic search ranks wb13-mccarthy-space-time first (0.648): McCarthy explains that PPPs compare countries at one time and national accounts compare one country over time, and that both cannot be kept consistent. That is half the answer. The passages on the terms of trade, the other half, come 12th and 43rd.
 
-**Three questions are found only through supporting passages.** A supporting passage states part of the expected answer but does not answer the question by itself; the gold lists count it (Chapter 10, 10.7). For "What is the best measure of labour input for comparing productivity?" (q2-31), the top three include sna25-16.95, on the quality of hours worked; the definition, esa10-11.27, comes fifth. For "Is net domestic product a better measure than GDP?" (q2-24), they include bea-ch2-ndp-gni, the BEA definition of NDP; the passage that gives the judgement, sna25-A4.10 ("the conceptually preferred measure of economic growth"), comes eighth (0.561). For "What is GDI?" (q2-05), they include the same BEA passage; the ESA passage on real gross domestic income comes 40th. All three count as hits, but the passage that answers most directly is outside the top three. Close in meaning to the question is not the same as answering it.
+**Three questions are found only through supporting passages.** A supporting passage states part of the expected answer but does not answer the question by itself; the gold lists count it (Chapter 10, 10.7). For "What is the best measure of labour input for comparing productivity?" (q2-31), the top three include sna25-16.95, on the quality of hours worked; the definition, esa10-11.27, comes fifth. For "Is net domestic product a better measure than GDP?" (q2-24), they include bea-ch2-ndp-gni, the BEA definition of NDP; the passage that gives the judgement, sna25-A4.10 ("the conceptually preferred measure of economic growth"), comes eighth (0.561). For "What is GDI?" (q2-05), they include the same BEA passage; the ESA passage on real gross domestic income comes 40th. All three count as hits, but the passage that answers most directly is outside the top three. A passage can be close in meaning to a question without answering it.
 
-The pattern is general: keyword search is exact on terms the question names; semantic search finds passages written in other words, but can drift to the topic. Chapter 5 combines the two rankings.
+In these 32 questions, keyword search works best when the question and the passage use the same terms. Semantic search also finds passages written in other words, but may rank a passage on the same subject above the one that answers the question. The two rankings are combined in Chapter 5.
 
-The caveats of Chapter 3 (3.8.1) still apply: three places only, gold passages judged by the author, and 32 questions, so one question is about three percentage points.
+The three points in Chapter 3 (3.8.1) apply here too: only the top three are checked, the gold passages were judged by the author, and 32 questions are few.
 
 ### 4.7.2 Code
 
@@ -391,11 +389,11 @@ The output from the test laptop (Windows, Python 3.14, CPU only), 21 October 202
 4.7  Questions with a correct passage in the top three: 32 of 32 (BM25 in Chapter 3: 30)
 ```
 
-The first five of the 384 numbers show that no single number means anything to a reader; only comparisons between embeddings do.
+The first five of the 384 numbers are printed only as an example. As 4.2.1 explains, a single number has no meaning. An embedding is useful only when all its numbers are compared with those of another text: here, the question is compared with each passage.
 
-For the GDP deflator question, BM25 put una14-ch1-deflator first, because it uses the word "deflator". Semantic search puts it third, behind two passages about GDP and how it is measured. All three scores are between 0.58 and 0.63: close in meaning, with no sharp winner. The gold passage is still in the top three, so the question counts as a hit.
+For the GDP deflator question, BM25 put una14-ch1-deflator first, because it uses the word "deflator". Semantic search puts it third, behind two passages about GDP and how it is measured. All three scores are between 0.58 and 0.63, so the differences between them are small. The gold passage is still in the top three, so the question counts as a hit.
 
-The first run also prints warnings on Windows: that the download cache cannot use shortcuts (it keeps full copies instead), and that no Hugging Face token is set (downloads are slower). Neither affects the results.
+The first run also prints warnings on Windows: that the download cache cannot use shortcuts (it keeps full copies instead), and that no Hugging Face access key (called a token) is set, so downloads are slower. This is not the token of 2.5.3, which is a word or part of a word. Neither warning affects the results.
 
 Other computers may give slightly different numbers in the last decimal places; the saved file fixes the numbers used in this chapter.
 
@@ -405,7 +403,7 @@ Other computers may give slightly different numbers in the last decimal places; 
 
 The file `tests/test_ch04_semantic_search.py` has 12 tests. The first eight use small hand-made vectors, so they run without the embedding model. The last four read the saved embeddings and fix the results reported in this chapter. Run them with `python -m pytest tests/test_ch04_semantic_search.py -v`.
 
-| Test | What it proves |
+| Test | What is checked |
 | --- | --- |
 | Dot product | [1, 2, 3] · [4, 5, 6] = 32 |
 | Vector length | The length of [3, 4] is 5 |
@@ -420,20 +418,9 @@ The file `tests/test_ch04_semantic_search.py` has 12 tests. The first eight use 
 | Semantic search finds the BM25 misses | q2-04 and q2-30 found; no question missed (4.7) |
 | Deflator ranking | The ranking shown in 4.8 |
 
-### 4.9.2 Glossary additions
+### 4.9.2 Glossary
 
-| Term | Meaning |
-| --- | --- |
-| Embedding | A fixed-length list of numbers that stands for a text; similar meanings give similar lists |
-| Dimensions | How many numbers an embedding has: 384 for all-MiniLM-L6-v2 |
-| Dot product | Two lists multiplied position by position and the results added |
-| Vector length | The square root of a list's dot product with itself |
-| Cosine similarity | The dot product divided by both lengths: how closely two embeddings point the same way, from −1 to 1 |
-| Semantic search | Ranking passages by the similarity of their embeddings to the question's |
-| Transformer | The kind of model behind language models and embedding models |
-| Word piece | A whole word, or part of a rarer word: the unit a transformer works on |
-| Sentence transformer | A transformer trained to give one embedding for a whole text |
-| Array | numpy's table of numbers, worked on all at once |
+Terms are defined in the [glossary](appB_glossary.md). Terms about vectors and numpy are explained where they are first used.
 
 ### 4.9.3 Links
 
