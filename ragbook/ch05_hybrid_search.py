@@ -6,7 +6,8 @@ What this file does
     ranking into one, with reciprocal rank fusion. Then adds the knowledge graph
     (data/knowledge_graph/): it finds the concepts a question names, widens the
     keyword search with their other names (aliases), and moves from a concept
-    to its passages in each manual, following same_as and differs_from links.
+    to its passages in each manual, following the relations same_as
+    and differs_from.
     It measures each step on the 32 definition questions.
 
 Inputs
@@ -16,7 +17,8 @@ Inputs
 
 Outputs
     Ranked lists of passages; the concepts found in a question; the passages
-    for a concept, grouped by manual; hit counts at depths 1, 3 and 10.
+    for a concept, grouped by manual; hit counts for first place, the
+    top three and the top ten.
 
 Used by
     Chapter 10 (measuring retrieval) and Chapter 12 (routing questions).
@@ -51,7 +53,7 @@ def reciprocal_rank_fusion(rankings, k=60, how_many=3):
     Combine several rankings of passages into one.
 
     Each passage scores 1 / (k + rank) in each ranking it appears in, and the
-    scores are added. Only positions count, not the original scores, so BM25
+    scores are added. Only places count, not the original scores, so BM25
     scores and cosine similarities can be combined although their scales
     differ. k = 60 is the value used in the method's original paper; it stops
     first place from counting for much more than second or third.
@@ -121,7 +123,7 @@ TWO_WAY_RELATIONS = ["same_as", "differs_from", "related_to"]
 
 class KnowledgeGraph:
     """
-    The knowledge graph: what each concept is called, and how things are linked.
+    The knowledge graph: what each concept is called, and how entities are related.
 
     Example:
         knowledge_graph = KnowledgeGraph(load_corpus())
@@ -210,7 +212,7 @@ class KnowledgeGraph:
 
     def linked(self, concept_id, relation):
         """
-        Everything linked to a concept by one relation, with the note on the link.
+        Everything with a given relation to a concept, and the note on each relation.
 
         same_as, differs_from and related_to read both ways, so they are
         followed from either end.
@@ -238,8 +240,8 @@ def expand_question(knowledge_graph, question):
     """
     Add the other names of each concept the question names to the question.
 
-    Names of concepts linked by same_as are added too: they are the same
-    concept under another manual's name. The longer question is then used
+    Names of concepts with the relation same_as are added too: they are
+    second entries for the same concept. The longer question is then used
     for keyword search only; semantic search keeps the original.
 
     Example:
@@ -325,7 +327,7 @@ def concept_trail(knowledge_graph, concept_id):
     differs from.
 
     Returns a list of (concept id, relation that led there, note, passages
-    by manual). same_as leads to the same idea under another manual's name;
+    by manual). same_as leads to a second entry for the same concept;
     differs_from leads to a concept an answer must not mix up with this one.
 
     Example:
@@ -340,7 +342,7 @@ def concept_trail(knowledge_graph, concept_id):
 
 
 # ---------------------------------------------------------------------------
-# 5.6  Measuring at three depths
+# 5.6  Measuring the first place, the top three and the top ten
 # ---------------------------------------------------------------------------
 
 def hits_at(rank_function, questions, depth):

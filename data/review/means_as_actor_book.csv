@@ -5,9 +5,6 @@ book/ch02_minimal_pipeline.md,code sends,The code sends the messages as **JSON**
 book/ch02_minimal_pipeline.md,A language model produces,A language model produces its output one token at a time.
 book/ch02_minimal_pipeline.md,Language model answers,"**Language model answers.** A run of `qwen3:4b-instruct` on the 2015 test laptop, processor only, on 15 October 2026."
 book/ch02_minimal_pipeline.md,the language model did not follow,This is an example where the language model did not follow the rule (see 2.4.1).
-book/ch05_hybrid_search.md,code reads,**The knowledge graph** (5.3): the code reads the knowledge graph built for this book and finds the concept that is named in a concept.
-book/ch05_hybrid_search.md,code drops,"- **A note in brackets is not part of a name.** The label ""gross domestic income (BEA)"" says whose term it is; the code drops ""(BEA)"" before matching."
-book/ch05_hybrid_search.md,code follows,"From a concept, the code follows:"
 book/ch06_chunking.md,the embedding model reads,Return the number of word pieces the embedding model reads in each
 book/ch06_chunking.md,The model reads,The model reads at most model.max_seq_length pieces (256 for
 book/ch07_vector_store.md,code makes,"To measure that without an embedding model, the code makes test embeddings."
