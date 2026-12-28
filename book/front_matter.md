@@ -4,7 +4,7 @@
 
 ## About this book
 
-The purpose of this book is to demonstrate how I implemented retrieval-augmented generation (RAG) in Python in one small system, step by step. In RAG, a search first finds passages that match the question. They are sent to a language model with the question. The answer is the language model's output, based on those passages.
+The purpose of this book is to demonstrate how I implemented retrieval-augmented generation (RAG) in Python in one small system, step by step. In RAG, a search first finds passages that match the question. They are sent to a language model with the question. The language model's output is used for the answer, which is based on those passages.
 
 **Reader.** Someone who knows the subject matter and reads code but is not a software developer. The code is written to be easy to follow, even if it makes the code slower.
 
@@ -160,7 +160,7 @@ Every chapter has the same sections.
     2. **Code** — the file name and function name above a code block copied from the tested file.
     3. **Annotations** — what each step does and why; every new term explained.
 3. **Tests for this chapter** — the checks that run on every change, and what is being checked.
-4. **Glossary additions** and **Links**.
+4. **Glossary** and **Links**.
 
 **Numbering.** Sections are numbered chapter.section.part, for example 3.2.1. Cross-references use those numbers: "see 4.3.2".
 

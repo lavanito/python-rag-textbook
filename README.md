@@ -2,7 +2,7 @@
 
 *Retrieval-augmented generation in which every figure is shown with its source, edition and data quality rating*
 
-This repository holds the tested Python code for *The Governed RAG*, a textbook on retrieval-augmented generation (RAG). In RAG, a search first finds passages that match the question. They are sent to a language model with the question. The answer is the language model's output, based on those passages.
+This repository holds the tested Python code for *The Governed RAG*, a textbook on retrieval-augmented generation (RAG). In RAG, a search first finds passages that match the question. They are sent to a language model with the question. The language model's output is used for the answer, which is based on those passages.
 
 The running example is a corpus of 57 short passages on GDP statistics, quoted from published manuals and statistical offices, and a bank of test questions. The same material is used in the demonstration version, a page that opens in a browser (`app/index.html`).
 

@@ -14,13 +14,13 @@
    "page": 1,
    "title": "What is RAG?",
    "priority": false,
-   "answer": "Passages that match the question are found by a search, usually from a set of documents chosen for the subject (the corpus), and sent to a language model with the question; the answer is then the language model's final output.",
+   "answer": "Passages that match the question are found by a search, usually from a set of documents chosen for the subject (the corpus), and sent to a language model with the question.",
    "answer_from": "glossary: RAG (retrieval-augmented generation)",
    "terms": [
     {
      "term": "RAG (retrieval-augmented generation)",
-     "definition": "Passages that match the question are found by a search, usually from a set of documents chosen for the subject (the corpus), and sent to a language model with the question; the answer is then the language model's final output. Used so that answers are based on stored passages, not only on what the language model learned in training.",
-     "in_this_book": ""
+     "definition": "Passages that match the question are found by a search, usually from a set of documents chosen for the subject (the corpus), and sent to a language model with the question. The language model's output is used for the answer. Used so that answers are based on stored passages, not only on what the language model learned in training. There are several named types of RAG in use, and they can overlap.",
+     "in_this_book": "I compare the Governed RAG with plain RAG, so that the reader can understand what makes the Governed RAG distinctive."
     },
     {
      "term": "Passage",
@@ -973,7 +973,7 @@
     },
     {
      "term": "Relation",
-     "definition": "A connection between two entities, stated as a property in a triple. Our knowledge graph has thirteen kinds of relation. Questions that follow chains of relations can be answered from tables of structured data, one join per step, but the query grows with every step and becomes hard to write and maintain: one reason for GraphRAG.",
+     "definition": "A connection between two entities, stated as a property in a triple. In OWL, a relation is called an object property. Our knowledge graph has thirteen kinds of relation. Questions that follow chains of relations can be answered from tables of structured data, one join per step, but the query grows with every step and becomes hard to write and maintain: one reason for GraphRAG.",
      "in_this_book": ""
     }
    ],
@@ -1133,7 +1133,7 @@
     },
     {
      "term": "Fair score",
-     "definition": "A score on questions written after the rules or instructions being tested were fixed, and scored once. Used to judge how well the rules work on questions they were not built from; but then does not affect the model.",
+     "definition": "A score on questions written after the rules or instructions being tested were fixed, and scored once. Used to judge how well the rules work on questions they were not built from. If the rules are changed after those questions are read, a new score on them is a training score.",
      "in_this_book": ""
     },
     {

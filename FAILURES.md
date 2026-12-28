@@ -1,6 +1,6 @@
 # Failure log: 28 failures, how each was detected and what was done
 
-Failures found while building and testing the Governed RAG, 7 November to 25 December 2026. Numbers 1 to 25 were recorded by 16 November, while Chapters 13 and 14 were built. The roles are defined in the [glossary](book/appB_glossary.md).
+Failures found while building and testing the Governed RAG, 7 November to 25 December 2026. Numbers 1 to 25 were recorded by 16 November, while Chapters 13 and 14 were built. The roles are defined in the [glossary](book/appB_glossary.md). Small errors in wording and counts are corrected without being listed here.
 
 **What they show.** About a quarter were errors in the code. Most, 19 of 28, were found by reading, reviewing or comparing, not by a test.
 

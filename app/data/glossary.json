@@ -33,7 +33,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-29"
+   "approved": "2026-12-27"
   },
   {
    "id": "alfred",
@@ -92,21 +92,6 @@
    "cite": "",
    "link_forms": [
     "Answerable question"
-   ],
-   "written_by": "vertical domain expert",
-   "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
-  },
-  {
-   "id": "axiom",
-   "term": "Axiom",
-   "preferred_label": "Axiom",
-   "alternative_labels": [],
-   "definition": "A formal statement in an ontology, such as a rule that two classes share no instances, from which new facts can be drawn.",
-   "in_this_book": "",
-   "cite": "After Talisman (2026)",
-   "link_forms": [
-    "Axiom"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
@@ -213,7 +198,7 @@
    "alternative_labels": [
     "concept box"
    ],
-   "definition": "The first of the three parts of a knowledge graph, and the first built: its administrative and governance layer. It holds the controlled vocabularies, metadata application profiles, taxonomies and thesauri, usually in SKOS, made in the first four stages of the ontology pipeline. It also holds the records that govern the whole knowledge graph: its namespaces; the URI, version and licence of each vocabulary, of the ontology and of the facts; and their provenance. Built first so that terms, names and reuse rights are agreed before any class (TBox) or fact (ABox) is written with them.",
+   "definition": "The first of the three parts of a knowledge graph, and the first built: its administrative and governance layer. It is made up of the controlled vocabularies, metadata application profiles, taxonomies and thesauri, usually in SKOS, made in the first four stages of the ontology pipeline. The records that govern the whole knowledge graph are also part of it: its namespaces; the URI, version and licence of each vocabulary, of the ontology and of the facts; and their provenance. Built first so that terms, names and reuse rights are agreed before any class (TBox) or fact (ABox) is written with them.",
    "in_this_book": "",
    "cite": "After Talisman (2026)",
    "link_forms": [
@@ -222,7 +207,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-29"
+   "approved": "2026-12-27"
   },
   {
    "id": "class",
@@ -242,7 +227,7 @@
    "term": "Classifier",
    "preferred_label": "Classifier",
    "alternative_labels": [],
-   "definition": "A program by which each input is put into one of a fixed set of classes, such as a question into a question type, so that each input can be handled in the right way.",
+   "definition": "A program by which each input is put into one of a fixed set of classes, such as a question into a question type, so that each input can be handled in the correct way.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -272,7 +257,7 @@
    "term": "Closed-world check",
    "preferred_label": "Closed-world check",
    "alternative_labels": [],
-   "definition": "A check made under the closed world assumption: anything that cannot be matched to the template part or a passage counts as false. Used so that a statement with no support is treated as wrong, not as possibly right.",
+   "definition": "A check made under the closed world assumption: anything that cannot be matched to the template part or a passage counts as false. Used so that a statement with no support is treated as wrong, not as possibly correct.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -343,7 +328,7 @@
    "term": "Container",
    "preferred_label": "Container",
    "alternative_labels": [],
-   "definition": "A program run as a separate process on a computer, with its own files and settings, started from an image, which is itself a read-only package holding the program and everything it needs to run. Used so that the same server, such as Weaviate, runs in the same way on any computer without being installed by hand. Containers follow an open standard (the Open Container Initiative), so one image can be run with different software, such as Docker or Podman. Docker Desktop is free for a company of under 250 employees and under $10 million revenue.",
+   "definition": "A program run as a separate process on a computer, with its own files and settings, started from an image, which is itself a read-only package made up of the program and everything it needs to run. Used so that the same server, such as Weaviate, runs in the same way on any computer without being installed by hand. Containers follow an open standard (the Open Container Initiative), so one image can be run with different software, such as Docker or Podman. Docker Desktop is free for a company of under 250 employees and under $10 million revenue.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -352,7 +337,22 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-01"
+   "approved": "2026-12-27"
+  },
+  {
+   "id": "context-window",
+   "term": "Context window",
+   "preferred_label": "Context window",
+   "alternative_labels": [],
+   "definition": "The most tokens a language model can process at once, prompt and reply together. It limits how many passages can be sent with a question.",
+   "in_this_book": "Set to 4,096 tokens, and to 8,192 for the explanations in Chapter 14.",
+   "cite": "",
+   "link_forms": [
+    "Context window"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-27"
   },
   {
    "id": "controlled-vocabulary",
@@ -374,7 +374,7 @@
    "term": "Corpus",
    "preferred_label": "Corpus",
    "alternative_labels": [],
-   "definition": "The full set of passages a system searches.",
+   "definition": "The full set of passages that is searched.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -400,21 +400,6 @@
    "approved": "2026-11-29"
   },
   {
-   "id": "crosswalk",
-   "term": "Crosswalk",
-   "preferred_label": "Crosswalk",
-   "alternative_labels": [],
-   "definition": "A table showing which field in each system is used for the same metadata element. Used to match or move records between systems.",
-   "in_this_book": "",
-   "cite": "After Talisman (2026)",
-   "link_forms": [
-    "Crosswalk"
-   ],
-   "written_by": "vertical domain expert",
-   "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
-  },
-  {
    "id": "data-warehouse",
    "term": "Data warehouse",
    "preferred_label": "Data warehouse",
@@ -436,7 +421,7 @@
    "alternative_labels": [
     "DBMS"
    ],
-   "definition": "Software for creating, storing, querying and updating databases, and for controlling who may change them. Its purpose is to keep data consistent and available to many users and programs at once. One product serves many uses, and it holds no data until data is loaded. Vector databases and graph databases are kinds of DBMS.",
+   "definition": "Software for creating, storing, querying and updating databases, and for controlling who may change them. Its purpose is to keep data consistent and available to many users and programs at once. One product serves many uses, and there are no data in it until they are loaded. Vector databases and graph databases are kinds of DBMS.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -445,24 +430,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-30"
-  },
-  {
-   "id": "datatype-property",
-   "term": "Datatype property",
-   "preferred_label": "Datatype property",
-   "alternative_labels": [
-    "attribute"
-   ],
-   "definition": "A property that links an entity to a value such as a number, a date or text, such as a measure's unit. Also called an attribute.",
-   "in_this_book": "",
-   "cite": "After Talisman (2026)",
-   "link_forms": [
-    "Datatype property"
-   ],
-   "written_by": "vertical domain expert",
-   "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-27"
   },
   {
    "id": "definition-line",
@@ -514,7 +482,7 @@
    "term": "Domain (of a property)",
    "preferred_label": "Domain",
    "alternative_labels": [],
-   "definition": "The class whose instances may be the subject of a property. Used to check that relations link the right kinds of entity.",
+   "definition": "The class whose instances may be the subject of a property. Used to check that relations link the correct kinds of entity.",
    "in_this_book": "",
    "cite": "After Talisman (2026)",
    "link_forms": [],
@@ -738,7 +706,7 @@
    "term": "Fair score",
    "preferred_label": "Fair score",
    "alternative_labels": [],
-   "definition": "A score on questions written after the rules or instructions being tested were fixed, and scored once. Used to judge how well the rules work on questions they were not built from; but then does not affect the model.",
+   "definition": "A score on questions written after the rules or instructions being tested were fixed, and scored once. Used to judge how well the rules work on questions they were not built from. If the rules are changed after those questions are read, a new score on them is a training score.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -746,7 +714,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-27"
   },
   {
    "id": "fall-back-reply",
@@ -856,21 +824,6 @@
    "approved": "2026-11-28"
   },
   {
-   "id": "functional-property",
-   "term": "Functional property",
-   "preferred_label": "Functional property",
-   "alternative_labels": [],
-   "definition": "A property with at most one value for each subject.",
-   "in_this_book": "",
-   "cite": "After Talisman (2026)",
-   "link_forms": [
-    "Functional property"
-   ],
-   "written_by": "vertical domain expert",
-   "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
-  },
-  {
    "id": "gdp-gross-domestic-product",
    "term": "GDP (gross domestic product)",
    "preferred_label": "GDP",
@@ -887,21 +840,6 @@
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
    "approved": "2026-11-29"
-  },
-  {
-   "id": "genus-differentia-definition",
-   "term": "Genus–differentia definition",
-   "preferred_label": "Genus–differentia definition",
-   "alternative_labels": [],
-   "definition": "A definition of the form 'X is a [broader kind] that [what sets it apart]'. Each term is placed under a broader one, with what makes it different, so that definitions do not overlap.",
-   "in_this_book": "",
-   "cite": "After Talisman (2026)",
-   "link_forms": [
-    "Genus–differentia definition"
-   ],
-   "written_by": "vertical domain expert",
-   "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
   },
   {
    "id": "gni-gross-national-income",
@@ -926,7 +864,7 @@
    "term": "Gold passage",
    "preferred_label": "Gold passage",
    "alternative_labels": [],
-   "definition": "A passage containing the facts of the expected answer to a question. Used to score how well a search finds the right passages.",
+   "definition": "A passage containing the facts of the expected answer to a question. Used to score how well a search finds the correct passages.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -934,7 +872,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-27"
   },
   {
    "id": "governed-rag",
@@ -945,7 +883,8 @@
    "in_this_book": "",
    "cite": "",
    "link_forms": [
-    "Governed RAG"
+    "Governed RAG",
+    "plain RAG"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
@@ -974,15 +913,16 @@
    "term": "Graph database",
    "preferred_label": "Graph database",
    "alternative_labels": [],
-   "definition": "A database management system in which entities and the relations between them are recorded, built for following chains of relations quickly. There are two kinds: a triple store holds RDF triples and is queried with SPARQL; a property graph database, such as Neo4j, holds a property graph and is queried with Cypher or GQL (Graph Query Language). A knowledge graph does not have to be stored in a graph database (Sequeda 2026). There are two alternatives: keep the knowledge graph in files, such as RDF files, and load it into memory to query it with SPARQL, using a library such as rdflib; or leave the data in an existing relational database, and translate each query on the knowledge graph into SQL (a virtual knowledge graph). A graph database suits large knowledge graphs and queries that follow long chains of relations.",
+   "definition": "A database management system in which entities and the relations between them are recorded, built for following chains of relations quickly. There are two kinds. In a triple store, RDF triples are stored and queried with SPARQL. In a property graph database, such as Neo4j, each entity and each relation can have its own properties, such as a date or a source, and it is queried with Cypher or GQL (Graph Query Language). A knowledge graph does not have to be stored in a graph database (Sequeda 2026). There are two alternatives: keep the knowledge graph in files, such as RDF files, and load it into memory to query it with SPARQL, using a library such as rdflib; or leave the data in an existing relational database, and translate each query on the knowledge graph into SQL (a virtual knowledge graph). A graph database suits large knowledge graphs and queries that follow long chains of relations.",
    "in_this_book": "In this demonstration project, no graph database is used: the knowledge graph is kept in RDF files (the CBox, TBox and ABox) and queried with SPARQL using rdflib.",
    "cite": "",
    "link_forms": [
-    "Graph database"
+    "Graph database",
+    "property graph"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-20"
+   "approved": "2026-12-27"
   },
   {
    "id": "graphrag",
@@ -997,7 +937,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-17"
+   "approved": "2026-12-27"
   },
   {
    "id": "hedonic-price-index",
@@ -1156,7 +1096,7 @@
    "link_forms": [],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-27"
   },
   {
    "id": "keyword-rule",
@@ -1254,21 +1194,6 @@
    "approved": "2026-11-27"
   },
   {
-   "id": "linked-data",
-   "term": "Linked data",
-   "preferred_label": "Linked data",
-   "alternative_labels": [],
-   "definition": "Data published on the web in RDF with links to other datasets, so that programs can follow the links and combine the sources.",
-   "in_this_book": "",
-   "cite": "After Talisman (2026)",
-   "link_forms": [
-    "Linked data"
-   ],
-   "written_by": "vertical domain expert",
-   "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
-  },
-  {
    "id": "log-point",
    "term": "Log point",
    "preferred_label": "Log point",
@@ -1327,7 +1252,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-27"
   },
   {
    "id": "metadata-application-profile",
@@ -1343,24 +1268,6 @@
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
    "approved": "2026-11-27"
-  },
-  {
-   "id": "metrics-dashboard",
-   "term": "Metrics dashboard",
-   "preferred_label": "Metrics dashboard",
-   "alternative_labels": [
-    "KPI dashboard"
-   ],
-   "definition": "A page on which the figures used to manage a product are shown together. Each metric is one of three species (Patil). Key performance indicators (KPIs) should move in one direction; key control indicators (KCIs) should stay within a range; key assumption indicators (KAIs) are outside the business's control, and are watched because its plans depend on them.",
-   "in_this_book": "",
-   "cite": "",
-   "link_forms": [
-    "Metrics dashboard",
-    "KPI dashboard"
-   ],
-   "written_by": "vertical domain expert",
-   "checked_by": "horizontal domain expert",
-   "approved": "2026-12-20"
   },
   {
    "id": "namespace",
@@ -1422,21 +1329,6 @@
    "cite": "",
    "link_forms": [
     "nowcast"
-   ],
-   "written_by": "vertical domain expert",
-   "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
-  },
-  {
-   "id": "object-property",
-   "term": "Object property",
-   "preferred_label": "Object property",
-   "alternative_labels": [],
-   "definition": "A property that links one entity to another, such as 'member of' from Ireland to the euro area.",
-   "in_this_book": "",
-   "cite": "After Talisman (2026)",
-   "link_forms": [
-    "Object property"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
@@ -1620,6 +1512,21 @@
    "approved": "2026-11-29"
   },
   {
+   "id": "prompt",
+   "term": "Prompt",
+   "preferred_label": "Prompt",
+   "alternative_labels": [],
+   "definition": "The text sent to a language model to get a reply: the instructions, the question and, in RAG, the passages. Used to state the task and to supply the facts for the answer. The language model's output does not always follow the instructions. Not the same as a query, which is sent to a search or a database.",
+   "in_this_book": "In Chapter 2, the prompt is made up of two messages: a system message with the rules, and a user message with the question and the passages.",
+   "cite": "",
+   "link_forms": [
+    "Prompt"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-27"
+  },
+  {
    "id": "property",
    "term": "Property",
    "preferred_label": "Property",
@@ -1633,21 +1540,6 @@
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
    "approved": "2026-11-27"
-  },
-  {
-   "id": "property-graph",
-   "term": "Property graph",
-   "preferred_label": "Property graph",
-   "alternative_labels": [],
-   "definition": "A graph model in which each entity and each relation can carry its own datatype properties, such as a date or a source. Its purpose is to record values about a relation on the relation itself. In RDF, values about a relation need an extra statement about its triple: in our ABox, each triple's evidence and note. Property graph systems call entities nodes and relations edges. Used by property graph database management systems such as Neo4j, Memgraph and Amazon Neptune.",
-   "in_this_book": "",
-   "cite": "",
-   "link_forms": [
-    "Property graph"
-   ],
-   "written_by": "vertical domain expert",
-   "checked_by": "horizontal domain expert",
-   "approved": "2026-11-30"
   },
   {
    "id": "provenance",
@@ -1767,8 +1659,8 @@
    "alternative_labels": [
     "retrieval-augmented generation"
    ],
-   "definition": "Passages that match the question are found by a search, usually from a set of documents chosen for the subject (the corpus), and sent to a language model with the question; the answer is then the language model's final output. Used so that answers are based on stored passages, not only on what the language model learned in training.",
-   "in_this_book": "",
+   "definition": "Passages that match the question are found by a search, usually from a set of documents chosen for the subject (the corpus), and sent to a language model with the question. The language model's output is used for the answer. Used so that answers are based on stored passages, not only on what the language model learned in training. There are several named types of RAG in use, and they can overlap.",
+   "in_this_book": "I compare the Governed RAG with plain RAG, so that the reader can understand what makes the Governed RAG distinctive.",
    "cite": "",
    "link_forms": [
     "RAG",
@@ -1776,7 +1668,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-28"
   },
   {
    "id": "ragged-edge",
@@ -1798,7 +1690,7 @@
    "term": "Range (of a property)",
    "preferred_label": "Range",
    "alternative_labels": [],
-   "definition": "The class, or kind of value, that may be the object of a property. Used to check that relations link the right kinds of entity.",
+   "definition": "The class, or kind of value, that may be the object of a property. Used to check that relations link the correct kinds of entity.",
    "in_this_book": "",
    "cite": "After Talisman (2026)",
    "link_forms": [],
@@ -1905,15 +1797,16 @@
    "term": "Relation",
    "preferred_label": "Relation",
    "alternative_labels": [],
-   "definition": "A connection between two entities, stated as a property in a triple. Our knowledge graph has thirteen kinds of relation. Questions that follow chains of relations can be answered from tables of structured data, one join per step, but the query grows with every step and becomes hard to write and maintain: one reason for GraphRAG.",
+   "definition": "A connection between two entities, stated as a property in a triple. In OWL, a relation is called an object property. Our knowledge graph has thirteen kinds of relation. Questions that follow chains of relations can be answered from tables of structured data, one join per step, but the query grows with every step and becomes hard to write and maintain: one reason for GraphRAG.",
    "in_this_book": "",
    "cite": "After Talisman (2026)",
    "link_forms": [
-    "Relation"
+    "Relation",
+    "object property"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-27"
   },
   {
    "id": "reply-length",
@@ -2015,7 +1908,7 @@
    "term": "Routing accuracy",
    "preferred_label": "Routing accuracy",
    "alternative_labels": [],
-   "definition": "The share of questions sent to the right route.",
+   "definition": "The share of questions sent to the correct route.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -2035,21 +1928,6 @@
    "cite": "After Talisman (2026)",
    "link_forms": [
     "Scope note"
-   ],
-   "written_by": "vertical domain expert",
-   "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
-  },
-  {
-   "id": "semantic-debt",
-   "term": "Semantic debt",
-   "preferred_label": "Semantic debt",
-   "alternative_labels": [],
-   "definition": "The growing cost of terms that are used inconsistently or left undefined, paid later in wrong answers and rework.",
-   "in_this_book": "",
-   "cite": "After Talisman (Ontology Pipeline, Substack)",
-   "link_forms": [
-    "Semantic debt"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
@@ -2220,6 +2098,21 @@
    "approved": "2026-11-29"
   },
   {
+   "id": "temperature",
+   "term": "Temperature",
+   "preferred_label": "Temperature",
+   "alternative_labels": [],
+   "definition": "A setting for how much chance there is in a language model's output. Each token is drawn from the likely next ones: at a low temperature the most likely is drawn more often, and at a high temperature less often. At 0, the most likely is always chosen. Used to make output more predictable or more varied; a predictable answer can still be wrong.",
+   "in_this_book": "0.7 in Chapters 2 and 11, the value that Qwen recommends, and 0 in Chapters 12 to 14. Replies can still differ between runs.",
+   "cite": "",
+   "link_forms": [
+    "Temperature"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-27"
+  },
+  {
    "id": "template-part-of-the-reply",
    "term": "Template part (of the reply)",
    "preferred_label": "Template part",
@@ -2303,7 +2196,7 @@
    "term": "Token cost",
    "preferred_label": "Token cost",
    "alternative_labels": [],
-   "definition": "The tokens a step or a route uses per question; on a hosted model it is paid in money, on the laptop in time.",
+   "definition": "The tokens a step or a route uses per question; on a hosted language model it is paid in money, on a laptop in time.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -2311,7 +2204,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-27"
   },
   {
    "id": "top-concept",
@@ -2475,30 +2368,16 @@
    "term": "Vector database",
    "preferred_label": "Vector database",
    "alternative_labels": [],
-   "definition": "A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. Used for semantic search over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus.",
+   "definition": "A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. The structure used for finding them is called a vector index. Used for semantic search over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
-    "Vector database"
+    "Vector database",
+    "vector index"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-02"
-  },
-  {
-   "id": "vector-index",
-   "term": "Vector index",
-   "preferred_label": "Vector index",
-   "alternative_labels": [],
-   "definition": "A structure inside a vector database for finding the nearest embeddings quickly, without comparing every one.",
-   "in_this_book": "",
-   "cite": "",
-   "link_forms": [
-    "Vector index"
-   ],
-   "written_by": "vertical domain expert",
-   "checked_by": "horizontal domain expert",
-   "approved": "2026-11-29"
+   "approved": "2026-12-27"
   },
   {
    "id": "vertical-domain-expert",

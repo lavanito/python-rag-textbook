@@ -1,5 +1,4 @@
 file,term,found,replaced_by,decision
-book/ch02_minimal_pipeline.md,the system,the system,the Governed RAG,"9o, 16 Dec"
 book/ch08_filters.md,demonstrator,demonstrator,demonstration version,27 Dec
 book/ch09_reranking.md,demonstrator,demonstrator,demonstration version,27 Dec
 book/ch09_reranking.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
