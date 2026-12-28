@@ -2,7 +2,7 @@
 
 ## 2.1 What this chapter builds
 
-This chapter answers a question about national accounts from quoted passages, in five steps. Each step is one function; later chapters replace one step at a time with a better one.
+The purpose of this chapter is to demonstrate a minimal RAG pipeline, so that any reader can follow the steps. A question about national accounts is answered from quoted passages, in five steps. Each step is one function; in later chapters, steps are replaced one at a time with better ones.
 
 **RAG** (retrieval-augmented generation) means that passages that match the question are found by a search and sent to a language model with the question. The answer is the language model's output, and should be based on those passages.
 
@@ -68,9 +68,9 @@ def load_corpus(file_path=CORPUS_FILE):
 
 ### 2.3.1 Principles
 
-Only the passages chosen here are put into the prompt, so this step decides which facts the answer can use. If the right passage is left out, the answer cannot be based on it.
+Only the passages chosen here are put into the prompt, so this step decides which facts the answer can use. If the correct passage is left out, the answer cannot be based on it.
 
-This chapter uses a very simple method. Drop common words such as "the" and "what" from the question; the words left are its **_topic words_**. Each passage scores one point for every topic word it contains, and the highest-scoring passages are kept. In search engines, topic words are called keywords, and the dropped words are called stop words.
+Because this is a minimal RAG pipeline, this chapter uses a very simple method. Drop common words such as "the" and "what" from the question; the words left are its **_topic words_**. Each passage scores one point for every topic word it contains, and the highest-scoring passages are kept. In search engines, topic words are called keywords, and the dropped words are called stop words.
 
 Matching the whole question as one piece of text would find nothing, because no passage contains the question word for word. Matching word by word avoids that.
 
@@ -147,7 +147,7 @@ def find_matching_passages(passages, question, how_many=3):
 ### 2.3.3 Annotations
 
 - `COMMON_WORDS` is a **set**: a collection with no order and no repeats, written between curly brackets. Checking whether a word is in a set is fast, whatever its size.
-- `scored.append((score, passage))` stores a **tuple**: two values kept together in round brackets. The score and its passage stay together when the list is sorted.
+- `scored.append((score, passage))` stores a **tuple**: values kept together in round brackets, here two, a score and a passage. A tuple can have any number of values and, unlike a list, cannot be changed once it is made. The score and its passage stay together when the list is sorted.
 - `scored.sort(key=lambda pair: pair[0], reverse=True)` sorts by the first value of each tuple, highest first. `lambda pair: pair[0]` is a one-line function with no name: given a pair, return its first value.
 - `scored[:how_many]` is a **slice**: the first `how_many` items of the list, or all of them if there are fewer.
 - A passage scores the same for a word that appears once or ten times, and a rare word such as "deflator" counts no more than a common one such as "income". Both are dealt with in Chapter 3.
@@ -375,19 +375,19 @@ When calculating GDP per head, a country's population includes all persons, nati
 
 What the answers show:
 
-- The first two are correct, one sentence each, and cite the right passage. Neither cites the passages that matched on words alone.
+- The first two are correct, one sentence each, and cite the correct passage. Neither cites the passages that matched on words alone.
 - The third is correct and comes from esa10-11.05 and esa10-11.06 (the one-year rule is in 11.06). But it cites no passage, although the rules ask for an id after every sentence. This is an example of a rule that was not followed (2.4.1). In this minimal RAG pipeline, only a reader would notice; in Chapter 14, citations are checked using code.
 - Another language model version may word the answers differently; the passages matched will not change.
 
 What the matches show:
 
-- **Net national income.** The first match, sna08-2.144, is the right one: net national income is GNI less consumption of fixed capital. But five passages contain all four topic words, and this one comes first only because it is first in the corpus file. The other two shown answer different questions (BEA's US identities, Ireland's modified GNI).
+- **Net national income.** The first match, sna08-2.144, is the correct one: net national income is GNI less consumption of fixed capital. But five passages contain all four topic words, and this one comes first only because it is first in the corpus file. The other two shown answer different questions (BEA's US identities, Ireland's modified GNI).
 - **Terms of trade.** The passage that defines the terms of trade comes first, and one that explains their effect on real income comes second. The third, esa10-8.94, scores one point for "terms" in the phrase "in net terms". Word matching cannot tell the two senses apart.
 - **Population.** The two ESA 2010 passages on population come first and third. Second is McCarthy's passage on extrapolating PPPs, which shares three *topic words* with the question ("country", "calculating", "gdp") but is not about population.
 
 Without Ollama running, the example prints the matches and then a line saying the language model was not asked, with the reason. If Ollama is running but refuses the request, it prints Ollama's error message instead.
 
-## 2.8 How often matching finds the right passages
+## 2.8 How often matching finds the correct passages
 
 Every definition question in the question bank (`data/question_bank/questions.jsonl`) lists its **gold passages**: the passages containing the facts of the expected answer. Running `find_matching_passages` on all 32 definition questions, at least one gold passage is among the top three for 25 of them.
 
