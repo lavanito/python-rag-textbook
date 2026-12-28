@@ -4,7 +4,7 @@
 
 ## About this book
 
-The purpose of this book is to demonstrate how I implemented retrieval-augmented generation (RAG) in Python in one small system, step by step. In RAG, a search first finds passages that match the question. They are sent to a language model with the question. The answer is the language model's output, based on those passages.
+The purpose of this book is to demonstrate how I implemented retrieval-augmented generation (RAG) in Python in one small system, step by step. In RAG, a search first finds passages that match the question. They are sent to a language model with the question. The language model's output is used for the answer, which is based on those passages.
 
 **Reader.** Someone who knows the subject matter and reads code but is not a software developer. The code is written to be easy to follow, even if it makes the code slower.
 

@@ -218,8 +218,6 @@ book/ch02_minimal_pipeline.md,2.1,table 1,4,2.5,1
 book/ch02_minimal_pipeline.md,2.1,table 1,5,2.6,1
 book/ch02_minimal_pipeline.md,2.10,prose,0,2,1
 book/ch02_minimal_pipeline.md,2.10,prose,0,2.0,1
-book/ch02_minimal_pipeline.md,2.10,table 1,1,4,1
-book/ch02_minimal_pipeline.md,2.10,table 1,2,0,1
 book/ch02_minimal_pipeline.md,2.2.1,prose,0,1,1
 book/ch02_minimal_pipeline.md,2.2.3,prose,0,1,1
 book/ch02_minimal_pipeline.md,2.3.3,prose,0,3,1
@@ -235,16 +233,16 @@ book/ch02_minimal_pipeline.md,2.5.3,prose,0,0.7,1
 book/ch02_minimal_pipeline.md,2.5.3,prose,0,0.8,2
 book/ch02_minimal_pipeline.md,2.5.3,prose,0,11,2
 book/ch02_minimal_pipeline.md,2.5.3,prose,0,11.4.4,1
-book/ch02_minimal_pipeline.md,2.5.3,prose,0,"2,048",1
 book/ch02_minimal_pipeline.md,2.5.3,prose,0,2.7,2
 book/ch02_minimal_pipeline.md,2.5.3,prose,0,20,2
 book/ch02_minimal_pipeline.md,2.5.3,prose,0,2015,1
-book/ch02_minimal_pipeline.md,2.5.3,prose,0,225,1
+book/ch02_minimal_pipeline.md,2.5.3,prose,0,280,1
 book/ch02_minimal_pipeline.md,2.5.3,prose,0,3,1
 book/ch02_minimal_pipeline.md,2.5.3,prose,0,300,1
-book/ch02_minimal_pipeline.md,2.5.3,prose,0,"4,096",2
+book/ch02_minimal_pipeline.md,2.5.3,prose,0,"4,096",1
 book/ch02_minimal_pipeline.md,2.5.3,prose,0,400,2
 book/ch02_minimal_pipeline.md,2.5.3,prose,0,42,1
+book/ch02_minimal_pipeline.md,2.5.3,prose,0,500,1
 book/ch02_minimal_pipeline.md,2.6.1,prose,0,2,1
 book/ch02_minimal_pipeline.md,2.6.1,prose,0,4,1
 book/ch02_minimal_pipeline.md,2.6.3,prose,0,1,1
@@ -263,7 +261,10 @@ book/ch02_minimal_pipeline.md,2.8,prose,0,32,1
 book/ch02_minimal_pipeline.md,2.8,table 1,1,1,1
 book/ch02_minimal_pipeline.md,2.9,table 1,1,57,1
 book/ch02_minimal_pipeline.md,2.9,table 1,2,2.7,1
-book/ch02_minimal_pipeline.md,2.9,table 1,3,2.4,1
+book/ch02_minimal_pipeline.md,2.9,table 1,3,25,1
+book/ch02_minimal_pipeline.md,2.9,table 1,4,32,1
+book/ch02_minimal_pipeline.md,2.9,table 1,5,2.8,1
+book/ch02_minimal_pipeline.md,2.9,table 1,6,2.4,1
 book/ch03_keyword_search.md,3.1,prose,0,1,2
 book/ch03_keyword_search.md,3.1,prose,0,2,3
 book/ch03_keyword_search.md,3.1,prose,0,3,1

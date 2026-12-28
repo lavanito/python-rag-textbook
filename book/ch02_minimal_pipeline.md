@@ -4,10 +4,10 @@
 
 This chapter answers a question about national accounts from quoted passages, in five steps. Each step is one function; later chapters replace one step at a time with a better one.
 
-**RAG** (retrieval-augmented generation) means: find passages that bear on a question, then give them to a language model with the question, so the answer is based on those passages. The answer is the language model's output; the passages supply the facts.
+**RAG** (retrieval-augmented generation) means that passages that match the question are found by a search and sent to a language model with the question. The answer is the language model's output, and should be based on those passages.
 
 1. Load the corpus: read the 57 quoted passages from file (2.2).
-2. Find matching passages: keep the few that share most words with the question (2.3).
+2. Find matching passages: keep the three that share the most words with the question (2.3).
 3. Build the prompt: put rules, question and passages into messages for the language model (2.4).
 4. Ask the language model: send the messages to Qwen3 running on your own computer (2.5).
 5. Put the steps together: one function that runs steps 2 to 4 and returns the answer with the ids of the passages used (2.6).
@@ -18,7 +18,7 @@ This chapter answers a question about national accounts from quoted passages, in
 
 **Data:** `data/corpus/passages.jsonl`, 57 passages quoted word for word from ten manuals, statistics offices and books, each with its source, paragraph reference, edition, licence and scope. `data/corpus/SOURCES.md` lists the sources and their terms.
 
-**Before you start:** install Ollama from ollama.com, then run `ollama pull qwen3:4b-instruct` once. The download is 2.5 GB. The language model runs on the processor; no graphics card or internet connection is needed once it is downloaded.
+**Before you start:** install Ollama from ollama.com, then run `ollama pull qwen3:4b-instruct` once. The download is 2.5 GB. The language model can run on the processor; no graphics card is needed, and no internet connection once it is downloaded.
 
 **If Ollama crashes on an older graphics card:** Ollama uses the graphics card if it finds one. On the 2015 laptop this book was tested on, its model process crashed with error 0xc0000005 ("The memory could not be …"). Hiding the graphics card makes Ollama use the processor only. In PowerShell, run `setx CUDA_VISIBLE_DEVICES -1` and `setx GGML_VK_VISIBLE_DEVICES -1` once, then quit Ollama and start it again.
 
@@ -34,9 +34,9 @@ This chapter answers a question about national accounts from quoted passages, in
 
 ### 2.2.1 Principles
 
-The **corpus** is the set of passages the system may draw on. Here it is one file in the JSON Lines format from Chapter 1, one passage per line.
+The **corpus** is the full set of passages that is searched. Here it is one file in the JSON Lines format from Chapter 1, one passage per line.
 
-Each passage has more than its text. The `id` lets an answer cite it; `source` and `reference` let a reader find it in the original; `scope` says whether it states an international standard or one country's practice.
+Each passage has more than its text. The `id` lets an answer cite it; `source` and `reference` let a reader find it in the original; `scope` says whether it is an international or regional standard, guidance, one country's practice or a textbook.
 
 ### 2.2.2 Code
 
@@ -62,15 +62,15 @@ def load_corpus(file_path=CORPUS_FILE):
 
 - `file_path=CORPUS_FILE` gives the argument a **default value**: called with no argument, the function reads the book's corpus. A test can pass another file.
 - `CORPUS_FILE` is set near the top of the code file from the location of the code file itself, so the function works from any folder.
-- The function only calls `load_passages` from Chapter 1. It exists so that every later chapter loads the corpus the same way, by one name.
+- The function only calls `load_passages` from Chapter 1. It exists so that the corpus is loaded in the same way, by one name, in every later chapter that needs it.
 
 ## 2.3 Step 2: find matching passages
 
 ### 2.3.1 Principles
 
-The prompt holds only the passages chosen here, so this step decides which facts the answer can use. A passage left out cannot be used; a wrong passage can mislead.
+Only the passages chosen here are put into the prompt, so this step decides which facts the answer can use. If the right passage is left out, the answer cannot be based on it.
 
-This chapter uses the simplest method that works at all. Drop common words such as "the" and "what" from the question; the words left are its **_topic words_**. Each passage scores one point for every topic word it contains, and the highest-scoring passages are kept.
+This chapter uses a very simple method. Drop common words such as "the" and "what" from the question; the words left are its **_topic words_**. Each passage scores one point for every topic word it contains, and the highest-scoring passages are kept. In search engines, topic words are called keywords, and the dropped words are called stop words.
 
 Matching the whole question as one piece of text would find nothing, because no passage contains the question word for word. Matching word by word avoids that.
 
@@ -147,20 +147,20 @@ def find_matching_passages(passages, question, how_many=3):
 ### 2.3.3 Annotations
 
 - `COMMON_WORDS` is a **set**: a collection with no order and no repeats, written between curly brackets. Checking whether a word is in a set is fast, whatever its size.
-- `scored.append((score, passage))` stores a **tuple**: two values kept together in round brackets. The score travels with its passage through the sort.
+- `scored.append((score, passage))` stores a **tuple**: two values kept together in round brackets. The score and its passage stay together when the list is sorted.
 - `scored.sort(key=lambda pair: pair[0], reverse=True)` sorts by the first value of each tuple, highest first. `lambda pair: pair[0]` is a one-line function with no name: given a pair, return its first value.
 - `scored[:how_many]` is a **slice**: the first `how_many` items of the list, or all of them if there are fewer.
-- A passage scores the same for a word that appears once or ten times, and a rare word such as "deflator" counts no more than a common one such as "income". Chapter 3 fixes both.
+- A passage scores the same for a word that appears once or ten times, and a rare word such as "deflator" counts no more than a common one such as "income". Both are dealt with in Chapter 3.
 
 ## 2.4 Step 3: build the prompt
 
 ### 2.4.1 Principles
 
-A chat model's input is a list of **messages**, each with a role. The **system** message sets the rules for the whole exchange; the **user** message contains the request.
+A chat model's input is a list of **messages**, each with a role. The **system** message sets the rules for the whole exchange; the **user** message contains the request. Together they are the prompt: everything sent to the language model.
 
 The rules here do three things. They limit the language model to the passages given, they ask for the passage id after each sentence, and they tell the language model to say so when the passages do not answer the question.
 
-A rule is an instruction, not a guarantee. The language model's output can still break it; Chapter 14 checks whether answers keep to their passages.
+The language model does not always follow these rules. In this minimal RAG pipeline, its output is not checked. In Chapter 14, answers are checked against their passages.
 
 ### 2.4.2 Code
 
@@ -268,8 +268,8 @@ def ask_model(messages, model=MODEL, url=OLLAMA_URL):
 - `top_k` 20 keeps only the 20 most likely tokens. `top_p` 0.8 keeps, from those, the most likely tokens whose probabilities add up to 0.8. `min_p` 0 makes no further cut.
 - `temperature` sets how strongly the draw favours the most likely token: 0 always takes it; higher values spread the choice. 0.7, with the three settings above, is what [Qwen's model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) suggests for this model.
 - `seed` fixes the random draws, so results repeat without temperature 0. In Chapter 11's trials the same prompt and seed gave the same reply every time except on the first request after the language model loaded (11.4.4), so a rerun of 2.7 can give a different first answer from the one printed there.
-- The number 42 has no meaning. A repeatable answer is not thereby a correct one.
-- `num_ctx` is the **context window**: the most tokens the language model can process at once, prompt and reply together. Ollama's default depends on the version and the computer's memory (its documentation gives 2,048 in one place and 4,096 in another), so the code sets it. This chapter's prompt is about 225 words, well inside 4,096 tokens; later chapters send more passages.
+- There is no reason for the number 42; any whole number would do. An answer that repeats can still be wrong.
+- `num_ctx` is the **context window**: the most tokens the language model can process at once, prompt and reply together. Ollama's default has changed between versions and depends on the graphics card's memory; therefore it is set by the code. This chapter's three prompts are about 280 to 500 words long, well inside 4,096 tokens; more passages are sent in later chapters.
 - `num_predict` caps the reply at 400 **tokens**. A token is a word or part of a word; 400 tokens is roughly 300 English words.
 - `"stream": False` asks for the whole reply at once rather than word by word.
 - Ollama has other settings, such as `repeat_penalty` and `stop`. They stay at Ollama's defaults here; Chapter 11 covers them.
@@ -283,7 +283,7 @@ def ask_model(messages, model=MODEL, url=OLLAMA_URL):
 
 The last function runs steps 2 to 4 in order and returns three things: the question, the ids of the passages used and the answer. Keeping the ids beside the answer lets a reader check each citation.
 
-When no passage matches, the language model is not asked. A language model given no passages may answer from what it absorbed in training, which this book cannot cite or check.
+When no passage matches, the language model is not asked. A language model given no passages may answer from what it learned in training, which cannot be cited or checked in this book.
 
 ### 2.6.2 Code
 
@@ -376,44 +376,45 @@ When calculating GDP per head, a country's population includes all persons, nati
 What the answers show:
 
 - The first two are correct, one sentence each, and cite the right passage. Neither cites the passages that matched on words alone.
-- The third is correct and comes from esa10-11.05 and esa10-11.06 (the one-year rule is in 11.06). But it cites no passage, although the rules ask for an id after every sentence. This is the point of 2.4.1: a rule is an instruction, not a guarantee. Chapter 14 checks citations.
+- The third is correct and comes from esa10-11.05 and esa10-11.06 (the one-year rule is in 11.06). But it cites no passage, although the rules ask for an id after every sentence. This is an example of a rule that was not followed (2.4.1). In this minimal RAG pipeline, only a reader would notice; in Chapter 14, citations are checked using code.
 - Another language model version may word the answers differently; the passages matched will not change.
 
 What the matches show:
 
-- **Net national income.** The first match, sna08-2.144, is the right one: net national income is GNI less consumption of fixed capital. The other two match on "net", "national" and "income" but answer different questions (BEA's US identities, Ireland's modified GNI).
-- **Terms of trade.** Both passages that define the terms of trade come first. The third, esa10-8.94, scores one point for "terms" in the phrase "in net terms". Word matching cannot tell the two senses apart.
+- **Net national income.** The first match, sna08-2.144, is the right one: net national income is GNI less consumption of fixed capital. But five passages contain all four topic words, and this one comes first only because it is first in the corpus file. The other two shown answer different questions (BEA's US identities, Ireland's modified GNI).
+- **Terms of trade.** The passage that defines the terms of trade comes first, and one that explains their effect on real income comes second. The third, esa10-8.94, scores one point for "terms" in the phrase "in net terms". Word matching cannot tell the two senses apart.
 - **Population.** The two ESA 2010 passages on population come first and third. Second is McCarthy's passage on extrapolating PPPs, which shares three *topic words* with the question ("country", "calculating", "gdp") but is not about population.
 
 Without Ollama running, the example prints the matches and then a line saying the language model was not asked, with the reason. If Ollama is running but refuses the request, it prints Ollama's error message instead.
 
 ## 2.8 How often matching finds the right passages
 
-Every definition question in the question bank (`data/question_bank/questions.jsonl`) lists its **gold passages**: the passages that state what a correct answer says. Running `find_matching_passages` on all 32 definition questions, at least one gold passage is among the top three for 25 of them.
+Every definition question in the question bank (`data/question_bank/questions.jsonl`) lists its **gold passages**: the passages containing the facts of the expected answer. Running `find_matching_passages` on all 32 definition questions, at least one gold passage is among the top three for 25 of them.
 
 Three of the seven misses show the method's limits:
 
 | Question | What went wrong |
 | --- | --- |
 | What is the GDP deflator? (q2-16) | The passage writes “GDP deflator” inside curly quotation marks. `split_into_words` (Chapter 1) removes only straight punctuation, so the passage contains the word deflator” with the mark attached, not deflator. |
-| What is consumption of fixed capital? (q2-01) | Four passages contain all three words. Equal scores keep corpus order, and the definition (esa10-3.139) comes fourth. |
+| What is consumption of fixed capital? (q2-01) | Five passages contain all three words. Equal scores keep corpus order, and the definition (esa10-3.139) comes fourth, so it is not among the three kept. |
 | Are remittances part of national income? (q2-21) | Passages with "national" and "income" score two points; the two passages on remittances score one. Every word counts the same, however rare. |
 
-A question with no topic in the corpus can still match: "What is the capital of Peru?" matches three passages on the word "capital". The language model's rules then matter: the passages do not answer the question, and it should say so.
+A question with no topic in the corpus can still match. For "What is the capital of Peru?", nine passages match on the word "capital", and the first three are sent to the language model. None of them answers the question. One of the rules in the prompt is for this case: "If the passages do not answer the question, say so and do not guess." The language model should therefore reply that the passages do not give the answer.
 
-Chapter 3 replaces this step with keyword scoring that weights rare words more, and Chapter 10 measures retrieval properly.
+In Chapter 3, this step is replaced with keyword scoring in which rare words count for more. In Chapter 10, retrieval is measured in more ways.
 
 ## 2.9 Tests for this chapter
 
-The file `tests/test_ch02_minimal_pipeline.py` has nine tests. Retrieval is tested exactly. The language model is replaced by a stand-in, so no test depends on Ollama or on the language model's wording. Run them with `python -m pytest tests/test_ch02_minimal_pipeline.py -v`.
+The file `tests/test_ch02_minimal_pipeline.py` has ten tests. Retrieval is tested exactly. The language model is replaced by a stand-in, so no test depends on Ollama or on the language model's wording. Run them with `python -m pytest tests/test_ch02_minimal_pipeline.py -v`.
 
-| Test | What it proves |
+| Test | What is checked |
 | --- | --- |
 | The corpus loads 57 passages, each with id, source, reference and text | Every passage can be cited |
 | `topic_words` drops common words and repeats | "What is the GDP deflator?" gives `["gdp", "deflator"]` |
 | `find_matching_passages` ranks by shared *topic words* | The net national income question returns the three passages shown in 2.7, in that order |
 | `find_matching_passages` returns at most `how_many` passages | The prompt stays short |
 | `find_matching_passages` returns nothing when no word matches | A question about Dublin restaurants finds no passage |
+| Matching finds a gold passage for 25 of the 32 definition questions | The count given in 2.8 |
 | `build_prompt` puts the rules first and labelled passages after the question | The prompt has exactly the layout shown in 2.4 |
 | `answer_question` sends only the matched passages | Each passage id returned was in the prompt |
 | `answer_question` does not ask the language model when nothing matches | No answer without evidence |
@@ -421,28 +422,9 @@ The file `tests/test_ch02_minimal_pipeline.py` has nine tests. Retrieval is test
 
 The corpus has its own tests (`tests/test_corpus.py`): every passage has all its fields, scope notes are present where needed, and publishers' limits are kept.
 
-## 2.10 Glossary additions and links
+## 2.10 Glossary and links
 
-| Term | Meaning |
-| --- | --- |
-| RAG (retrieval-augmented generation) | A search finds passages that match the question, and they are sent to a language model with the question; the answer is the language model's output |
-| Language model | A program that produces text one word or part of a word at a time, each chosen from the likely next words |
-| *Topic words* | The words of a question left after common words are dropped. Our own term, close to what search engines call keywords; the dropped words are called stop words |
-| Default value | The value an argument takes when none is given |
-| Set | A collection with no order and no repeats |
-| Tuple | Values kept together in round brackets |
-| Slice | Part of a list, such as `items[:3]`, the first three |
-| Message | One turn given to a chat model, with a role: system or user |
-| System message | The message that sets the rules for the language model |
-| Prompt | Everything sent to the language model: here, the system and user messages |
-| Ollama | A free program that runs language models on your own computer |
-| Parameter (of a model) | One of the numbers set when the model was trained; Qwen3 4B Instruct has about 4 billion |
-| Temperature | A setting for how often the most likely next word is chosen; at 0 it is always chosen |
-| Token | A word or part of a word: the unit of a language model's input and output |
-| Gold passages | The passages that state what a correct answer says, listed for each question in the question bank |
-| Top-k, top-p | Settings that limit the draw to the k most likely next words, or to the most likely words whose probabilities add up to p |
-| Seed | A number that fixes the random draws, so the same prompt gives the same reply, except possibly on the first request after the language model loads |
-| Context window | The most tokens a language model can process at once, prompt and reply together |
+Terms are defined in [Appendix B](appB_glossary.md), the glossary. Python terms and language model settings are explained where they are first used.
 
 **Links**
 
