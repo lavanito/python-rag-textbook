@@ -1830,7 +1830,7 @@
    "term": "Reranking",
    "preferred_label": "Reranking",
    "alternative_labels": [],
-   "definition": "Sorting a short list from a first search again, with a slower and more careful scorer. Used to improve the order of the best few results, at extra cost.",
+   "definition": "Sorting a short list from a first search again, with a slower and more careful scorer, called a reranking model or reranker. Used to improve the order of the best few results, at extra cost.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
