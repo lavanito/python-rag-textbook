@@ -35,9 +35,9 @@ Run the worked example
     python -m ragbook.ch11_prompts --settings --bank
         Asks the model: about 20 replies to one question, then 64 answers
         (32 definition questions, two roles). On a laptop processor this
-        takes about an hour. Needs Ollama running.
+        takes about an hour. Ollama must be running.
     python -m ragbook.ch11_prompts
-        Reads the saved replies, so it needs no model.
+        Reads the saved replies, so it can be run without the model.
 """
 
 import datetime
@@ -284,7 +284,7 @@ def distinct_replies(records):
 
 
 # ---------------------------------------------------------------------------
-# 11.5  Answering the question bank, and counting citations
+# 11.5  Checking whether the rules are followed
 # ---------------------------------------------------------------------------
 
 def answer_bank(questions, search, use_mode="non-commercial", role="analyst",

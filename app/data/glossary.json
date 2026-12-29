@@ -1517,14 +1517,14 @@
    "preferred_label": "Prompt",
    "alternative_labels": [],
    "definition": "The text sent to a language model to get a reply: the instructions, the question and, in RAG, the passages. Used to state the task and to supply the facts for the answer. The language model's output does not always follow the instructions. Not the same as a query, which is sent to a search or a database.",
-   "in_this_book": "In Chapter 2, the prompt is made up of two messages: a system message with the rules, and a user message with the question and the passages.",
+   "in_this_book": "In Chapters 2 and 11, the prompt is made up of two messages: a system message with the rules, and a user message with the question and the passages.",
    "cite": "",
    "link_forms": [
     "Prompt"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "property",
@@ -1816,14 +1816,14 @@
     "role"
    ],
    "definition": "How much of a reply is shown: full, or short (the figures and their DQR only). Called role in the code, with the values analyst and executive.",
-   "in_this_book": "",
+   "in_this_book": "For an answer from passages, short means at most two sentences.",
    "cite": "",
    "link_forms": [
     "Reply length"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "reranking",
@@ -1924,14 +1924,14 @@
    "preferred_label": "Scope note",
    "alternative_labels": [],
    "definition": "A note saying where a concept's boundaries lie, written only where the boundary could be misread (skos:scopeNote).",
-   "in_this_book": "",
+   "in_this_book": "A passage can also have a scope note, which gives the country or organisation whose practice is described. In the prompt, it is shown in the scope line (Chapter 11).",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "Scope note"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "semantic-layer",
@@ -2117,7 +2117,7 @@
    "term": "Temperature",
    "preferred_label": "Temperature",
    "alternative_labels": [],
-   "definition": "A setting for how much chance there is in a language model's output. Each token is drawn from the likely next ones: at a low temperature the most likely is drawn more often, and at a high temperature less often. At 0, the most likely is always chosen. Used to make output more predictable or more varied; a predictable answer can still be wrong.",
+   "definition": "A setting for how much randomness there is in a language model's output. Each token is drawn from the likely next ones: at a low temperature the most likely is drawn more often, and at a high temperature less often. At 0, the most likely is always chosen. Used to make output more predictable or more varied; a predictable answer can still be wrong.",
    "in_this_book": "0.7 in Chapters 2 and 11, the value that Qwen recommends, and 0 in Chapters 12 to 14. Replies can still differ between runs.",
    "cite": "",
    "link_forms": [
@@ -2125,7 +2125,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "template-part-of-the-reply",

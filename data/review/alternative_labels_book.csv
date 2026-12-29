@@ -1,5 +1,6 @@
 file,label,concept,preferred_label
 book/appA_knowledge_graph.md,depreciation (2025 SNA),consumption_of_fixed_capital,consumption of fixed capital
+book/ch02_minimal_pipeline.md,GNI*,modified_gni,modified GNI (Ireland)
 book/ch02_minimal_pipeline.md,national income,gni,gross national income
 book/ch03_keyword_search.md,labour input,hours_worked,total hours worked
 book/ch05_hybrid_search.md,real GDI,real_gdi,real gross domestic income (SNA)
@@ -12,8 +13,12 @@ book/ch09_reranking.md,national income,gni,gross national income
 book/ch09_reranking.md,national income,gni,gross national income
 book/ch10_evaluation.md,purchasing power parity,ppp,purchasing power parities
 book/ch10_evaluation.md,real GDI,real_gdi,real gross domestic income (SNA)
+book/ch11_prompts.md,Chinese,china,China
 book/ch11_prompts.md,Irish,ireland,Ireland
 book/ch11_prompts.md,Irish,ireland,Ireland
+book/ch11_prompts.md,Irish,ireland,Ireland
+book/ch11_prompts.md,Irish,ireland,Ireland
+book/ch11_prompts.md,depletion,depletion,depletion of natural resources
 book/ch11_prompts.md,real GDI,real_gdi,real gross domestic income (SNA)
 book/ch12_routing.md,Japanese,japan,Japan
 book/ch12_routing.md,estimated,flag_nowcast,nowcast

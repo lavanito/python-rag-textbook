@@ -5,8 +5,6 @@ book/ch02_minimal_pipeline.md,code sends,The code sends the messages as **JSON**
 book/ch02_minimal_pipeline.md,A language model produces,A language model produces its output one token at a time.
 book/ch02_minimal_pipeline.md,Language model answers,"**Language model answers.** A run of `qwen3:4b-instruct` on the 2015 test laptop, processor only, on 15 October 2026."
 book/ch02_minimal_pipeline.md,the language model did not follow,This is an example where the language model did not follow the rule (see 2.4.1).
-book/ch11_prompts.md,the language model gives,At each step the language model gives every token in its vocabulary a score.
-book/ch11_prompts.md,code finds,"- **The 40-token limit cut the reply inside its first citation.** Without the closing bracket the code finds no id, so a limit too small for the answer produces an answer with no citation."
 book/ch12_routing.md,A language model can route,A language model can route wording that no rule was written for.
 book/ch13_model_tool.md,The language model only reports,- **The language model only reports the number.** A language model's output is produced one token at a time; a figure in it is a guess unless it is copied from the prompt.
 book/ch13_model_tool.md,Code works out,Code works out every value and every rating.

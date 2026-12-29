@@ -38,6 +38,23 @@ The **corpus** is the full set of passages that is searched. Here it is one file
 
 Each passage has more than its text. The `id` lets an answer cite it; `source` and `reference` let a reader find it in the original; `scope` says whether it is an international or regional standard, guidance, one country's practice or a textbook.
 
+The `id` shows where a passage comes from: a short code for the source, then the place in it or a short name. For example, `esa10-8.94` is paragraph 8.94 of ESA 2010, and `cso-gnistar-4` is paragraph 4 of the page on modified GNI (also written GNI*) of Ireland's Central Statistics Office.
+
+| Code | Source |
+| --- | --- |
+| `sna08` | United Nations and others, System of National Accounts 2008 (SNA) |
+| `sna25` | United Nations and others, System of National Accounts 2025 (SNA) |
+| `esa10` | Eurostat, European System of Accounts (ESA 2010) |
+| `qna17` | International Monetary Fund (IMF), Quarterly National Accounts Manual, 2017 |
+| `ppp23` | Eurostat and OECD, Methodological Manual on Purchasing Power Parities, 2023 |
+| `una14` | OECD, Understanding National Accounts, 2014 |
+| `wb13` | World Bank, Measuring the Real Size of the World Economy, 2013 |
+| `bea` | US Bureau of Economic Analysis, NIPA Handbook |
+| `cso` | Central Statistics Office Ireland, page on modified GNI |
+| `ons` | UK Office for National Statistics, blog post on measuring productivity |
+
+Questions have ids too: q2-22 is question 22 of type 2, the definition questions.
+
 ### 2.2.2 Code
 
 `ragbook/ch02_minimal_pipeline.py`, function `load_corpus`
