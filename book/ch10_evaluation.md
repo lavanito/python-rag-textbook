@@ -1,78 +1,92 @@
-# Chapter 10 — Is the retriever any good?
+# Chapter 10 — Measuring how good a search is
 
 ## 10.1 What this chapter builds
 
-Chapters 3 to 9 counted **hits**: the questions with at least one gold passage in the first 1, 3 or 10 places. A hit ignores the other passages in those places and any gold passages missed; this chapter adds five measures that count them, and runs them on every search built so far.
+The purpose of this chapter is to show how to measure how good a search is, and how to judge whether one search is better than another. In Chapters 3 to 9, the number of questions with a gold passage in first place, in the top three and in the top ten was counted. This is easy to understand, but it does not show how many of the gold passages are found, or how many of the other passages are not gold. Here, five more measures are explained and used for every search built so far.
 
-1. **Gold lists** (10.2): for each question q, the set G(q) of passages judged to answer it, and the rule for judging. Every measure compares a search's first k passages with G(q).
-2. **Precision, recall and F1** (10.3): how much of what the search returns is gold, and how much of the gold it returns.
-3. **Reciprocal rank** (10.4): the place of the first gold passage.
-4. **Average precision** (10.5): one number for whether all the gold passages come early.
-5. **Measuring every search** (10.6): the five measures for seven searches, with query expansion measured on BM25 alone as well as inside hybrid search.
-6. **The gold lists move the figures** (10.7): the same searches on four sets of gold lists, from before 26 October 2026 to the passage-by-passage judging of 27 and 28 October.
-7. **Is one search better?** (10.8): the questions on which each of two searches scores higher, and whether 32 questions are enough to show a difference.
+The main sections of this chapter are:
+
+1. **Gold passages** (10.2): for each question, the passages that a person judged to answer it, and the rule for judging.
+2. **Precision, recall and F1** (10.3): how many of the passages returned are gold, how many of the gold passages are returned, and one number that combines the two.
+3. **Reciprocal rank** (10.4): how high the first gold passage is.
+4. **Average precision** (10.5): how high all the gold passages are.
+5. **Results for every search** (10.6): the five measures for seven searches. Query expansion is measured both with BM25 alone and inside hybrid search.
+6. **How gold passages affect the results** (10.7): the same searches, measured with four versions of the gold passages.
+7. **Is one search better than another?** (10.8): on how many questions each search scores higher, and whether 32 questions are enough to show a difference.
 
 **Code file:** `ragbook/ch10_evaluation.py`
 
-**Uses:** Python's `math` module. From earlier chapters: `load_corpus` (Chapter 2), `load_questions` and `KeywordIndex` (Chapter 3), `load_embeddings`, `SemanticIndex` and `EMBEDDING_FILE` (Chapter 4), `HybridIndex`, `KnowledgeGraph`, `expand_question` and `saved_question_embedder` (Chapter 5), `FilteredSearch` (Chapter 8), `RerankedSearch`, `saved_scorer`, `load_scores` and `SCORE_FILE` (Chapter 9). No model and no internet.
+**Uses:** Python's `math` module. From earlier chapters: `load_corpus` (Chapter 2), `load_questions` and `KeywordIndex` (Chapter 3), `load_embeddings`, `SemanticIndex` and `EMBEDDING_FILE` (Chapter 4), `HybridIndex`, `KnowledgeGraph`, `expand_question` and `saved_question_embedder` (Chapter 5), `FilteredSearch` (Chapter 8), `RerankedSearch`, `saved_scorer`, `load_scores` and `SCORE_FILE` (Chapter 9). The code can be run without a model or the internet.
 
-## 10.2 Gold lists: the passages every measure is checked against
+## 10.2 Gold passages
 
 ### 10.2.1 Principles
 
-Every measure in this chapter compares what a search returns with a **gold list**: the passages a person judged to answer the question. The measures are only as good as the lists.
+For every measure in this chapter, the passages returned by a search are compared with the gold passages of the question, which were chosen by a person. If the gold passages are wrong, the measures are wrong too.
 
-The rule, set on 26 October 2026: **a passage is gold if it states what the expected answer says.** On 27 October the vertical domain expert read each of the 56 passages once and judged it against all 32 definition questions with that rule. On 28 October he revised four judgements, and one passage, sna25-11.238, was added to the corpus. Each judgement is yes or no; a passage cannot be half gold.
+The rule is: **a passage is gold if it states all or part of the expected answer.** The vertical domain expert read every passage in the corpus and judged it against all 32 definition questions with this rule. Each judgement is binary: yes or no.
 
-Some passages state part of an expected answer without answering the question by themselves. They are kept as **supporting passages**: they stay in the gold list, and each question names them, so the figures can be shown with and without them (10.7). There are six, on five questions. Three passages answer no question; they are **distractors**, which test whether a search avoids related but wrong passages.
+If a gold passage states only part of the expected answer, and does not answer the question by itself, it is also called a **supporting passage**. The type depends on the question: a passage can be a supporting passage for one question and answer another by itself.
 
-The 32 definition questions have 62 gold passages between them, 56 without the supporting ones. Most questions have one or two.
+![Types of passage, with the chapters in which each is mentioned](images/453a24d2-594b.png)
 
-| Gold passages per question | Questions |
+A supporting passage counts the same as any other gold passage. But supporting passages are also marked, so that the results can be shown with and without them (10.7). There are six, for five questions. Ten of the 57 passages are not gold for any of the 32 definition questions. They are **distractors**: passages on related subjects that a good search should not place first.
+
+The 32 definition questions have 62 gold passages between them, or 56 without the supporting passages. Most questions have one or two. Definition questions are one of the ten question types explained in Chapter 12 (on routing questions).
+
+| Gold passages for the question | Number of questions |
 | --- | --- |
 | 1 | 11 |
 | 2 | 15 |
 | 3 | 3 |
 | 4 (q2-17, q2-22, q2-30) | 3 |
 
-Three things follow.
+There are three points to note.
 
-- **A missing passage counts against the search.** If a passage answers the question but is not on the list, a search that returns it is scored as wrong. Chapter 9 found four such passages (9.6.3).
-- **Lists made after looking at results favour the search looked at.** The four passages were added after reading the reranker's first choices. A search whose choices were checked gains; a search whose choices were not checked keeps any gaps (10.7). Judging every passage against every question removes this bias.
-- **Withheld passages stay on the list.** In commercial use (Chapter 8) the filters withhold some gold passages. They still count, so a search cannot score full marks on a question whose gold it is not allowed to see. That is the intended reading: the measure says how well the user is served, not how well the search did with what it was given.
+1. **A gold passage may be overlooked.** If a passage answers the question but was not marked as gold, a search that returns it is scored as wrong.
+2. **Gold passages should not be added only after reading the results of one search.** Otherwise, the comparison between searches may be unfair. In this project, it happened as follows:
+    1. After reranking, the author read the passages in first place. Four of them stated all or part of the expected answer but had not been marked as gold.
+    2. They were marked as gold, and the score after reranking rose.
+    3. The passages returned by the other searches had not been read in the same way, so gold passages may have been overlooked there too.
+    4. To make the comparison fair, every passage was then judged against every question (10.7).
+3. **Withheld gold passages are still counted.** In commercial use, some gold passages are withheld by the filters (Chapter 8, on filters). Therefore, the measures show how useful the results are to the user, not how good the search is with the passages that are left.
 
 ## 10.3 Precision, recall and F1
 
 ### 10.3.1 Principles
 
-The answer is built from the first three passages (Chapter 2), so these measures look at the first three places.
+The first three passages are sent to the language model (Chapter 2, on a minimal RAG pipeline), so these measures are calculated on the first three places.
 
-- **Precision at 3** is the share of the first three passages that are gold. It asks: how much of what is sent to the language model is right?
-- **Recall at 3** is the share of the gold passages that are in the first three. It asks: how much of the right material does the language model get?
-- **F1** combines the two into one number. It is the harmonic mean: 2 × precision × recall ÷ (precision + recall). Unlike the plain average, it is low when either is low.
+- **Precision at 3** is the share of the first three passages that are gold. If it is low, many of the passages sent to the language model do not help to answer the question.
+- **Recall at 3** is the share of the gold passages that are in the first three. If it is low, facts that the answer should include are left out.
+- **F1** combines the two in one number. It is their harmonic mean. Unlike the ordinary average, it is low if either of them is low.
 
-An example from Chapter 8's filtered search, q2-01 ("What is consumption of fixed capital?"). The gold list is esa10-3.139 and sna25-A4.59; the first three places are esa10-3.139, sna25-A4.10 and sna25-A4.59.
+In Chapter 7 (on vector databases), the word "recall" has another meaning: the share of the truly closest embeddings that are found with a vector index. In this chapter, it is always the share of the gold passages that are found.
 
-| Measure | Working | Value |
-| --- | --- | --- |
-| Precision at 3 | 2 gold of 3 returned | 0.67 |
-| Recall at 3 | 2 found of 2 gold | 1.00 |
-| F1 | 2 × 0.67 × 1.00 ÷ 1.67 | 0.80 |
+The example is question q2-01 ("What is consumption of fixed capital?"), which has two gold passages; question ids are explained in Chapter 2. Both are in the first three places of the filtered search (Chapter 8, on filters). Each measure is a share between 0 and 1; higher is better.
 
-The gold lists cap both measures, whatever the search.
+| Measure | Formula | Calculation for q2-01 | Result (0 to 1) | What the result means |
+| --- | --- | --- | --- | --- |
+| Precision at 3 | gold passages in the first three ÷ 3 | 2 ÷ 3 | 0.67 | Two of the three passages are gold. This is the highest possible for a question with two gold passages. |
+| Recall at 3 | gold passages in the first three ÷ all gold passages for the question | 2 ÷ 2 | 1.00 | Every gold passage was found. This is the highest possible. |
+| F1 | 2 × precision × recall ÷ (precision + recall) | 2 × 0.67 × 1.00 ÷ (0.67 + 1.00) | 0.80 | Between the other two, and nearer to the lower one. |
 
-- **Precision at 3 cannot reach 1** for a question with fewer than three gold passages: one gold passage caps it at 0.33, two at 0.67. Over the 32 questions, the highest mean possible is 0.61.
-- **Recall at 3 cannot reach 1** for a question with more than three: q2-17, q2-22 and q2-30 have four, so each is capped at 0.75. The highest mean possible is 0.98.
+Therefore, the search could not do better on this question, although precision and F1 are below 1.
 
-So a precision of 0.46 is three-quarters of the way to the cap, not under half. The figures in 10.6 are read against these caps.
+Neither measure can be 1 for every question, however good the search is.
+
+- **Precision at 3** cannot be 1 if a question has fewer than three gold passages. With one, the highest possible is 0.33; with two, 0.67. For the 32 questions together, the highest possible average is 0.61.
+- **Recall at 3** cannot be 1 if a question has more than three. Three questions (q2-17, q2-22 and q2-30) have four, so the highest possible for each is 0.75. For the 32 questions together, it is 0.98.
+
+Hence, a precision of 0.46 is better than it seems: it is three-quarters of the highest possible. The table in 10.6.4 shows the highest possible values in its last row.
 
 ### 10.3.2 Code
 
 `ragbook/ch10_evaluation.py`, the constants `TOP` and `DEPTH` and the functions `precision_at`, `recall_at` and `f1`
 
 ```python
-TOP = 3      # the places precision, recall and F1 look at: the passages an answer uses
-DEPTH = 10   # the places reciprocal rank and average precision look at
+TOP = 3      # places counted for precision, recall and F1: the passages sent to the language model
+DEPTH = 10   # places counted for reciprocal rank and average precision
 ```
 
 ```python
@@ -127,22 +141,21 @@ def f1(precision, recall):
 
 ### 10.3.3 Annotations
 
-- Each function takes lists of passage ids, not passages, so it can be checked by hand on letters, as the tests do.
+- Each function takes lists of passage ids, not passages, so it can be checked by hand on letters, as in the tests.
 - `precision_at` divides by `places`, not by the number of passages returned. A search that returns fewer than three passages does not score higher for returning fewer.
 - `f1` returns 0 when both inputs are 0, rather than dividing by zero.
-- Chapter 7 used recall for a different thing: how many of the true nearest embeddings a quick graph search finds. Here recall is always about gold passages.
 
 ## 10.4 Reciprocal rank
 
 ### 10.4.1 Principles
 
-**Reciprocal rank** is 1 divided by the place of the first gold passage: 1 for first place, 0.5 for second, 0.1 for tenth, and 0 if no gold passage is in the first ten. The mean over the questions is the **mean reciprocal rank (MRR)**.
+**Reciprocal rank** is 1 divided by the place of the first gold passage: 1 for first place, 0.5 for second, 0.1 for tenth, and 0 if no gold passage is in the first ten. The average over the questions is the **mean reciprocal rank (MRR)**.
 
-A gold passage in first place scores far more than one lower down. Moving from second to first adds 0.5; moving from tenth to ninth adds 0.01. That suits a reader who looks at the first passage and stops.
+This measure is useful for cases where the user looks mainly at the first passage. The first places count most: if the gold passage moves from second place to first, 0.5 is added; from tenth to ninth, only 0.01.
 
-It is close to the hit rate at 1: a question scores 1 exactly when it is a hit at 1, so the count of questions with reciprocal rank 1 equals the number of questions in Chapter 5's hit rate at 1 (a test checks this), but a miss at first place still scores something if the gold passage is near the top.
+It is similar to counting the questions with a gold passage in first place, as in Chapters 3 to 9: each of those questions scores 1. The difference is that a question with its first gold passage in second or third place is not counted as zero.
 
-In q2-30 the filtered search's first gold passage, wb13-mccarthy-space-time, is fourth: reciprocal rank 0.25. The other gold passages below it do not change the score.
+For example, for the question on real GDP growth and PPPs (question q2-30), the first gold passage in the filtered search, Paul McCarthy's passage on comparing countries and years (id wb13-mccarthy-space-time), is in fourth place, so the reciprocal rank is 0.25. The other gold passages below it do not change the score.
 
 ### 10.4.2 Code
 
@@ -166,27 +179,31 @@ def reciprocal_rank(found_ids, gold_ids, depth=DEPTH):
 
 ### 10.4.3 Annotations
 
-- `enumerate(..., start=1)` counts places from 1, as a reader does, so `1 / place` is 1 for first place.
-- The function returns as soon as it meets a gold passage. Later gold passages are never looked at.
+- `enumerate(..., start=1)` counts places from 1, as people do, so `1 / place` is 1 for first place.
+- The function stops at the first gold passage, so later ones have no effect.
 
 ## 10.5 Average precision
 
 ### 10.5.1 Principles
 
-**Average precision** looks at every gold passage, not just the first. At the place of each gold passage found, take the precision up to that place; add these up and divide by the number of gold passages, so a gold passage outside the first ten places adds 0.
+For **average precision**, every gold passage counts, not only the first. It is calculated in three steps:
 
-The mean over the questions is the **mean average precision (MAP)**. It is 1 only when every gold passage is ranked above every other passage.
+1. At the place of each gold passage found, calculate the precision up to that place.
+2. Add these numbers.
+3. Divide by the number of gold passages for the question. A gold passage outside the first ten places adds 0.
 
-q2-30 has four gold passages; the filtered search puts two of them at places 4 and 5.
+The average over the questions is the **mean average precision (MAP)**. It is 1 only if, for every question, all the gold passages come before all the others.
 
-| Gold passage found | Place | Gold passages so far | Precision at that place |
+For example, question q2-30 has four gold passages. In the filtered search, two of them are in places 4 and 5, and the other two are not in the first ten.
+
+| Gold passage found | Place | Gold passages found up to this place | Precision up to this place (0 to 1) |
 | --- | --- | --- | --- |
 | wb13-mccarthy-space-time | 4 | 1 | 1 ÷ 4 = 0.25 |
 | esa10-10.47 | 5 | 2 | 2 ÷ 5 = 0.40 |
 
-The two precisions add to 0.65. Divided by four gold passages, not two found, the average precision is 0.16; the two gold passages not found each count as 0.
+The two numbers add to 0.65. Divided by four, the number of gold passages for the question, the average precision is 0.16. This is low: the highest possible is 1.
 
-Average precision depends on order where precision at 3 does not. The lists a, b, x and x, a, b (gold a and b) both have precision at 3 of 0.67; their average precisions are 1.00 and 0.58.
+The order of the passages changes average precision, but not precision at 3. Suppose that a and b are gold and x is not. For the lists a, b, x and x, a, b, precision at 3 is 0.67 in both cases, but average precision is 1.00 for the first and 0.58 for the second.
 
 ### 10.5.2 Code
 
@@ -214,17 +231,17 @@ def average_precision(found_ids, gold_ids, depth=DEPTH):
 
 ### 10.5.3 Annotations
 
-- `gold_found / place` is the precision up to the current place, worked out only where a gold passage stands.
-- The total is divided by `len(gold_ids)`, every gold passage on the list. Dividing by the number found would give a search full marks for finding one gold passage of four, as long as it came first.
-- Some books cut the average at the depth and divide by the smaller of the depth and the number of gold passages. No question here has more than ten gold passages, so the two give the same figure.
+- `gold_found / place` is the precision up to the current place. It is calculated only at the place of a gold passage.
+- The total is divided by `len(gold_ids)`, the number of gold passages for the question, not the number found. Otherwise, a search that finds one gold passage of four, in first place, would score 1.
+- In some books, the total is divided by the smaller of the depth and the number of gold passages. No question here has more than ten gold passages, so the result is the same.
 
-## 10.6 Measuring every search
+## 10.6 Results for every search
 
 ### 10.6.1 Principles
 
-Each search returns its first ten passages for each of the 32 definition questions. The five measures are worked out per question and then averaged, so every question counts the same, whether it has one gold passage or four.
+The purpose of this section is to compare all the searches on the same questions. For each of the 32 definition questions, the first ten passages are taken from each search. The five measures are calculated for each question and then averaged, so that every question counts the same, whether it has one gold passage or four.
 
-Query expansion (Chapter 5) was only measured inside hybrid search. Here it is also measured on BM25 alone, to separate what the added names do from what fusion with semantic search does.
+In Chapter 5 (on hybrid search and the knowledge graph), query expansion was measured only inside hybrid search. Here it is also measured with BM25 alone, to show the effect of the added words (the preferred label and the aliases of each concept mentioned in the question) without semantic search.
 
 ### 10.6.2 Code
 
@@ -284,8 +301,8 @@ def build_searches(use_mode="non-commercial", questions=None, passages=None,
     """
     Every search from Chapters 3 to 9, as rank functions that return the
     first DEPTH passages. Query expansion appears twice: on BM25 alone, and
-    inside hybrid search. Pass earlier questions, corpus and saved files to
-    rebuild earlier figures.
+    inside hybrid search. With the earlier questions, corpus and saved
+    files, the earlier results can be calculated again.
 
     Example:
         searches, questions = build_searches()
@@ -324,17 +341,17 @@ def build_searches(use_mode="non-commercial", questions=None, passages=None,
 
 ### 10.6.3 Annotations
 
-- `measure_search` returns the means and the measures for each question. The means go in the table; the per-question figures are used in 10.7 and 10.8.
-- `build_searches` returns a dictionary of functions, one per search, each taking a question's text. The measuring code does not need to know how each search works.
-- `build_searches` takes the questions, the corpus and the saved files as inputs, so the searches can be rebuilt as they were on an earlier date (10.7). Without inputs it uses the current question bank and files.
-- `bm25_expanded` expands the question with the knowledge graph and gives the longer text to BM25 alone. Chapter 5's `HybridIndex` does the same for its keyword half, while its semantic half keeps the original question.
-- The filtered and reranked searches return the passages and the withheld list (Chapter 8); `[0]` keeps the passages.
+- `measure_search` returns the averages and the measures for each question. The averages are in the table in 10.6.4; the measures for each question are used in 10.7 and 10.8.
+- The result of `build_searches` is a dictionary with one function for each search. Each function takes the text of a question, so every search is measured with the same code.
+- `build_searches` takes the questions, the corpus and the saved files as inputs, so the searches can also be measured with the earlier versions of the gold passages (10.7). Without inputs, the current question bank and files are used.
+- `bm25_expanded` expands the question with the knowledge graph and uses the longer text with BM25 alone. In `HybridIndex` (Chapter 5), the same is done for the keyword search, while the original question is used for the semantic search.
+- The filtered and reranked searches return the passages and the list of withheld passages (Chapter 8); `[0]` keeps the passages.
 
 ### 10.6.4 Results
 
-The five measures, corpus and gold lists of 28 October 2026 with supporting passages counted, non-commercial use for the last two rows. Hits from earlier chapters are shown for comparison.
+Averages for the 32 definition questions. Higher is better; 1 is the highest for each measure, but it cannot always be reached (last row). Supporting passages are counted. The last two searches are for non-commercial use.
 
-| Search | Precision at 3 | Recall at 3 | F1 at 3 | MRR | MAP | Hit rate at 1, 3, 10 (number of questions) |
+| Search | Precision at 3 | Recall at 3 | F1 at 3 | MRR | MAP | Questions with a gold passage in first place, the top three, the top ten |
 | --- | --- | --- | --- | --- | --- | --- |
 | BM25 (Chapter 3) | 0.41 | 0.72 | 0.50 | 0.87 | 0.76 | 26, 30, 31 |
 | BM25 + query expansion | 0.40 | 0.73 | 0.49 | 0.80 | 0.68 | 22, 28, 32 |
@@ -345,49 +362,56 @@ The five measures, corpus and gold lists of 28 October 2026 with supporting pass
 | Reranked, pool of 10 (Chapter 9) | 0.45 | 0.78 | 0.54 | 0.88 | 0.74 | 26, 30, 32 |
 | *Highest possible* | *0.61* | *0.98* |  | *1.00* | *1.00* | *32, 32, 32* |
 
-Filtered search in commercial use scores 0.32, 0.53, 0.38, 0.65 and 0.50. Most of the drop is the filters, not the search: eight questions keep no gold passage in commercial use (Chapter 8), and every withheld gold passage counts as missed (10.2).
+In commercial use, the results of the filtered search are lower: precision 0.32, recall 0.53, F1 0.38, MRR 0.65 and MAP 0.50. This is mainly because of the filters. Eight questions have no gold passage left (Chapter 8, on filters), and they count as zero. On the other 24 questions, the results are close to those for non-commercial use: for example, the MRR is 0.87 in both.
 
 ### 10.6.5 What the table shows
 
-- **Hybrid search with query expansion finds the most gold passages.** It has the highest precision, recall and F1 at 3. Filtered search, the one the app uses, is close behind on all three.
-- **The measures rank the searches differently.** Hybrid search has the highest MRR (0.90) and shares the highest MAP with BM25 (0.76); BM25 has the lowest recall at 3. Semantic search finds more gold in the first three than BM25 but puts it first less often (MRR 0.76). Which search is "best" depends on the measure, so the measure is chosen before the comparison.
-- **Query expansion on BM25 alone lowers MRR and MAP.** It lowers precision from 0.41 to 0.40, raises recall by 0.01, and lowers MRR from 0.87 to 0.80 and MAP from 0.76 to 0.68. It costs first place on six questions: q2-01, q2-06, q2-08, q2-11, q2-17 and q2-25.
-- **Inside hybrid search the same expansion raises recall at 3.** Recall at 3 rises from 0.74 to 0.81, but MRR falls from 0.90 to 0.86. Semantic search uses the original question, so the ranking changes less; the added names bring in further gold passages.
-- **The reranker lowers recall slightly and raises MRR and MAP** (recall 0.79 to 0.78, MRR 0.87 to 0.88, MAP 0.73 to 0.74), which agrees with Chapter 9: one more first place, one question fewer in the top three.
-- **There is room left.** The best precision at 3, 0.46, is three-quarters of the 0.61 cap; the best recall, 0.81, is 0.17 short of the 0.98 cap.
+- **The most gold passages are found with hybrid search and query expansion.** It has the highest precision, recall and F1. The filtered search, which is used in the demonstration version, is close behind on all three.
+- **Which search is best depends on the measure.** Hybrid search has the highest MRR (0.90) and, with BM25, the highest MAP (0.76). But BM25 has the lowest recall. With semantic search, more gold passages are in the top three than with BM25, but fewer are in first place. Therefore, choose the measure before comparing the searches. If the first three passages are sent to a language model, recall at 3 matters most, because the model is instructed to use only those passages (Chapter 11, on prompts).
+- **Adding query expansion to BM25 alone makes the order worse.** MRR falls from 0.87 to 0.80 and MAP from 0.76 to 0.68; precision and recall hardly change. A gold passage is lost from first place for six questions (q2-01, q2-06, q2-08, q2-11, q2-17 and q2-25) and gained for two (q2-15 and q2-24).
+- **Adding query expansion to hybrid search raises recall.** Recall rises from 0.74 to 0.81, because more gold passages are found with the added words, but MRR falls from 0.90 to 0.86. The original question is still used for semantic search, so the order changes less than with BM25 alone.
+- **Reranking makes almost no difference.** Recall changes from 0.79 to 0.78, MRR from 0.87 to 0.88 and MAP from 0.73 to 0.74. This agrees with Chapter 9 (on reranking).
+- **The results could still be better.** The best precision, 0.46, is three-quarters of the highest possible (0.61). The best recall, 0.81, is 0.17 below the highest possible (0.98).
 
 ### 10.6.6 Why query expansion lowers MRR and MAP for BM25
 
-Expansion adds the other names of every concept the question names (Chapter 5). When the question's main subject is not its concept, the added names become most of the question's words, so BM25 scores passages about the concept above passages about the subject.
+With query expansion, words are added to the question: the preferred label and the aliases of each concept mentioned in it (Chapter 5, on hybrid search and the knowledge graph). This can be a disadvantage if the question is mainly about something else. The added words are then most of the words in the question, and with BM25, passages about the concept score higher than passages about the subject of the question.
 
-For q2-17, "Why are GDP estimates revised?", the knowledge graph finds GDP and adds "gross domestic product GDP domestic product". The question now has four words about GDP and one about revision, and BM25 ranks passages about GDP first; the first gold passage drops from first to seventh.
+For example, "Why are GDP estimates revised?" (question q2-17) is about revisions. The words added are "gross domestic product GDP domestic product". The question now has more words about GDP than about revisions, and passages about GDP come first. The first gold passage falls from first place to seventh.
 
-q2-11 ("How precise are PPPs?") follows the same pattern: the added names of PPP add more to each passage's score than "precise" does, and the gold passage drops to third. q2-08 ("What is a purchasing power parity?") gains the same names, and ppp23-1.13, a distractor on comparisons before PPPs existed, moves above the gold passage. For q2-06 the added words "export prices relative to import prices" give the ESA passage on real income a higher score than the SNA definition. q2-25 drops to third: its expansion adds 14 words, the names of real GDI and GNI, and passages on GNI move up. For q2-01 ("What is consumption of fixed capital?") the expansion adds "depreciation (2025 SNA)", a name merged into consumption of fixed capital at the A6 rerun on 9 December 2026, and the 2025 SNA passage sna25-A4.10, which is not gold, moves above the gold passage esa10-3.139.
+A gold passage also falls from first place for the other five questions. First place is best.
 
-Expansion raises the gold passage where it uses a name the question does not. For q2-21 ("Are remittances part of national income?") it adds "current transfers between households", the words that open the ESA definition esa10-4.129; that passage rises from ninth place to second, and recall at 3 rises from 0.50 to 1.00.
+| Question | Words added | Place of the first gold passage before query expansion | Place after query expansion |
+| --- | --- | --- | --- |
+| q2-01, consumption of fixed capital | 12, such as "CFC", "wear and tear" and "depreciation (2025 SNA)" | 1 | 2 |
+| q2-06, terms of trade | 9, such as "export prices relative to import prices" | 1 | 2 |
+| q2-08, purchasing power parity | 8, such as "PPP" and "purchasing power parities" | 1 | 2 |
+| q2-11, how precise PPPs are | the same 8 | 1 | 3 |
+| q2-25, real gross domestic income | 14, the preferred labels and aliases of real GDI and GNI | 1 | 3 |
 
-## 10.7 How the figures depend on the gold lists
+Query expansion raises a gold passage if some of the added words are in the passage but not in the question. For question q2-21 ("Are remittances part of national income?"), the added words include "current transfers between households", the words at the start of the definition of these transfers in ESA 2010 (id esa10-4.129). That passage rises from ninth place to second, and recall at 3 rises from 0.50 to 1.00.
+
+## 10.7 How gold passages affect the results
 
 ### 10.7.1 Principles
 
-The gold lists changed twice, and each change was recorded in the code with its date. Running the same searches on each set of lists shows how much a figure depends on the lists rather than on the search.
+The purpose of this section is to show how much the results depend on which passages are marked as gold. The gold passages in this book were corrected twice. Here, the same searches are measured with each version.
 
-- **26 October 2026.** Four passages were added to four gold lists, after the reranker put them first (9.6.3); each was already gold for a neighbouring question.
-- **27 October 2026.** A first attempt to check the lists used **pooling**: the first three passages of each of the seven searches, 134 not yet gold, were judged. Only 6 were judged gold, and 123 of the 134 were already gold for another question. Pooling cannot offer a passage that no search ranks high, and it lets the search rankings set what gets checked. So every passage was then judged against every question instead. q2-03 was reworded, because the corpus did not answer the old question.
-- **28 October 2026.** Four judgements were revised (q2-03, q2-12, q2-17, q2-22), and sna25-11.238 was added to the corpus, so q2-03 has a gold passage the edition filter keeps (Chapter 8). Against the lists of 26 October, 12 gold lists changed: 12 passages left them and 3 joined. Three of the four additions of 26 October stayed only as supporting passages.
+- **Second version.** Four passages were added to the first version, because they came first after reranking and stated all or part of the expected answer.
+- **Final version.** Every passage was judged against every question. Before this, a quicker method, **pooling**, was tried: only the first three passages from each search were judged. It has a disadvantage: a passage that is not ranked high by any search is not judged. After the full judging, the gold passages had changed for 12 of the 32 questions: 12 passages were taken out and 3 were added. Three of the four passages added in the second version are now only supporting passages. One question (q2-03) was reworded, because it could not be answered from the corpus, and one passage was added to the corpus for it.
 
-| Question | Passage added on 26 October | 28 October |
+| Question | Passage added in the second version | In the final version |
 | --- | --- | --- |
-| q2-15 | esa10-10.22: chained volumes do not add up | Supporting |
-| q2-17 | qna17-10.48: early estimates must be revised | Gold |
-| q2-24 | bea-ch2-ndp-gni: the BEA definition of net domestic product | Supporting |
-| q2-31 | sna25-16.95: hours worked assume every hour is of the same quality | Supporting |
+| q2-15 | esa10-10.22: chained volumes do not add up | Supporting passage |
+| q2-17 | qna17-10.48: early estimates must be revised | Gold passage that answers the question by itself |
+| q2-24 | bea-ch2-ndp-gni: the BEA definition of net domestic product | Supporting passage |
+| q2-31 | sna25-16.95: hours worked assume every hour is of the same quality | Supporting passage |
 
-That gives four sets of lists: before 26 October, 26 October, 28 October with supporting passages (the lists used in 10.6), and 28 October with gold passages only.
+Therefore, there are four sets of results: with the first version, the second version, the final version (used in the rest of the book), and the final version without supporting passages. In the code, the versions have dates: the second version is of 26 October 2026 and the final version of 28 October 2026. Most of the changes for the final version were made on 27 October, so that date is in the names of the constants.
 
 ### 10.7.2 Code
 
-`ragbook/ch10_evaluation.py`, the constants that record each revision and the files and corpus of 26 October, and the functions `corpus_of_26_october`, `earlier_gold_lists`, `gold_lists_of_26_october` and `gold_only`
+`ragbook/ch10_evaluation.py`, the constants with the changes in each version, the files and the corpus of the second version, and the functions `corpus_of_26_october`, `earlier_gold_lists`, `gold_lists_of_26_october` and `gold_only`
 
 ```python
 ADDED_26_OCTOBER = {
@@ -418,8 +442,8 @@ REMOVED_27_OCTOBER = {
     "q2-30": ["esa10-10.22", "wb13-mccarthy-ipd"],
 }
 # q2-03 was replaced the same day: the corpus did not answer the old question.
-# On 28 October one passage was added to the corpus for it, and q2-12's check
-# lost a clause no passage supports.
+# On 28 October one passage was added to the corpus for it, and a clause that
+# is not supported by any passage was taken out of q2-12's check.
 REPLACED_27_OCTOBER = {
     "q2-03": {
         "question": "Is depletion of natural resources a cost of production?",
@@ -449,10 +473,10 @@ def corpus_of_26_october():
 ```python
 def earlier_gold_lists(questions, added=ADDED_26_OCTOBER, removed=None, replaced=None):
     """
-    Copies of the questions as they were before one revision of the gold
-    lists: passages it added are taken out, passages it removed are put
-    back, and replaced questions get their old wording. The questions passed
-    in are not changed.
+    Copies of the questions as they were before one correction of the gold
+    passages: added passages are taken out, removed passages are put back,
+    and reworded questions get their old wording. The questions passed in
+    are not changed.
 
     Example:
         lists_26 = earlier_gold_lists(load_questions(), ADDED_27_OCTOBER,
@@ -477,7 +501,7 @@ def earlier_gold_lists(questions, added=ADDED_26_OCTOBER, removed=None, replaced
 
 ```python
 def gold_lists_of_26_october(questions):
-    """The gold lists of 26 October 2026, rebuilt from the current ones."""
+    """The questions with the gold passages of 26 October 2026, made from the current ones."""
     earlier = earlier_gold_lists(questions, ADDED_27_OCTOBER, REMOVED_27_OCTOBER, REPLACED_27_OCTOBER)
     for question in earlier:
         question["supporting_passages"] = []
@@ -505,16 +529,16 @@ def gold_only(questions):
 
 ### 10.7.3 Annotations
 
-- `dict(question)` makes a copy, so the question bank in memory keeps the current lists. A test checks this.
-- The changes are written in the code, with the date in the name, rather than read from an old copy of the question bank. The earlier lists can be rebuilt from the current file alone.
-- `earlier_gold_lists` undoes one revision: it takes out what the revision added, puts back what it removed, and restores reworded questions. Applied twice, it rebuilds the lists before 26 October.
-- The saved embeddings and reranker scores are filed by question and passage, so the reworded q2-03 and the added passage needed new ones. The files of 26 October are kept under dated names, and `build_searches` uses them, with `corpus_of_26_october`, for the earlier lists.
+- `dict(question)` makes a copy, so that the question bank itself is not changed. A test checks this.
+- The changes between versions are recorded in the code. Therefore, the earlier versions can be made again from the current question bank, without keeping old copies of it.
+- With `earlier_gold_lists`, one correction is reversed: added passages are taken out, removed passages are put back, and a reworded question gets its old wording. If it is used twice, the result is the first version.
+- The embeddings and the scores of the reranking model are saved for each question and passage. For the earlier versions, the older saved files are used.
 
 ### 10.7.4 Results
 
-MRR, MAP and hit rate at 1 (number of questions) on the four sets of lists:
+Each cell has three results for the 32 definition questions: MRR, MAP, and the number of questions with a gold passage in first place. Higher is better for all three.
 
-| Search | Before 26 Oct | 26 Oct | 28 Oct | 28 Oct, gold only |
+| Search | First version | Second version | Final version | Final version without supporting passages |
 | --- | --- | --- | --- | --- |
 | BM25 | 0.85, 0.70, 24 | 0.88, 0.73, 26 | 0.87, 0.76, 26 | 0.83, 0.72, 24 |
 | BM25 + query expansion | 0.81, 0.67, 23 | 0.83, 0.69, 24 | 0.80, 0.68, 22 | 0.75, 0.66, 20 |
@@ -524,11 +548,11 @@ MRR, MAP and hit rate at 1 (number of questions) on the four sets of lists:
 | Filtered | 0.86, 0.71, 25 | 0.91, 0.74, 27 | 0.87, 0.73, 25 | 0.82, 0.70, 23 |
 | Reranked, pool of 10 | 0.83, 0.67, 24 | 0.91, 0.72, 28 | 0.88, 0.74, 26 | 0.79, 0.67, 22 |
 
-At first place the reranker against the filtered search is 24 against 25, then 28 against 27, then 26 against 25, then 22 against 23. Chapter 9's verdict at first place depends on which lists are used.
+For example, compare the filtered search with and without reranking. The number of questions with a gold passage in first place is 24 after reranking and 25 before with the first version; then 28 and 27, 26 and 25, and 22 and 23. Which search is ahead changes with the version of the gold passages.
 
-Average precision for the five questions with supporting passages, with and without them:
+The next table shows the average precision (0 to 1; higher is better) for the five questions with supporting passages, when these are counted and when they are not.
 
-| Question | Filtered, with | Filtered, gold only | Reranked, with | Reranked, gold only |
+| Question | Filtered search, supporting passages counted | Filtered search, not counted | After reranking, supporting passages counted | After reranking, not counted |
 | --- | --- | --- | --- | --- |
 | q2-05 | 0.50 | 0.00 | 0.50 | 0.00 |
 | q2-15 | 0.76 | 1.00 | 1.00 | 0.33 |
@@ -536,29 +560,32 @@ Average precision for the five questions with supporting passages, with and with
 | q2-24 | 0.38 | 0.23 | 0.66 | 0.27 |
 | q2-31 | 0.83 | 0.33 | 1.00 | 0.50 |
 
-### 10.7.5 What the revisions show
+### 10.7.5 What the results show
 
-- **MRR falls on the lists of 28 October for every search but hybrid search, which stays at 0.90.** The lists of 26 October credited passages on neighbouring topics; reading each passage against each question removed most of them. MAP rises for BM25, hybrid search and the reranker, which rank the remaining gold passages higher.
-- **The reranker's gain comes from supporting passages.** It puts supporting passages first for q2-15 and q2-24. Counting them, it leads the filtered search by one first place; without them, it trails by one.
-- **Adding a gold passage can lower a score.** For q2-15 the filtered search has the passage that answers the question first, and the supporting passages lower. Counting them, its average precision falls from 1.00 to 0.76.
-- **The order of the searches changes.** On the lists of 26 October the filtered and reranked searches had the highest MRR; on those of 28 October hybrid search has. Semantic search is last by MAP on all four sets.
-- **Small differences are not findings.** A change of 0.03 in MAP from a few passages on 32 questions is the same size as most of the gaps between searches in 10.6.
+- **The order of the searches changes.** With the second version, the filtered search and the reranked search have the highest MRR (0.91). With the final version, it is hybrid search (0.90).
+- **The small gain from reranking depends on supporting passages.** After reranking, a supporting passage is first for questions q2-15 and q2-24. If supporting passages are not counted, there is no gain (22 against 23).
+- **If a gold passage is added, a score can fall.** For question q2-15, the passage that answers the question is first in the filtered search, and the two supporting passages are lower. If they are counted, the average precision is 0.76, not 1.00.
+- **Small differences between searches should not be relied on.** A few changes to the gold passages can change MAP by 0.03. This is as large as about half of the differences between searches in 10.6.
 
-### 10.7.6 Making gold lists that do not favour one search
+### 10.7.6 How to choose gold passages fairly
 
-1. **Write the lists before measuring.** The 26 October revision was made after measuring and is recorded as such here.
-2. **Judge every passage against every question, when the corpus allows.** At 57 passages that is one reading of each passage. Large test collections such as TREC cannot do this and use pooling instead; the pool here showed its limit, as most of what it offered was already gold for another question.
-3. **Record each change with its date and rule.** `ADDED_26_OCTOBER` and the records of 27 and 28 October keep every earlier set of lists recoverable, so all four sets of figures can be shown, as here.
+1. **Choose the gold passages before measuring.** If they are changed later, say so when the results are reported.
+2. **Judge every passage against every question, if there are few enough passages.** A set of documents, a set of questions, and a judgement of which documents answer each question are together called a **test collection**. The corpus, the definition questions and the gold passages in this book are a small one, with 57 passages, so every passage could be judged.
+    1. A large test collection may have hundreds of thousands of documents, too many to judge for every question. Examples are the collections of TREC, the Text Retrieval Conference, run by NIST, the standards institute of the United States.
+    2. There, pooling is used: the first documents from many different searches are put together, and only those are judged. This is different from the pool in Chapter 9 (on reranking).
+    3. The disadvantage is that a document that is not ranked high by any search is not judged, and it is counted as not relevant.
+    4. For example, suppose that three searches are used and the first ten documents from each are judged. For each question, at most 30 documents are judged, however large the collection is. If the best document is in place 11 or lower in all three searches, it is not judged.
+3. **Record each change, with its date and reason,** so that earlier results can be calculated again.
 
 ## 10.8 Is one search better than another?
 
 ### 10.8.1 Principles
 
-A MAP 0.01 higher can come from one question much better, or ten slightly better and nine slightly worse. So two searches are also compared question by question: on how many questions is A better, worse, or the same?
+The purpose of this section is to show how to judge whether one search is really better than another. An average can hide a lot. If the MAP of one search is higher by 0.01, it may be much better on one question, or slightly better on ten and slightly worse on nine. Therefore, two searches are also compared question by question: on how many does the first score higher, lower or the same?
 
-The **sign test** asks whether such a split could be chance. Suppose the two searches were equally good: each question where they differ would then be like a coin toss. The test gives the chance of a split at least as uneven as the one seen; a small chance, such as 0.05 or below, suggests a real difference.
+The **sign test** is used to judge whether such a difference could be due to chance. Suppose that the two searches are equally good. Then, for each question on which they differ, either is as likely to score higher, as with the toss of a coin. The result of the test is the probability of a difference at least as large as the one found, if the two searches are equally good. If it is small, usually below 0.05, chance is an unlikely explanation.
 
-With 32 questions the test can only detect large differences. If 16 questions differ, one search must score higher on 13 and lower on 3 before the chance falls below 0.05; at 12 to 4 it is 0.08.
+With only 32 questions, a difference has to be large to be clear. For example, if two searches differ on 16 questions, one has to score higher on at least 13 of them for the probability to be below 0.05. With 12, it is 0.08.
 
 ### 10.8.2 Code
 
@@ -592,13 +619,13 @@ def compare_by_question(by_question_a, by_question_b, measure="ap"):
 ```python
 def sign_test(better, worse):
     """
-    The chance of a split at least this uneven if each search were equally
-    likely to score higher on each question that is not a tie (two-sided
-    sign test).
+    The probability of a difference at least this large if each search were
+    equally likely to score higher on each question that is not a tie
+    (two-sided sign test).
 
     Example:
         sign_test(8, 1)
-        returns 0.039: a split of 8 to 1 happens about 4 times in 100 by chance
+        returns 0.039: a result of 8 to 1 happens about 4 times in 100 by chance
         sign_test(3, 2)
         returns 1.0
     """
@@ -615,78 +642,68 @@ def sign_test(better, worse):
 ### 10.8.3 Annotations
 
 - `math.isclose` treats two scores as equal if they differ only in the last digits of the computer's arithmetic, so a tie is not counted as a higher score.
-- Ties are left out of the test: they say nothing about which search is better.
-- `math.comb(differ, higher)` is the number of ways to choose `higher` questions out of `differ`. Adding these from 0 up to the smaller count, and dividing by 2 to the power `differ`, gives the chance of a split that uneven in one direction; doubling covers either direction.
+- Questions on which both searches score the same are left out of the test, because they do not show which search is better.
+- `math.comb(differ, higher)` is the number of ways to choose `higher` questions out of `differ`. These numbers are added from 0 up to the smaller count and divided by 2 to the power `differ`. The result is doubled, because the difference could be in either direction.
 - The test counts the questions on which each search scores higher, not by how much, so one large gain counts the same as one small one.
 
 ### 10.8.4 Results
 
-Average precision, question by question, corpus and gold lists of 28 October:
+Number of questions, by average precision. A probability below 0.05 would be evidence of a difference.
 
-| Comparison | A better | A worse | Same | Sign test |
+| Comparison | First search scores higher | First search scores lower | Same | Probability (sign test) |
 | --- | --- | --- | --- | --- |
 | BM25 + query expansion against BM25 | 8 | 11 | 13 | 0.65 |
 | Hybrid search against BM25 | 8 | 6 | 18 | 0.79 |
 | Hybrid search + query expansion against hybrid search | 8 | 9 | 15 | 1.00 |
 | Reranked, pool of 10, against filtered | 8 | 7 | 17 | 1.00 |
 
-No comparison is clear. Each pair of searches differs on about half the questions, and on those each search scores higher on close to half.
+There is no clear evidence in any of the four comparisons that one search is better than the other. Each pair of searches differs on about half of the questions, and on those, each scores higher about equally often.
 
-The means in 10.6 still describe these 32 questions correctly. What 32 questions cannot show is that one search would be better on new questions; the decisions in Chapters 5, 8 and 9 depend on what the searches do, and on cost, as much as on these figures.
+The averages in 10.6 are correct for these 32 questions. But 32 questions are too few to show which search would be better on new ones. This is why the choices in Chapters 5 (on hybrid search), 8 (on filters) and 9 (on reranking) were also based on other reasons: licences and editions must be respected, and time and cost should be low. In a full-scale production version, the test should be repeated with many more questions, collected from each type of likely user.
 
 ## 10.9 Tests, glossary and links
 
 ### 10.9.1 Tests
 
-The file `tests/test_ch10_evaluation.py` has 20 tests. None needs a model. Run them with `python -m pytest tests/test_ch10_evaluation.py -v`.
+The file `tests/test_ch10_evaluation.py` has 21 tests. They can be run without a model. Run them with `python -m pytest tests/test_ch10_evaluation.py -v`.
 
-| Test | What it proves |
+| Test | What is checked |
 | --- | --- |
-| Precision and recall | Hand-worked values on short lists of letters |
-| Recall cap | With four gold passages, recall at 3 stops at 0.75 |
-| F1 | Hand-worked values; 0 when both inputs are 0 |
-| Reciprocal rank | 1, 0.5, and 0 when the gold passage is past the depth |
-| Average precision | Hand-worked values, including gold passages not found |
-| Order | Order changes average precision, not precision at 3 |
-| Range | Every measure stays between 0 and 1 |
-| Sign test | Hand-worked chances, including 8 to 1 and no games |
-| Ties | Equal scores are counted as ties, not as higher scores |
-| Earlier gold lists | Rebuilt without changing the question bank |
-| Revision of 27 October | Rebuilds the lists of 26 October, including the old q2-03; 71, 62 and 56 gold passages |
-| MRR and hit rate at 1 | Questions with reciprocal rank 1 = the number of questions in Chapter 5's hit rate at 1, for every search |
-| Recall and hit rate at 3 | Questions with recall above 0 = the number of questions in the hit rate at 3, for every search |
-| Results, 28 October | The table in 10.6.4 |
-| Results, gold only | The last column of 10.7.4 |
-| Results, 26 October | The 26 October column of 10.7.4 |
-| Results, before 26 October | The first column of 10.7.4 |
-| Commercial use | 0.32, 0.53, 0.38, 0.65, 0.50 |
-| Query expansion on BM25 | First place lost on q2-01, q2-06, q2-08, q2-11, q2-17, q2-25; 8 better, 11 worse, 13 the same |
-| No clear comparison | The four splits of 10.8.4 and their sign tests, each above 0.05 |
+| Precision and recall | The results are the same as those calculated by hand on short lists of letters. |
+| Highest possible recall | With four gold passages, recall at 3 is at most 0.75. |
+| F1 | The results are the same as those calculated by hand, and F1 is 0 when precision and recall are both 0. |
+| Reciprocal rank | The result is 1 for first place, 0.5 for second place, and 0 if the gold passage is below the last place counted. |
+| Average precision | The results are the same as those calculated by hand, also when some gold passages are not found. |
+| Order of the passages | If the same passages are in a different order, average precision changes but precision at 3 does not. |
+| Range | Every measure is between 0 and 1. |
+| Sign test | The probabilities are the same as those calculated by hand, for example for 8 against 1, and the result is 1 if there are no differences. |
+| Equal scores | Questions with equal scores are counted as the same, not as higher. |
+| First version of the gold passages | It can be made again, and the question bank is not changed. |
+| Second version of the gold passages | It can be made again, with the old wording of q2-03. There are 71 gold passages in the second version, 62 in the final version, and 56 without supporting passages. |
+| Reciprocal rank and first place | For every search, the number of questions with a reciprocal rank of 1 is the number with a gold passage in first place, counted with the code of Chapter 5. |
+| Recall and the top three | For every search, the number of questions with recall above 0 is the number with a gold passage in the top three, counted with the code of Chapter 5. |
+| Results, final version | The five measures in the table in 10.6.4 are correct. |
+| Results, without supporting passages | The MRR and MAP in the last column of the first table in 10.7.4 are correct. |
+| Results, second version | The MRR and MAP in the column "Second version" in 10.7.4 are correct. |
+| Results, first version | The MRR and MAP in the column "First version" in 10.7.4 are correct. |
+| Commercial use | The five results for all 32 questions are correct: 0.32, 0.53, 0.38, 0.65 and 0.50. |
+| Commercial use, questions with a gold passage left | There are 24 such questions, and their five results are correct: 0.43, 0.70, 0.51, 0.87 and 0.67. |
+| Query expansion with BM25 | A gold passage is lost from first place for q2-01, q2-06, q2-08, q2-11, q2-17 and q2-25, and gained for q2-15 and q2-24. |
+| Comparisons of two searches | The counts and probabilities in the table in 10.8.4 are correct, and every probability is above 0.05. |
 
-The first eleven tests check the code on hand-worked cases and the gold-list records. The two hit tests tie this chapter to Chapter 5's counts; the last seven check the results.
+The first eleven tests check the code and the versions of the gold passages. The next two check that the results agree with the counts in Chapter 5. The last eight check the results in this chapter.
 
-### 10.9.2 Glossary additions
+### 10.9.2 Glossary
 
-| Term | Meaning |
-| --- | --- |
-| Gold list | The gold passages of one question |
-| Supporting passage | A passage that states part of a question's expected answer but does not answer the question by itself; counted in the gold list and named separately |
-| Distractor | A corpus passage that is gold for no question |
-| Precision at 3 | The share of the first three passages returned that are gold |
-| Recall at 3 | The share of a question's gold passages found in the first three places |
-| F1 | One score that combines precision and recall and is low if either is low: 2 × precision × recall ÷ (precision + recall) |
-| Reciprocal rank | 1 divided by the place of the first gold passage; 0 if none is in the first ten |
-| Mean reciprocal rank (MRR) | The mean of the reciprocal ranks over the questions |
-| Average precision | The precision at each gold passage found, added up and divided by the number of gold passages |
-| Mean average precision (MAP) | The mean of the average precisions over the questions |
-| Sign test | A test of whether the split of questions on which each of two searches scores higher could be chance |
-| Pooling | Judging the top passages of several searches together, so no search's choices are checked more than another's |
-
-"Recall (of a near-neighbour search)" in Chapter 7 (7.3.1) is a different measure. The twelve rows are also in the glossary.
+Terms are defined in the [glossary](appB_glossary.md). Distractor, precision, recall, F1, reciprocal rank, average precision, pooling and test collection are explained where they are first used.
 
 ### 10.9.3 Links
 
 - [Manning, Raghavan and Schütze, *Introduction to Information Retrieval*, "Evaluation of ranked retrieval results"](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)
 - [TREC: relevance judgements, made by pooling](https://trec.nist.gov/data/reljudge_eng.html)
+- [Voorhees (2007), "TREC: Continuing Information Retrieval's Tradition of Experimentation"](https://cacm.acm.org/?p=990)
+- [NIST, *The First Text REtrieval Conference (TREC-1)*: relevance judgements](https://www-nlpir.nist.gov/projects/irlib/pubs/sp500207/sp500207_text/01_009.txt)
+- [Dixon and Mood (1946), "The Statistical Sign Test"](https://doi.org/10.2307/2280577)
+- [Hemelrijk (1952), "A theorem on the sign test when ties are present"](https://ir.cwi.nl/pub/8262/8262D.pdf)
 - [Python `math.comb` and `math.isclose`](https://docs.python.org/3/library/math.html)
 - [Chapter 10 code on GitHub](https://github.com/lavanito/python-rag-textbook/blob/main/ragbook/ch10_evaluation.py)

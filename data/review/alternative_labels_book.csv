@@ -1,16 +1,28 @@
 file,label,concept,preferred_label
 book/appA_knowledge_graph.md,depreciation (2025 SNA),consumption_of_fixed_capital,consumption of fixed capital
+book/ch02_minimal_pipeline.md,GNI*,modified_gni,modified GNI (Ireland)
 book/ch02_minimal_pipeline.md,national income,gni,gross national income
+book/ch03_keyword_search.md,chained-dollar,chained_dollars,chained dollars (BEA)
 book/ch03_keyword_search.md,labour input,hours_worked,total hours worked
+book/ch03_keyword_search.md,national income,gni,gross national income
+book/ch03_keyword_search.md,national income,gni,gross national income
+book/ch04_semantic_search.md,national income,gni,gross national income
 book/ch05_hybrid_search.md,real GDI,real_gdi,real gross domestic income (SNA)
 book/ch06_chunking.md,spending shares,spending_components,GDP by spending component (stand-in: household consumption share)
 book/ch08_filters.md,depletion,depletion,depletion of natural resources
 book/ch09_reranking.md,depletion,depletion,depletion of natural resources
 book/ch09_reranking.md,depletion,depletion,depletion of natural resources
+book/ch09_reranking.md,estimated,flag_nowcast,nowcast
 book/ch09_reranking.md,national income,gni,gross national income
+book/ch09_reranking.md,national income,gni,gross national income
+book/ch10_evaluation.md,purchasing power parity,ppp,purchasing power parities
 book/ch10_evaluation.md,real GDI,real_gdi,real gross domestic income (SNA)
+book/ch11_prompts.md,Chinese,china,China
 book/ch11_prompts.md,Irish,ireland,Ireland
 book/ch11_prompts.md,Irish,ireland,Ireland
+book/ch11_prompts.md,Irish,ireland,Ireland
+book/ch11_prompts.md,Irish,ireland,Ireland
+book/ch11_prompts.md,depletion,depletion,depletion of natural resources
 book/ch11_prompts.md,real GDI,real_gdi,real gross domestic income (SNA)
 book/ch12_routing.md,Japanese,japan,Japan
 book/ch12_routing.md,estimated,flag_nowcast,nowcast
@@ -18,6 +30,9 @@ book/ch13_model_tool.md,GDP per hour worked,gdp_per_hour,real GDP per hour worke
 book/ch13_model_tool.md,GDP per hour worked,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
 book/ch13_model_tool.md,GDP per hour worked,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
 book/ch13_model_tool.md,USA,united_states,United States
+book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
+book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
+book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast

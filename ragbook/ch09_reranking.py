@@ -4,10 +4,11 @@ Chapter 9 — Reranking
 What this file does
     Searches in two stages. The first stage is Chapter 8's filtered hybrid
     search: quick, and it returns a pool of candidate passages, more than
-    the answer needs. The second stage, the reranker, reads the question and
-    each candidate passage together and gives each pair a relevance score;
-    the pool is then sorted by that score. The reranker is a small
-    cross-encoder that runs on the computer's main processor (CPU). The
+    are used in the answer. In the second stage, the question and each
+    candidate passage are given to the reranking model together, and each
+    pair gets a relevance score; the pool is then sorted by that score. The
+    reranking model is a small cross-encoder that runs on the computer's main
+    processor (CPU). The
     chapter measures first place, top three and top ten against Chapter 8.
 
 Inputs
@@ -16,10 +17,10 @@ Inputs
     (data/embeddings/all-MiniLM-L6-v2.npz) and the knowledge graph.
 
 Outputs
-    Reranked lists of passages; the reranker's score for every pair of
+    Reranked lists of passages; the reranking model's score for every pair of
     definition question and passage, saved to
     data/reranker/ms-marco-MiniLM-L6-v2.npz, so later chapters and the
-    tests can use the scores without running the model.
+    tests can use the scores without running the reranking model.
 
 Used by
     Chapter 10 (measuring retrieval) and Chapter 11 (prompts and settings).
@@ -33,10 +34,11 @@ Uses
 
 Run the worked example
     python -m ragbook.ch09_reranking --score
-        Loads the model, scores every pair and saves the scores. The first
-        run downloads the model (about 90 MB) from Hugging Face.
+        Loads the reranking model, scores every pair and saves the scores. The
+        first run downloads it (about 90 MB) from Hugging Face.
     python -m ragbook.ch09_reranking
-        Reads the saved scores, so it needs no model and no internet.
+        Reads the saved scores, so it can be run without the reranking model
+        or the internet.
 """
 
 import sys
@@ -63,8 +65,9 @@ def load_reranker(model_name=RERANKER_NAME):
     """
     Load the cross-encoder on the computer's main processor (CPU).
 
-    The first call downloads the model from Hugging Face and keeps a copy;
-    later calls use the copy and need no internet connection.
+    The first call downloads the reranking model from Hugging Face and keeps
+    a copy; later calls use the copy and can be made without an internet
+    connection.
 
     Example:
         reranker = load_reranker()
@@ -77,11 +80,11 @@ def load_reranker(model_name=RERANKER_NAME):
 def model_scorer(reranker):
     """
     A function that scores a list of passages against one question with the
-    model.
+    reranking model.
 
-    Each score is the model's raw output for the pair: any number, positive
-    or negative; the larger, the more relevant the model judges the passage.
-    Only the order of the scores matters.
+    Each score is the reranking model's raw output for the pair: any number,
+    positive or negative; the larger, the more relevant the passage is,
+    according to the reranking model. Only the order of the scores matters.
 
     Example:
         score_passages = model_scorer(load_reranker())
@@ -102,7 +105,7 @@ def model_scorer(reranker):
 
 
 # ---------------------------------------------------------------------------
-# 9.4  Saving the scores, so the model runs once
+# 9.4  Saving the scores
 # ---------------------------------------------------------------------------
 
 def score_everything(score_passages, questions, passages):
@@ -127,8 +130,8 @@ def score_everything(score_passages, questions, passages):
 
 def save_scores(file_path, question_ids, passage_ids, scores, seconds, model_name=RERANKER_NAME):
     """
-    Save the table of scores, the ids of its rows and columns, the model name
-    and the seconds the scoring took, in one numpy file.
+    Save the table of scores, the ids of its rows and columns, the name of the
+    reranking model and the seconds the scoring took, in one numpy file.
 
     Example:
         save_scores(SCORE_FILE, ["q2-01"], ["sna08-2.144"], [[3.2]], 0.05)
@@ -171,7 +174,7 @@ def scoring_time(file_path=SCORE_FILE):
 def saved_scorer(questions, scores):
     """
     A function that returns the saved scores of a question in the question bank, so the chapter
-    runs without the model. Questions outside the bank are refused.
+    runs without the reranking model. A question outside the bank gives an error message.
 
     Example:
         score_passages = saved_scorer(load_questions(), load_scores())
@@ -184,7 +187,7 @@ def saved_scorer(questions, scores):
 
     def score_passages(question, passages):
         if question not in ids_by_text:
-            raise KeyError(f"No saved scores for: {question} (load the model as in 9.3)")
+            raise KeyError(f"No saved scores for: {question} (load the reranking model as in 9.3)")
         row = scores[ids_by_text[question]]
         found = []
         for passage in passages:
@@ -200,8 +203,8 @@ def saved_scorer(questions, scores):
 
 def rerank(question, pool, score_passages, how_many=3):
     """
-    Sort a pool of passages by the reranker's score, highest first, and keep
-    the first `how_many`.
+    Sort a pool of passages by the reranking model's score, highest first, and
+    keep the first `how_many`.
 
     Passages with equal scores keep their order in the pool.
 
@@ -224,11 +227,10 @@ def rerank(question, pool, score_passages, how_many=3):
 
 class RerankedSearch:
     """
-    Chapter 8's filtered hybrid search, then the reranker on its pool.
+    Chapter 8's filtered hybrid search, then the reranking model on its pool.
 
-    pool_size is how many passages the first stage passes to the reranker.
-    The reranker can only reorder the pool: a gold passage outside it cannot
-    be found.
+    pool_size is the number of passages in the pool. Reranking changes only
+    the order of the pool: a gold passage outside it cannot be found.
 
     Example:
         search = RerankedSearch(load_corpus(), load_embeddings(), embed_question, score_passages)
@@ -292,7 +294,7 @@ def build_searches(score_file=SCORE_FILE):
 # ---------------------------------------------------------------------------
 
 def score_and_save():
-    """Run the model on every pair of definition question and passage, and save the scores."""
+    """Run the reranking model on every pair of definition question and passage, and save the scores."""
     passages = load_corpus()
     questions = load_questions()
     print(f"9.3  Loading {RERANKER_NAME} (the first run downloads it)")

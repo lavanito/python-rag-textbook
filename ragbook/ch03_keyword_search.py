@@ -7,7 +7,7 @@ What this file does
     question's words appear, weighting rare words more (TF-IDF), and BM25,
     which also allows for passage length. It then checks the hand-built BM25
     against the bm25s library and measures how often each method puts a
-    correct passage in its top three.
+    gold passage in its top three.
 
 Inputs
     The corpus (data/corpus/passages.jsonl) and the question bank
@@ -15,7 +15,7 @@ Inputs
 
 Outputs
     Ranked lists of passages, and the share of definition questions for
-    which a correct passage is in the top three.
+    which a gold passage is in the top three.
 
 Used by
     Chapter 5 (hybrid search) and Chapter 10 (measuring retrieval).
@@ -285,7 +285,7 @@ def bm25s_rank(passages, question, how_many=3):
 
 
 # ---------------------------------------------------------------------------
-# 3.8  Measuring: is a correct passage in the top three?
+# 3.8  Measuring: is a gold passage in the top three?
 # ---------------------------------------------------------------------------
 
 def load_questions(file_path=QUESTION_FILE, question_class="Q2"):
@@ -356,7 +356,7 @@ def main():
           [p["id"] for p in index.rank(example, "bm25")] ==
           [p["id"] for p in bm25s_rank(passages, example)])
 
-    print(f"\n3.8  Questions with a correct passage in the top three (of {len(questions)})")
+    print(f"\n3.8  Questions with a gold passage in the top three (of {len(questions)})")
     for method in ["counts", "tfidf", "bm25"]:
         hits = top_three_hits(lambda question: index.rank(question, method), questions)
         print(f"     {method:7} {hits}")

@@ -2,28 +2,37 @@
 
 ## 11.1 What this chapter builds
 
-Chapters 3 to 10 found and measured passages. This chapter decides what the language model is given with those passages, and with which settings it writes the answer.
+The purpose of this chapter is to show how the passages, the instructions and the settings are chosen before a question is sent to the language model, and how the replies can be checked with simple counts. In Chapters 3 to 10, passages were found and the searches were measured. Here, the passages are used to answer the questions.
 
-1. **Context** (11.2): which passages go into the prompt, in what order, and how each is labelled.
-2. **Instructions** (11.3): Chapter 2's rules, plus rules for passages that describe one country's practice, for the two SNA editions, and for the reply length.
-3. **Settings** (11.4): what temperature, top-k, top-p, min-p, seed, length limit, stop sequence and repeat penalty do, each tried on one question.
-4. **The question bank** (11.5): all 32 definition questions answered for two reply lengths, with tokens and seconds recorded, and code that counts citations.
+**Why this chapter is only about questions and passages.** The answers in this book are made from two kinds of source: passages, and figures with their metadata (such as the unit, source, edition and data quality rating). They are handled differently:
 
-The code counts what can be counted without judgement: ids cited, ids not given, sentences with no citation, bodies not named. Whether an answer is correct is Chapter 14.
+- **Passages** are put in the prompt, and the answer is written by the language model. Therefore, the choice of passages, instructions and settings affects the answer. This is the subject of this chapter.
+- **Figures and their metadata** are supplied with fixed rules in code and shown to the user directly, so that they cannot be changed by the language model. They are also put in the prompt, but only so that they can be explained. This is a key feature of the Governed RAG (retrieval-augmented generation). The supply of the figures is the subject of Chapter 13 (on figures from the NNI model); their display, with a checked explanation, is the subject of Chapter 14 (on checking answers).
+
+The simpler case comes first. All 32 questions used here are definition questions, which can be answered from passages alone. Until we get to Chapter 14, what we are demonstrating is plain RAG: the language model's output is the answer, and it is not checked before it is shown.
+
+The main sections of this chapter are:
+
+1. **Context** (11.2): which passages are put in the prompt, in what order, and with what labels.
+2. **Instructions** (11.3): the rules that guide the answer.
+3. **Settings** (11.4): the values that control how much randomness there is in a reply and how long it can be. They are also called inference parameters.
+4. **Checking whether the rules are followed** (11.5): how often this is the case in the replies to the 32 definition questions.
+
+Only what can be counted without judgement is counted here: for example, how many sentences have no citation. Whether an answer is correct is checked in Chapter 14.
 
 ## 11.2 Assembling the context
 
 ### 11.2.1 Principles
 
-The **context** is everything sent to the language model to answer from: here, the passages. The answer can draw only on what is in the prompt, so this step decides which facts the answer can use.
+The purpose of this section is to show how passages are chosen and labelled before they are sent to the language model. The **context** is the part of the prompt with the facts for the answer: in this chapter, the passages. The language model is instructed to use only these passages. Therefore, if a fact is left out here, it should not be in the answer.
 
 Three choices are made here:
 
-- **Which passages.** The first three from Chapter 8's filtered search, in its order, in the non-commercial use mode.
-- **How much text.** A limit of 600 words of quoted text. The three longest passages in the corpus have 170, 178 and 180 words, so three passages always fit; the budget matters when a later chapter sends more.
-- **How each is labelled.** Chapter 1's label (id, source, reference), then the edition, then a **_scope line_** if the passage describes one country's or one body's practice.
+- **Which passages.** The first three from the filtered search (Chapter 8, on filters), in the same order, for non-commercial use.
+- **How much text.** At most 600 words of passages. Three passages always fit: for the 32 questions, the three passages have at most 494 words together. The limit is useful when more passages are sent.
+- **What label each passage has.** The label has the id, the source and the reference (Chapter 1, on Python basics), and then the edition. If the passage is about the practice of one country or organisation, there is also a **_scope line_**, which gives the country or organisation and a short note. It is copied from the `scope` and `scope_note` fields of the corpus.
 
-The *scope line* copies the passage's `scope` and `scope_note` fields (Chapter 8, corpus review). Without it, nothing in the prompt says that modified GNI is an Irish measure or that BEA's GDI is not the SNA's real GDI.
+The source is already in the label, for example "Central Statistics Office Ireland". The *scope line* makes clear what this means: modified GNI is an Irish measure, not an international standard. For the US Bureau of Economic Analysis (BEA), it makes clear that GDI is not the same as real GDI in the SNA.
 
 ### 11.2.2 Code
 
@@ -90,22 +99,26 @@ def assemble_context(ranked, how_many=3, word_budget=WORD_BUDGET):
 
 ### 11.2.3 Annotations
 
-- `"\n".join(lines)` puts each label on its own line above the quoted text, so the label comes before the words it labels in the prompt.
-- `passage["scope_note"] != ""` tests for an empty note. 31 of the 57 passages have one: all 14 from ESA 2010, all 6 from BEA, all 5 from the CSO, 3 from the Eurostat-OECD PPP manual, both from the ONS and 1 from the OECD textbook.
-- `fits or kept == []` keeps the first passage even if it alone is over the budget. An empty context would leave the language model nothing to cite.
-- A passage left out because of the budget does not stop the loop: a shorter passage further down can still fit.
+- `"\n".join(lines)` puts each part of the label on its own line, above the text of the passage.
+- `passage["scope_note"] != ""` is true if the passage has a note. There is one for 31 of the 57 passages: all 14 from ESA 2010, all 6 from BEA, all 5 from the Irish statistics office (CSO), 3 from the Eurostat-OECD PPP manual, both from the UK's Office for National Statistics (ONS) and 1 from the OECD textbook.
+- `fits or kept == []` keeps the first passage even if it is over the limit by itself. Otherwise, there would be no passage to cite.
+- If a passage is left out because it is too long, the loop continues, because a shorter passage lower down may still fit.
 
 ## 11.3 The instructions
 
 ### 11.3.1 Principles
 
-Chapter 2's system message had four rules: answer about national accounts, use only the passages, cite an id after each sentence, say so when the passages do not answer. This chapter adds three.
+The purpose of this section is to show how the rules for an answer are written as instructions.
 
-- **Scope.** A passage with a *scope line* is presented as that body's practice, for example "in US practice (BEA)".
-- **Editions.** If the 2008 SNA and the 2025 SNA differ, the answer says which edition says what. Chapter 8's edition filter withholds a 2008 passage when a 2025 passage on the same topic is kept, so this rule applies when a question names both editions.
-- **Reply length.** A full reply is as long as the passages support; a short reply has at most two sentences (called role in the code: analyst or executive). This follows the demonstrator's design: the setting changes length only, not the evidence.
+A prompt is usually sent in two parts. The **system message** has the instructions, which are the same for every question. The **user message** has what changes: here, the question and the passages.
 
-A rule is an instruction, not a guarantee (Chapter 2). 11.5 counts how often the language model's output keeps to the citation and scope rules; the length rule is counted the same way.
+In Chapter 2 (on a minimal RAG pipeline), there were four rules in the system message: answer questions about national accounts; use only the passages; give the id of a passage after each sentence; and do not guess if the answer is not in the passages. Here, three rules are added.
+
+- **Scope.** If a passage has a *scope line*, what it states should be presented as the practice of that country or organisation, for example "in US practice (BEA)".
+- **Editions.** If the 2008 SNA and the 2025 SNA differ, the answer should make clear which edition is meant. Usually, only the passages from one edition are sent (Chapter 8, on filters), so this rule is for questions in which both editions are mentioned. There are none among the 32 definition questions, so the rule is not tested here.
+- **Reply length.** The user can choose a full reply or a short one of at most two sentences. The same passages are sent for both; only the length of the reply changes. In the code, this setting is called `role`, with the values `analyst` (full) and `executive` (short).
+
+The language model's output does not always follow the rules in the prompt. Therefore, in 11.5 the replies are checked: how often are the rules on citations, scope and length followed?
 
 ### 11.3.2 Code
 
@@ -171,14 +184,14 @@ def word_count(messages):
 
 ### 11.3.3 Annotations
 
-- `INSTRUCTIONS` replaces Chapter 2's text of the same name; Chapter 2's code is unchanged.
-- The length rule is added at the end of the system message, so the two reply lengths share every other word of the prompt. Any difference in their answers comes from that one sentence.
+- `INSTRUCTIONS` has the same name as in Chapter 2, but it is a new, longer text.
+- The rule on length is the last sentence of the system message. The rest of the prompt is the same for full and short replies, so the effect of this one sentence can be seen.
 - `\"in US practice (BEA)\"` puts quotation marks inside a string that is itself in quotation marks; the backslash marks them as part of the text.
-- `word_count` splits at spaces. A language model counts tokens, not words; 11.5 compares the two on the laptop run.
+- `word_count` splits at spaces. A language model counts tokens, not words; the two are compared in 11.5.
 
 ### 11.3.4 An example
 
-For q2-22, "What is modified GNI and why does Ireland publish it?", the search returns cso-gnistar-4, cso-gnistar-1 and cso-gnistar-6. Each has the *scope line* "national practice: Ireland". The short-reply prompt is 451 words: 118 of instructions and question, and the rest passages and labels.
+For "What is modified GNI and why does Ireland publish it?" (question q2-22), the three passages are paragraphs 4, 1 and 6 of the page on modified GNI of Ireland's Central Statistics Office (with ids cso-gnistar-4, cso-gnistar-1 and cso-gnistar-6; ids are explained in Chapter 2). Each has the *scope line* "national practice: Ireland". The prompt for the short reply has 451 words: 118 for the instructions and the question, and 333 for the passages and their labels.
 
 Run `python -m ragbook.ch11_prompts` to print it.
 
@@ -186,33 +199,37 @@ Run `python -m ragbook.ch11_prompts` to print it.
 
 ### 11.4.1 Principles
 
-At each step the language model gives every token in its vocabulary a score. The scores become probabilities that add up to 1, and one token is drawn. The settings decide which tokens can be drawn and how the draw is made.
+The purpose of this section is to show what each setting changes.
 
-| Setting | What it does | Ollama's default | This book |
-| --- | --- | --- | --- |
-| `temperature` | Divides the scores before they become probabilities. Below 1, the likely tokens become more likely; above 1, the probabilities move closer together; 0 always takes the most likely token | 0.8 | 0.7 |
-| `top_k` | Keeps only the k most likely tokens | 40 | 20 |
-| `top_p` | From those, keeps the most likely tokens whose probabilities add up to p | 0.9 | 0.8 |
-| `min_p` | Drops tokens whose probability is below min_p times the most likely token's | 0 | 0 |
-| `seed` | Fixes the random draws, so the same prompt and settings give the same reply | 0 | 42 |
-| `num_ctx` | The context window: prompt and reply together, in tokens | 2,048 | 4,096 |
-| `num_predict` | The longest reply, in tokens; −1 means no limit | −1 | 400 |
-| `repeat_penalty` | Lowers the scores of tokens used in the last 64 tokens; 1.0 turns it off | 1.0 | 1.0 |
-| `stop` | Text that ends the reply when it appears in the output | none | none |
+At each step, every token in the language model's vocabulary is given a score. The scores are turned into probabilities that add up to 1, and one token is chosen at random with these probabilities. The settings determine which tokens can be chosen, and how.
 
-The defaults are from [Ollama's Modelfile reference](https://docs.ollama.com/modelfile). A model in Ollama's library can set its own values, which replace these defaults; the code sets every value it uses, so the run does not depend on them. The book's values for the first four are those [Qwen's model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) gives (Chapter 2).
+| Setting | Effect on the reply | How to read the value | Ollama's default | Value in this chapter |
+| --- | --- | --- | --- | --- |
+| `temperature` | How much randomness there is in the choice of each token. At 0, the most likely token is always chosen; the higher the value, the more often a less likely token is chosen | No unit. 0 means no randomness. Up to 1 is usual; above 1, there is much more randomness | 0.8 | 0.7 |
+| `top_k` | Only the k most likely tokens can be chosen | A number of tokens. 1 is the same as no randomness | 40 tokens | 20 tokens |
+| `top_p` | Of these, only the most likely can be chosen: those whose probabilities add up to p | A share from 0 to 1. 1 means no limit | 0.9 | 0.8 |
+| `min_p` | A token cannot be chosen if it is much less likely than the most likely one | A share from 0 to 1. For example, 0.1 leaves out tokens less than a tenth as likely. 0 means off | 0 (off) | 0 (off) |
+| `seed` | The starting point for the random choices. With the same seed, prompt and settings, the reply should be the same | Any whole number; its size has no meaning | 0 | 42 |
+| `num_ctx` | The most tokens for the prompt and the reply together (the context window) | 4,096 tokens is about 2,800 words | 2,048 tokens | 4,096 tokens |
+| `num_predict` | The most tokens in the reply | 400 tokens is about 280 words | No limit (−1) | 400 tokens |
+| `repeat_penalty` | Tokens used in the last 64 tokens are less likely to be chosen again | No unit. 1.0 means off; the higher, the stronger | 1.0 (off) | 1.0 (off) |
+| `stop` | The reply ends when this text appears in it | Text, not a number | Not set | Not set |
 
-Ollama's reply reports two counts with every answer: `prompt_eval_count`, the tokens in the prompt, and `eval_count`, the tokens in the reply. It also gives the time taken in nanoseconds and `done_reason`, why the reply ended.
+Therefore, with the values in this chapter, a reply can have up to about 280 words, and there is some randomness in the choice of words.
 
-The trials in this section use one question, q2-01, "What is consumption of fixed capital?", with the full-reply prompt. Its three passages are esa10-3.139, sna25-A4.10 and sna25-A4.59. Each trial changes one or two settings from the book's values.
+The defaults are from [Ollama's Modelfile reference](https://docs.ollama.com/modelfile). They can be different for some language models. Therefore, every value used here is set in the code. The values of `temperature`, `top_k`, `top_p` and `min_p` are those recommended for this language model in [Qwen's model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507).
 
-| Trials | Changes | What they show |
+With each reply, Ollama also returns four facts: the number of tokens in the prompt (`prompt_eval_count`), the number of tokens in the reply (`eval_count`), the time taken, in nanoseconds, and the reason why the reply ended (`done_reason`).
+
+The settings are tested on one question, "What is consumption of fixed capital?" (question q2-01), with the prompt for the full reply. The three passages sent are paragraph 3.139 of ESA 2010 and paragraphs A4.10 and A4.59 of the 2025 SNA (ids esa10-3.139, sna25-A4.10 and sna25-A4.59). In each trial, one or two settings are changed.
+
+| Number of trials | Change from the values above | Question |
 | --- | --- | --- |
-| 2 | None | Whether the same seed gives the same reply |
-| 15 | Temperature 0, 0.7 and 1.5, each with seeds 1 to 5 | How many different replies five seeds give at each temperature |
-| 1 | `num_predict` 40 | What a reply cut by the length limit looks like |
-| 1 | `stop` at a blank line | A reply ended by a stop sequence |
-| 1 | `repeat_penalty` 1.5 | Whether the penalty changes the reply |
+| 2 | No change | Is the reply the same with the same seed? |
+| 15 | Temperature 0, 0.7 and 1.5, each with seeds 1 to 5 | How many different replies are there at each temperature? |
+| 1 | `num_predict` 40 | What happens if the reply is longer than the limit? |
+| 1 | `stop` at a blank line | Does the reply end at the first blank line? |
+| 1 | `repeat_penalty` 1.5 | Is the reply different, and is it still correct? |
 
 ### 11.4.2 Code
 
@@ -326,7 +343,7 @@ def distinct_replies(records):
 
 ### 11.4.3 Annotations
 
-- `SETTINGS` has the same values as Chapter 2's `ask_model`, written as a dictionary so trials can copy and change it.
+- `SETTINGS` has the same values as `ask_model` in Chapter 2, written as a dictionary so that they can be copied and changed for each trial.
 - `options = dict(SETTINGS)` makes a copy before `options.update(changes)`. Changing the copy leaves `SETTINGS` as it was for the next trial; a test checks this.
 - `reply.get("prompt_eval_count", 0)` returns 0 if Ollama leaves the field out, instead of stopping with an error.
 - `1_000_000_000` is one billion; Python ignores the underscores, which are there to make the digits readable.
@@ -334,41 +351,45 @@ def distinct_replies(records):
 
 ### 11.4.4 Results
 
-All 20 trials sent the same prompt of 667 tokens. The horizontal domain expert ran them on 30 October 2026; they took 18 minutes.
+The same prompt, of 667 tokens, was used in all 20 trials. On the author's laptop, they took 18 minutes.
 
-| Trial | Reply tokens | Seconds | Result |
+| Trial | Length of the reply (tokens) | Time (seconds) | Result |
 | --- | --- | --- | --- |
-| Seed 42, run 1 | 272 | 77.8 | Cites all three passages |
-| Seed 42, run 2 | 389 | 70.7 | A different reply from run 1; cites all three |
+| Seed 42, run 1 | 272 | 77.8 | All three passages are cited |
+| Seed 42, run 2 | 389 | 70.7 | A different reply from run 1; all three passages are cited |
 | Temperature 0, seeds 1 to 5 | 321 each | 51.4 to 54.4 | One reply, the same for all five seeds |
-| Temperature 0.7, seeds 1 to 5 | 265 to 345 | 43.0 to 60.3 | Five different replies; each cites all three |
-| Temperature 1.5, seeds 1 to 5 | 277 to 373 | 42.7 to 61.9 | Five different replies; each cites all three |
-| Reply limit 40 tokens | 40 | 6.1 | Cut off; `done_reason` "length"; ends "obsolescence. [esa10-3.139", with no closing bracket |
+| Temperature 0.7, seeds 1 to 5 | 265 to 345 | 43.0 to 60.3 | Five different replies; all three passages are cited in each |
+| Temperature 1.5, seeds 1 to 5 | 277 to 373 | 42.7 to 61.9 | Five different replies; all three passages are cited in each |
+| Reply limit 40 tokens | 40 | 6.1 | Cut off; `done_reason` is "length"; the reply ends "obsolescence. [esa10-3.139", without a closing bracket |
 | Stop at a blank line | 389 | 61.3 | The same reply as run 2, word for word |
-| Repeat penalty 1.5 | 400 | 63.2 | Cut off at the 400-token limit; cites two passages |
+| Repeat penalty 1.5 | 400 | 63.2 | Cut off at the 400-token limit; two passages are cited |
 
-- **The same seed gave two different replies.** Run 1 was the first request after the language model loaded. Run 2, the stop trial and the bank's full reply to q2-01 (11.5) all used the same prompt and settings, and all three are word for word the same.
-- **So a fixed seed repeats here except on the first request.** A likely cause is that Ollama reused the processed prompt from the request before, which can change its arithmetic slightly; the run does not prove it. Chapter 2 (2.5.3) now notes this exception.
-- **Temperature 0 gave one reply whatever the seed.** With no random draw, the seed has nothing to fix.
-- **At 0.7 and 1.5 each seed gave a different reply, and every reply cited the same three passages.** The replies at 1.5 are still readable, likely because top-k 20 and top-p 0.8 limit each draw to a short list of likely tokens.
-- **The 40-token limit cut the reply inside its first citation.** Without the closing bracket the code finds no id, so a limit too small for the answer produces an answer with no citation.
-- **The stop sequence was never written.** The language model's output separates paragraphs with a single line break, so the reply never contains a blank line and ran as in run 2. A stop sequence works only on text in the language model's output.
-- **A repeat penalty of 1.5 changed the terms and then a fact.** The reply had "consumption-of-fixed-capital" with hyphens and "current EU practice (ESA 2013)", where the passage is from ESA 2010. A definition repeats its terms; penalising repeated tokens pushes the language model away from them.
+- **With the same seed, the reply was the same, except for the first request.** Run 1 was the first request after the language model was loaded, and its reply is different. Run 2, the trial with a stop sequence and the full reply to the same question in 11.5 are the same, word for word. A possible reason is that Ollama reuses some calculations from the request before, which can change the results slightly. This was not tested.
+- **At temperature 0, the reply was the same for every seed.** The most likely token is always chosen, so there are no random choices.
+- **At temperatures 0.7 and 1.5, the reply was different for every seed,** but the same three passages were cited each time. The replies at 1.5 can still be read easily. This is probably because of `top_k` and `top_p`: only a few likely tokens can be chosen.
+- **With a limit of 40 tokens, the reply ended in the middle of its first citation.** The closing bracket is missing, so the citation cannot be found by the code. Therefore, if the limit is too low, an answer may seem to have no citation.
+- **The stop sequence had no effect here.** The reply to this question is one paragraph, so there is no blank line at which to stop. It is the same as the reply in run 2.
+- **With a repeat penalty of 1.5, the reply became worse.** In the first sentence, "capital" is written in Chinese characters (资本). Later, the term is written "consumption-of-fixed-capital", and ESA 2010 becomes "ESA 2013". In a definition, the same terms have to be repeated, but with the penalty, repeated tokens are less likely to be chosen. Therefore, the penalty is not used in this book.
 
-## 11.5 Answering the question bank, and counting citations
+## 11.5 Checking whether the rules are followed
 
 ### 11.5.1 Principles
 
-Each of the 32 definition questions is answered twice, once for each reply length, with the book's settings: 64 answers. The answers are saved with the passage ids given, tokens, seconds and `done_reason`, so later chapters and the tests read the file instead of asking the language model again.
+The purpose of this section is to check how often the rules in the prompt are followed. For each of the 32 definition questions, there are two replies, one full and one short, so there are 64 in total. They are saved with the ids of the passages sent, the number of tokens, the time and the reason why the reply ended. Therefore, the tests and the later chapters can be run without the language model.
 
-Four counts are made by code:
+Four types of error are counted with code:
 
-- **No citation.** An answer with no passage id at all. The demonstrator's design treats this as a defect: such an answer is not shipped.
-- **Ids not given.** A cited id that was not among the three passages given. The language model either made it up or copied the example id from the instructions.
-- **Uncited sentences.** A sentence with no id, against the rule to cite after each sentence.
-- **Body not named.** A cited passage that describes one country's practice, or Eurostat-OECD practice, where the answer does not name that country or body.
+- **No citation:** there is no passage id in the answer. In the demonstration version, an answer like this is not shown.
+- **Wrong id:** an id in the answer is not one of the three that were sent.
+- **Sentence without a citation:** the rule is one after each sentence.
+- **Country or organisation not mentioned:** a passage on the practice of one country, or of Eurostat and the OECD, is cited, but the country or organisation is not mentioned in the answer.
 
-None of these says whether an answer is correct. An answer can cite the right passage and misstate it; Chapter 14 checks that.
+These checks work in the same way as data quality rules: each one is a rule, and the measure is how often it is broken. In data quality, rules are grouped by dimension; the dimensions and rules used for the figures are explained in Chapter 13 (on the NNI model). Two dimensions are measured here:
+
+- **Completeness:** is everything that is required there? This covers a missing citation, a sentence without a citation, and a country or organisation that is not mentioned.
+- **Validity:** is each id one of those allowed, that is, one of the three sent?
+
+A third dimension, **accuracy**, is not measured here: whether what is stated in the answer is correct. A citation can be in the correct form, but the sentence before it can still be wrong. For example, in the full reply to "What is consumption of fixed capital?" (question q2-01), depreciation is said to include the depletion of natural resources, and a paragraph of the 2025 SNA is cited (id sna25-A4.59). But in that paragraph, depreciation and depletion are two separate items. The detection of errors of this type is explained in Chapter 14 (on checking answers).
 
 ### 11.5.2 Code
 
@@ -558,85 +579,78 @@ def summarise(records, passages_by_id):
 
 - `re.compile` turns a pattern into an object that can be used many times. `\[([^\[\]]+)\]` finds text in square brackets: `[^\[\]]+` means one or more characters that are not brackets.
 - `PASSAGE_ID` accepts lower-case letters and digits, a hyphen, then letters, digits, full stops or hyphens: `esa10-8.94`, `sna25-A4.59`, `bea-ch2-ndp-gni`. "[1]" and "[the table]" do not match, so they are not counted as citations.
-- `(?<=[.!?])\s+` splits after a full stop, question mark or exclamation mark followed by a space. It also splits after "e.g. ", so a sentence count can be one too high; the rule is the same for every answer. Ids in brackets at the start of a piece are moved to the sentence before, because the language model's output often puts the id after the full stop: "obsolescence. [esa10-3.139] This".
+- `(?<=[.!?])\s+` splits after a full stop, question mark or exclamation mark followed by a space. It also splits after "e.g. ", so a sentence count can be one too high; the rule is the same for every answer. Ids in brackets at the start of a piece are moved to the sentence before, because in the language model's output the id is often after the full stop: "obsolescence. [esa10-3.139] This".
 - `r"\b" + re.escape(name) + r"\b"` matches a name as a whole word: "US" matches "in US practice" but not "thus". `re.escape` treats any full stop in the name as a full stop, not as a pattern.
-- `SCOPE_NAMES` leaves out ESA 2010 and the OECD textbook: their scope notes say they follow the SNA. Passages with no scope note, such as the IMF manual's and the World Bank's, are not checked.
+- ESA 2010 and the OECD textbook are not in `SCOPE_NAMES`, because their definitions follow the SNA, so the rule on scope is less important for them. Passages without a scope note, such as those from the IMF manual and the World Bank, are not checked.
 - `counts["no_citation"] += 1` adds 1 to the count; it is short for `counts["no_citation"] = counts["no_citation"] + 1`.
-- `done_reason` other than "stop" counts as cut off.
+- If `done_reason` is not "stop", the reply is counted as cut off.
 
 ### 11.5.4 Results
 
-The horizontal domain expert ran the 64 answers on 30 October 2026; they took 53 minutes. The prompts averaged 532 words and 779 prompt tokens, about 1.5 tokens a word. The longest was 1,085 tokens, so a prompt and a 400-token reply fit the 4,096-token window.
+On the author's laptop, the 64 replies took 53 minutes. On average, a prompt had 529 words, or 775 tokens: about 1.5 tokens for each word. The longest prompt had 1,085 tokens. With a reply of up to 400 tokens, this is well within the context window of 4,096 tokens.
 
-| Count | Full reply | Short reply |
+| Errors (0 is best) | Full replies | Short replies |
 | --- | --- | --- |
-| Answers | 32 | 32 |
-| No citation | 0 | 0 |
-| An id not given | 1 | 0 |
-| At least one uncited sentence | 29 | 5 |
-| Uncited sentences, of all sentences | 119 of 252 | 5 of 54 |
-| Body not named, of answers citing a passage that is checked | 2 of 13 | 2 of 6 |
-| More than two sentences | 32 | 0 |
-| Cut off at 400 tokens | 6 | 0 |
-| Mean seconds | 69.3 | 30.2 |
-| Mean reply tokens | 307 | 80 |
+| No citation | 0 of 32 | 0 of 32 |
+| A wrong id | 1 of 32 | 0 of 32 |
+| At least one sentence without a citation | 29 of 32 | 5 of 32 |
+| Sentences without a citation, of all sentences | 119 of 252 | 5 of 54 |
+| Country or organisation not mentioned, of the replies that cite a passage that is checked | 2 of 13 | 2 of 6 |
+| Reply cut off at 400 tokens | 6 of 32 | 0 of 32 |
 
-- **Every answer cites at least one passage.** None is a defect in the demonstrator's sense.
-- **The one id not given is a misspelling.** The full reply to q2-31 cites [esa10-11.2.7] for esa10-11.27.
-- **Nearly half the full replies' sentences have no citation: 119 of 252.** Many link or restate cited sentences. Some add claims no passage makes, such as q2-01's "This definition is consistent with the 2008 SNA"; Chapter 14 checks which.
-- **The short-reply length rule held.** No short reply has more than two sentences: 10 have one and 22 have two. They took 30.2 seconds on average, against 69.3 for full replies.
-- **Six full replies were cut off at 400 tokens:** q2-08, q2-12, q2-16, q2-18, q2-24 and q2-25. A higher `num_predict` would let them finish, at the cost of time.
-- **At 800 tokens all six finish.** The horizontal domain expert reran the 32 full replies with `num_predict` 800 (40 minutes; `data/answers/ch11_answers_800.jsonl`): the six took 449 to 529 tokens and 85 to 137 seconds, and none was cut off. Of the other 26, 25 are unchanged; q2-01, the first request after the language model loads, differs (11.4.4). Uncited sentences are 122 of 262, mean seconds 75.0 and mean reply tokens 320; the other counts are unchanged. The demonstrator uses the 800-token answers; this chapter keeps the 400-token run as its example.
-- **The scope rule failed four times.** q2-12 cites the Eurostat-OECD passages ppp23-8.2 and ppp23-4.16 without naming Eurostat or the OECD, at both reply lengths; its check in the question bank asks for exactly that. q2-20 (full) and q2-23 (short) cite cso-gnistar-2 without naming Ireland or the CSO.
+| Length and time | Full replies | Short replies |
+| --- | --- | --- |
+| More than two sentences (allowed only for full replies) | 32 of 32 | 0 of 32 |
+| Average length (tokens) | 307 | 80 |
+| Average time (seconds) | 69.3 | 30.2 |
+
+- **There is at least one citation in every reply, and only one id is wrong.** In the full reply to "What is the best measure of labour input for comparing productivity?" (question q2-31), [esa10-11.27] is written as [esa10-11.2.7].
+- **About half of the sentences in the full replies have no citation: 119 of 252.** Sometimes there is only one citation, at the end of a paragraph. But in some of these sentences, there is a statement that is not in the passages. For example, the reply to "What is the difference between GDP and GNI?" (question q2-04) begins with a definition of GDP ("the total value of all final goods and services…"), but GDP is not defined in any of the three passages sent. The definition probably comes from the training of the language model. The detection of such sentences is explained in Chapter 14.
+- **The rule on length was followed in all the short replies:** 10 have one sentence and 22 have two. On average, a short reply took 30 seconds and a full reply 69.
+- **Six of the full replies were cut off at 400 tokens** (questions q2-08, q2-12, q2-16, q2-18, q2-24 and q2-25). When the full replies were repeated with a limit of 800 tokens, all six were complete, with 449 to 529 tokens each, and took 85 to 137 seconds. The other results were almost the same: for example, 122 of 262 sentences had no citation. The disadvantage is that it takes longer: the average for a full reply rises from 69 to 75 seconds. The replies with the limit of 800 are used in the demonstration version (`data/answers/ch11_answers_800.jsonl`).
+- **The rule on scope was not followed in four replies.** In both replies on how PPPs for government services are calculated (question q2-12), the method is presented without mentioning that it is the practice of Eurostat and the OECD. In the full reply to question q2-20 and the short reply to question q2-23, a passage from the Irish statistics office is cited (id cso-gnistar-2), but Ireland is not mentioned. A reader could take these as rules for all countries.
 
 ## 11.6 Tests, glossary and links
 
 ### 11.6.1 Tests
 
-The file `tests/test_ch11_prompts.py` has 20 tests. None needs the language model; three read the saved replies from the laptop runs. Run them with `python -m pytest tests/test_ch11_prompts.py -v`.
+The file `tests/test_ch11_prompts.py` has 20 tests. They can be run without the language model; in three of them, the saved replies are read. Run them with `python -m pytest tests/test_ch11_prompts.py -v`.
 
-| Test | What it proves |
+| Test | What is checked |
 | --- | --- |
-| Editions | Every passage has an edition |
-| *Scope line* | Only passages with a scope note get a *scope line*; the edition is the second line and the quoted text the last |
-| Budget | Passages are kept in rank order; one that would pass the budget is left out and a shorter one after it kept |
-| First passage | The first passage is kept even when it is over the budget |
-| Bank contexts | All 32 questions get three passages within 600 words |
-| Reply-length rule | The messages for each reply length are the instructions plus its length rule, then the question and labelled passages |
-| Word count | Words are counted across messages |
-| Trials | 20 trials with different labels; each changes only what it names; `SETTINGS` is unchanged |
-| Different replies | Repeated reply texts are counted once |
-| Ollama reply | Tokens, seconds and `done_reason` are read from Ollama's reply, with nanoseconds turned into seconds |
-| Cited ids | Several ids in one bracket are found, each once; brackets that do not contain an id are ignored |
-| Sentences | A text is split at sentence ends; ids after a full stop count for the sentence before |
-| Citations | Ids not given and uncited sentences are counted |
-| Scope | Irish, US and Eurostat-OECD passages cited without naming the body are found; passages with no scope note, and ESA passages, are not checked |
-| Bank | 32 answers per reply length with three passage ids each; in commercial use every passage is open |
-| Summary | The counts in `summarise` on three made-up answers |
-| Save and load | Answers round-trip through the file, with model and date added |
-| Saved trials | The 20 trials in order; run 1 differs from run 2; run 2 and the stop trial are the same; 1, 5 and 5 different replies at temperatures 0, 0.7 and 1.5; the 40-token and repeat-penalty replies are cut off |
-| Saved answers | 64 answers; the counts in 11.5.4 for each reply length; the full reply to q2-01 is the same as settings run 2 |
-| Saved answers at 800 tokens | 32 full replies; the counts at 800 tokens; only q2-01 and the six cut-off answers differ from the 400 run; the six finish in 449 to 529 tokens |
+| Editions | Every passage in the corpus has an edition. |
+| *Scope line* | There is a *scope line* only if the passage has a scope note. The edition is on the second line, and the text of the passage is last. |
+| Limit on words | Passages are kept in the order of the search. If one would go over the limit, it is left out, and a shorter one after it is kept. |
+| First passage | The first passage is kept even if it is over the limit by itself. |
+| Passages for the question bank | For each of the 32 questions, three passages are sent, with at most 600 words in total. |
+| Rule on reply length | For each reply length, the system message is the instructions and then the rule on length. The user message has the question and the labelled passages. |
+| Number of words | The words in all the messages are counted. |
+| Trials | There are 20 trials with different labels. In each, only the settings in its description are changed, and `SETTINGS` stays the same. |
+| Different replies | If the same reply appears twice, it is counted once. |
+| Reply from Ollama | The tokens, the time and the reason why the reply ended are read correctly, and nanoseconds are changed to seconds. |
+| Ids that are cited | Several ids in one pair of brackets are found, and each is counted once. Brackets without an id are ignored. |
+| Sentences | A text is split at the end of each sentence. If an id is after the full stop, it is counted with the sentence before it. |
+| Citations | Ids that were not sent, and sentences without a citation, are counted correctly. |
+| Country or organisation | If an Irish, US or Eurostat-OECD passage is cited and the country or organisation is not mentioned, it is found. Passages without a scope note, and those from ESA 2010, are not checked. |
+| Answering the question bank | There is one answer for each of the 32 questions, with three passage ids. In commercial use, the licence of every passage sent allows it. |
+| Summary | The counts for three made-up answers are correct. |
+| Saving and loading | The answers are the same after they are saved and loaded again, and the name of the language model and the date are added. |
+| Saved trials | The results in 11.4.4 are correct: for example, run 1 is different from run 2, and there are 1, 5 and 5 different replies at temperatures 0, 0.7 and 1.5. |
+| Saved answers | The counts in 11.5.4 for the 64 answers are correct, and the full reply to question q2-01 is the same as in run 2 of the trials. |
+| Saved answers with a limit of 800 tokens | The counts for the 32 full replies are correct. Only the reply to question q2-01 and the six that were cut off are different from those with a limit of 400, and the six have 449 to 529 tokens. |
 
-The bank test uses a stand-in model that cites the first passage label it sees, so it checks the pipeline, not the language model.
+For the test on answering the question bank, a function takes the place of the language model and returns the first id in the prompt. Therefore, this test checks the code, not the language model.
 
-### 11.6.2 Glossary additions
+### 11.6.2 Glossary
 
-| Term | Meaning |
-| --- | --- |
-| Context | The passages sent to the language model with the question |
-| *Scope line* | A line in a passage's label giving the country or body whose practice it describes. Our own term |
-| Reply length | How long an answer from passages may be: full, or at most two sentences (short). Called role in the code, with the values analyst and executive |
-| Min-p | A setting that drops tokens whose probability is below a fraction of the most likely token's |
-| Length limit | The most tokens a reply may have (`num_predict`); a reply that reaches it is cut off |
-| Stop sequence | Text that ends the reply as soon as it appears in the output |
-| Repeat penalty | A setting that lowers the scores of tokens used recently; 1.0 turns it off |
-| Prompt tokens, reply tokens | The tokens sent to the language model and the tokens in its output, as Ollama reports them; also called tokens in and tokens out |
+Terms are defined in the [glossary](appB_glossary.md). Context, system message, scope line and the settings other than temperature are explained where they are first used.
 
 ### 11.6.3 Links
 
 - [Ollama: Modelfile reference (settings and defaults)](https://docs.ollama.com/modelfile)
 - [Ollama: usage fields in a reply](https://docs.ollama.com/api/usage)
 - [Ollama: chat API](https://docs.ollama.com/api/chat)
+- [Amazon Bedrock: inference parameters](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html)
 - [Qwen3-4B-Instruct-2507 model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)
+- [UK government: Meet the data quality dimensions](https://www.gov.uk/government/news/meet-the-data-quality-dimensions)
 - [Python: the re module](https://docs.python.org/3/library/re.html)

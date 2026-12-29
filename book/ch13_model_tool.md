@@ -6,6 +6,8 @@ The router (Chapter 12) gives each question a class and a route. Route R2 sends 
 
 This chapter writes that code. One function, `call_model`, asks the NNI model for one value and returns it with its unit, source, data edition, flags and data quality rating (DQR).
 
+**Why data quality matters in this chapter.** The Governed RAG differs from plain RAG in two related ways: figures are supplied from data, and they are governed, that is, supplied and checked with written rules. Both depend on data quality. In a well-written answer, a poor figure looks the same as a good one. A user who is not told the difference can make two mistakes: rely on a figure that is not good enough for the purpose, or spend time checking one that is. Therefore, every figure is shown with a data quality rating and the reason for it. The dimensions and rules behind the rating are explained in 13.3.2.
+
 - **The language model only reports the number.** A language model's output is produced one token at a time; a figure in it is a guess unless it is copied from the prompt. Code works out every value and every rating.
 - **The NNI model is installed, not copied.** It lives in its own repository. `requirements.txt` installs it from GitHub at one fixed commit, so the textbook and the demonstrator run the same code on the same data.
 
@@ -93,7 +95,70 @@ The NNI model is installed as a package, `nni-model`, pinned to one commit (the 
 
 `call_model` checks the economy and the measure, loads the edition once, works out the value and rates it. When there is no value, it says what is missing and what the data contain, as Chapter 12's escalation messages do.
 
-### 13.3.2 Code
+### 13.3.2 Data quality: dimensions, rules and ratings
+
+The purpose of this part is to explain how the quality of the figures is checked, and how the data quality rating is worked out. In plain RAG, a figure is only part of the text of a passage, and its quality is not checked. In Governed RAG, each figure is checked by rules that are written down before any question is asked, and is shown with a rating and the reason for it.
+
+Two terms are used throughout:
+
+- **A data quality dimension** is one aspect of quality, such as whether the data are complete.
+- **A data quality rule** is a test for one dimension. For example: "there is a value for every economy and every year that is required".
+
+The rules are the author's own. They are organised by the eleven dimensions of Dan Myers, the Conformed Dimensions of Data Quality, from his book *Data Quality Techniques* (2026), and adapted to economic statistics. The table shows the author's question for each dimension, and where it is checked: when the data are loaded, in the rating, or when a source is chosen.
+
+| Dimension (Myers) | The author's question | Where it is checked (name of the rule in the code) |
+| --- | --- | --- |
+| Completeness | Is there a value for every economy and year that is needed? | Loading (C-complete); rating (C-coverage) |
+| Validity | Is each value a number, in the allowed range, with an allowed economy and year? | Loading (C-valid) |
+| Integrity | Is there only one row for each economy, series and year, and one stated source for each series? | Loading (C-integrity) |
+| Representation | Are the units, the price basis and the base year stated? | Loading (units test); rating (C-representation) |
+| Accuracy | Does the series measure what the question is about? Are early estimates close to later ones? | Rating (C-concept, C-revision) |
+| Consistency | Is the definition the same in all economies? Is the series free of breaks over time? | Rating (C-across, C-time) |
+| Precision | Is there enough detail: digits, years and breakdown? | Rating (C-precision) |
+| Lineage | Is it documented where the values come from, and whether they are measured or estimated? | Rating (C-measured) |
+| Timeliness | Are the data published when they are expected? | Rating (C-timely) |
+| Currency | Do the data describe the present situation? | Rating (C-currency) |
+| Accessibility | Can the data be obtained, and does the licence allow this use? | Choice of source (C-access) |
+
+Two of these questions are additions by the author: whether a definition is the same in all economies, and what the licence allows. They are included because the figures are compared between countries and are published.
+
+The rules are applied in three steps.
+
+**Step 1: checks when the data are loaded.** These are yes or no tests on every row, and the pass mark is 100%. If a series fails one of them, the results of the NNI model cannot be exported until it is corrected. All 13 series pass.
+
+**Step 2: a rating for each series.** Whether a series is good enough depends on what it is used for. Hours worked, for example, could be good enough to compare two years but not two countries. Therefore, each series is rated for each purpose and each economy. The four purposes are growth, living standards, productivity, and the parts of growth in real NNI per head. The ratings are judgements by the author, written down with their reasons:
+
+| Rating | Meaning |
+| --- | --- |
+| High | Every rule that matters for the purpose is met. |
+| Medium | At least one rule is not met, but the effect on the answer is known and limited. |
+| Low | A rule is not met, and the effect is unknown or could change the answer: for example, growth instead of a fall, or a different order of countries. |
+
+There are 84 ratings: 41 High, 30 Medium and 13 Low. This is why the 43 that are not High were lowered:
+
+| Dimension | Medium | Low | Example |
+| --- | --- | --- | --- |
+| Lineage | 24 | 8 | Hours worked in China and India are estimated from indirect sources. |
+| Accuracy | 5 | 0 | GNI for the euro area includes the profits of multinational companies in Ireland. |
+| Consistency | 1 | 5 | The base year of India's GDP was changed, so there is a break in the series. |
+
+No other dimension is recorded as a reason for a lower rating.
+
+**Step 3: a rating for each answer.** The rating of an answer is worked out with code:
+
+1. The answer has the lowest rating among the series it uses. In a comparison, it has the lowest rating among the economies.
+2. Flags can lower it further (13.5). For example, a value that is estimated is rated at most Medium.
+3. For the parts of growth, if the sum of the parts differs from the total by more than 1 percentage point, the rating is Low.
+
+For example, the rating for the question "Is productivity higher in India or China?" is Low. The reason is shown with its rule and its dimension:
+
+> IND real_gdp: C-time (Consistency: Temporal Consistency): base year changed from 2011-12 to 2022-23 (MoSPI, Feb 2026); nominal GDP about 3-4% lower; break in the series
+
+IND is India, and MoSPI is India's statistics ministry. The words after the colon in the brackets are Myers's term for the part of the dimension that is tested.
+
+The language model is not used in any of these steps. The rules are in the repository of the NNI model: the checks in step 1 in `nni_model/contracts.py`, and the ratings in `nni_model/dqr.py`.
+
+### 13.3.3 Code
 
 ```python
 # S3 rates only the six economies. A euro area member is given the euro area's
@@ -226,13 +291,13 @@ def call_model(economy, year, measure, edition="latest"):
     return reply
 ```
 
-### 13.3.3 Annotations
+### 13.3.4 Annotations
 
 - **Two editions.** "latest" is WDI of 8 October 2026 with PWT 11.0, and euro area GDP at PPPs summed from its members. "archive" is WDI of March 2024, with no euro area. Q4 questions compare the two: India's GNI per head at PPP for 2016 differs between them.
 - **Euro area members are rated as the euro area.** S3 rates only the six economies. The members' statistical offices follow one standard, ESA 2010, so a member is given the euro area's band, and the reason states this as an assumption (the horizontal domain expert, 6 November 2026). Ireland's GNI and NNI are the exception. S3 rates them Low, because unadjusted GNI there includes multinational companies' profits; Ireland's GNI per head at PPP for 2024 is about 105767, rated Low (applied in the code on 20 December 2026).
 - **The NNI model builds euro area GNI per head at PPP** (the horizontal domain expert, 6 November 2026). Each member's GNI in euros, divided by its PPP conversion factor, is in current international dollars, so the members add up; the total is divided by euro area population. For the United States, United Kingdom, Japan and China the same formula reproduces WDI's published figure within WDI's rounding to 10 dollars. The euro area's value for 2024 is 65935, rated Medium because its total includes Ireland's multinational profits.
 
-### 13.3.4 Results
+### 13.3.5 Results
 
 The worked example, `python -m ragbook.ch13_model_tool`, with two more calls:
 
@@ -666,9 +731,10 @@ The horizontal domain expert ran the language model on 7 November 2026: 14 repli
 
 ## Tests
 
-`tests/test_ch13_model_tool.py`, 46 tests. They check properties and saved results, never wording.
+`tests/test_ch13_model_tool.py`, 48 tests. They check properties and saved results, never wording.
 
 - **The tool:** values match the NNI model's own data; ratings match the NNI model's rule; the parts of NNI growth add up to the total; flags and breaks appear where they should; euro area members are rated as the euro area, apart from Ireland's GNI and NNI, which are Low; counts and rates show the agreed digits.
+- **Data quality:** the number of ratings, the reasons and the example in 13.3.2 are the same as in the NNI model, and all 13 series pass the checks when they are loaded.
 - **The added measures:** real GDP growth equals growth per head plus population growth; real NNI per head grows exactly as the decomposition says; a proxy is flagged and rated Low; a figure not in the data names the best data and escalates.
 - **Reading parameters:** every question routed to code has a list of expected inputs; years such as "latest" come from the ragged edge; spans fetch every year; a stand-in model that copies the key scores 28.
 - **Saved runs:** each laptop run scores as reported (12, 15, 2 and 6, and the reply checks).
@@ -688,6 +754,8 @@ The horizontal domain expert ran the language model on 7 November 2026: 14 repli
 ## Links
 
 - [nni-model repository](https://github.com/lavanito/nni-model)
+- [Dan Myers, *Data Quality Techniques* (Kogan Page, 2026)](https://www.koganpage.com/business-and-management/data-quality-techniques-9781398628007)
+- [UK government, "Meet the data quality dimensions": the six dimensions of DAMA UK](https://www.gov.uk/government/news/meet-the-data-quality-dimensions)
 - [World Bank WDI: GDP per capita, PPP (NY.GDP.PCAP.PP.CD)](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD?start=2015)
 - [World Bank WDI: general government final consumption (NE.CON.GOVT.CN)](https://data.worldbank.org/indicator/NE.CON.GOVT.CN)
 - [BEA NIPA Table 1.1.5, Gross Domestic Product (via FRED)](https://fred.stlouisfed.org/graph/?g=1hBCO)

@@ -33,7 +33,7 @@ All four methods do well in this test: each puts a gold passage in the top three
 Hybrid search is still used in this book, for three reasons:
 
 - **The two searches miss different passages.** Keyword search can miss a passage that uses other words. Semantic search can rank a passage with the exact term too low. When both are used, a passage missed by one can still be found by the other.
-- **Combining rankings has worked in much larger tests.** The authors of reciprocal rank fusion combined the rankings of many search methods on standard test collections. The combined ranking was nearly always better than the best single one (Cormack, Clarke and Büttcher, 2009).
+- **Combining rankings has worked in much larger tests.** The authors of reciprocal rank fusion combined the rankings of many search methods on standard test collections (sets of documents and questions for which the correct documents are known). The combined ranking was nearly always better than the best single one (Cormack, Clarke and Büttcher, 2009).
 - **The best single method changes with the domain.** In a test on 18 collections from different domains, BM25 did well across them, while semantic search often did less well (Thakur and others, 2021). In this small test, semantic search does best in the top three. With hybrid search, there is no need to know in advance which of the two will suit a domain.
 
 Query expansion is added because the manuals use different names for the same concept. It is worth testing in any domain where this happens, and a list of aliases is needed.
@@ -298,7 +298,7 @@ class KnowledgeGraph:
 
 ### 5.4.1 Principles
 
-**Query expansion** adds words to a question before searching. Here the added words are the names of each concept the question names: its label and its aliases, including those used in other manuals.
+**Query expansion** adds words to a question before searching. Here, the added words are the preferred label and the aliases of each concept mentioned in the question, including those used in other manuals.
 
 Chapter 4 showed why this might help (4.7.1). The question "What is the difference between GDP and GNI?" failed with BM25 because the passage that defines GNI writes "gross national income" in full. Query expansion adds that phrase.
 
@@ -395,7 +395,7 @@ The relation `same_as` is supported by the code but not used in the demonstratio
 
 Two examples show what traversal adds:
 
-- **Consumption of fixed capital.** The 2025 SNA renames it depreciation. With the question "What is consumption of fixed capital?", keyword search does not find sna25-3.145, which writes only "depreciation", and semantic search ranks it thirteenth. In the knowledge graph this passage is recorded under the concept, with the relation `discussed_in`, so it is found directly.
+- **Consumption of fixed capital.** The 2025 SNA renames it depreciation. With the question "What is consumption of fixed capital?", keyword search does not find the 2025 SNA paragraph on net national income (id sna25-3.145; ids are explained in Chapter 2), which writes only "depreciation", and semantic search ranks it thirteenth. In the knowledge graph this passage is recorded under the concept, with the relation `discussed_in`, so it is found directly.
 - **GDI.** BEA's gross domestic income is GDP measured from incomes. Real gross domestic income in the SNA is a different measure: it adds the trading gain. The letters are the same. The `differs_from` relation leads to the ESA 2010 passage on real income and the terms of trade, with a note, so the answer can say which GDI it means.
 
 Only what is recorded in the knowledge graph can be found by traversal. A passage that is in no triple is missed, so traversal is used with search, not in its place. The `defined_in` relations are used again in Chapter 14 (on checking answers), to choose the passages for an explanation.
@@ -471,11 +471,11 @@ In Chapters 3 and 4, the measure was the number of questions with a gold passage
 
 **Hybrid search puts a gold passage in first place for the most questions.** It does so for 27 questions, more than either method alone. In the top ten it finds one for all 32, the same as semantic search and one more than BM25.
 
-**Hybrid search puts a gold passage in the top three for two questions fewer than semantic search.** This is the measure that matters most for the answer. With RRF, a passage ranked fairly high by both methods scores more than a passage ranked second by one method and far down by the other. For "What is the difference between GDP and GNI?" (q2-04), semantic search ranks a gold passage second and BM25 nineteenth; the hybrid ranking puts it ninth, so semantic search alone finds the question and hybrid search does not. For q2-30, the long question on real GDP growth and PPPs, McCarthy's passage on extrapolating PPPs (wb13-mccarthy-ipd) comes second; it is not in q2-30's gold list. The gold passage on comparisons across countries and across time comes fifth.
+**Hybrid search puts a gold passage in the top three for two questions fewer than semantic search.** This is the measure that matters most for the answer. With RRF, a passage ranked fairly high by both methods scores more than a passage ranked second by one method and far down by the other. For "What is the difference between GDP and GNI?" (question q2-04), semantic search ranks a gold passage second and BM25 nineteenth; the hybrid ranking puts it ninth, so semantic search alone finds the question and hybrid search does not. For the long question on real GDP growth and PPPs (question q2-30), McCarthy's passage on extrapolating PPPs (id wb13-mccarthy-ipd) comes second; it is not a gold passage for this question. The gold passage on comparisons across countries and across time comes fifth.
 
-**With query expansion, q2-04 is found, but some gold passages rank lower.** BM25 now ranks a gold passage for q2-04 fifth instead of nineteenth, and hybrid search ranks it third. For "Why are GDP estimates revised?" (q2-17), hybrid search ranks bea-ch1-revisions, BEA's account of why it revises, fourth, behind Deaton's passage on the 2005 revisions of PPPs. Query expansion adds "gross domestic product" and "domestic product", words which are in other passages too, so bea-ch1-revisions falls to sixth. q2-17 counts as found either way, because qna17-10.48 comes first. With query expansion, first places also fall from 27 to 24: four questions lose a gold passage in first place and one gains it. q2-30 is still missed: its gold passages rise only to fourth and fifth.
+**With query expansion, the question on GDP and GNI is found, but some gold passages rank lower.** BM25 now ranks a gold passage for this question (q2-04) fifth instead of nineteenth, and hybrid search ranks it third. For "Why are GDP estimates revised?" (question q2-17), hybrid search ranks the BEA passage on why estimates are revised (id bea-ch1-revisions) fourth, behind Deaton's passage on the 2005 revisions of PPPs. Query expansion adds "gross domestic product" and "domestic product", words which are in other passages too, so the BEA passage falls to sixth. The question counts as found either way, because the IMF passage on revision policy (id qna17-10.48) comes first. With query expansion, first places also fall from 27 to 24: four questions lose a gold passage in first place and one gains it. The question on real GDP growth and PPPs is still missed: its gold passages rise only to fourth and fifth.
 
-These figures are for the corpus of 57 passages and the gold lists of 28 October 2026. The results change when passages or gold passages are added, so in Chapter 10 retrieval is measured again after each such change.
+These figures are for the corpus of 57 passages and the gold passages of 28 October 2026. The results change when passages or gold passages are added, so in Chapter 10 retrieval is measured again after each such change.
 
 Several rules to limit query expansion were tried: expanding only concepts named in few passages, and giving added words less weight. With each of these rules, one more question was found and another was lost. If a rule is chosen because it scores best on these 32 questions, it may not work on new ones. So the plain rule is kept, and its results are reported. These difficulties are not particular to national accounts. In any domain, added words can bring up the passage that answers the question, but also others that do not (Manning, Raghavan and Schütze, 2008). So query expansion should be tested before it is used.
 
@@ -614,7 +614,7 @@ The output on 28 December 2026:
 Three points stand out.
 
 - **RRF on two short rankings.** In [a, b, c] and [b, c, a], b is second and first: 1/62 + 1/61. a is first and third: 1/61 + 1/63. The passage both rankings place well comes first.
-- **The GDP and GNI question.** Without query expansion, all three places go to passages from the CSO's page on modified GNI, which use "GNI" often. With query expansion, BEA's passages on GDP, GNP and GNI enter, including bea-ch2-gnp, a gold passage.
+- **The GDP and GNI question.** Without query expansion, all three places go to passages from the CSO's page on modified GNI, which use "GNI" often. With query expansion, BEA's passages on GDP, GNP and GNI enter, including the one on gross national product (id bea-ch2-gnp), a gold passage.
 - **The trails.** Consumption of fixed capital leads directly to its passages in three manuals, including the 2025 SNA, which calls it depreciation. BEA's GDI leads to the ESA 2010 passage on real income through `differs_from`, with the note that says why the two must not be mixed.
 
 Only saved files are used, so every computer gives the same output.

@@ -321,7 +321,7 @@ Only the words of the document are used, so the method works on any text. The di
 
 With **overlap**, this happens less often. Each chunk starts some words before the previous one ended, so the words around every cut appear in two chunks. The disadvantage is that there are more chunks, and the same words are stored and embedded twice.
 
-The same limit, 90 words, is used for every method in this chapter, so that the results in 6.8 can be compared. Each chunk must also fit within the embedding model's 256 word pieces (Chapter 4); how 90 was chosen is explained in 6.8.5. The overlap is 18 words, a fifth of a chunk.
+The same limit, 90 words, is used for every method in this chapter, so that the results in 6.8 can be compared. Each chunk must also fit within the embedding model's 256 word pieces (Chapter 4); the choice of 90 is explained in 6.8.5. The overlap is 18 words, a fifth of a chunk.
 
 The limit is counted in words, not word pieces, because words can be counted without the embedding model.
 

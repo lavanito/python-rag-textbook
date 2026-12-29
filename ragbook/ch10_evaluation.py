@@ -1,24 +1,25 @@
 """
-Chapter 10 — Is the retriever any good?
+Chapter 10 — Measuring how good a search is
 
 What this file does
     Measures how well each search in Chapters 3 to 9 finds the gold passages
     of the 32 definition questions. Five measures: precision, recall and F1
     at three places, reciprocal rank, and average precision. Query expansion
-    is measured on its own, on BM25, as well as inside hybrid search. The
-    chapter then shows how much the figures depend on the gold lists, using
-    the revision of 26 October 2026, and counts the questions on which one
-    search beats another.
+    is measured with BM25 alone, as well as inside hybrid search. The same
+    searches are then measured with four versions of the gold passages, to
+    show how much the results depend on them, and the questions are counted
+    on which one search scores higher than another.
 
 Inputs
     The corpus (data/corpus/passages.jsonl), the question bank
     (data/question_bank/questions.jsonl), the saved embeddings
     (data/embeddings/all-MiniLM-L6-v2.npz), the knowledge graph and the saved
-    reranker scores (data/reranker/ms-marco-MiniLM-L6-v2.npz).
+    scores of the reranking model (data/reranker/ms-marco-MiniLM-L6-v2.npz).
 
 Outputs
-    A table of the five measures for each search, the same table on the
-    gold lists before 26 October 2026, and question-by-question comparisons.
+    A table of the five measures for each search, the same table for each
+    earlier version of the gold passages, and question-by-question
+    comparisons.
 
 Used by
     Chapter 11 (prompts and settings) and Chapter 14 (checking answers).
@@ -32,7 +33,8 @@ Uses
 
 Run the worked example
     python -m ragbook.ch10_evaluation
-        Reads the saved files, so it needs no model and no internet.
+        Reads the saved files, so it can be run without a model or the
+        internet.
 """
 
 import math
@@ -45,13 +47,14 @@ from ragbook.ch05_hybrid_search import HybridIndex, KnowledgeGraph, expand_quest
 from ragbook.ch08_filters import FilteredSearch
 from ragbook.ch09_reranking import SCORE_FILE, RerankedSearch, load_scores, saved_scorer
 
-# The saved embeddings and reranker scores as they were on 26 October 2026,
-# before q2-03 was reworded. They rebuild the figures on the earlier lists.
+# The saved embeddings and scores of the reranking model as they were on
+# 26 October 2026, before q2-03 was reworded. They are used to measure the
+# searches with the earlier versions of the gold passages.
 EMBEDDING_FILE_26_OCTOBER = EMBEDDING_FILE.with_name("all-MiniLM-L6-v2-26-october.npz")
 SCORE_FILE_26_OCTOBER = SCORE_FILE.with_name("ms-marco-MiniLM-L6-v2-26-october.npz")
 
-TOP = 3      # the places precision, recall and F1 look at: the passages an answer uses
-DEPTH = 10   # the places reciprocal rank and average precision look at
+TOP = 3      # places counted for precision, recall and F1: the passages sent to the language model
+DEPTH = 10   # places counted for reciprocal rank and average precision
 
 
 # ---------------------------------------------------------------------------
@@ -202,8 +205,8 @@ def build_searches(use_mode="non-commercial", questions=None, passages=None,
     """
     Every search from Chapters 3 to 9, as rank functions that return the
     first DEPTH passages. Query expansion appears twice: on BM25 alone, and
-    inside hybrid search. Pass earlier questions, corpus and saved files to
-    rebuild earlier figures.
+    inside hybrid search. With the earlier questions, corpus and saved
+    files, the earlier results can be calculated again.
 
     Example:
         searches, questions = build_searches()
@@ -241,11 +244,12 @@ def build_searches(use_mode="non-commercial", questions=None, passages=None,
 
 
 # ---------------------------------------------------------------------------
-# 10.7  How the figures depend on the gold lists
+# 10.7  How gold passages affect the results
 # ---------------------------------------------------------------------------
 
-# The passages added to four gold lists on 26 October 2026. The rule used:
-# a passage is gold if it states what the expected answer says.
+# The gold passages added for four questions on 26 October 2026 (the second
+# version). The rule: a passage is gold if it states all or part of the
+# expected answer.
 ADDED_26_OCTOBER = {
     "q2-15": ["esa10-10.22"],
     "q2-17": ["qna17-10.48"],
@@ -256,11 +260,10 @@ ADDED_26_OCTOBER = {
 
 # The changes of 27 October 2026, after the vertical domain expert judged every passage
 # against every definition question with the same rule, with four amendments
-# of 28 October (q2-03, q2-12, q2-17, q2-22). Most changes remove passages:
-# the earlier lists had counted passages on neighbouring topics.
-# Five passages that carry part of an expected answer but do not answer the
-# question by themselves stay in the gold lists as supporting passages; each
-# question's supporting_passages names them.
+# of 28 October (q2-03, q2-12, q2-17, q2-22): the final version. In most of
+# the changes, passages are removed: before, passages on related subjects had
+# been marked as gold. Passages that state only part of an expected answer
+# are still gold; they are also listed in the question's supporting_passages.
 ADDED_27_OCTOBER = {
     "q2-01": ["sna25-A4.59"],
     "q2-03": ["sna25-11.238"],
@@ -280,8 +283,8 @@ REMOVED_27_OCTOBER = {
     "q2-30": ["esa10-10.22", "wb13-mccarthy-ipd"],
 }
 # q2-03 was replaced the same day: the corpus did not answer the old question.
-# On 28 October one passage was added to the corpus for it, and q2-12's check
-# lost a clause no passage supports.
+# On 28 October one passage was added to the corpus for it, and a clause that
+# is not supported by any passage was taken out of q2-12's check.
 REPLACED_27_OCTOBER = {
     "q2-03": {
         "question": "Is depletion of natural resources a cost of production?",
@@ -296,10 +299,10 @@ REPLACED_27_OCTOBER = {
 
 def earlier_gold_lists(questions, added=ADDED_26_OCTOBER, removed=None, replaced=None):
     """
-    Copies of the questions as they were before one revision of the gold
-    lists: passages it added are taken out, passages it removed are put
-    back, and replaced questions get their old wording. The questions passed
-    in are not changed.
+    Copies of the questions as they were before one correction of the gold
+    passages: added passages are taken out, removed passages are put back,
+    and reworded questions get their old wording. The questions passed in
+    are not changed.
 
     Example:
         lists_26 = earlier_gold_lists(load_questions(), ADDED_27_OCTOBER,
@@ -331,7 +334,7 @@ def corpus_of_26_october():
 
 
 def gold_lists_of_26_october(questions):
-    """The gold lists of 26 October 2026, rebuilt from the current ones."""
+    """The questions with the gold passages of 26 October 2026, made from the current ones."""
     earlier = earlier_gold_lists(questions, ADDED_27_OCTOBER, REMOVED_27_OCTOBER, REPLACED_27_OCTOBER)
     for question in earlier:
         question["supporting_passages"] = []
@@ -386,13 +389,13 @@ def compare_by_question(by_question_a, by_question_b, measure="ap"):
 
 def sign_test(better, worse):
     """
-    The chance of a split at least this uneven if each search were equally
-    likely to score higher on each question that is not a tie (two-sided
-    sign test).
+    The probability of a difference at least this large if each search were
+    equally likely to score higher on each question that is not a tie
+    (two-sided sign test).
 
     Example:
         sign_test(8, 1)
-        returns 0.039: a split of 8 to 1 happens about 4 times in 100 by chance
+        returns 0.039: a result of 8 to 1 happens about 4 times in 100 by chance
         sign_test(3, 2)
         returns 1.0
     """
@@ -426,10 +429,10 @@ def main():
     print("     ", measure_question(["a", "x", "b"], ["a", "b"]))
 
     searches, questions = build_searches()
-    print(f"\n10.6  Means over {len(questions)} definition questions (gold lists of 27 October 2026)")
+    print(f"\n10.6  Means over {len(questions)} definition questions (gold passages of 28 October 2026)")
     revised = print_table(searches, questions)
 
-    print("\n10.7  The same, counting gold passages only (no supporting passages)")
+    print("\n10.7  The same, with supporting passages not counted")
     print_table(searches, gold_only(questions))
 
     questions_26 = gold_lists_of_26_october(questions)
@@ -437,9 +440,9 @@ def main():
                                                passages=corpus_of_26_october(),
                                                embedding_file=EMBEDDING_FILE_26_OCTOBER,
                                                score_file=SCORE_FILE_26_OCTOBER)
-    print("\n      On the gold lists of 26 October 2026")
+    print("\n      With the gold passages of 26 October 2026")
     print_table(searches_26, questions_26)
-    print("\n      On the gold lists before 26 October 2026")
+    print("\n      With the gold passages before 26 October 2026")
     print_table(searches_26, earlier_gold_lists(questions_26))
 
     print("\n10.8  Question by question, average precision")

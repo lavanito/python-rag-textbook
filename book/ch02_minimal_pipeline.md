@@ -38,6 +38,23 @@ The **corpus** is the full set of passages that is searched. Here it is one file
 
 Each passage has more than its text. The `id` lets an answer cite it; `source` and `reference` let a reader find it in the original; `scope` says whether it is an international or regional standard, guidance, one country's practice or a textbook.
 
+The `id` shows where a passage comes from: a short code for the source, then the place in it or a short name. For example, `esa10-8.94` is paragraph 8.94 of ESA 2010, and `cso-gnistar-4` is paragraph 4 of the page on modified GNI (also written GNI*) of Ireland's Central Statistics Office.
+
+| Code | Source |
+| --- | --- |
+| `sna08` | United Nations and others, System of National Accounts 2008 (SNA) |
+| `sna25` | United Nations and others, System of National Accounts 2025 (SNA) |
+| `esa10` | Eurostat, European System of Accounts (ESA 2010) |
+| `qna17` | International Monetary Fund (IMF), Quarterly National Accounts Manual, 2017 |
+| `ppp23` | Eurostat and OECD, Methodological Manual on Purchasing Power Parities, 2023 |
+| `una14` | OECD, Understanding National Accounts, 2014 |
+| `wb13` | World Bank, Measuring the Real Size of the World Economy, 2013 |
+| `bea` | US Bureau of Economic Analysis, NIPA Handbook |
+| `cso` | Central Statistics Office Ireland, page on modified GNI |
+| `ons` | UK Office for National Statistics, blog post on measuring productivity |
+
+Questions have ids too: q2-22 is question 22 of type 2, the definition questions.
+
 ### 2.2.2 Code
 
 `ragbook/ch02_minimal_pipeline.py`, function `load_corpus`
@@ -68,7 +85,7 @@ def load_corpus(file_path=CORPUS_FILE):
 
 ### 2.3.1 Principles
 
-Only the passages chosen here are put into the prompt, so this step decides which facts the answer can use. If the correct passage is left out, the answer cannot be based on it.
+Only the passages chosen here are put into the prompt, so this step decides which facts the answer can use. If the passage with the answer is left out, the answer cannot be based on it.
 
 Because this is a minimal RAG pipeline, this chapter uses a very simple method. Drop common words such as "the" and "what" from the question; the words left are its **_topic words_**. Each passage scores one point for every topic word it contains, and the highest-scoring passages are kept. In search engines, topic words are called keywords, and the dropped words are called stop words.
 
@@ -375,7 +392,7 @@ When calculating GDP per head, a country's population includes all persons, nati
 
 What the answers show:
 
-- The first two are correct, one sentence each, and cite the correct passage. Neither cites the passages that matched on words alone.
+- The first two are correct, one sentence each, and cite the passage with the answer. Neither cites the passages that matched on words alone.
 - The third is correct and comes from esa10-11.05 and esa10-11.06 (the one-year rule is in 11.06). But it cites no passage, although the rules ask for an id after every sentence. This is an example where the language model did not follow the rule (see 2.4.1). That can always happen, because a rule in the prompt is only text. It makes an output that follows the rule more likely, but each token is still drawn from probabilities (2.5.1), so the rule can be broken. In this minimal RAG pipeline, only a reader would notice; in Chapter 14, citations are checked using code.
 - Another language model version may word the answers differently; the passages matched will not change.
 
@@ -387,9 +404,9 @@ What the matches show:
 
 Without Ollama running, the example prints the matches and then a line saying the language model was not asked, with the reason. If Ollama is running but refuses the request, it prints Ollama's error message instead.
 
-## 2.8 How often matching finds the correct passages
+## 2.8 How often matching finds the gold passages
 
-Every definition question in the question bank (`data/question_bank/questions.jsonl`) lists its **gold passages**: the passages containing the facts of the expected answer. Running `find_matching_passages` on all 32 definition questions, at least one gold passage is among the top three for 25 of them.
+Every definition question in the question bank (`data/question_bank/questions.jsonl`) lists its **gold passages**: the passages that state all or part of the expected answer. Running `find_matching_passages` on all 32 definition questions, at least one gold passage is among the top three for 25 of them.
 
 Three of the seven misses show the method's limits:
 

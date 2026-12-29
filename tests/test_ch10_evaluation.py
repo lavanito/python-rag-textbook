@@ -4,21 +4,23 @@ Tests for Chapter 10: ragbook/ch10_evaluation.py.
 What this checks
     Each measure gives the value worked out by hand on small examples, stays
     between 0 and 1, and agrees with Chapter 5's hits_at where the two
-    overlap. The earlier gold lists (26 October 2026 and before) and the
-    gold-only lists are rebuilt without changing the bank.
-    The results of 10.6 to 10.8 are held as figures.
+    overlap. The earlier versions of the gold passages (26 October 2026 and
+    before) and the questions without supporting passages are made without
+    changing the bank. The results of 10.6 to 10.8 are held as figures.
 
 Why it matters
     A measure with a wrong denominator still returns a number between 0 and
     1 and looks plausible. Only hand-worked cases catch it.
 
-Chapter: 10. Runs on every change; needs no model and no internet.
+Chapter: 10. Runs on every change, without a model or the internet.
 """
 
 import pytest
 
+from ragbook.ch02_minimal_pipeline import load_corpus
 from ragbook.ch03_keyword_search import load_questions
 from ragbook.ch05_hybrid_search import hits_at
+from ragbook.ch08_filters import reachable
 from ragbook.ch10_evaluation import (
     ADDED_26_OCTOBER, EMBEDDING_FILE_26_OCTOBER, SCORE_FILE_26_OCTOBER, average_precision,
     build_searches, compare_by_question, corpus_of_26_october, earlier_gold_lists, f1, gold_lists_of_26_october,
@@ -139,7 +141,7 @@ def test_recall_above_zero_counts_the_same_questions_as_hits_at_three(searches, 
 
 
 EXPECTED = {
-    # search: (P@3, R@3, F1@3, MRR, MAP) on the corpus and gold lists of
+    # search: (P@3, R@3, F1@3, MRR, MAP) on the corpus and gold passages of
     # 28 October 2026, supporting passages counted, two decimals
     "BM25": (0.41, 0.72, 0.50, 0.87, 0.76),
     "BM25 + query expansion": (0.40, 0.73, 0.49, 0.80, 0.68),     # A6 rerun, 9 Dec 2026
@@ -185,7 +187,7 @@ def rounded(means):
     return tuple(round(means[name], 2) for name in ["precision", "recall", "f1", "rr", "ap"])
 
 
-def test_results_on_gold_lists_of_27_october(results):
+def test_results_on_the_final_version(results):
     for label, expected in EXPECTED.items():
         assert rounded(results[label][0]) == expected, label
 
@@ -219,11 +221,21 @@ def test_commercial_use():
     assert rounded(means) == (0.32, 0.53, 0.38, 0.65, 0.50)
 
 
+def test_commercial_use_on_questions_with_a_gold_passage_left():
+    answerable = reachable(QUESTIONS, load_corpus(), "commercial")
+    assert len(answerable) == 24
+    searches = build_searches("commercial")[0]
+    means = measure_search(searches["Filtered, commercial"], answerable)[0]
+    assert rounded(means) == (0.43, 0.70, 0.51, 0.87, 0.67)
+
+
 def test_query_expansion_on_bm25_question_by_question(results):
     with_expansion = results["BM25 + query expansion"][1]
     without = results["BM25"][1]
     lost_first = [q for q in without if without[q]["rr"] == 1.0 and with_expansion[q]["rr"] < 1.0]
     assert lost_first == ["q2-01", "q2-06", "q2-08", "q2-11", "q2-17", "q2-25"]   # q2-01 since A6
+    gained_first = [q for q in without if without[q]["rr"] < 1.0 and with_expansion[q]["rr"] == 1.0]
+    assert gained_first == ["q2-15", "q2-24"]
     assert compare_by_question(with_expansion, without) == (
         ["q2-04", "q2-05", "q2-14", "q2-18", "q2-21", "q2-23", "q2-24", "q2-30"],
         ["q2-01", "q2-06", "q2-08", "q2-09", "q2-11", "q2-12", "q2-15", "q2-17", "q2-20",

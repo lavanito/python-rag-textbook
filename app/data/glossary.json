@@ -400,6 +400,38 @@
    "approved": "2026-11-29"
   },
   {
+   "id": "data-quality-dimension",
+   "term": "Data quality dimension",
+   "preferred_label": "Data quality dimension",
+   "alternative_labels": [],
+   "definition": "One aspect of the quality of data, such as completeness, validity or accuracy. Used to group data quality rules, so that it is clear which aspects are checked and which are not.",
+   "in_this_book": "In Chapter 13, eleven dimensions are used for the figures; in Chapter 11, two are measured for the replies.",
+   "cite": "",
+   "link_forms": [
+    "Data quality dimension",
+    "data quality dimensions"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-29"
+  },
+  {
+   "id": "data-quality-rule",
+   "term": "Data quality rule",
+   "preferred_label": "Data quality rule",
+   "alternative_labels": [],
+   "definition": "A test for one data quality dimension, written down before the data are used: for example, that there is a value for every economy and every year that is required. The result is a pass or a fail, so it can be counted.",
+   "in_this_book": "",
+   "cite": "",
+   "link_forms": [
+    "Data quality rule",
+    "data quality rules"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-29"
+  },
+  {
    "id": "data-warehouse",
    "term": "Data warehouse",
    "preferred_label": "Data warehouse",
@@ -864,7 +896,7 @@
    "term": "Gold passage",
    "preferred_label": "Gold passage",
    "alternative_labels": [],
-   "definition": "A passage containing the facts of the expected answer to a question. Used to score how well a search finds the correct passages.",
+   "definition": "A passage that states all or part of the expected answer to a question. Used to score how well a search finds the passages with the answer. If it states only part, it is also called a supporting passage; it is counted as gold and marked.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -872,7 +904,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "governed-rag",
@@ -1517,14 +1549,14 @@
    "preferred_label": "Prompt",
    "alternative_labels": [],
    "definition": "The text sent to a language model to get a reply: the instructions, the question and, in RAG, the passages. Used to state the task and to supply the facts for the answer. The language model's output does not always follow the instructions. Not the same as a query, which is sent to a search or a database.",
-   "in_this_book": "In Chapter 2, the prompt is made up of two messages: a system message with the rules, and a user message with the question and the passages.",
+   "in_this_book": "In Chapters 2 and 11, the prompt is made up of two messages: a system message with the rules, and a user message with the question and the passages.",
    "cite": "",
    "link_forms": [
     "Prompt"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "property",
@@ -1605,14 +1637,14 @@
    "preferred_label": "Query expansion",
    "alternative_labels": [],
    "definition": "Adding words to a question before searching, so that passages using other words for the same idea are found. The words added are usually synonyms, acronyms spelled out, alternative labels, or narrower and related terms; some systems ask a language model to suggest them.",
-   "in_this_book": "In this demonstration version, the words added are the alternative labels of each concept the question names.",
+   "in_this_book": "In this demonstration version, the words added are the preferred label and the aliases of each concept mentioned in the question.",
    "cite": "",
    "link_forms": [
     "Query expansion"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-28"
+   "approved": "2026-12-29"
   },
   {
    "id": "question-bank",
@@ -1816,21 +1848,21 @@
     "role"
    ],
    "definition": "How much of a reply is shown: full, or short (the figures and their DQR only). Called role in the code, with the values analyst and executive.",
-   "in_this_book": "",
+   "in_this_book": "For an answer from passages, short means at most two sentences.",
    "cite": "",
    "link_forms": [
     "Reply length"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "reranking",
    "term": "Reranking",
    "preferred_label": "Reranking",
    "alternative_labels": [],
-   "definition": "Sorting a short list from a first search again, with a slower and more careful scorer, called a reranking model or reranker. Used to improve the order of the best few results, at extra cost.",
+   "definition": "Sorting a short list from a first search again, with a slower and more careful scorer, called a reranking model or reranker. The short list is called the pool. Used to improve the order of the best few results, at extra cost.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -1838,7 +1870,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "retry",
@@ -1924,14 +1956,14 @@
    "preferred_label": "Scope note",
    "alternative_labels": [],
    "definition": "A note saying where a concept's boundaries lie, written only where the boundary could be misread (skos:scopeNote).",
-   "in_this_book": "",
+   "in_this_book": "A passage can also have a scope note, which gives the country or organisation whose practice is described. In the prompt, it is shown in the scope line (Chapter 11).",
    "cite": "After Talisman (2026)",
    "link_forms": [
     "Scope note"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "semantic-layer",
@@ -1984,6 +2016,21 @@
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
    "approved": "2026-12-20"
+  },
+  {
+   "id": "sign-test",
+   "term": "Sign test",
+   "preferred_label": "Sign test",
+   "alternative_labels": [],
+   "definition": "A test of whether the number of questions on which one method scores higher than another could be due to chance. Questions on which both score the same are left out.",
+   "in_this_book": "",
+   "cite": "",
+   "link_forms": [
+    "Sign test"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-29"
   },
   {
    "id": "size-band",
@@ -2102,7 +2149,7 @@
    "term": "Temperature",
    "preferred_label": "Temperature",
    "alternative_labels": [],
-   "definition": "A setting for how much chance there is in a language model's output. Each token is drawn from the likely next ones: at a low temperature the most likely is drawn more often, and at a high temperature less often. At 0, the most likely is always chosen. Used to make output more predictable or more varied; a predictable answer can still be wrong.",
+   "definition": "A setting for how much randomness there is in a language model's output. Each token is drawn from the likely next ones: at a low temperature the most likely is drawn more often, and at a high temperature less often. At 0, the most likely is always chosen. Used to make output more predictable or more varied; a predictable answer can still be wrong.",
    "in_this_book": "0.7 in Chapters 2 and 11, the value that Qwen recommends, and 0 in Chapters 12 to 14. Replies can still differ between runs.",
    "cite": "",
    "link_forms": [
@@ -2110,7 +2157,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "template-part-of-the-reply",

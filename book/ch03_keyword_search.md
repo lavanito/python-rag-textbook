@@ -8,9 +8,9 @@ The purpose of this chapter is to show three better ways to score a passage by t
 2. **TF-IDF** (3.4): weight each word by how rare it is in the corpus.
 3. **BM25** (3.5): as TF-IDF, but repeats count for less and less, and long passages are marked down.
 
-All three methods begin with the same step: splitting text into words, with typographic marks removed as well as ordinary punctuation (3.2). BM25 is then checked against a published library (3.7), and all three end with the same step: they are measured on the 32 definition questions in the question bank (3.8).
+All three methods begin with the same step: splitting text into words, with typographic marks removed as well as ordinary punctuation (3.2). BM25 is then checked against a published library (3.7), and all three end with the same step: they are measured on the 32 definition questions in the question bank (3.8). The measure is the number of questions with a **gold passage** (one that states all or part of the expected answer) in the top three.
 
-| Method | Definition questions with a correct passage in the top three |
+| Method | Definition questions with a gold passage in the top three |
 | --- | --- |
 | Chapter 2: shared *topic words* | 25 of 32 |
 | Word counts | 27 of 32 |
@@ -123,7 +123,7 @@ def count_score(question_words, passage_words):
 ### 3.3.3 Annotations
 
 - `set(question_words)` keeps each question word once, so a question that repeats a word does not count it twice.
-- Score: 27 of 32 questions now have a correct passage in the top three, up from 25 (3.8).
+- Score: 27 of 32 questions now have a gold passage in the top three, up from 25 (3.8).
 
 ## 3.4 TF-IDF: rare words count for more
 
@@ -397,7 +397,7 @@ def bm25s_rank(passages, question, how_many=3):
 
 ### 3.8.1 Principles
 
-Each definition question (class Q2) in the question bank lists its **gold passages**: the passages containing the facts of the expected answer. The measure, as in Chapter 2, is the number of questions for which at least one gold passage is in the top three. As a share of all questions, it is called "the hit rate at three".
+Each definition question (class Q2) in the question bank lists its gold passages (Chapter 2, on a minimal RAG pipeline). The measure, as in Chapter 2, is the number of questions for which at least one gold passage is in the top three. As a share of all questions, it is called "the hit rate at three".
 
 | Method | Questions with a gold passage in the top three | Questions missed (no gold passage in the top three) |
 | --- | --- | --- |
@@ -408,14 +408,14 @@ Each definition question (class Q2) in the question bank lists its **gold passag
 
 With each score, a fault named earlier is corrected, but with word counts two questions are also lost:
 
-- **Word counts** find four questions Chapter 2 missed, among them the GDP deflator (q2-16, helped by the curly-quote fix) and consumption of fixed capital (q2-01). But they lose two Chapter 2 found: GNI to net national income (q2-02) and double deflation (q2-26). Passages that repeat some of the question's words many times now score more than the gold passages: for q2-02, esa10-8.94 contains "income" nine times.
-- With **TF-IDF**, double deflation is found again, and remittances (q2-21) is found for the first time: one "remittances" adds 3.35 to a passage's score, while one "national" and one "income" add 2.43 together. q2-02 is still missed: the two SNA definitions of net national income come fourth and fifth.
-- **BM25** finds q2-02: the two definitions, both short, come first and second. The other change, repeats counting for less, raises the definition esa10-11.27 from fifth place to second for labour input (q2-31).
+- **Word counts** find four questions Chapter 2 missed, among them the GDP deflator (question q2-16, helped by the curly-quote fix; ids are explained in Chapter 2) and consumption of fixed capital (question q2-01). But they lose two Chapter 2 found: GNI to net national income (question q2-02) and double deflation (question q2-26). Passages that repeat some of the question's words many times now score more than the gold passages: for the question on net national income, the definition of national income in ESA 2010 (id esa10-8.94) contains "income" nine times.
+- With **TF-IDF**, double deflation is found again, and remittances (question q2-21) is found for the first time: one "remittances" adds 3.35 to a passage's score, while one "national" and one "income" add 2.43 together. The question on net national income is still missed: the two SNA definitions of net national income come fourth and fifth.
+- **BM25** finds the question on net national income: the two definitions, both short, come first and second. The other change, repeats counting for less, raises the definition of total hours worked in ESA 2010 (id esa10-11.27) from fifth place to second for labour input (question q2-31).
 
 The two questions BM25 still misses show the limit of matching words:
 
-- **What is the difference between GDP and GNI? (q2-04).** Neither gold passage contains the letters "GNI": esa10-8.94 writes "gross national income" in full, and bea-ch2-gnp is about gross national product (GNP). BM25 ranks them 29th and 19th. Asked with "gross national income" in place of "GNI", esa10-8.94 comes second. GNI is an alias of gross national income, but when only words are matched, the two are different. In Chapter 5 (on hybrid search and the knowledge graph), aliases from the knowledge graph are added to the question.
-- **Why can real GDP growth and comparisons at PPP tell different stories about two economies? (q2-30).** The question is long, and five of the eleven words searched ("tell", "different", "stories", "about", "two") are not about national accounts. The answer depends on links between ideas (the terms of trade, and how PPPs are carried forward between benchmark years), not on shared words.
+- **What is the difference between GDP and GNI? (question q2-04).** Neither gold passage contains the letters "GNI": the definition of national income in ESA 2010 (id esa10-8.94) writes "gross national income" in full, and the BEA passage (id bea-ch2-gnp) is about gross national product (GNP). BM25 ranks them 29th and 19th. Asked with "gross national income" in place of "GNI", the ESA 2010 definition comes second. GNI is an alias of gross national income, but when only words are matched, the two are different. In Chapter 5 (on hybrid search and the knowledge graph), aliases from the knowledge graph are added to the question.
+- **Why can real GDP growth and comparisons at PPP tell different stories about two economies? (question q2-30).** The question is long, and five of the eleven words searched ("tell", "different", "stories", "about", "two") are not about national accounts. The answer depends on links between ideas (the terms of trade, and how PPPs are carried forward between benchmark years), not on shared words.
 
 Three points about this measure. It checks only the top three, not whether the answer is correct. The gold passages were judged by the author. And 32 questions are few: one question is about three percentage points. Stricter measures are added in Chapter 10.
 
@@ -509,13 +509,13 @@ The output (no language model is used in this chapter, so it is the same on ever
 
 3.7  Hand-built BM25 and bm25s agree on the top three: True
 
-3.8  Questions with a correct passage in the top three (of 32)
+3.8  Questions with a gold passage in the top three (of 32)
      counts  27
      tfidf   29
      bm25    30
 ```
 
-For the GDP deflator question, the correct passage (una14-ch1-deflator) and bea-ch4-chained both score 5 with word counts; the correct one comes first only because it is earlier in the corpus file. The second and third passages do not contain "deflator": they use "GDP" five and four times. With TF-IDF, esa10-10.47 comes first, because it contains the rare word "deflator" three times. With BM25, repeats count for less and long passages are marked down (esa10-10.47 has 105 words, una14-ch1-deflator 80), so the passage about the GDP deflator is first again.
+For the GDP deflator question, the gold passage from the OECD textbook (id una14-ch1-deflator) and the BEA passage on chained-dollar measures (id bea-ch4-chained) both score 5 with word counts; the gold passage comes first only because it is earlier in the corpus file. The second and third passages do not contain "deflator": they use "GDP" five and four times. With TF-IDF, the ESA 2010 passage on real income (id esa10-10.47) comes first, because it contains the rare word "deflator" three times. With BM25, repeats count for less and long passages are marked down (the ESA 2010 passage has 105 words, the gold passage 80), so the passage about the GDP deflator is first again.
 
 ## 3.10 Tests, glossary and links
 

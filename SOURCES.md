@@ -28,7 +28,7 @@ The model and its data are at [nni-model](https://github.com/lavanito/nni-model)
 
 ## Results of the demonstration version (picture "To get to full scale, work in stages")
 
-Results of the demonstration version on 25 December 2026. `tests/test_full_scale_summary.py` counts each one again.
+Results of the demonstration version on 29 December 2026. `tests/test_full_scale_summary.py` counts each one again.
 
 | Result | Source |
 |---|---|
