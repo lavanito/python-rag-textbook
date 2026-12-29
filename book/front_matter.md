@@ -28,7 +28,7 @@ The book began from the author's notes on DeepLearning.AI's course [Retrieval Au
 
 **In plain RAG**, the answer is the language model's output, numbers included, and is not checked against the data.
 
-This book describes **Governed RAG**. In this version of RAG, the passages are chosen and every figure is supplied with fixed rules before the language model is called. The language model's output is used only for an explanation, which is checked. The reply starts with a template part: fixed templates filled with those figures and passages. If the explanation fails the checks twice, the reply is sent without it.
+This book describes **Governed RAG**. In this version of RAG, the passages are chosen and every figure is supplied, with its data quality rating, by fixed rules before the language model is called. The language model's output is used only for an explanation, which is checked. The reply starts with a template part: fixed templates filled with those figures and passages. If the explanation fails the checks twice, the reply is sent without it.
 
 The language model is called between two sets of Python steps:
 
@@ -52,7 +52,7 @@ In agentic RAG, the language model's output sets which search or tool to call ne
 
 ![Governed RAG: no figure in the reply comes from the language model](images/4bab6faa-cf1c.png)
 
-In Governed RAG, figures are supplied with fixed rules before the language model is called. Its output is used only for an explanation. That is then checked. Vectors are used but in one step only, the semantic search.
+In Governed RAG, figures are supplied, with their data quality ratings, by fixed rules before the language model is called. Its output is used only for an explanation. That is then checked. Vectors are used but in one step only, the semantic search.
 
 **Governed RAG and GraphRAG.** GraphRAG is RAG in which the facts for an answer are found by following relations in a knowledge graph (Peng et al., 2024, https://arxiv.org/abs/2408.08921). The demonstration version has three elements of GraphRAG:
 

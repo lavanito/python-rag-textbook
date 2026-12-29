@@ -6,8 +6,8 @@
    "approved": "2026-11-27"
   },
   "subtitle": {
-   "text": "This is a demonstration version of Governed RAG: the user asks a question, the passages are chosen and the figures supplied using code, and a language model's output is used only for a short, checked explanation.",
-   "approved": "2026-11-27"
+   "text": "This is a demonstration version of Governed RAG: the user asks a question, the passages are chosen and the figures supplied, with their data quality ratings, using code, and a language model's output is used only for a short, checked explanation.",
+   "approved": "2026-12-29"
   },
   "size_line": {
    "text": "{passages} passages from {sources} sources · {economies} economies · {questions} questions in the question bank · one user · a language model with 4 billion parameters, run on a laptop",
