@@ -26,7 +26,7 @@ With the embedding model of Chapter 4 (on semantic search), the question and eac
 
 An embedding is a summary: 384 numbers for the whole passage, calculated before the question is known (Chapter 4). A detail that is important for one question may be lost in it. With a **cross-encoder**, the question and one passage are one input, so each word of the question can be compared with each word of the passage, in its context. The output is one number: an estimate of how relevant the passage is to that question.
 
-For example, for "Is net domestic product a better measure than GDP?" (q2-24), two passages have almost the same similarity to the question when embeddings are compared (0.61): the BEA definition of net domestic product, and an ESA 2010 passage on the terms of trade, in which net domestic product is not mentioned. With the cross-encoder, their scores are far apart: 7.16 and −1.37.
+For example, for "Is net domestic product a better measure than GDP?" (question q2-24; ids are explained in Chapter 2), two passages have almost the same similarity to the question when embeddings are compared (0.61): the BEA definition of net domestic product, and an ESA 2010 passage on the terms of trade, in which net domestic product is not mentioned. With the cross-encoder, their scores are far apart: 7.16 and −1.37.
 
 The disadvantage is time. No score can be calculated before the question is asked. If every passage were scored, the time would grow with the number of passages: with a million passages, the reranking model would have to score a million pairs for each question.
 
@@ -296,7 +296,7 @@ class RerankedSearch:
 
 ### 9.5.4 An example
 
-q2-01, "What is consumption of fixed capital?", has two gold passages: esa10-3.139 and sna25-A4.59. The first stage's pool of 10, with the scores of the reranking model:
+Question q2-01, "What is consumption of fixed capital?", has two gold passages: paragraph 3.139 of ESA 2010 (id esa10-3.139) and paragraph A4.59 of the 2025 SNA (id sna25-A4.59). The first stage's pool of 10, with the scores of the reranking model:
 
 | Passage | Place before reranking | Score | Place after reranking | Gold passage |
 | --- | --- | --- | --- | --- |
@@ -311,7 +311,7 @@ q2-01, "What is consumption of fixed capital?", has two gold passages: esa10-3.1
 | esa10-8.89 | 9 | −6.93 | 7 |  |
 | bea-ch4-chained | 10 | −10.29 | 9 |  |
 
-After reranking, the same passage is first, and its score is far above the others. The second gold passage, sna25-A4.59, moves from third place to second. In it, consumption of fixed capital is mentioned both by its new name, depreciation, and by its name in the 2008 SNA. The scores are between 10.03 and −11.18, but only their order is used.
+After reranking, the same passage is first, and its score is far above the others. The second gold passage, from the 2025 SNA, moves from third place to second. In it, consumption of fixed capital is mentioned both by its new name, depreciation, and by its name in the 2008 SNA. The scores are between 10.03 and −11.18, but only their order is used.
 
 ## 9.6 Results
 
@@ -334,18 +334,18 @@ Even with a pool of 5, there is a gold passage in the pool for every question. T
 
 With a pool of 10, the first passage is different after reranking for nine questions. For four of them the count does not change. For the other five, a gold passage is gained or lost in first place:
 
-- **Gained, q2-06** ("What are the terms of trade?"): the SNA definition, sna08-15.187, moves from second to first, above the ESA passage on real income.
-- **Gained, q2-24** ("Is net domestic product a better measure than GDP?"): bea-ch2-ndp-gni, the BEA definition of NDP, moves from third place to first. It is a supporting passage, which states only part of the expected answer (Chapter 10, on measuring how good a search is).
-- **Gained, q2-30** ("Why can real GDP growth and comparisons at PPP tell different stories about two economies?"): a passage from Paul McCarthy's chapter on extrapolating PPPs (World Bank, 2013; wb13-mccarthy-space-time) moves from fourth place to first. It explains why comparisons across countries and across time cannot both be kept consistent.
-- **Lost, q2-25** ("What is real gross domestic income, and how does it lead to real national income?"): esa10-8.94, the definition of national income, moves above the gold passage esa10-10.47, which explains how the terms of trade affect real income.
-- **Lost, q2-03** ("What does the depletion of natural resources in the national accounts include?"): sna25-A4.59, on how depletion is recorded in the 2025 SNA (as a cost of production), moves above the gold passage sna25-11.238, on which resources are subject to depletion.
+- **Gained, question q2-06** ("What are the terms of trade?"): the definition in the 2008 SNA (id sna08-15.187) moves from second to first, above the ESA passage on real income.
+- **Gained, question q2-24** ("Is net domestic product a better measure than GDP?"): the BEA definition of NDP (id bea-ch2-ndp-gni) moves from third place to first. It is a supporting passage, which states only part of the expected answer (Chapter 10, on measuring how good a search is).
+- **Gained, question q2-30** ("Why can real GDP growth and comparisons at PPP tell different stories about two economies?"): a passage from Paul McCarthy's chapter on extrapolating PPPs (World Bank, 2013; id wb13-mccarthy-space-time) moves from fourth place to first. It explains why comparisons across countries and across time cannot both be kept consistent.
+- **Lost, question q2-25** ("What is real gross domestic income, and how does it lead to real national income?"): the definition of national income in ESA 2010 (id esa10-8.94) moves above the gold passage (id esa10-10.47), which explains how the terms of trade affect real income.
+- **Lost, question q2-03** ("What does the depletion of natural resources in the national accounts include?"): the paragraph on how depletion is recorded in the 2025 SNA, as a cost of production (id sna25-A4.59), moves above the gold passage, which explains which resources are subject to depletion (id sna25-11.238).
 
-In the top three, one question is gained and two are lost. q2-30 is gained, because of the move above. For q2-04 ("What is the difference between GDP and GNI?"), the gold passage bea-ch2-gnp falls from third place to seventh. For q2-29 ("What does nominal GNI divided by the consumer price index measure, and can it compare countries?"), the gold passage ppp23-ov.12 falls from second place to fourth, because bea-ch2-ndp-gni and ppp23-ov.13 move above it.
+In the top three, one question is gained and two are lost. Question q2-30 is gained, because of the move above. For question q2-04 ("What is the difference between GDP and GNI?"), the BEA passage on gross national product (id bea-ch2-gnp), a gold passage, falls from third place to seventh. For question q2-29 ("What does nominal GNI divided by the consumer price index measure, and can it compare countries?"), the gold passage on real expenditures in the PPP manual (id ppp23-ov.12) falls from second place to fourth, because the BEA definition of NDP and the passage on price level indices in the PPP manual (id ppp23-ov.13) move above it.
 
 ### 9.6.3 Why
 
 - **For most questions, a gold passage is already in first place before reranking:** for 25 of 32 questions, and in the top three for 31. Therefore, there is little to gain.
-- **The reranking model was trained on web searches,** and this may be why some scores are wrong for this corpus. For example, esa10-8.94 defines national income. It answers q2-04, but has the lowest score in the pool. It does not answer q2-25, but has the highest.
+- **The reranking model was trained on web searches,** and this may be why some scores are wrong for this corpus. For example, the definition of national income in ESA 2010 (id esa10-8.94) answers the question on GDP and GNI (question q2-04), but has the lowest score in the pool. It does not answer the question on real gross domestic income (question q2-25), but has the highest.
 - **The result depends on which passages are marked as gold.** If a passage answers a question but was not marked as gold, it counts as wrong. The difference between the two searches in first place is one question, and which one is ahead changes with the version of the gold passages used. If supporting passages are not counted, the result is 22 after reranking against 23 before. The versions are compared in Chapter 10 (10.7).
 
 ### 9.6.4 When reranking is useful

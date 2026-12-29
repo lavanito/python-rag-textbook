@@ -83,7 +83,7 @@ def licence_filter(passages, use_mode):
 
 ### 8.3.1 Principles
 
-The corpus has passages from two editions of the SNA: three from the 2008 SNA and six from the 2025 SNA. (In later chapters, "edition" can also mean a dated release of data.) The two differ. For example, to get from GNI to net national income, only consumption of fixed capital is deducted in the 2008 SNA. In the 2025 SNA, it is called "depreciation", and the depletion of natural resources is deducted as well (q2-02).
+The corpus has passages from two editions of the SNA: three from the 2008 SNA and six from the 2025 SNA. (In later chapters, "edition" can also mean a dated release of data.) The two differ. For example, to get from GNI to net national income, only consumption of fixed capital is deducted in the 2008 SNA. In the 2025 SNA, it is called "depreciation", and the depletion of natural resources is deducted as well. This matters for the question on how to get from GNI to net national income (question q2-02; ids are explained in Chapter 2).
 
 Therefore, an answer should be based on one edition, or say which edition each part comes from. For example, suppose an answer gives the definition from the 2008 SNA next to a figure calculated as in the 2025 SNA. The figure is lower than the definition implies, because depletion has been deducted as well, and the user cannot see why.
 
@@ -101,14 +101,14 @@ Rule 2 applied to the three 2008 SNA passages:
 | sna08-12.26 | Depletion of natural resources | sna25-A4.59, sna25-11.238 | Withheld |
 | sna08-15.187 | Real income and the terms of trade | None | Kept |
 
-This is why rule 2 is about topics. If every passage from the 2008 SNA were withheld, sna08-15.187 would be lost. It is the only SNA passage on the terms of trade and the trading gain, and a gold passage for two questions (q2-06 and q2-30).
+This is why rule 2 is about topics. If every passage from the 2008 SNA were withheld, the definition of the terms of trade in the 2008 SNA (id sna08-15.187) would be lost. It is the only SNA passage on the terms of trade and the trading gain, and a gold passage for two questions (q2-06, on the terms of trade, and q2-30, on real GDP growth and PPPs).
 
 The filter recognises "2008 SNA", "SNA 2008", "2025 SNA" and "SNA 2025", in any mix of capitals. It does not recognise "the previous SNA" or "SNA08".
 
 Two of the definition questions are answered differently because of rule 2:
 
-- **How do you get from GNI to net national income? (q2-02).** The answer depends on the edition, but the user has not said which one. The 2008 passage is withheld, so the question is answered from the 2025 SNA alone. A user who wants to compare the two editions has to mention both in the question.
-- **What does the depletion of natural resources in the national accounts include? (q2-03).** There is a gold passage in each edition, and the user has not said which one. The 2008 passage is withheld, so this question too is answered from the 2025 SNA.
+- **How do you get from GNI to net national income? (question q2-02).** The answer depends on the edition, but the user has not said which one. The 2008 passage is withheld, so the question is answered from the 2025 SNA alone. A user who wants to compare the two editions has to mention both in the question.
+- **What does the depletion of natural resources in the national accounts include? (question q2-03).** There is a gold passage in each edition, and the user has not said which one. The 2008 passage is withheld, so this question too is answered from the 2025 SNA.
 
 ### 8.3.2 Code
 
@@ -333,8 +333,8 @@ These are the results of the hybrid search with query expansion (Chapter 5), on 
 
 In non-commercial use, all 57 passages have a suitable licence, but only 55 are kept. This is because of the edition filter: no edition of the SNA is mentioned in any of the 32 questions, so the two passages from the 2008 SNA that have a newer one on the same topic are withheld (8.3).
 
-- **Non-commercial use.** Only the edition filter has an effect, and only one result changes: for "What is real gross domestic income, and how does it lead to real national income?" (q2-25), the gold passage moves from second place to first. The gold passage is third in both the keyword and the semantic ranking, as before. But with two passages fewer, BM25 gives slightly different weights to words, and the passage that was in first place falls one place in the keyword ranking. A change of one question is too small to say that filtering improves the search.
-- **Commercial use.** For all 24 answerable questions, a gold passage is in the top ten. The other eight (q2-02, q2-03, q2-06, q2-08, q2-16, q2-18, q2-19 and q2-32) cannot be answered, because their gold passages are only in sources that may not be used commercially. A better search does not solve this. Either permission is needed, or open sources are added to the corpus, or the user is told that no passage may be used to answer the question.
+- **Non-commercial use.** Only the edition filter has an effect, and only one result changes: for "What is real gross domestic income, and how does it lead to real national income?" (question q2-25), the gold passage moves from second place to first. The gold passage is third in both the keyword and the semantic ranking, as before. But with two passages fewer, BM25 gives slightly different weights to words, and the passage that was in first place falls one place in the keyword ranking. A change of one question is too small to say that filtering improves the search.
+- **Commercial use.** For all 24 answerable questions, a gold passage is in the top ten. The other eight (questions q2-02, q2-03, q2-06, q2-08, q2-16, q2-18, q2-19 and q2-32) cannot be answered, because their gold passages are only in sources that may not be used commercially. A better search does not solve this. Either permission is needed, or open sources are added to the corpus, or the user is told that no passage may be used to answer the question.
 
 ## 8.6 The same filters in Chroma
 

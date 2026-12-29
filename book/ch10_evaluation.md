@@ -63,7 +63,7 @@ The first three passages are sent to the language model (Chapter 2, on a minimal
 
 In Chapter 7 (on vector databases), the word "recall" has another meaning: the share of the truly closest embeddings that are found with a vector index. In this chapter, it is always the share of the gold passages that are found.
 
-The example is q2-01 ("What is consumption of fixed capital?"), which has two gold passages. Both are in the first three places of the filtered search (Chapter 8, on filters). Each measure is a share between 0 and 1; higher is better.
+The example is question q2-01 ("What is consumption of fixed capital?"), which has two gold passages; question ids are explained in Chapter 2. Both are in the first three places of the filtered search (Chapter 8, on filters). Each measure is a share between 0 and 1; higher is better.
 
 | Measure | Formula | Calculation for q2-01 | Result (0 to 1) | What the result means |
 | --- | --- | --- | --- | --- |
@@ -155,7 +155,7 @@ This measure is useful for cases where the user looks mainly at the first passag
 
 It is similar to counting the questions with a gold passage in first place, as in Chapters 3 to 9: each of those questions scores 1. The difference is that a question with its first gold passage in second or third place is not counted as zero.
 
-For example, for q2-30 the first gold passage in the filtered search, wb13-mccarthy-space-time, is in fourth place, so the reciprocal rank is 0.25. The other gold passages below it do not change the score.
+For example, for the question on real GDP growth and PPPs (question q2-30), the first gold passage in the filtered search, Paul McCarthy's passage on comparing countries and years (id wb13-mccarthy-space-time), is in fourth place, so the reciprocal rank is 0.25. The other gold passages below it do not change the score.
 
 ### 10.4.2 Code
 
@@ -194,7 +194,7 @@ For **average precision**, every gold passage counts, not only the first. It is 
 
 The average over the questions is the **mean average precision (MAP)**. It is 1 only if, for every question, all the gold passages come before all the others.
 
-For example, q2-30 has four gold passages. In the filtered search, two of them are in places 4 and 5, and the other two are not in the first ten.
+For example, question q2-30 has four gold passages. In the filtered search, two of them are in places 4 and 5, and the other two are not in the first ten.
 
 | Gold passage found | Place | Gold passages found up to this place | Precision up to this place (0 to 1) |
 | --- | --- | --- | --- |
@@ -377,7 +377,7 @@ In commercial use, the results of the filtered search are lower: precision 0.32,
 
 With query expansion, words are added to the question: the preferred label and the aliases of each concept mentioned in it (Chapter 5, on hybrid search and the knowledge graph). This can be a disadvantage if the question is mainly about something else. The added words are then most of the words in the question, and with BM25, passages about the concept score higher than passages about the subject of the question.
 
-For example, "Why are GDP estimates revised?" (q2-17) is about revisions. The words added are "gross domestic product GDP domestic product". The question now has more words about GDP than about revisions, and passages about GDP come first. The first gold passage falls from first place to seventh.
+For example, "Why are GDP estimates revised?" (question q2-17) is about revisions. The words added are "gross domestic product GDP domestic product". The question now has more words about GDP than about revisions, and passages about GDP come first. The first gold passage falls from first place to seventh.
 
 A gold passage also falls from first place for the other five questions. First place is best.
 
@@ -389,7 +389,7 @@ A gold passage also falls from first place for the other five questions. First p
 | q2-11, how precise PPPs are | the same 8 | 1 | 3 |
 | q2-25, real gross domestic income | 14, the preferred labels and aliases of real GDI and GNI | 1 | 3 |
 
-Query expansion raises a gold passage if some of the added words are in the passage but not in the question. For q2-21 ("Are remittances part of national income?"), the added words include "current transfers between households", the words at the start of the ESA definition esa10-4.129. That passage rises from ninth place to second, and recall at 3 rises from 0.50 to 1.00.
+Query expansion raises a gold passage if some of the added words are in the passage but not in the question. For question q2-21 ("Are remittances part of national income?"), the added words include "current transfers between households", the words at the start of the definition of these transfers in ESA 2010 (id esa10-4.129). That passage rises from ninth place to second, and recall at 3 rises from 0.50 to 1.00.
 
 ## 10.7 How gold passages affect the results
 
@@ -563,8 +563,8 @@ The next table shows the average precision (0 to 1; higher is better) for the fi
 ### 10.7.5 What the results show
 
 - **The order of the searches changes.** With the second version, the filtered search and the reranked search have the highest MRR (0.91). With the final version, it is hybrid search (0.90).
-- **The small gain from reranking depends on supporting passages.** After reranking, a supporting passage is first for q2-15 and q2-24. If supporting passages are not counted, there is no gain (22 against 23).
-- **If a gold passage is added, a score can fall.** For q2-15, the passage that answers the question is first in the filtered search, and the two supporting passages are lower. If they are counted, the average precision is 0.76, not 1.00.
+- **The small gain from reranking depends on supporting passages.** After reranking, a supporting passage is first for questions q2-15 and q2-24. If supporting passages are not counted, there is no gain (22 against 23).
+- **If a gold passage is added, a score can fall.** For question q2-15, the passage that answers the question is first in the filtered search, and the two supporting passages are lower. If they are counted, the average precision is 0.76, not 1.00.
 - **Small differences between searches should not be relied on.** A few changes to the gold passages can change MAP by 0.03. This is as large as about half of the differences between searches in 10.6.
 
 ### 10.7.6 How to choose gold passages fairly

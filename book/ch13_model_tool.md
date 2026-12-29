@@ -102,9 +102,9 @@ Two terms are used throughout:
 - **A data quality dimension** is one aspect of quality, such as whether the data are complete.
 - **A data quality rule** is a test for one dimension. For example: "there is a value for every economy and every year that is required".
 
-The dimensions are those of Dan Myers, the Conformed Dimensions of Data Quality, from his book *Data Quality Techniques* (2026). There are eleven. The table shows the question that each one answers here, and where it is checked: when the data are loaded, in the rating, or when a source is chosen.
+The rules are the author's own. They are organised by the eleven dimensions of Dan Myers, the Conformed Dimensions of Data Quality, from his book *Data Quality Techniques* (2026), and adapted to economic statistics. The table shows the author's question for each dimension, and where it is checked: when the data are loaded, in the rating, or when a source is chosen.
 
-| Dimension | The question it answers here | Where it is checked (name in the code) |
+| Dimension (Myers) | The author's question | Where it is checked (name of the rule in the code) |
 | --- | --- | --- |
 | Completeness | Is there a value for every economy and year that is needed? | Loading (C-complete); rating (C-coverage) |
 | Validity | Is each value a number, in the allowed range, with an allowed economy and year? | Loading (C-valid) |
@@ -118,7 +118,7 @@ The dimensions are those of Dan Myers, the Conformed Dimensions of Data Quality,
 | Currency | Do the data describe the present situation? | Rating (C-currency) |
 | Accessibility | Can the data be obtained, and does the licence allow this use? | Choice of source (C-access) |
 
-Two of these questions go beyond Myers's definitions: whether a definition is the same in all economies, and what the licence allows. They are added here because the figures are compared between countries and are published.
+Two of these questions are additions by the author: whether a definition is the same in all economies, and what the licence allows. They are included because the figures are compared between countries and are published.
 
 The rules are applied in three steps.
 
@@ -139,6 +139,8 @@ There are 84 ratings: 41 High, 30 Medium and 13 Low. This is why the 43 that are
 | Lineage | 24 | 8 | Hours worked in China and India are estimated from indirect sources. |
 | Accuracy | 5 | 0 | GNI for the euro area includes the profits of multinational companies in Ireland. |
 | Consistency | 1 | 5 | The base year of India's GDP was changed, so there is a break in the series. |
+
+No other dimension is recorded as a reason for a lower rating.
 
 **Step 3: a rating for each answer.** The rating of an answer is worked out with code:
 
