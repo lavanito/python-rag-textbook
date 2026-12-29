@@ -1399,10 +1399,10 @@
     {
      "id": "knowledge",
      "stage": "3. Connect the knowledge",
-     "built_and_tested": "An ontology and a knowledge graph, used with keyword and semantic search: a correct passage found for 31 of 32 of our questions",
+     "built_and_tested": "An ontology and a knowledge graph: 125 facts, each with its evidence recorded; a test fails if the evidence is missing",
      "outcome_to_measure": "Can a user see where every figure and statement comes from?",
      "accountable": "Named owner of each source",
-     "approved": "2026-12-20"
+     "approved": "2026-12-29"
     },
     {
      "id": "volume",
