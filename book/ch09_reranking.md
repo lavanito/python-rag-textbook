@@ -51,9 +51,9 @@ The reranking model is `cross-encoder/ms-marco-MiniLM-L6-v2`:
 | Trained on | MS MARCO, a Microsoft collection of questions typed into a web search, each with web passages that a person judged relevant |
 | Licence | Apache 2.0 (the reranking model) |
 
-Two points about the training data matter here.
+There are two points to note about the training data.
 
-- **Subject.** MS MARCO questions are web searches, not national accounts. The reranking model was not trained on manuals like the SNA, so whether it helps is measured, not assumed (9.6).
+- **Subject.** The questions in MS MARCO are web searches, not questions on national accounts, and the reranking model was not trained on manuals such as the SNA. Therefore, it has to be tested on this corpus (9.6).
 - **Terms.** The licence of the reranking model is Apache 2.0, which allows commercial use. But according to Microsoft, the MS MARCO data is only for non-commercial research. Anyone who plans to use the reranking model commercially should check whether the terms of the training data affect them. This is not legal advice.
 
 The output of the reranking model can be any number, positive or negative. With sentence-transformers it can be turned into a number between 0 and 1. This does not change the order of the passages, so it is not done here.
