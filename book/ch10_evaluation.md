@@ -11,7 +11,7 @@ The main sections of this chapter are:
 3. **Reciprocal rank** (10.4): how high the first gold passage is.
 4. **Average precision** (10.5): how high all the gold passages are.
 5. **Results for every search** (10.6): the five measures for seven searches. Query expansion is measured both with BM25 alone and inside hybrid search.
-6. **How the results depend on the gold passages** (10.7): the same searches, measured with four versions of the gold passages.
+6. **How gold passages affect the results** (10.7): the same searches, measured with four versions of the gold passages.
 7. **Is one search better than another?** (10.8): on how many questions each search scores higher, and whether 32 questions are enough to show a difference.
 
 **Code file:** `ragbook/ch10_evaluation.py`
@@ -151,7 +151,7 @@ def f1(precision, recall):
 
 **Reciprocal rank** is 1 divided by the place of the first gold passage: 1 for first place, 0.5 for second, 0.1 for tenth, and 0 if no gold passage is in the first ten. The average over the questions is the **mean reciprocal rank (MRR)**.
 
-This measure is useful when the reader looks mainly at the first passage. The first places count most: if the gold passage moves from second place to first, 0.5 is added; from tenth to ninth, only 0.01.
+This measure is useful when the user looks mainly at the first passage. The first places count most: if the gold passage moves from second place to first, 0.5 is added; from tenth to ninth, only 0.01.
 
 It is similar to counting the questions with a gold passage in first place, as in Chapters 3 to 9: each of those questions scores 1. The difference is that a question with its first gold passage in second or third place is not counted as zero.
 
@@ -179,7 +179,7 @@ def reciprocal_rank(found_ids, gold_ids, depth=DEPTH):
 
 ### 10.4.3 Annotations
 
-- `enumerate(..., start=1)` counts places from 1, as a reader does, so `1 / place` is 1 for first place.
+- `enumerate(..., start=1)` counts places from 1, as people do, so `1 / place` is 1 for first place.
 - The function stops at the first gold passage, so later ones have no effect.
 
 ## 10.5 Average precision
@@ -368,8 +368,8 @@ In commercial use, the results of the filtered search are lower: precision 0.32,
 
 - **The most gold passages are found with hybrid search and query expansion.** It has the highest precision, recall and F1. The filtered search, which is used in the demonstration version, is close behind on all three.
 - **Which search is best depends on the measure.** Hybrid search has the highest MRR (0.90) and, with BM25, the highest MAP (0.76). But BM25 has the lowest recall. With semantic search, more gold passages are in the top three than with BM25, but fewer are in first place. Therefore, choose the measure before comparing the searches. If the first three passages are sent to a language model, recall at 3 matters most, because the model is instructed to use only those passages (Chapter 11, on prompts).
-- **With BM25 alone, query expansion makes the order worse.** MRR falls from 0.87 to 0.80 and MAP from 0.76 to 0.68; precision and recall hardly change. A gold passage is lost from first place for six questions (q2-01, q2-06, q2-08, q2-11, q2-17 and q2-25) and gained for two (q2-15 and q2-24).
-- **Inside hybrid search, query expansion raises recall.** Recall rises from 0.74 to 0.81, because more gold passages are found with the added words, but MRR falls from 0.90 to 0.86. The original question is still used for semantic search, so the order changes less than with BM25 alone.
+- **Adding query expansion to BM25 alone makes the order worse.** MRR falls from 0.87 to 0.80 and MAP from 0.76 to 0.68; precision and recall hardly change. A gold passage is lost from first place for six questions (q2-01, q2-06, q2-08, q2-11, q2-17 and q2-25) and gained for two (q2-15 and q2-24).
+- **Adding query expansion to hybrid search raises recall.** Recall rises from 0.74 to 0.81, because more gold passages are found with the added words, but MRR falls from 0.90 to 0.86. The original question is still used for semantic search, so the order changes less than with BM25 alone.
 - **Reranking makes almost no difference.** Recall changes from 0.79 to 0.78, MRR from 0.87 to 0.88 and MAP from 0.73 to 0.74. This agrees with Chapter 9 (on reranking).
 - **The results could still be better.** The best precision, 0.46, is three-quarters of the highest possible (0.61). The best recall, 0.81, is 0.17 below the highest possible (0.98).
 
@@ -391,7 +391,7 @@ A gold passage also falls from first place for the other five questions. First p
 
 Query expansion raises a gold passage if some of the added words are in the passage but not in the question. For q2-21 ("Are remittances part of national income?"), the added words include "current transfers between households", the words at the start of the ESA definition esa10-4.129. That passage rises from ninth place to second, and recall at 3 rises from 0.50 to 1.00.
 
-## 10.7 How the results depend on the gold passages
+## 10.7 How gold passages affect the results
 
 ### 10.7.1 Principles
 

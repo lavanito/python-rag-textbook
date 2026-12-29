@@ -244,7 +244,7 @@ def build_searches(use_mode="non-commercial", questions=None, passages=None,
 
 
 # ---------------------------------------------------------------------------
-# 10.7  How the results depend on the gold passages
+# 10.7  How gold passages affect the results
 # ---------------------------------------------------------------------------
 
 # The gold passages added for four questions on 26 October 2026 (the second
