@@ -78,7 +78,7 @@ Neither measure can be 1 for every question, however good the search is.
 - **Precision at 3** cannot be 1 if a question has fewer than three gold passages. With one, the highest possible is 0.33; with two, 0.67. For the 32 questions together, the highest possible average is 0.61.
 - **Recall at 3** cannot be 1 if a question has more than three. Three questions (q2-17, q2-22 and q2-30) have four, so the highest possible for each is 0.75. For the 32 questions together, it is 0.98.
 
-Therefore, a precision of 0.46 is better than it seems: it is three-quarters of the highest possible. The table in 10.6.4 shows the highest possible values in its last row.
+Hence, a precision of 0.46 is better than it seems: it is three-quarters of the highest possible. The table in 10.6.4 shows the highest possible values in its last row.
 
 ### 10.3.2 Code
 
@@ -151,7 +151,7 @@ def f1(precision, recall):
 
 **Reciprocal rank** is 1 divided by the place of the first gold passage: 1 for first place, 0.5 for second, 0.1 for tenth, and 0 if no gold passage is in the first ten. The average over the questions is the **mean reciprocal rank (MRR)**.
 
-This measure is useful when the user looks mainly at the first passage. The first places count most: if the gold passage moves from second place to first, 0.5 is added; from tenth to ninth, only 0.01.
+This measure is useful for cases where the user looks mainly at the first passage. The first places count most: if the gold passage moves from second place to first, 0.5 is added; from tenth to ninth, only 0.01.
 
 It is similar to counting the questions with a gold passage in first place, as in Chapters 3 to 9: each of those questions scores 1. The difference is that a question with its first gold passage in second or third place is not counted as zero.
 
