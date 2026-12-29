@@ -2,7 +2,7 @@
 
 ## 8.1 What this chapter builds
 
-The purpose of this chapter is to show how to choose, before a search, which passages may be used to answer a question. This is done with **filters**: rules by which some passages are kept and the others are withheld. A withheld passage is not searched, so it does not reach the language model. There are two filters: one for the licence of each passage, and one for the edition of the *System of National Accounts* (SNA).
+The purpose of this chapter is to show how to choose which passages may be used to answer a question. The choice is made before the search, with **filters**: rules by which some passages are kept and the others are withheld. A withheld passage is not searched, so it does not reach the language model. There are two filters: one for the licence of each passage, and one for the edition of the *System of National Accounts* (SNA).
 
 The main sections of this chapter are:
 
@@ -12,7 +12,7 @@ The main sections of this chapter are:
 4. **Searching only the passages that are kept** (8.5): the search of Chapter 5 (on hybrid search and the knowledge graph) is repeated in each use mode. In commercial use, eight of the 32 definition questions cannot be answered, because all their gold passages are withheld.
 5. **The same filters in Chroma** (8.6): the purpose of this section is to show how, in a vector database, passages can be filtered by their metadata. With the same two filters, the top three passages in Chroma are the same as with exact nearest-neighbour search, for all 32 definition questions and in both use modes.
 
-**No access rules in this demonstration version.** It is for one user, who chooses the use mode, and nothing checks who that user is. A full-scale production version should have access rules, called **entitlements**: the access rights of each user or customer, set by contract. They should be checked each time passages are searched, and can be added as a third filter in the same way as the two in this chapter.
+**No access rules in this demonstration version.** It is for one user, who chooses the use mode. There is no login, so the user's identity is not checked. A full-scale production version should have access rules, called **entitlements**: the access rights of each user or customer, set by contract. They should be checked each time passages are searched, and can be added as a third filter in the same way as the two in this chapter.
 
 **Code file:** `ragbook/ch08_filters.py`
 
@@ -30,12 +30,12 @@ Each publisher sets its own terms for reuse. If a passage is quoted against thes
 | non-commercial | Reuse allowed for non-commercial teaching and research only | QNA17 | 5 |
 | quotation only | No open licence; short quotation with full citation only | SNA08, SNA25, UNA14 | 11 |
 
-The **use mode** says how the answers will be used. There are two:
+The **use mode** determines which passages are kept. The user chooses it according to how the answers will be used. There are two:
 
 - **non-commercial**, as in this book and the demonstration version: passages of all three classes are kept.
 - **commercial**: only open passages are kept.
 
-Using the quotation-only passages for non-commercial use, and not for commercial use, is the author's choice; it is not legal advice. Anyone who reuses the code for another purpose is responsible for checking the terms of each source.
+Using the quotation-only passages for non-commercial use, and not for commercial use, is the author's choice; it is not legal advice. Anyone who reuses the code for another purpose is responsible for checking the terms of each source. In some full-scale production versions, it is very important to check each source, both for its terms and for security. This is work for specialists and is not covered in this book.
 
 ### 8.2.2 Code
 
@@ -105,7 +105,7 @@ This is why rule 2 is about topics. If every passage from the 2008 SNA were with
 
 The filter recognises "2008 SNA", "SNA 2008", "2025 SNA" and "SNA 2025", in any mix of capitals. It does not recognise "the previous SNA" or "SNA08".
 
-Two of the definition questions show the effect of rule 2:
+Two of the definition questions are answered differently because of rule 2:
 
 - **How do you get from GNI to net national income? (q2-02).** The answer depends on the edition, but the user has not said which one. The 2008 passage is withheld, so the question is answered from the 2025 SNA alone. A user who wants to compare the two editions has to mention both in the question.
 - **What does the depletion of natural resources in the national accounts include? (q2-03).** There is a gold passage in each edition, and the user has not said which one. The 2008 passage is withheld, so this question too is answered from the 2025 SNA.
