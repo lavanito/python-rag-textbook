@@ -57,6 +57,9 @@ MADE_UP = [
     "What was the UK's population in 2019?",
     "Which pizza topping is best for a picnic?",
     "What is a deflator?",
+    "Can you tell us what Japan's GDP was in 2020?",
+    "Show US GDP in 2020.",
+    "us gdp in 2020",
     "",
 ]
 

@@ -122,7 +122,8 @@ function readMeasures(reading, text, meaning) {
 }
 
 function readQuestion(reading, question, meaning = null) {
-  const text = words(question);
+  // In "Can you tell us...?", "us" is not the United States, so it is left out.
+  const text = words(question.replace(new RegExp(reading.us_pronoun, "g"), "$1"));
   const [economies, economyHow] = readEconomies(reading, text);
   const [years, yearHow] = readYears(text);
   const revision = reading.revision_words.find((w) => question.toLowerCase().includes(w));

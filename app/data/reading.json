@@ -63,6 +63,7 @@
   "states of the usa",
   "states of the us"
  ],
+ "us_pronoun": "\\b((?:[Tt]ell|[Gg]ive|[Ss]how|[Ll]et|[Hh]elp)s?)\\s+us\\b",
  "measures": {
   "gni_per_head_ppp": {
    "figure": true,
