@@ -185,7 +185,7 @@ Fifteen chapters in four parts, then two appendices.
 | 7 | [Vector databases](ch07_vector_store.md) | Finding passages | `ch07_vector_store.py` |
 | 8 | [Filters: which passages may be used](ch08_filters.md) | Finding passages | `ch08_filters.py` |
 | 9 | [Reranking](ch09_reranking.md) | Finding passages | `ch09_reranking.py` |
-| 10 | [Is the retriever any good?](ch10_evaluation.md) | Measuring retrieval | `ch10_evaluation.py` |
+| 10 | [Measuring how good a search is](ch10_evaluation.md) | Measuring retrieval | `ch10_evaluation.py` |
 | 11 | [Prompts, context and language model settings](ch11_prompts.md) | Generating answers | `ch11_prompts.py` |
 | 12 | [Routing questions](ch12_routing.md) | Generating answers | `ch12_routing.py` |
 | 13 | [Calling the NNI model instead of writing numbers](ch13_model_tool.md) | Generating answers | `ch13_model_tool.py` |

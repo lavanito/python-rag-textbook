@@ -905,7 +905,7 @@
     {
      "term": "Query expansion",
      "definition": "Adding words to a question before searching, so that passages using other words for the same idea are found. The words added are usually synonyms, acronyms spelled out, alternative labels, or narrower and related terms; some systems ask a language model to suggest them.",
-     "in_this_book": "In this demonstration version, the words added are the alternative labels of each concept the question names."
+     "in_this_book": "In this demonstration version, the words added are the preferred label and the aliases of each concept mentioned in the question."
     }
    ],
    "example": {

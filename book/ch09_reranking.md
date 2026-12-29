@@ -335,7 +335,7 @@ Even with a pool of 5, there is a gold passage in the pool for every question. T
 With a pool of 10, the first passage is different after reranking for nine questions. For four of them the count does not change. For the other five, a gold passage is gained or lost in first place:
 
 - **Gained, q2-06** ("What are the terms of trade?"): the SNA definition, sna08-15.187, moves from second to first, above the ESA passage on real income.
-- **Gained, q2-24** ("Is net domestic product a better measure than GDP?"): bea-ch2-ndp-gni, the BEA definition of NDP, moves from third place to first. It is a supporting passage: it states part of the expected answer, but does not answer the question by itself.
+- **Gained, q2-24** ("Is net domestic product a better measure than GDP?"): bea-ch2-ndp-gni, the BEA definition of NDP, moves from third place to first. It is a supporting passage, which states only part of the expected answer (Chapter 10, on measuring how good a search is).
 - **Gained, q2-30** ("Why can real GDP growth and comparisons at PPP tell different stories about two economies?"): a passage from Paul McCarthy's chapter on extrapolating PPPs (World Bank, 2013; wb13-mccarthy-space-time) moves from fourth place to first. It explains why comparisons across countries and across time cannot both be kept consistent.
 - **Lost, q2-25** ("What is real gross domestic income, and how does it lead to real national income?"): esa10-8.94, the definition of national income, moves above the gold passage esa10-10.47, which explains how the terms of trade affect real income.
 - **Lost, q2-03** ("What does the depletion of natural resources in the national accounts include?"): sna25-A4.59, on how depletion is recorded in the 2025 SNA (as a cost of production), moves above the gold passage sna25-11.238, on which resources are subject to depletion.
@@ -346,19 +346,19 @@ In the top three, one question is gained and two are lost. q2-30 is gained, beca
 
 - **For most questions, a gold passage is already in first place before reranking:** for 25 of 32 questions, and in the top three for 31. Therefore, there is little to gain.
 - **The reranking model was trained on web searches,** and this may be why some scores are wrong for this corpus. For example, esa10-8.94 defines national income. It answers q2-04, but has the lowest score in the pool. It does not answer q2-25, but has the highest.
-- **The result depends on the gold lists.** If a passage answers a question but is not on its gold list, it counts as wrong. The difference between the two searches in first place is one question, and which one is ahead changes with the gold lists used. If supporting passages are not counted, the result is 22 after reranking against 23 before. The gold lists are compared in Chapter 10 (on measuring how good a search is, 10.7).
+- **The result depends on which passages are marked as gold.** If a passage answers a question but was not marked as gold, it counts as wrong. The difference between the two searches in first place is one question, and which one is ahead changes with the version of the gold passages used. If supporting passages are not counted, the result is 22 after reranking against 23 before. The versions are compared in Chapter 10 (10.7).
 
 ### 9.6.4 When reranking is useful
 
-Reranking is most useful in two conditions: the correct passage is often in the pool but low in the order, and the reranking model was trained on similar questions and texts. Neither is true in the demonstration version, but both can apply in other applications. The table lists the reasons why reranking may not improve a search, and whether each applies in the demonstration version.
+Reranking is most useful in two conditions: the gold passage is often in the pool but low in the order, and the reranking model was trained on similar questions and texts. Neither is true in the demonstration version, but both can apply in other applications. The table lists the reasons why reranking may not improve a search, and whether each applies in the demonstration version.
 
 | Reason | Why the results may not improve | Does it apply in the demonstration version? |
 | --- | --- | --- |
-| For most questions, a gold passage is already in first place | If the correct passage is already first, its place can only get worse | Yes: a gold passage is in first place for 25 of 32 questions, and in the top three for 31 |
+| For most questions, a gold passage is already in first place | If the gold passage is already first, its place can only get worse | Yes: a gold passage is in first place for 25 of 32 questions, and in the top three for 31 |
 | There is no gold passage in the pool | A passage outside the pool cannot be found | No: there is one for all 32 questions, even with a pool of 5 |
 | The reranking model was trained on other texts | Its scores are based on web searches, not statistical manuals | Yes (9.6.3) |
 | Several passages are on the same topic | Their scores can be very close | Yes: for q2-25, the four highest scores are between 3.49 and 2.22 |
-| The gold lists are incomplete | A correct passage that is not listed counts as wrong | It did at first; the lists were then corrected (10.7) |
+| A gold passage was overlooked | A passage that answers the question but was not marked as gold counts as wrong | It did at first; the gold passages were then corrected (10.7) |
 | The answer is spread over several passages | Each passage is scored alone, so two passages that answer the question only together may both have low scores | Not tested |
 | Passages are too long | Text over the input limit is cut off before scoring | No (9.3.1) |
 | The question is very short, or can be read in more than one way | There are few words to compare | Not tested |

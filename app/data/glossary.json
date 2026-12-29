@@ -864,7 +864,7 @@
    "term": "Gold passage",
    "preferred_label": "Gold passage",
    "alternative_labels": [],
-   "definition": "A passage containing the facts of the expected answer to a question. Used to score how well a search finds the correct passages.",
+   "definition": "A passage that states all or part of the expected answer to a question. Used to score how well a search finds the passages with the answer. If it states only part, it is also called a supporting passage; it is counted as gold and marked.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -872,7 +872,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "governed-rag",
@@ -1605,14 +1605,14 @@
    "preferred_label": "Query expansion",
    "alternative_labels": [],
    "definition": "Adding words to a question before searching, so that passages using other words for the same idea are found. The words added are usually synonyms, acronyms spelled out, alternative labels, or narrower and related terms; some systems ask a language model to suggest them.",
-   "in_this_book": "In this demonstration version, the words added are the alternative labels of each concept the question names.",
+   "in_this_book": "In this demonstration version, the words added are the preferred label and the aliases of each concept mentioned in the question.",
    "cite": "",
    "link_forms": [
     "Query expansion"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-28"
+   "approved": "2026-12-29"
   },
   {
    "id": "question-bank",
@@ -1984,6 +1984,21 @@
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
    "approved": "2026-12-20"
+  },
+  {
+   "id": "sign-test",
+   "term": "Sign test",
+   "preferred_label": "Sign test",
+   "alternative_labels": [],
+   "definition": "A test of whether the number of questions on which one method scores higher than another could be due to chance. Questions on which both score the same are left out.",
+   "in_this_book": "",
+   "cite": "",
+   "link_forms": [
+    "Sign test"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-29"
   },
   {
    "id": "size-band",
