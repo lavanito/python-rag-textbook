@@ -4,7 +4,7 @@
 
 The purpose of this chapter is to show how to combine keyword search and semantic search, and then to add aliases from a knowledge graph. Keyword search finds passages that use the question's own words. Semantic search can also find passages that say the same thing in other words, but may rank a passage with the exact term lower. Combining them uses both kinds of match. The knowledge graph adds the other names of a concept (aliases), because manuals can differ: "consumption of fixed capital" in the 2008 SNA is "depreciation" in the 2025 SNA.
 
-There are four steps:
+The main sections of this chapter are:
 
 1. **Reciprocal rank fusion** (5.2): the two rankings are combined into one, using each passage's place in each ranking (first, second, third and so on, as in an Olympic race) instead of its score.
 2. **The knowledge graph** (5.3): the concepts named in a question are found with the knowledge graph built for this book.
@@ -15,9 +15,9 @@ Each method is tested on the 32 definition questions in this book. What matters 
 
 - **Questions with a gold passage in the top three.** This matters most here, because the first three passages are given to the language model (Chapters 2 and 11). If no gold passage is among them, the language model does not have the facts it needs.
 - **Questions with a gold passage in first place.** This shows how often the best-ranked passage is a gold one.
-- **Questions with a gold passage in the top ten.** This matters when the first ten passages are ranked again by a second method (Chapter 9). A passage outside them cannot be moved up.
+- **Questions with a gold passage in the top ten.** This matters when the first ten passages are ranked again by a second method (Chapter 9, on reranking). A passage outside them cannot be moved up.
 
-A difference of one or two questions is small: with 32 questions it could be chance (Chapter 10).
+A difference of one or two questions is small: with 32 questions it could be chance (Chapter 10, on measuring how good a search is).
 
 | Method | Gold passage in first place | Gold passage in the top three | Gold passage in the top ten |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ A difference of one or two questions is small: with 32 questions it could be cha
 | Hybrid search | 27 | 30 | 32 |
 | Hybrid search with query expansion | 24 | 31 | 32 |
 
-No method is best on all three measures. Semantic search puts a gold passage in the top three for all 32 questions, but in first place for only 18. Hybrid search puts one in first place for 27 questions, the most of any method, but in the top three for only 30. Hybrid search with query expansion is between the two on both measures: 31 questions in the top three and 24 in first place. It is the method used in Chapter 8. The questions behind these differences are discussed in 5.6.
+No method is best on all three measures. Semantic search puts a gold passage in the top three for all 32 questions, but in first place for only 18. Hybrid search puts one in first place for 27 questions, the most of any method, but in the top three for only 30. Hybrid search with query expansion is between the two on both measures: 31 questions in the top three and 24 in first place. It is the method used in Chapter 8 (on filters). The questions behind these differences are discussed in 5.6.
 
 All four methods do well in this test: each puts a gold passage in the top three for at least 30 of the 32 questions. But 32 questions and 57 passages are too few to show which method would be best for new questions at full scale. Moreover, the best method may be domain specific, and the costs of different types of errors might matter. For example, a wrong answer can lead to a wrong decision, while a question left unanswered takes an expert's time.
 
@@ -36,7 +36,7 @@ Hybrid search is still used in this book, for three reasons:
 - **Combining rankings has worked in much larger tests.** The authors of reciprocal rank fusion combined the rankings of many search methods on standard test collections. The combined ranking was nearly always better than the best single one (Cormack, Clarke and Büttcher, 2009).
 - **The best single method changes with the domain.** In a test on 18 collections from different domains, BM25 did well across them, while semantic search often did less well (Thakur and others, 2021). In this small test, semantic search does best in the top three. With hybrid search, there is no need to know in advance which of the two will suit a domain.
 
-Query expansion is added because the manuals use different names for the same concept. It is worth testing in any domain where this happens, and it needs a list of aliases.
+Query expansion is added because the manuals use different names for the same concept. It is worth testing in any domain where this happens, and a list of aliases is needed.
 
 So the method can be used in other domains and at full scale, but this exercise should be repeated: new counts made, with many more questions from that domain, and then interpreted again.
 
@@ -60,9 +60,9 @@ So the method can be used in other domains and at full scale, but this exercise 
 - With k = 60, first place scores 1/61 and second 1/62, which is almost the same. So a passage ranked high by both methods scores more than one ranked first by one method and low by the other.
 - A passage missing from one ranking scores nothing from it. Keyword search leaves out passages that share no word with the question (3.6); they can still score from semantic search.
 
-An election has the same problem: how strongly two voters feel cannot be compared, but you can compare the order of their choices. RRF is like an election decided on points: each search is a voter, each place in its ranking scores points, and the points are added. Naoero (called Nauru until July 2026) elects its parliament in this way: a first choice scores 1, a second 1/2 and a third 1/3, which is RRF with k = 0. Thus, RRF only combines rankings. It does not measure how good they are.
+An election has the same problem: how strongly two voters feel cannot be compared, but the order of their choices can be. RRF is like an election decided on points: each search is a voter, each place in its ranking scores points, and the points are added. Thus, RRF only combines rankings. It does not measure how good they are. Naoero (called Nauru until July 2026) elects its parliament on points: a first choice scores 1, a second 1/2 and a third 1/3, which is RRF with k = 0.
 
-RRF is simple and needs no training examples. In a full-scale production version, adding weighted scores is also worth testing (Bruch, Gai and Ingber, 2023).
+RRF is simple, and no training examples are needed. In a full-scale production version, adding weighted scores is also worth testing (Bruch, Gai and Ingber, 2023).
 
 ### 5.2.2 Code
 
@@ -377,7 +377,7 @@ class HybridIndex:
 - `for other_id, note in knowledge_graph.linked(...)` unpacks each (id, note) pair into two names; the note is not needed here.
 - `if name not in extra_names` stops a name being added twice when two matched concepts share it.
 - `" ".join(extra_names)` joins the names with spaces, as in Chapter 1 (1.6).
-- `everything = len(self.keyword_index.passages)` asks both methods for a full ranking. RRF needs each method's whole order: a passage in fifth place still adds to its total.
+- `everything = len(self.keyword_index.passages)` asks both methods for a full ranking. For RRF, the whole order of each method is used: a passage in fifth place still adds to its total.
 
 ## 5.5 From a concept to its passages, in each manual
 
@@ -398,7 +398,7 @@ Two examples show what traversal adds:
 - **Consumption of fixed capital.** The 2025 SNA renames it depreciation. With the question "What is consumption of fixed capital?", keyword search does not find sna25-3.145, which writes only "depreciation", and semantic search ranks it thirteenth. In the knowledge graph this passage is recorded under the concept, with the relation `discussed_in`, so it is found directly.
 - **GDI.** BEA's gross domestic income is GDP measured from incomes. Real gross domestic income in the SNA is a different measure: it adds the trading gain. The letters are the same. The `differs_from` relation leads to the ESA 2010 passage on real income and the terms of trade, with a note, so the answer can say which GDI it means.
 
-Only what is recorded in the knowledge graph can be found by traversal. A passage that is in no triple is missed, so traversal is used with search, not in its place. The `defined_in` relations are used again in Chapter 14, to choose the passages for an explanation.
+Only what is recorded in the knowledge graph can be found by traversal. A passage that is in no triple is missed, so traversal is used with search, not in its place. The `defined_in` relations are used again in Chapter 14 (on checking answers), to choose the passages for an explanation.
 
 ### 5.5.2 Code
 
@@ -562,7 +562,7 @@ def build_indexes():
 
 - `rank_function(question["question"])[:depth]` keeps the first `depth` passages; the ranking function must return at least that many.
 - `saved_question_embedder` builds and returns a function, `embed_question`, that remembers `ids_by_text`. A function defined inside another and returned this way is a **closure**.
-- `raise KeyError(...)` stops with a clear message if a question has no saved embedding. A new question needs the embedding model, as in Chapter 4 (4.4).
+- `raise KeyError(...)` stops with a clear message if a question has no saved embedding. For a new question, the embedding model is used, as in Chapter 4 (4.4).
 - `build_indexes` returns four things at once; `keyword_index, semantic_index, hybrid_index, questions = build_indexes()` unpacks them.
 
 ## 5.7 Running the worked example

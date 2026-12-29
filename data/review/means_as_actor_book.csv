@@ -5,9 +5,6 @@ book/ch02_minimal_pipeline.md,code sends,The code sends the messages as **JSON**
 book/ch02_minimal_pipeline.md,A language model produces,A language model produces its output one token at a time.
 book/ch02_minimal_pipeline.md,Language model answers,"**Language model answers.** A run of `qwen3:4b-instruct` on the 2015 test laptop, processor only, on 15 October 2026."
 book/ch02_minimal_pipeline.md,the language model did not follow,This is an example where the language model did not follow the rule (see 2.4.1).
-book/ch06_chunking.md,the embedding model reads,Return the number of word pieces the embedding model reads in each
-book/ch06_chunking.md,The model reads,The model reads at most model.max_seq_length pieces (256 for
-book/ch07_vector_store.md,code makes,"To measure that without an embedding model, the code makes test embeddings."
 book/ch11_prompts.md,the language model gives,At each step the language model gives every token in its vocabulary a score.
 book/ch11_prompts.md,code finds,"- **The 40-token limit cut the reply inside its first citation.** Without the closing bracket the code finds no id, so a limit too small for the answer produces an answer with no citation."
 book/ch12_routing.md,A language model can route,A language model can route wording that no rule was written for.

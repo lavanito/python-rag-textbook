@@ -2,7 +2,7 @@
 
 ## 3.1 What this chapter builds
 
-The purpose of this chapter is to show three better ways to score a passage by the words it shares with the question. In Chapter 2, passages were found by counting how many of the question's words they contain. Here that step is replaced with each of three scores in turn. Each is built by hand and measured on the same 32 questions.
+The purpose of this chapter is to show three better ways to score a passage by the words it shares with the question. In Chapter 2 (on a minimal RAG pipeline), passages were found by counting how many of the question's words they contain. Here that step is replaced with each of three scores in turn. Each is built by hand and measured on the same 32 questions.
 
 1. **Word counts** (3.3): add up how often the question's words appear.
 2. **TF-IDF** (3.4): weight each word by how rare it is in the corpus.
@@ -195,7 +195,7 @@ def tf_idf_score(question_words, passage_words, frequencies, number_of_passages)
 **BM25** also gives rare words more weight, as TF-IDF does, with two changes.
 
 - **Repeats count for less and less.** The term-frequency part rises with each extra appearance but levels off. The setting k1 (1.5 here) decides how fast: a passage that says "deflator" five times scores more than one that says it once, but less than five times as much.
-- **Long passages are marked down.** A passage's length is compared with the average (64.6 words after common words are dropped). A longer passage needs more appearances for the same score. The setting b (0.75 here) decides how much: 0 ignores length, 1 adjusts fully.
+- **Long passages are marked down.** A passage's length is compared with the average (64.6 words after common words are dropped). For the same score, a word has to appear more often in a longer passage. The setting b (0.75 here) decides how much: 0 ignores length, 1 adjusts fully.
 
 BM25 also uses a slightly different IDF, log(1 + (N − n + 0.5) ÷ (n + 0.5)), which never falls below zero.
 
@@ -243,7 +243,7 @@ def bm25_score(question_words, passage_words, frequencies, number_of_passages,
 
 ### 3.5.3 Annotations
 
-- `k1=1.5, b=0.75` are default values (Chapter 2, 2.2.3), the same as bm25s's defaults. Elasticsearch uses k1 = 1.2 with the same b. Chapter 10 tests whether other settings work better on this corpus.
+- `k1=1.5, b=0.75` are default values (Chapter 2, 2.2.3), the same as bm25s's defaults. Elasticsearch uses k1 = 1.2 with the same b. Whether other settings work better on this corpus is tested in Chapter 10 (on measuring how good a search is).
 - `length_ratio` is above 1 for a passage longer than average, which makes the bottom of the fraction larger and the score smaller.
 - Score: 30 of 32 (3.8).
 
@@ -336,9 +336,9 @@ Given the same words, the hand-built BM25 and bm25s put the same three passages 
 
 bm25s's "lucene" method follows **Lucene**, the search library inside **Elasticsearch**, a search engine for large collections of documents.
 
-In this chapter, every passage is scored for every question. With 57 passages this takes a fraction of a second. With millions of documents it would be slow, and most of the work would be wasted, because most documents contain none of the question's words and score zero.
+In this chapter, every passage is scored for every question. With 57 passages this takes a fraction of a second. With millions of documents it would be slow, and most of the work would be wasted, because most documents do not contain any of the question's words and score zero.
 
-Elasticsearch works like the index at the back of a book. For each word, it stores a list of the documents that contain it, called an **inverted index**. Only the documents on the lists for the question's words are scored. For "What is the GDP deflator?", that would be 19 of our 57 passages. The documents can also be divided between several computers, which search at the same time.
+Elasticsearch works like the index at the back of a book. For each word, it stores a list of the documents that contain it, called an **inverted index**. Only the documents on the lists for the question's words are scored. For "What is the GDP deflator?", that would be 19 of the 57 passages in the corpus. The documents can also be divided between several computers, which search at the same time.
 
 BM25 is Elasticsearch's default way of scoring text, so its scores are calculated with nearly the same formula as in this section. There are three small differences. First, Lucene leaves out the (k1 + 1) at the top of the fraction in 3.5; that scales every score by the same number, so the order of passages does not change. Second, Elasticsearch's default k1 is 1.2, not 1.5, which can change the order slightly. Third, Lucene stores passage lengths approximately, which can also change the order slightly.
 
@@ -389,7 +389,7 @@ def bm25s_rank(passages, question, how_many=3):
 
 - `import bm25s` is inside the function, so the rest of the chapter runs even where bm25s is not installed.
 - `retriever.index(word_lists)` builds bm25s's own index from this chapter's word lists, so both methods see exactly the same words.
-- bm25s cannot score a word it has never seen, so the question keeps only words found somewhere in the corpus. If none are left, no passage matches.
+- bm25s cannot score a word it has never seen, so the question keeps only words found somewhere in the corpus. If no words are left, no passage matches.
 - `retriever.retrieve` returns two lists: the positions of the best passages and their scores. `zip` walks through both together.
 - `int(position)` turns bm25s's number type into an ordinary Python whole number, so it can pick a passage from the list.
 
@@ -414,7 +414,7 @@ With each score, a fault named earlier is corrected, but with word counts two qu
 
 The two questions BM25 still misses show the limit of matching words:
 
-- **What is the difference between GDP and GNI? (q2-04).** Neither gold passage contains the letters "GNI": esa10-8.94 writes "gross national income" in full, and bea-ch2-gnp is about gross national product (GNP). BM25 ranks them 29th and 19th. Asked with "gross national income" in place of "GNI", esa10-8.94 comes second. GNI is an alias of gross national income, but when only words are matched, the two are different. In Chapter 5, aliases from the knowledge graph are added to the question.
+- **What is the difference between GDP and GNI? (q2-04).** Neither gold passage contains the letters "GNI": esa10-8.94 writes "gross national income" in full, and bea-ch2-gnp is about gross national product (GNP). BM25 ranks them 29th and 19th. Asked with "gross national income" in place of "GNI", esa10-8.94 comes second. GNI is an alias of gross national income, but when only words are matched, the two are different. In Chapter 5 (on hybrid search and the knowledge graph), aliases from the knowledge graph are added to the question.
 - **Why can real GDP growth and comparisons at PPP tell different stories about two economies? (q2-30).** The question is long, and five of the eleven words searched ("tell", "different", "stories", "about", "two") are not about national accounts. The answer depends on links between ideas (the terms of trade, and how PPPs are carried forward between benchmark years), not on shared words.
 
 Three points about this measure. It checks only the top three, not whether the answer is correct. The gold passages were judged by the author. And 32 questions are few: one question is about three percentage points. Stricter measures are added in Chapter 10.

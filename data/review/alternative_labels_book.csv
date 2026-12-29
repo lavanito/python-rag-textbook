@@ -4,6 +4,7 @@ book/ch02_minimal_pipeline.md,national income,gni,gross national income
 book/ch03_keyword_search.md,labour input,hours_worked,total hours worked
 book/ch05_hybrid_search.md,real GDI,real_gdi,real gross domestic income (SNA)
 book/ch06_chunking.md,spending shares,spending_components,GDP by spending component (stand-in: household consumption share)
+book/ch08_filters.md,depletion,depletion,depletion of natural resources
 book/ch09_reranking.md,depletion,depletion,depletion of natural resources
 book/ch09_reranking.md,depletion,depletion,depletion of natural resources
 book/ch09_reranking.md,national income,gni,gross national income

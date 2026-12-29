@@ -2,7 +2,7 @@
 
 ## 4.1 What this chapter builds
 
-The purpose of this chapter is to show how a passage can be found when it has the same meaning as the question but uses different words. In Chapter 3, passages were found by the words they share with the question. Here they are found by semantic search.
+The purpose of this chapter is to show how a passage can be found when it has the same meaning as the question but uses different words. In Chapter 3 (on keyword search), passages were found by the words they share with the question. Here they are found by semantic search.
 
 1. **Embeddings** (4.2): an embedding model turns each text into a list of 384 numbers, so that texts with similar meanings get similar lists.
 2. **Cosine similarity** (4.3): a measure of how closely two lists point the same way, written by hand and then with numpy.
@@ -16,7 +16,7 @@ Semantic search is measured on the same 32 definition questions as Chapter 3 (4.
 | Chapter 3: BM25 | 30 of 32 |
 | Semantic search | 32 of 32 |
 
-With semantic search, the two questions that BM25 misses are found, but a gold passage comes first for only 18 questions, against 26 with BM25 (5.6). The two are combined in Chapter 5.
+With semantic search, the two questions that BM25 misses are found, but a gold passage comes first for only 18 questions, against 26 with BM25 (5.6). The two are combined in Chapter 5 (on hybrid search and the knowledge graph).
 
 **Code file:** `ragbook/ch04_semantic_search.py`
 
@@ -144,7 +144,7 @@ A **transformer** is the kind of model behind both language models and embedding
 
 A **sentence transformer** adds one step: it averages the pieces' lists into a single list for the whole text, and is trained so that whole texts with the same meaning get close lists. The method was published by Reimers and Gurevych in 2019 (4.9.3).
 
-**sentence-transformers** is the Python library that loads and runs these models. It is open source (Apache 2.0) and now maintained by Hugging Face, a company whose website is widely used to publish and download language models, embedding models and data. It also provides the reranking model used in Chapter 9 to sort a short list of passages again, so it is installed once for both chapters. It needs **torch**, the library that does the arithmetic inside the embedding model; on a laptop without a graphics card, torch runs on the main processor (CPU).
+**sentence-transformers** is the Python library that loads and runs these models. It is open source (Apache 2.0) and now maintained by Hugging Face, a company whose website is widely used to publish and download language models, embedding models and data. It also provides the reranking model used in Chapter 9 to sort a short list of passages again, so it is installed once for both chapters. It uses **torch**, the library that does the arithmetic inside the embedding model; on a laptop without a graphics card, torch runs on the main processor (CPU).
 
 The embedding model is **all-MiniLM-L6-v2** (Apache 2.0):
 
@@ -154,7 +154,7 @@ The embedding model is **all-MiniLM-L6-v2** (Apache 2.0):
 | Size | about 22 million parameters; a 91 MB download |
 | Longest text read | 256 word pieces; anything longer is cut off without warning |
 
-The longest passage in the corpus has 180 words, close to the 256-piece limit. Chapter 6, on cutting manuals into passages, checks whether any passage is cut off.
+The longest passage in the corpus has 180 words, which is 228 word pieces, meaning that no passage is cut off.
 
 The first run downloads the embedding model from Hugging Face and keeps a copy in the user's folder (`.cache/huggingface`). Later runs need no internet connection.
 
@@ -269,8 +269,8 @@ Ranking by semantic search has three steps: embed the question, compute its cosi
 
 Two differences from keyword search (Chapter 3, 3.6):
 
-- **Every passage gets a score.** A passage sharing no word with the question still has an angle to it. Keyword search left out passages scoring zero; semantic search always returns three, even for a question the corpus cannot answer. Questions that the corpus cannot answer are dealt with in Chapter 12, and answers are checked against their passages in Chapter 14.
-- **The question needs the embedding model too.** `SemanticIndex` takes a function, `embed_question`, that turns a question into an embedding. In use it calls the embedding model; in the tests it reads the saved file. The ranking code is the same in both.
+- **Every passage gets a score.** A passage sharing no word with the question still has an angle to it. Keyword search left out passages scoring zero; semantic search always returns three, even for a question the corpus cannot answer. Questions that the corpus cannot answer are dealt with in Chapter 12 (on routing questions), and answers are checked against their passages in Chapter 14.
+- **The embedding model is used for the question too.** `SemanticIndex` takes a function, `embed_question`, that turns a question into an embedding. In use it calls the embedding model; in the tests it reads the saved file. The ranking code is the same in both.
 
 ### 4.6.2 Code
 

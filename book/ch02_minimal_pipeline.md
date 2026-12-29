@@ -34,7 +34,7 @@ The purpose of this chapter is to demonstrate a minimal RAG pipeline, so that an
 
 ### 2.2.1 Principles
 
-The **corpus** is the full set of passages that is searched. Here it is one file in the JSON Lines format from Chapter 1, one passage per line.
+The **corpus** is the full set of passages that is searched. Here it is one file in the JSON Lines format from Chapter 1 (on Python basics), one passage per line.
 
 Each passage has more than its text. The `id` lets an answer cite it; `source` and `reference` let a reader find it in the original; `scope` says whether it is an international or regional standard, guidance, one country's practice or a textbook.
 
@@ -62,7 +62,7 @@ def load_corpus(file_path=CORPUS_FILE):
 
 - `file_path=CORPUS_FILE` gives the argument a **default value**: called with no argument, the function reads the book's corpus. A test can pass another file.
 - `CORPUS_FILE` is set near the top of the code file from the location of the code file itself, so the function works from any folder.
-- The function only calls `load_passages` from Chapter 1. It exists so that the corpus is loaded in the same way, by one name, in every later chapter that needs it.
+- The function only calls `load_passages` from Chapter 1. It exists so that the corpus is loaded in the same way, by one name, in every later chapter where it is used.
 
 ## 2.3 Step 2: find matching passages
 
@@ -150,7 +150,7 @@ def find_matching_passages(passages, question, how_many=3):
 - `scored.append((score, passage))` stores a **tuple**: values kept together in round brackets, here two, a score and a passage. A tuple can have any number of values and, unlike a list, cannot be changed once it is made. The score and its passage stay together when the list is sorted.
 - `scored.sort(key=lambda pair: pair[0], reverse=True)` sorts by the first value of each tuple, highest first. `lambda pair: pair[0]` is a one-line function with no name: given a pair, return its first value.
 - `scored[:how_many]` is a **slice**: the first `how_many` items of the list, or all of them if there are fewer.
-- A passage scores the same for a word that appears once or ten times, and a rare word such as "deflator" counts no more than a common one such as "income". Both are dealt with in Chapter 3.
+- A passage scores the same for a word that appears once or ten times, and a rare word such as "deflator" counts no more than a common one such as "income". Both are dealt with in Chapter 3 (on keyword search).
 
 ## 2.4 Step 3: build the prompt
 
@@ -214,7 +214,7 @@ def build_prompt(question, passages):
 
 The code sends the messages as **JSON** (Chapter 1) to Ollama's chat address and reads the reply from the JSON that comes back. Settings for the language model go inside `options`.
 
-A language model produces its output one token at a time. For each, it gives every possible next token a probability, and the settings decide how one is drawn from them. This chapter uses the values Qwen recommends and fixes the random draws so that results repeat, with one exception (2.5.3); Chapter 11 compares the settings.
+A language model produces its output one token at a time. For each, it gives every possible next token a probability, and the settings decide how one is drawn from them. This chapter uses the values Qwen recommends and fixes the random draws so that results repeat, with one exception (2.5.3); the settings are compared in Chapter 11 (on prompts and settings).
 
 ### 2.5.2 Code
 
@@ -273,7 +273,7 @@ def ask_model(messages, model=MODEL, url=OLLAMA_URL):
 - `num_predict` caps the reply at 400 **tokens**. A token is a word or part of a word; 400 tokens is roughly 300 English words.
 - `"stream": False` asks for the whole reply at once rather than word by word.
 - Ollama has other settings, such as `repeat_penalty` and `stop`. They stay at Ollama's defaults here; Chapter 11 covers them.
-- `urllib.request` is part of Python's standard library, so no package needs installing.
+- `urllib.request` is part of Python's standard library, so no package has to be installed.
 - `with ... as response:` opens the connection and closes it when the indented lines finish, even if one of them fails.
 - `timeout=600` waits up to ten minutes before giving up. On the 2015 test laptop the three answers in 2.7 took about 3 minutes together.
 
@@ -399,7 +399,7 @@ Three of the seven misses show the method's limits:
 | What is consumption of fixed capital? (q2-01) | Five passages contain all three words. Equal scores keep corpus order, and the definition (esa10-3.139) comes fourth, so it is not among the three kept. |
 | Are remittances part of national income? (q2-21) | Passages with "national" and "income" score two points; the two passages on remittances score one. Every word counts the same, however rare. |
 
-A question with no topic in the corpus can still match. For "What is the capital of Peru?", nine passages match on the word "capital", and the first three are sent to the language model. None of them answers the question. One of the rules in the prompt is for this case: "If the passages do not answer the question, say so and do not guess." The language model should therefore reply that the passages do not give the answer.
+A question with no topic in the corpus can still match. For "What is the capital of Peru?", nine passages match on the word "capital", and the first three are sent to the language model. The question is not answered in any of them. One of the rules in the prompt is for this case: "If the passages do not answer the question, say so and do not guess." The language model should therefore reply that the passages do not give the answer.
 
 In Chapter 3, this step is replaced with keyword scoring in which rare words count for more. In Chapter 10, retrieval is measured in more ways.
 

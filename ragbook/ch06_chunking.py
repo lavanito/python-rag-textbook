@@ -364,7 +364,7 @@ def find_heading_lines(pdf_path, smallest=12, largest=18):
     the scale stored with the text (text_matrix[0]).
 
     In the example PDF, body text is 10 points; headings are 12 points
-    (annex subsections), 15 (sections and annex labels) or 18 (the
+    (subsections), 15 (sections and annex labels) or 18 (the
     chapter title). Sizes differ between documents, so check them first.
 
     Example:
@@ -565,11 +565,12 @@ def all_methods(text, heading_lines):
 
 def count_word_pieces(model, chunks):
     """
-    Return the number of word pieces the embedding model reads in each
-    chunk, including the two markers it adds at the start and end.
+    Return the number of word pieces in each chunk, including the two
+    markers added at the start and end.
 
-    The model reads at most model.max_seq_length pieces (256 for
-    all-MiniLM-L6-v2, Chapter 4); the rest of a longer chunk is ignored.
+    At most model.max_seq_length pieces are used by the embedding model
+    (256 for all-MiniLM-L6-v2, Chapter 4); the rest of a longer chunk is
+    ignored.
 
     Example:
         count_word_pieces(load_model(), ["What is GDP?", "Real GDP"])

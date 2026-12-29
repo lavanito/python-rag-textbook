@@ -183,7 +183,7 @@ Fifteen chapters in four parts, then two appendices.
 | 5 | [Hybrid search and the knowledge graph](ch05_hybrid_search.md) | Finding passages | `ch05_hybrid_search.py` |
 | 6 | [Chunking](ch06_chunking.md) | Finding passages | `ch06_chunking.py` |
 | 7 | [Vector databases](ch07_vector_store.md) | Finding passages | `ch07_vector_store.py` |
-| 8 | [Filters, metadata and access rules](ch08_filters.md) | Finding passages | `ch08_filters.py` |
+| 8 | [Filters: which passages may be used](ch08_filters.md) | Finding passages | `ch08_filters.py` |
 | 9 | [Reranking](ch09_reranking.md) | Finding passages | `ch09_reranking.py` |
 | 10 | [Is the retriever any good?](ch10_evaluation.md) | Measuring retrieval | `ch10_evaluation.py` |
 | 11 | [Prompts, context and language model settings](ch11_prompts.md) | Generating answers | `ch11_prompts.py` |

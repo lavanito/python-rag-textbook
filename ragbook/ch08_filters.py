@@ -1,11 +1,11 @@
 """
-Chapter 8 — Filters, metadata and access rules
+Chapter 8 — Filters: which passages may be used
 
 What this file does
     Decides, before any search, which passages a question may use. A licence
     filter keeps only the licence classes the use mode allows. An edition
-    filter keeps the edition of the SNA a question asks for, or the latest
-    edition when it names none. Every withheld passage is recorded with the
+    filter keeps the edition of the SNA mentioned in the question, or the
+    latest edition when no edition is mentioned. Every withheld passage is recorded with the
     reason. The same filters are then applied inside Chroma, on metadata.
 
 Inputs
@@ -28,7 +28,8 @@ Uses
 
 Run the worked example
     python -m ragbook.ch08_filters
-    It reads the saved embeddings, so it needs no model and no internet.
+    It reads the saved embeddings, so it runs without the
+    embedding model and the internet.
 """
 
 import datetime
@@ -50,7 +51,7 @@ LOG_FILE = Path(__file__).parent.parent / "logs" / "withheld.jsonl"
 # 8.2  The licence filter
 # ---------------------------------------------------------------------------
 
-# Which licence classes each use mode may send to the model.
+# The licence classes allowed in each use mode.
 USE_MODES = {
     "non-commercial": ["open", "non-commercial", "quotation only"],
     "commercial": ["open"],
@@ -114,11 +115,11 @@ def edition_filter(passages, question):
     """
     Keep the edition of the SNA that the question asks for.
 
-    If the question names one or more editions, passages from the other
-    editions are withheld. If it names none, a passage from an older edition
+    If one or more editions are mentioned, passages from the other
+    editions are withheld. If not, a passage from an older edition
     is withheld only when a newer edition has a passage on the same topic;
     an older passage with no newer counterpart stays. Passages from other
-    sources are never touched.
+    sources are not affected.
 
     Example:
         kept, withheld = edition_filter(load_corpus(), "What is net national income?")
@@ -150,7 +151,7 @@ def edition_filter(passages, question):
 
 
 # ---------------------------------------------------------------------------
-# 8.4  Both filters, and the log
+# 8.4  Both filters, and a log
 # ---------------------------------------------------------------------------
 
 def filter_passages(passages, question, use_mode):
@@ -175,7 +176,7 @@ def record_withheld(question, use_mode, withheld, log_file=LOG_FILE):
     Add one line to the log for each withheld passage.
 
     Each line is a JSON record: date and time, use mode, question, passage
-    id, filter and reason. The log is appended to, never overwritten.
+    id, filter and reason. New lines are added at the end; earlier lines stay.
 
     Example:
         record_withheld("What is net national income?", "commercial", withheld)
@@ -191,7 +192,7 @@ def record_withheld(question, use_mode, withheld, log_file=LOG_FILE):
 
 
 # ---------------------------------------------------------------------------
-# 8.5  Searching only what the filters allow
+# 8.5  Searching only the passages that are kept
 # ---------------------------------------------------------------------------
 
 class FilteredSearch:
@@ -242,7 +243,7 @@ def reachable(questions, passages, use_mode):
 
 
 # ---------------------------------------------------------------------------
-# 8.6  The same filters inside Chroma
+# 8.6  The same filters in Chroma
 # ---------------------------------------------------------------------------
 
 def add_filter_fields(collection, passages):

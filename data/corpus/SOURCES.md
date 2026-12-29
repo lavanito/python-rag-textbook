@@ -33,7 +33,7 @@ SNA08 and SNA25 are all rights reserved. UNA14 allows excerpts only in the
 reader's own documents and teaching materials. Both are kept to a short, cited
 set that relies on quotation with citation:
 
-- SNA08 and SNA25 together: at most 10 passages, 500 words, 100 words each. Now 8 passages, 442 words, kept where only the SNA says it: the 2008 and 2025 treatments of net national income and depletion, the 2025 SNA's preference for net measures, globalisation, the definition of the terms of trade, and the quality of hours worked.
+- SNA08 and SNA25 together: at most 10 passages, 500 words, 100 words each. Now 9 passages, 492 words, kept where only the SNA says it: the 2008 and 2025 treatments of net national income and depletion, the 2025 SNA's preference for net measures, globalisation, the definition of the terms of trade, and the quality of hours worked.
 - UNA14: at most 2 passages, 250 words. Now 2 passages, 232 words, kept for plain explanations of PPPs and of real versus nominal growth.
 - A test enforces the caps. Permission from UN Publications and OECD remains an option for later.
 
