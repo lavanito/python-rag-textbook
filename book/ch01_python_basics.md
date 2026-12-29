@@ -166,7 +166,7 @@ def make_passage(passage_id, source, reference, text):
 
 ### 1.5.1 Principles
 
-The simplest possible search goes through every passage in turn and keeps those that contain a given word. It needs two ideas already met in 1.3: a **loop**, to visit each passage, and a **condition**, to decide whether to keep it.
+The simplest possible search goes through every passage in turn and keeps those that contain a given word. Two ideas from 1.3 are used: a **loop**, to visit each passage, and a **condition**, to decide whether to keep it.
 
 This search matches whole words only. "income" finds "Income," but not "incomes". This is a weakness, and it is dealt with in Chapters 3 to 5 (on keyword search, semantic search and hybrid search). Keyword search in Chapter 3 starts from the same idea.
 
@@ -331,7 +331,7 @@ def load_passages(file_path):
 
 ## 1.8 Running the worked example
 
-The end of the code file has a short worked example that runs each function on the sample passages and prints the result. Download the repository from [GitHub](https://github.com/lavanito/python-rag-textbook) (Code, then Download ZIP) and install Python; this chapter needs nothing else. The book's code is tested with Python 3.12. From the repository folder, run:
+The end of the code file has a short worked example that runs each function on the sample passages and prints the result. Download the repository from [GitHub](https://github.com/lavanito/python-rag-textbook) (Code, then Download ZIP) and install Python; nothing else has to be installed for this chapter. The book's code is tested with Python 3.12. From the repository folder, run:
 
 ```text
 python -m ragbook.ch01_python_basics

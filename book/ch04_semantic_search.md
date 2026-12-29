@@ -144,7 +144,7 @@ A **transformer** is the kind of model behind both language models and embedding
 
 A **sentence transformer** adds one step: it averages the pieces' lists into a single list for the whole text, and is trained so that whole texts with the same meaning get close lists. The method was published by Reimers and Gurevych in 2019 (4.9.3).
 
-**sentence-transformers** is the Python library that loads and runs these models. It is open source (Apache 2.0) and now maintained by Hugging Face, a company whose website is widely used to publish and download language models, embedding models and data. It also provides the reranking model used in Chapter 9 to sort a short list of passages again, so it is installed once for both chapters. It needs **torch**, the library that does the arithmetic inside the embedding model; on a laptop without a graphics card, torch runs on the main processor (CPU).
+**sentence-transformers** is the Python library that loads and runs these models. It is open source (Apache 2.0) and now maintained by Hugging Face, a company whose website is widely used to publish and download language models, embedding models and data. It also provides the reranking model used in Chapter 9 to sort a short list of passages again, so it is installed once for both chapters. It uses **torch**, the library that does the arithmetic inside the embedding model; on a laptop without a graphics card, torch runs on the main processor (CPU).
 
 The embedding model is **all-MiniLM-L6-v2** (Apache 2.0):
 
@@ -270,7 +270,7 @@ Ranking by semantic search has three steps: embed the question, compute its cosi
 Two differences from keyword search (Chapter 3, 3.6):
 
 - **Every passage gets a score.** A passage sharing no word with the question still has an angle to it. Keyword search left out passages scoring zero; semantic search always returns three, even for a question the corpus cannot answer. Questions that the corpus cannot answer are dealt with in Chapter 12 (on routing questions), and answers are checked against their passages in Chapter 14.
-- **The question needs the embedding model too.** `SemanticIndex` takes a function, `embed_question`, that turns a question into an embedding. In use it calls the embedding model; in the tests it reads the saved file. The ranking code is the same in both.
+- **The embedding model is used for the question too.** `SemanticIndex` takes a function, `embed_question`, that turns a question into an embedding. In use it calls the embedding model; in the tests it reads the saved file. The ranking code is the same in both.
 
 ### 4.6.2 Code
 

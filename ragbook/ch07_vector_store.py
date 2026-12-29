@@ -19,7 +19,7 @@ Outputs
     ranked passages.
 
 Used by
-    Chapter 8 (filters and access rules) and Chapter 9 (reranking).
+    Chapter 8 (filters) and Chapter 9 (reranking).
 
 Uses
     Chapter 2 (load_corpus); Chapter 3 (load_questions); Chapter 4

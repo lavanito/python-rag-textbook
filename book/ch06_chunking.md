@@ -21,7 +21,7 @@ The five methods are compared on the same text in 6.8. With a good method, each 
 
 The example is Paul McCarthy, "Extrapolating PPPs and Comparing ICP Benchmark Results", Chapter 18 of World Bank (2013), *Measuring the Real Size of the World Economy* (6.9.3). It is stored in full as `data/sources/mccarthy_2013_ch18.pdf`.
 
-- **Licence.** The book is published under Creative Commons Attribution 3.0 (CC BY 3.0), which allows the whole chapter to be stored, cut and shown with attribution. Four of the seven manuals in the corpus may be quoted only in short extracts; copying more needs the publisher's permission. Therefore, no chunks of the manuals are stored here.
+- **Licence.** The book is published under Creative Commons Attribution 3.0 (CC BY 3.0), which allows the whole chapter to be stored, cut and shown with attribution. Four of the seven manuals in the corpus may be quoted only in short extracts; to copy more, the publisher's permission is required. Therefore, no chunks of the manuals are stored here.
 - **Subject.** The chapter explains why a country's growth measured by its own national accounts differs from the change implied by two sets of purchasing power parities (PPPs). The same kind of question is answered in the demonstration version (Chapter 12, on routing questions).
 - **Layout.** As with most PDFs, the page is laid out for people to read, not for a search. There is a page number and running header on every page, a footer on the first page, and tables, equations and notes printed away from the sentences they explain. People pass over these easily, but in the extracted text they are mixed with the sentences. Section 6.2 shows each one.
 
@@ -57,7 +57,7 @@ The table shows what happens to the example when its text is extracted. Each row
 
 Every printed line ends with a line break, and no blank line marks where a paragraph ends. But the end of a paragraph can still be found: a line inside a paragraph ends with a space, and the last line of a paragraph does not. This difference is used in 6.3.
 
-The chapter uses **pypdf**, a library written only in Python with a permissive open-source licence (BSD). It needs no other program. Other libraries keep more of the page layout, such as table columns; running text is all this chapter needs.
+The chapter uses **pypdf**, a library written only in Python with a permissive open-source licence (BSD). No other program has to be installed. Other libraries keep more of the page layout, such as table columns; only running text is used in this chapter.
 
 ### 6.2.2 Code
 
@@ -94,7 +94,7 @@ def read_pdf_pages(pdf_path):
 - `PdfReader(pdf_path)` opens the file. `reader.pages` contains its pages in order.
 - `page.extract_text()` rebuilds the lines of one page. It can return nothing for a page with no text; the function turns that into an empty string, so every page gives a string.
 - One string per page, not one for the whole file: the running header is at the top of each page, so section 6.3 removes it page by page.
-- A scanned page contains a picture of text, not characters, so it gives "". Reading a scan needs optical character recognition, which this book does not cover.
+- A scanned page contains a picture of text, not characters, so it gives "". To read a scan, optical character recognition is used, which is not covered in this book.
 
 On the example PDF:
 
@@ -317,7 +317,7 @@ The text falls from 17,384 words to 16,634, in 425 paragraphs.
 
 **Fixed-size chunking** gives every chunk the same number of words. A chunk ends where the count runs out, even in the middle of a sentence.
 
-The method needs nothing from the document but its words, so it works on any text. The disadvantage is that a sentence can be cut in two, and then neither chunk contains all of it. One chunk can also contain the end of one subject and the start of the next.
+Only the words of the document are used, so the method works on any text. The disadvantage is that a sentence can be cut in two, and then neither chunk contains all of it. One chunk can also contain the end of one subject and the start of the next.
 
 With **overlap**, this happens less often. Each chunk starts some words before the previous one ended, so the words around every cut appear in two chunks. The disadvantage is that there are more chunks, and the same words are stored and embedded twice.
 
@@ -629,7 +629,7 @@ def header_chunks(text, heading_lines):
 - `round(…, 1)` keeps one decimal place, so a size of 14.9999 counts as 15. font_sizes adds up the characters at each size and sorts the sizes, largest count first; the minus sign in the sort key reverses the order.
 - `set(heading_lines)` makes looking up a line fast. A paragraph counts as a heading only if all its lines are heading lines, so a body sentence that happens to contain a heading's words is not one.
 - `split_sections` collects heading paragraphs in `heading_parts` and body paragraphs in `body`. A heading that arrives after some body text closes the section before it.
-- `split_sections` returns the heading and the body apart, because recursive chunking (6.7) needs them apart; `header_chunks` joins them.
+- `split_sections` returns the heading and the body apart, because they are used separately in recursive chunking (6.7); `header_chunks` joins them.
 
 On the example, 37 lines are printed in heading sizes. They make 24 sections, from 85 words to 2,638. The longest section is "Consistency between Time and Space"; the next, the chapter title and the opening text under it, has 1,349. Word counts include the heading.
 
@@ -766,7 +766,7 @@ The five methods are run on the same cleaned text with the same limit, 90 words.
 2. Is a chunk about one subject? A chunk cut mid-sentence, or one that runs across two sections, is harder to match to a question.
 3. How much text is stored? Overlap and repeated headings add words to embed and store.
 
-Word pieces are counted with the embedding model's own **tokenizer**, the part of the embedding model that cuts text into word pieces. This needs the embedding model, so it runs only where the embedding model is installed.
+Word pieces are counted with the embedding model's own **tokenizer**, the part of the embedding model that cuts text into word pieces. This can be run only where the embedding model is installed.
 
 ### 6.8.2 Code
 
@@ -938,7 +938,7 @@ Recursive chunking at the 90-word limit, with word pieces counted by all-MiniLM-
 
 ### 6.9.1 Tests
 
-The file `tests/test_ch06_chunking.py` has 34 tests. Small examples test each function; tests on the example PDF fix the figures reported in this chapter. None needs the embedding model. Run them with `python -m pytest tests/test_ch06_chunking.py -v`.
+The file `tests/test_ch06_chunking.py` has 34 tests. Small examples test each function; tests on the example PDF fix the figures reported in this chapter. They can be run without the embedding model. Run them with `python -m pytest tests/test_ch06_chunking.py -v`.
 
 | Test | What is checked |
 | --- | --- |

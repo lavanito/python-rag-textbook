@@ -339,7 +339,7 @@ These are Chroma's default values, read from a new collection. The first three a
 
 ### 7.5.1 Principles
 
-**Chroma** is an open-source vector database (Apache 2.0). It runs inside the Python program, keeps its data in a folder, and needs no server and no internet. The passages are stored in a **collection**: a named set of items with the same fields. Each item has four parts:
+**Chroma** is an open-source vector database (Apache 2.0). It runs inside the Python program, keeps its data in a folder, and works without a server or the internet. The passages are stored in a **collection**: a named set of items with the same fields. Each item has four parts:
 
 | Part | Chroma's name | In this chapter |
 | --- | --- | --- |
@@ -448,7 +448,7 @@ def search_store(collection, question_vector, how_many=3):
 
 ### 7.5.3 Annotations
 
-- `import chromadb` is inside `open_store`, so the rest of the file runs on a computer without Chroma; only storing needs it.
+- `import chromadb` is inside `open_store`, so the rest of the file runs on a computer without Chroma; it is used only for storing.
 - `PersistentClient` keeps the database in a folder, so it is still there when the program next runs. Chroma also has `EphemeralClient`, which keeps everything in memory and loses it at the end.
 - `configuration={"hnsw": {"space": "cosine"}}` chooses cosine similarity; the other HNSW settings keep their defaults (7.4).
 - `{field: passage[field] for field in METADATA_FIELDS}` builds a dictionary of the chosen fields in one line. Each is a single piece of text; fields that are lists, such as the passage's components, are left out.
@@ -535,7 +535,7 @@ The chunks used here are the 278 made with recursive chunking (6.7). Each has at
 
 Each chunk's id is its position ("chunk-0001"). Its section heading is stored as metadata, so a result shows where in McCarthy's chapter it comes from.
 
-Embedding needs the embedding model, so the code of this section can be run only on a computer where the embedding model is installed: `python -m ragbook.ch07_vector_store --chunks`.
+The code of this section can be run only on a computer where the embedding model is installed: `python -m ragbook.ch07_vector_store --chunks`.
 
 ### 7.7.2 Code
 

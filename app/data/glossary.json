@@ -573,15 +573,15 @@
    "term": "Entitlements",
    "preferred_label": "Entitlements",
    "alternative_labels": [],
-   "definition": "The access rights of each user or customer, set by contract, which decide the documents allowed in their answers.",
-   "in_this_book": "In this demonstration version the use mode plays this part.",
+   "definition": "The access rights of each user or customer, set by contract, which decide the documents allowed in their answers. Sometimes called access rules.",
+   "in_this_book": "This demonstration version has no entitlements. The user chooses a use mode, which depends on the licences of the passages, not on who the user is.",
    "cite": "",
    "link_forms": [
     "Entitlements"
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-20"
+   "approved": "2026-12-29"
   },
   {
    "id": "entity",

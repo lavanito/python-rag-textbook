@@ -35,10 +35,11 @@ def printed_table(chapter_file, heading):
 
 
 def test_retrieval_equals_chapter_8():
-    printed = {r[0]: [int(x) for x in r[1:]] for r in printed_table("ch08_filters.md", "### 8.5.4 Results")}
+    printed = {r[0]: r[1:] for r in printed_table("ch08_filters.md", "### 8.5.4 Results")}
     for row in TRACES["retrieval"]:
-        assert printed[row["use_mode"]] == [row["passages_kept"], row["answerable"],
-                                            row["hits_at_1"], row["hits_at_3"], row["hits_at_10"]]
+        hits = [row["hits_at_1"], row["hits_at_3"], row["hits_at_10"]]
+        shares = [f"{hit} ({100 * hit / row['answerable']:.0f}%)" for hit in hits]
+        assert printed[row["use_mode"]] == [str(row["passages_kept"]), str(row["answerable"])] + shares
         assert row["label"] == "training"
 
 

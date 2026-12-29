@@ -731,8 +731,8 @@
    "terms": [
     {
      "term": "Entitlements",
-     "definition": "The access rights of each user or customer, set by contract, which decide the documents allowed in their answers.",
-     "in_this_book": "In this demonstration version the use mode plays this part."
+     "definition": "The access rights of each user or customer, set by contract, which decide the documents allowed in their answers. Sometimes called access rules.",
+     "in_this_book": "This demonstration version has no entitlements. The user chooses a use mode, which depends on the licences of the passages, not on who the user is."
     },
     {
      "term": "Licence filter",
@@ -776,7 +776,7 @@
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch08_filters.md"
     },
     {
-     "section": "8.4 Both filters, and the log",
+     "section": "8.4 Both filters, and a log",
      "file": "ch08_filters.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch08_filters.md"
     }

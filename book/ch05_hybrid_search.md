@@ -36,7 +36,7 @@ Hybrid search is still used in this book, for three reasons:
 - **Combining rankings has worked in much larger tests.** The authors of reciprocal rank fusion combined the rankings of many search methods on standard test collections. The combined ranking was nearly always better than the best single one (Cormack, Clarke and Büttcher, 2009).
 - **The best single method changes with the domain.** In a test on 18 collections from different domains, BM25 did well across them, while semantic search often did less well (Thakur and others, 2021). In this small test, semantic search does best in the top three. With hybrid search, there is no need to know in advance which of the two will suit a domain.
 
-Query expansion is added because the manuals use different names for the same concept. It is worth testing in any domain where this happens, and it needs a list of aliases.
+Query expansion is added because the manuals use different names for the same concept. It is worth testing in any domain where this happens, and a list of aliases is needed.
 
 So the method can be used in other domains and at full scale, but this exercise should be repeated: new counts made, with many more questions from that domain, and then interpreted again.
 
@@ -62,7 +62,7 @@ So the method can be used in other domains and at full scale, but this exercise 
 
 An election has the same problem: how strongly two voters feel cannot be compared, but the order of their choices can be. RRF is like an election decided on points: each search is a voter, each place in its ranking scores points, and the points are added. Thus, RRF only combines rankings. It does not measure how good they are. Naoero (called Nauru until July 2026) elects its parliament on points: a first choice scores 1, a second 1/2 and a third 1/3, which is RRF with k = 0.
 
-RRF is simple and needs no training examples. In a full-scale production version, adding weighted scores is also worth testing (Bruch, Gai and Ingber, 2023).
+RRF is simple, and no training examples are needed. In a full-scale production version, adding weighted scores is also worth testing (Bruch, Gai and Ingber, 2023).
 
 ### 5.2.2 Code
 
@@ -377,7 +377,7 @@ class HybridIndex:
 - `for other_id, note in knowledge_graph.linked(...)` unpacks each (id, note) pair into two names; the note is not needed here.
 - `if name not in extra_names` stops a name being added twice when two matched concepts share it.
 - `" ".join(extra_names)` joins the names with spaces, as in Chapter 1 (1.6).
-- `everything = len(self.keyword_index.passages)` asks both methods for a full ranking. RRF needs each method's whole order: a passage in fifth place still adds to its total.
+- `everything = len(self.keyword_index.passages)` asks both methods for a full ranking. For RRF, the whole order of each method is used: a passage in fifth place still adds to its total.
 
 ## 5.5 From a concept to its passages, in each manual
 
@@ -562,7 +562,7 @@ def build_indexes():
 
 - `rank_function(question["question"])[:depth]` keeps the first `depth` passages; the ranking function must return at least that many.
 - `saved_question_embedder` builds and returns a function, `embed_question`, that remembers `ids_by_text`. A function defined inside another and returned this way is a **closure**.
-- `raise KeyError(...)` stops with a clear message if a question has no saved embedding. A new question needs the embedding model, as in Chapter 4 (4.4).
+- `raise KeyError(...)` stops with a clear message if a question has no saved embedding. For a new question, the embedding model is used, as in Chapter 4 (4.4).
 - `build_indexes` returns four things at once; `keyword_index, semantic_index, hybrid_index, questions = build_indexes()` unpacks them.
 
 ## 5.7 Running the worked example

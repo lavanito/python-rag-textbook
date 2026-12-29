@@ -195,7 +195,7 @@ def tf_idf_score(question_words, passage_words, frequencies, number_of_passages)
 **BM25** also gives rare words more weight, as TF-IDF does, with two changes.
 
 - **Repeats count for less and less.** The term-frequency part rises with each extra appearance but levels off. The setting k1 (1.5 here) decides how fast: a passage that says "deflator" five times scores more than one that says it once, but less than five times as much.
-- **Long passages are marked down.** A passage's length is compared with the average (64.6 words after common words are dropped). A longer passage needs more appearances for the same score. The setting b (0.75 here) decides how much: 0 ignores length, 1 adjusts fully.
+- **Long passages are marked down.** A passage's length is compared with the average (64.6 words after common words are dropped). For the same score, a word has to appear more often in a longer passage. The setting b (0.75 here) decides how much: 0 ignores length, 1 adjusts fully.
 
 BM25 also uses a slightly different IDF, log(1 + (N − n + 0.5) ÷ (n + 0.5)), which never falls below zero.
 
@@ -336,7 +336,7 @@ Given the same words, the hand-built BM25 and bm25s put the same three passages 
 
 bm25s's "lucene" method follows **Lucene**, the search library inside **Elasticsearch**, a search engine for large collections of documents.
 
-In this chapter, every passage is scored for every question. With 57 passages this takes a fraction of a second. With millions of documents it would be slow, and most of the work would be wasted, because most documents contain none of the question's words and score zero.
+In this chapter, every passage is scored for every question. With 57 passages this takes a fraction of a second. With millions of documents it would be slow, and most of the work would be wasted, because most documents do not contain any of the question's words and score zero.
 
 Elasticsearch works like the index at the back of a book. For each word, it stores a list of the documents that contain it, called an **inverted index**. Only the documents on the lists for the question's words are scored. For "What is the GDP deflator?", that would be 19 of the 57 passages in the corpus. The documents can also be divided between several computers, which search at the same time.
 
@@ -389,7 +389,7 @@ def bm25s_rank(passages, question, how_many=3):
 
 - `import bm25s` is inside the function, so the rest of the chapter runs even where bm25s is not installed.
 - `retriever.index(word_lists)` builds bm25s's own index from this chapter's word lists, so both methods see exactly the same words.
-- bm25s cannot score a word it has never seen, so the question keeps only words found somewhere in the corpus. If none are left, no passage matches.
+- bm25s cannot score a word it has never seen, so the question keeps only words found somewhere in the corpus. If no words are left, no passage matches.
 - `retriever.retrieve` returns two lists: the positions of the best passages and their scores. `zip` walks through both together.
 - `int(position)` turns bm25s's number type into an ordinary Python whole number, so it can pick a passage from the list.
 

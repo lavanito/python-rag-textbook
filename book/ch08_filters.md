@@ -1,16 +1,18 @@
-# Chapter 8 — Filters, metadata and access rules
+# Chapter 8 — Filters: which passages may be used
 
 ## 8.1 What this chapter builds
 
-A **filter** decides which passages a question may use, before any search. A passage the filter withholds never enters a ranking, so it never reaches the language model.
+The purpose of this chapter is to show how to choose, before a search, which passages may be used to answer a question. This is done with **filters**: rules by which some passages are kept and the others are withheld. A withheld passage is not searched, so it does not reach the language model. There are two filters: one for the licence of each passage, and one for the edition of the *System of National Accounts* (SNA).
 
-1. **The licence filter** (8.2): a **use mode** keeps only the licence classes it allows. Commercial use keeps 41 of the 57 passages.
-2. **The edition filter** (8.3): a question gets the SNA edition it names, or the latest edition on each topic when it names none.
-3. **Both filters and the log** (8.4): every withheld passage is written to a log with the reason.
-4. **Searching only what passes** (8.5): hit counts in each use mode. Five questions lose every gold passage in commercial use.
-5. **The same filters in Chroma** (8.6): conditions on metadata give the same top three as exact search on all 32 definition questions, in both use modes.
+The main sections of this chapter are:
 
-Until this chapter one passage, esa10-10.20, carried the label `access: subscriber`. The label stood for a rule no publisher set. The licence class is a real term of use, recorded for every passage, so the filter uses it instead. The label and the `access` field that held it are gone, so no field other than the licence class can be read as a term of use.
+1. **The licence filter** (8.2): each passage may be used only in the ways that its licence allows. The user states how the answers will be used (the **use mode**), and only the passages with a suitable licence are kept. For commercial use, 41 of the 57 passages are kept.
+2. **The edition filter** (8.3): the corpus has passages from two editions of the SNA, 2008 and 2025. If an edition is mentioned in the question, it is used. If not, the latest edition with a passage on the topic is used.
+3. **Both filters, and a log** (8.4): the two filters are used one after the other. Each withheld passage can be recorded in a log, a file with one line per passage, so that a reader can check what was left out and why.
+4. **Searching only the passages that are kept** (8.5): the search of Chapter 5 (on hybrid search and the knowledge graph) is repeated in each use mode. In commercial use, eight of the 32 definition questions cannot be answered, because all their gold passages are withheld.
+5. **The same filters in Chroma** (8.6): the purpose of this section is to show how, in a vector database, passages can be filtered by their metadata. With the same two filters, the top three passages in Chroma are the same as with exact nearest-neighbour search, for all 32 definition questions and in both use modes.
+
+**No access rules in this demonstration version.** It is for one user, who chooses the use mode, and nothing checks who that user is. A full-scale production version should have access rules, called **entitlements**: the access rights of each user or customer, set by contract. They should be checked each time passages are searched, and can be added as a third filter in the same way as the two in this chapter.
 
 **Code file:** `ragbook/ch08_filters.py`
 
@@ -20,27 +22,27 @@ Until this chapter one passage, esa10-10.20, carried the label `access: subscrib
 
 ### 8.2.1 Principles
 
-Each source sets its own terms for reuse. The corpus records them as one of three **licence classes**, in the field `licence_class` (`data/corpus/SOURCES.md` gives each source's terms and where they were read).
+Each publisher sets its own terms for reuse. If a passage is quoted against these terms, the answer may break the law or a contract. In the corpus, the terms of each source are recorded as one of three **licence classes**, in the field `licence_class`. The terms, and where they were read, are listed in `data/corpus/SOURCES.md`.
 
 | Licence class | Meaning | Sources | Passages |
 | --- | --- | --- | --- |
 | open | Reuse allowed with attribution, commercial use included | ESA10, BEA, CSO, PPP23, ONS, WB13 | 41 |
 | non-commercial | Reuse allowed for non-commercial teaching and research only | QNA17 | 5 |
-| quotation only | No licence; short quotation with full citation only | SNA08, SNA25, UNA14 | 11 |
+| quotation only | No open licence; short quotation with full citation only | SNA08, SNA25, UNA14 | 11 |
 
-A use mode states how the answers will be used. The book has two:
+The **use mode** says how the answers will be used. There are two:
 
-- **non-commercial** (this book and its demonstrator): all three classes.
-- **commercial**: open passages only.
+- **non-commercial**, as in this book and the demonstration version: passages of all three classes are kept.
+- **commercial**: only open passages are kept.
 
-The book uses quotation-only passages in non-commercial use only. That is a choice for this book, not legal advice; anyone reusing the code for another purpose checks each source's terms.
+Using the quotation-only passages for non-commercial use, and not for commercial use, is the author's choice; it is not legal advice. Anyone who reuses the code for another purpose is responsible for checking the terms of each source.
 
 ### 8.2.2 Code
 
 `ragbook/ch08_filters.py`, `USE_MODES` and the function `licence_filter`
 
 ```python
-# Which licence classes each use mode may send to the model.
+# The licence classes allowed in each use mode.
 USE_MODES = {
     "non-commercial": ["open", "non-commercial", "quotation only"],
     "commercial": ["open"],
@@ -75,19 +77,21 @@ def licence_filter(passages, use_mode):
 
 - `USE_MODES` maps each use mode to the licence classes it allows. A new use mode is one more line.
 - Each withheld passage gets a record of three fields: `id`, `filter` and `reason`. The reason is written for a person reading the log (8.4).
-- Commercial use keeps 41 passages and withholds 16: five from QNA17 and eleven quotation-only passages.
+- In commercial use, 41 passages are kept and 16 are withheld: five from QNA17 and eleven quotation-only passages.
 
 ## 8.3 The edition filter
 
 ### 8.3.1 Principles
 
-The corpus contains two editions of the SNA: the 2008 SNA (3 passages) and the 2025 SNA (6). They differ. The 2025 SNA calls consumption of fixed capital "depreciation", and deducts depletion of natural resources as well when moving from GNI to net national income (q2-02). An answer that mixes the two editions without saying so is wrong for one of them.
+The corpus has passages from two editions of the SNA: three from the 2008 SNA and six from the 2025 SNA. (In later chapters, "edition" can also mean a dated release of data.) The two differ. For example, to get from GNI to net national income, only consumption of fixed capital is deducted in the 2008 SNA. In the 2025 SNA, it is called "depreciation", and the depletion of natural resources is deducted as well (q2-02).
+
+Therefore, an answer should be based on one edition, or say which edition each part comes from. For example, suppose an answer gives the definition from the 2008 SNA next to a figure calculated as in the 2025 SNA. The figure is lower than the definition implies, because depletion has been deducted as well, and the user cannot see why.
 
 The rule:
 
-1. If the question names an edition, only that edition's SNA passages are kept.
-2. If it names none, the latest edition is used. A passage from an older edition is withheld only when the newer edition has a passage on the same topic (the field `topic`).
-3. Passages from other sources are never touched. ESA 2010 follows the 2008 SNA closely, but it is a separate standard and its passages have their own scope note.
+1. If an edition is mentioned in the question, only the SNA passages from that edition are kept.
+2. If no edition is mentioned, the latest edition is used. A passage from an older edition is withheld only when the newer edition has a passage on the same topic (the field `topic`).
+3. Passages from other sources are not affected. ESA 2010 follows the 2008 SNA closely, but it is a separate standard, and each of its passages has a note saying what it covers.
 
 Rule 2 applied to the three 2008 SNA passages:
 
@@ -97,13 +101,14 @@ Rule 2 applied to the three 2008 SNA passages:
 | sna08-12.26 | Depletion of natural resources | sna25-A4.59, sna25-11.238 | Withheld |
 | sna08-15.187 | Real income and the terms of trade | None | Kept |
 
-Withholding every 2008 passage would remove 15.187, the only SNA passage on the terms of trade and the trading gain (gold for q2-06 and q2-30).
+This is why rule 2 is about topics. If every passage from the 2008 SNA were withheld, sna08-15.187 would be lost. It is the only SNA passage on the terms of trade and the trading gain, and a gold passage for two questions (q2-06 and q2-30).
 
 The filter recognises "2008 SNA", "SNA 2008", "2025 SNA" and "SNA 2025", in any mix of capitals. It does not recognise "the previous SNA" or "SNA08".
 
-q2-02 asks about the difference between the editions but names neither. Rule 2 withholds the 2008 passage, so it is answered from the 2025 SNA alone (decision, 25 Oct 2026). A reader who wants the comparison names both editions in the question.
+Two of the definition questions show the effect of rule 2:
 
-q2-03 asks what the depletion of natural resources includes. Rule 2 withholds one of its gold passages, sna08-12.26, and keeps the other, sna25-11.238, so the question is answered from the 2025 SNA.
+- **How do you get from GNI to net national income? (q2-02).** The answer depends on the edition, but the user has not said which one. The 2008 passage is withheld, so the question is answered from the 2025 SNA alone. A user who wants to compare the two editions has to mention both in the question.
+- **What does the depletion of natural resources in the national accounts include? (q2-03).** There is a gold passage in each edition, and the user has not said which one. The 2008 passage is withheld, so this question too is answered from the 2025 SNA.
 
 ### 8.3.2 Code
 
@@ -139,11 +144,11 @@ def edition_filter(passages, question):
     """
     Keep the edition of the SNA that the question asks for.
 
-    If the question names one or more editions, passages from the other
-    editions are withheld. If it names none, a passage from an older edition
+    If one or more editions are mentioned, passages from the other
+    editions are withheld. If not, a passage from an older edition
     is withheld only when a newer edition has a passage on the same topic;
     an older passage with no newer counterpart stays. Passages from other
-    sources are never touched.
+    sources are not affected.
 
     Example:
         kept, withheld = edition_filter(load_corpus(), "What is net national income?")
@@ -179,17 +184,19 @@ def edition_filter(passages, question):
 - `EDITIONS` lists the editions oldest first, so a passage's position in the list says how new its edition is.
 - `newest_topics` maps each SNA topic to the position of the newest edition with a passage on it: 0 for the 2008 SNA, 1 for the 2025 SNA. `.get(passage["topic"], -1)` counts a topic not yet seen as −1, so the first edition found on it is always newer.
 - `break` stops checking an edition's other names once one is found, so an edition is listed once.
-- `' and '.join(...)` writes "the 2008 SNA and 2025 SNA" when a question names both.
+- `' and '.join(...)` writes "the 2008 SNA and 2025 SNA" when both are mentioned in the question.
 
-## 8.4 Both filters, and the log
+## 8.4 Both filters, and a log
 
 ### 8.4.1 Principles
 
-The licence filter runs first, then the edition filter. A passage withheld for its licence is not checked for its edition, so each withheld passage is recorded once, with one reason. In commercial use every SNA passage is withheld for its licence, and the edition filter has nothing left to do.
+The licence filter is used first, then the edition filter. A passage withheld for its licence is not checked again for its edition, so each withheld passage is recorded once, with one reason. In commercial use, every SNA passage is withheld for its licence, so the edition filter has no effect.
 
-Each withheld passage is written to a **log**: one line per passage, giving the time, the use mode, the question, the passage, the filter and the reason. The log is added to, never overwritten. It shows anyone why a passage did not appear in an answer.
+The withheld passages can be written to a **log**: a file with one line per passage, giving the time, the use mode, the question, the passage, the filter and the reason. New lines are added at the end, and earlier lines stay. With the log, anyone can check why a passage was not used in an answer. This is done with a separate function, `record_withheld`, so that a search can also be run without writing a file.
 
-The log lives in `logs/withheld.jsonl`. The folder `logs/` is not committed (Chapter 15's traces go there too).
+This is enough for a demonstration version with one user. In a full-scale production version, the log should be written automatically for every question, because it is used for two purposes. In **governance**, it is evidence: if a customer or an auditor asks why a document was not used, or whether a licence was respected, the answer is in the log. In **product management**, it shows why a question was not answered: because of a licence, or because the search did not find a passage. The first can be solved with a new licence or source, the second with a better search. Because the log contains users' questions, there must be rules for who may read it and how long it is kept.
+
+The file is `logs/withheld.jsonl`. The folder `logs/` is on the reader's own computer only; it is not in the GitHub repository, because it can contain users' questions. The traces of Chapter 15 (on token cost) are saved there too.
 
 ### 8.4.2 Code
 
@@ -218,7 +225,7 @@ def record_withheld(question, use_mode, withheld, log_file=LOG_FILE):
     Add one line to the log for each withheld passage.
 
     Each line is a JSON record: date and time, use mode, question, passage
-    id, filter and reason. The log is appended to, never overwritten.
+    id, filter and reason. New lines are added at the end; earlier lines stay.
 
     Example:
         record_withheld("What is net national income?", "commercial", withheld)
@@ -246,13 +253,15 @@ One line of the log, for "How do you get from GNI to net national income?" in co
 {"time": "2026-10-25T19:41:19", "use_mode": "commercial", "question": "How do you get from GNI to net national income?", "id": "qna17-12.1", "filter": "licence", "reason": "licence: 'non-commercial' is not allowed in commercial use"}
 ```
 
-## 8.5 Searching only what the filters allow
+## 8.5 Searching only the passages that are kept
 
 ### 8.5.1 Principles
 
-The filters run before the search, not after it. Removing passages from a finished ranking would leave fewer than three, or force a deeper search to fill the gap. Filtering first also means BM25's word statistics (Chapter 3) count only the passages that may be used.
+The filters are used before the search, not after it, for two reasons. First, if passages were removed from a finished top three, fewer than three would be left for the language model. Secondly, BM25 gives more weight to words that are rare in the corpus (Chapter 3, on keyword search). If the filters come first, only the passages that may be used are counted.
 
-`FilteredSearch` rebuilds Chapter 5's keyword, semantic and hybrid indexes from the kept passages for each question. At 57 passages that takes a few milliseconds. An **answerable question** is one that keeps at least one gold passage after filtering (the code calls it reachable); no search can find a gold passage that was withheld.
+For each question, the keyword, semantic and hybrid indexes of Chapter 5 are built again from the passages that are kept (the class `FilteredSearch`). With 57 passages, this takes a few milliseconds.
+
+An **answerable question** is one with at least one gold passage left after filtering (in the code it is called "reachable"). If all the gold passages for a question are withheld, the question cannot be answered from the passages that are left, however good the search is. Therefore, the search is judged only on the answerable questions.
 
 ### 8.5.2 Code
 
@@ -314,26 +323,31 @@ def reachable(questions, passages, use_mode):
 
 ### 8.5.4 Results
 
-Hybrid search with query expansion, on the 32 definition questions:
+These are the results of the hybrid search with query expansion (Chapter 5), on the 32 definition questions. Higher is better. The shares show how good the search is among the questions that can be answered; the column "Answerable questions" shows what is lost through the filters.
 
-| Use mode | Passages kept | Answerable questions | Hit rate at 1 (number of questions) | Hit rate at 3 (number of questions) | Hit rate at 10 (number of questions) |
+| Use mode | Passages kept (of 57) | Answerable questions (of 32) | Gold passage in first place | Gold passage in the top three | Gold passage in the top ten |
 | --- | --- | --- | --- | --- | --- |
-| No filter (Chapter 5) | 57 | 32 | 24 | 31 | 32 |
-| non-commercial | 55 | 32 | 25 | 31 | 32 |
-| commercial | 41 | 24 | 19 | 23 | 24 |
+| No filter (Chapter 5) | 57 | 32 | 24 (75%) | 31 (97%) | 32 (100%) |
+| non-commercial | 55 | 32 | 25 (78%) | 31 (97%) | 32 (100%) |
+| commercial | 41 | 24 | 19 (79%) | 23 (96%) | 24 (100%) |
 
-"Passages kept" is for a question that names no edition.
+In non-commercial use, all 57 passages have a suitable licence, but only 55 are kept. This is because of the edition filter: no edition of the SNA is mentioned in any of the 32 questions, so the two passages from the 2008 SNA that have a newer one on the same topic are withheld (8.3).
 
-- **Non-commercial** differs from Chapter 5 only through the edition filter. q2-25 rises from second place to first, although its gold passage was never withheld: removing two passages changes how many passages contain each word, so BM25 scores every passage differently, and moves other passages up both rankings.
-- **Commercial** finds a gold passage within ten places for every answerable question. The eight it cannot reach, q2-02, q2-03, q2-06, q2-08, q2-16, q2-18, q2-19 and q2-32, have gold passages only in non-commercial or quotation-only sources. Answering them in commercial use needs open sources added to the corpus, or an answer that says the corpus contains no passage it may use.
+- **Non-commercial use.** Only the edition filter has an effect, and only one result changes: for "What is real gross domestic income, and how does it lead to real national income?" (q2-25), the gold passage moves from second place to first. The gold passage is third in both the keyword and the semantic ranking, as before. But with two passages fewer, BM25 gives slightly different weights to words, and the passage that was in first place falls one place in the keyword ranking. A change of one question is too small to say that filtering improves the search.
+- **Commercial use.** For all 24 answerable questions, a gold passage is in the top ten. The other eight (q2-02, q2-03, q2-06, q2-08, q2-16, q2-18, q2-19 and q2-32) cannot be answered, because their gold passages are only in sources that may not be used commercially. A better search does not solve this. Either permission is needed, or open sources are added to the corpus, or the user is told that no passage may be used to answer the question.
 
-## 8.6 The same filters inside Chroma
+## 8.6 The same filters in Chroma
 
 ### 8.6.1 Principles
 
-A vector database filters on metadata: it checks a condition on each passage's metadata and ranks only the passages that meet it (Chapter 7, 7.5). Chapter 7 stored source, reference, edition, scope and licence. This chapter adds `licence_class` and `passage_id`; Chroma merges new fields into the metadata already stored.
+In most vector databases, a search can be limited by a **condition** on the metadata (a rule that each passage must meet), so that only the passages that meet it are returned. In Chroma, the condition is applied before the passages are ranked. This is not so in every vector database: if it is applied after the search, fewer passages than needed may be left (8.5.1). Check this before choosing one.
 
-The licence condition reads `licence_class`, so it works on any collection whose items have that field, such as Chapter 6's chunks once each is given its source's licence class. The edition condition lists the passages the edition filter withheld.
+In Chapter 7 (on vector databases), the source, reference, edition, scope and licence of each passage were stored. Two fields are added here: `licence_class` and `passage_id`.
+
+Any number of conditions can be combined. In this demonstration version there are two, one for each filter:
+
+- **Licence filter:** `licence_class` is one of the classes allowed in the use mode. The same condition can be used for any collection with this field, such as the chunks of Chapter 6 (on chunking), if the licence class of their source is added.
+- **Edition filter:** `passage_id` is not one of the passages withheld by the edition filter in 8.3.
 
 ### 8.6.2 Code
 
@@ -421,48 +435,36 @@ def compare_with_filtered_exact(collection, passages, saved, questions, use_mode
 ### 8.6.3 Annotations
 
 - `$in`, `$nin` and `$and` are Chroma's words for "is one of", "is not one of" and "all of these".
-- `where=` hands the condition to Chroma, which applies it before ranking.
-- `lambda text: vector` is a one-line function that returns the question's saved embedding whatever text it is given, so the exact index needs no embedding model.
-- `compare_with_filtered_exact` builds Chapter 4's exact semantic index from the kept passages only, and checks that Chroma returns the same three passages in the same order.
+- `where=` is the condition on the metadata. In Chroma, it is applied before the passages are ranked.
+- `lambda text: vector` is a one-line function that returns the question's saved embedding whatever text it is given, so the embedding model is not used.
+- In `compare_with_filtered_exact`, the semantic index of Chapter 4 is built from the kept passages only, and its top three passages are compared with those from Chroma, in order.
 
-Result: Chroma's filtered top three equal exact search on 32 of 32 questions, in both use modes.
+For all 32 definition questions, and in both use modes, the top three passages in Chroma are the same as with exact nearest-neighbour search on the passages that are kept, in the same order.
 
 ## 8.7 Tests, glossary and links
 
 ### 8.7.1 Tests
 
-The file `tests/test_ch08_filters.py` has 12 tests. The Chroma tests build their database in a temporary folder. None needs the embedding model. Run them with `python -m pytest tests/test_ch08_filters.py -v`.
+The file `tests/test_ch08_filters.py` has 12 tests. They can be run without the embedding model. For the tests on Chroma, the database is made in a temporary folder. Run them with `python -m pytest tests/test_ch08_filters.py -v`.
 
-| Test | What it proves |
+| Test | What is checked |
 | --- | --- |
-| Non-commercial use | Keeps all 57 passages |
-| Commercial use | Keeps only open passages: 41 kept, 16 withheld, each with a reason |
-| Editions named | Finds "2008 SNA", both editions, or none |
-| Latest edition | Withholds sna08-2.144 and sna08-12.26; keeps sna08-15.187 |
-| Named edition | Withholds the 2025 SNA only; ESA 2010 and BEA stay |
-| Both filters | No passage is both kept and withheld; together they make 57, for every question in both use modes |
-| Log | One line per withheld passage, added to, with six fields |
-| Filtered search | No withheld passage appears in the first ten places |
-| Answerable questions | Commercial use loses q2-02, q2-03, q2-06, q2-08, q2-16, q2-18, q2-19 and q2-32 |
-| Chroma condition | The condition written for each use mode |
-| Chroma licence | Commercial results are all open |
-| Chroma agrees | Same top three as filtered exact search on all 32 questions, both use modes |
+| Non-commercial use | All 57 passages are kept by the licence filter. |
+| Commercial use | Only open passages are kept: 41 of the 57. The other 16 are withheld, each with a reason. |
+| Editions mentioned in a question | "2008 SNA" is found in a question, and so are both editions when both are mentioned. If no edition is mentioned, the list of editions is empty. |
+| No edition mentioned | sna08-2.144 and sna08-12.26 are withheld, because there is a newer passage on the same topic. sna08-15.187 is kept (8.3.1). |
+| One edition mentioned | If the 2008 SNA is mentioned, only the passages from the 2025 SNA are withheld. The passages from the 2008 SNA, ESA 2010 and BEA are kept. |
+| Both filters | For every question, in both use modes, each of the 57 passages is either kept or withheld, not both. |
+| Log | One line with six fields is written for each withheld passage. If the same question is asked again, new lines are added and the earlier ones stay. |
+| Filtered search | For every question in commercial use, the first ten results do not include a withheld passage. |
+| Answerable questions | In commercial use, the eight questions listed in 8.5.4 cannot be answered. |
+| Condition for Chroma | The condition on the metadata is checked for commercial use, and for non-commercial use with one passage withheld by the edition filter (8.6.1). |
+| Licence filter in Chroma | In commercial use, all ten passages returned for one question are open. |
+| Chroma against exact nearest-neighbour search | For all 32 definition questions, in both use modes, the top three passages are the same, in the same order (8.6.3). |
 
-The corpus test that counted one subscriber passage is replaced by one that checks no passage has an `access` field.
+### 8.7.2 Glossary
 
-### 8.7.2 Glossary additions
-
-| Term | Meaning |
-| --- | --- |
-| Filter | A rule that decides, before any search, which passages a question may use |
-| Licence class | A passage's terms of reuse in one of three words: open, non-commercial, quotation only |
-| Use mode | How the answers will be used; it decides which licence classes are allowed |
-| Licence filter | The filter that keeps only the licence classes the use mode allows |
-| Edition filter | The filter that keeps the SNA edition a question names, or the latest edition on each topic |
-| Withheld passage | A passage a filter removed for one question, recorded with the reason |
-| Log | A file to which one line is added per event, here per withheld passage |
-| Answerable question | A question that keeps at least one gold passage after filtering. The code calls it reachable |
-| Metadata filter | A condition on metadata that a vector database checks before ranking |
+Terms are defined in the [glossary](appB_glossary.md). Filter and log are explained where they are first used.
 
 ### 8.7.3 Links
 
@@ -471,3 +473,4 @@ The corpus test that counted one subscriber passage is replaced by one that chec
 - [Python `datetime` module](https://docs.python.org/3/library/datetime.html)
 - [Creative Commons licences](https://creativecommons.org/licenses/)
 - [Chapter 8 code on GitHub](https://github.com/lavanito/python-rag-textbook/blob/main/ragbook/ch08_filters.py)
+- [Pan, J. J., Wang, J. and Li, G. (2023), "Survey of Vector Database Management Systems", arXiv:2310.14021](https://arxiv.org/abs/2310.14021)
