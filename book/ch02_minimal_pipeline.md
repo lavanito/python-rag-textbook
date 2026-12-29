@@ -68,7 +68,7 @@ def load_corpus(file_path=CORPUS_FILE):
 
 ### 2.3.1 Principles
 
-Only the passages chosen here are put into the prompt, so this step decides which facts the answer can use. If the correct passage is left out, the answer cannot be based on it.
+Only the passages chosen here are put into the prompt, so this step decides which facts the answer can use. If the passage with the answer is left out, the answer cannot be based on it.
 
 Because this is a minimal RAG pipeline, this chapter uses a very simple method. Drop common words such as "the" and "what" from the question; the words left are its **_topic words_**. Each passage scores one point for every topic word it contains, and the highest-scoring passages are kept. In search engines, topic words are called keywords, and the dropped words are called stop words.
 
@@ -375,7 +375,7 @@ When calculating GDP per head, a country's population includes all persons, nati
 
 What the answers show:
 
-- The first two are correct, one sentence each, and cite the correct passage. Neither cites the passages that matched on words alone.
+- The first two are correct, one sentence each, and cite the passage with the answer. Neither cites the passages that matched on words alone.
 - The third is correct and comes from esa10-11.05 and esa10-11.06 (the one-year rule is in 11.06). But it cites no passage, although the rules ask for an id after every sentence. This is an example where the language model did not follow the rule (see 2.4.1). That can always happen, because a rule in the prompt is only text. It makes an output that follows the rule more likely, but each token is still drawn from probabilities (2.5.1), so the rule can be broken. In this minimal RAG pipeline, only a reader would notice; in Chapter 14, citations are checked using code.
 - Another language model version may word the answers differently; the passages matched will not change.
 
@@ -387,9 +387,9 @@ What the matches show:
 
 Without Ollama running, the example prints the matches and then a line saying the language model was not asked, with the reason. If Ollama is running but refuses the request, it prints Ollama's error message instead.
 
-## 2.8 How often matching finds the correct passages
+## 2.8 How often matching finds the gold passages
 
-Every definition question in the question bank (`data/question_bank/questions.jsonl`) lists its **gold passages**: the passages containing the facts of the expected answer. Running `find_matching_passages` on all 32 definition questions, at least one gold passage is among the top three for 25 of them.
+Every definition question in the question bank (`data/question_bank/questions.jsonl`) lists its **gold passages**: the passages that state all or part of the expected answer. Running `find_matching_passages` on all 32 definition questions, at least one gold passage is among the top three for 25 of them.
 
 Three of the seven misses show the method's limits:
 

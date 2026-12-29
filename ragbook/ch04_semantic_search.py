@@ -7,7 +7,7 @@ What this file does
     (an embedding); passages whose embeddings point in nearly the same
     direction as the question's are ranked first. The direction is compared
     with cosine similarity, written first by hand and then with numpy. The
-    chapter measures how often a correct passage is in the top three, against
+    chapter measures how often a gold passage is in the top three, against
     BM25's 30 of 32 from Chapter 3.
 
 Inputs
@@ -254,7 +254,7 @@ def main():
     hits = top_three_hits(index.rank, questions)
     keyword_index = KeywordIndex(passages)
     bm25_hits = top_three_hits(lambda q: keyword_index.rank(q, "bm25"), questions)
-    print(f"\n4.7  Questions with a correct passage in the top three: {hits} of {len(questions)}"
+    print(f"\n4.7  Questions with a gold passage in the top three: {hits} of {len(questions)}"
           f" (BM25 in Chapter 3: {bm25_hits})")
 
 

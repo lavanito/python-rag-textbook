@@ -9,9 +9,9 @@ The purpose of this chapter is to show how a passage can be found when it has th
 3. **The embedding model** (4.4): all-MiniLM-L6-v2, run with the sentence-transformers library on the laptop's main processor.
 4. **Saving and ranking** (4.5, 4.6): the embeddings are worked out once and saved; each question is then compared with every passage.
 
-Semantic search is measured on the same 32 definition questions as Chapter 3 (4.7).
+Semantic search is measured on the same 32 definition questions as Chapter 3 (4.7), by the number with a gold passage (one that states all or part of the expected answer) in the top three.
 
-| Method | Definition questions with a correct passage in the top three |
+| Method | Definition questions with a gold passage in the top three |
 | --- | --- |
 | Chapter 3: BM25 | 30 of 32 |
 | Semantic search | 32 of 32 |
@@ -340,7 +340,7 @@ Semantic search finds a gold passage in the top three for every question, includ
 
 **Why can real GDP growth and comparisons at PPP tell different stories about two economies? (q2-30).** Semantic search ranks wb13-mccarthy-space-time first (0.648): McCarthy explains that PPPs compare countries at one time and national accounts compare one country over time, and that both cannot be kept consistent. That is half the answer. The passages on the terms of trade, the other half, come 12th and 43rd.
 
-**Three questions are found only through supporting passages.** A supporting passage states part of the expected answer but does not answer the question by itself; the gold lists count it (Chapter 10, 10.7). For "What is the best measure of labour input for comparing productivity?" (q2-31), the top three include sna25-16.95, on the quality of hours worked; the definition, esa10-11.27, comes fifth. For "Is net domestic product a better measure than GDP?" (q2-24), they include bea-ch2-ndp-gni, the BEA definition of NDP; the passage that gives the judgement, sna25-A4.10 ("the conceptually preferred measure of economic growth"), comes eighth (0.561). For "What is GDI?" (q2-05), they include the same BEA passage; the ESA passage on real gross domestic income comes 40th. All three count as hits, but the passage that answers most directly is outside the top three. A passage can be close in meaning to a question without answering it.
+**Three questions are found only through supporting passages.** A supporting passage is a gold passage which states only part of the expected answer (Chapter 10, on measuring how good a search is). For "What is the best measure of labour input for comparing productivity?" (q2-31), the top three include sna25-16.95, on the quality of hours worked; the definition, esa10-11.27, comes fifth. For "Is net domestic product a better measure than GDP?" (q2-24), they include bea-ch2-ndp-gni, the BEA definition of NDP; the passage that gives the judgement, sna25-A4.10 ("the conceptually preferred measure of economic growth"), comes eighth (0.561). For "What is GDI?" (q2-05), they include the same BEA passage; the ESA passage on real gross domestic income comes 40th. All three count as hits, but the passage that answers most directly is outside the top three. A passage can be close in meaning to a question without answering it.
 
 In these 32 questions, keyword search works best when the question and the passage use the same terms. Semantic search also finds passages written in other words, but may rank a passage on the same subject above the one that answers the question. The two rankings are combined in Chapter 5.
 
@@ -386,7 +386,7 @@ The output from the test laptop (Windows, Python 3.14, CPU only), 21 October 202
      0.589  [bea-ch2-gnp] US Bureau of Economic Analysis, NIPA Handbook, Chapter 2: Fundamental Concepts
      0.583  [una14-ch1-deflator] OECD, Understanding National Accounts, Chapter 1, p. 22, partial
 
-4.7  Questions with a correct passage in the top three: 32 of 32 (BM25 in Chapter 3: 30)
+4.7  Questions with a gold passage in the top three: 32 of 32 (BM25 in Chapter 3: 30)
 ```
 
 The first five of the 384 numbers are printed only as an example. As 4.2.1 explains, a single number has no meaning. An embedding is useful only when all its numbers are compared with those of another text: here, the question is compared with each passage.

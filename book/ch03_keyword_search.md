@@ -8,9 +8,9 @@ The purpose of this chapter is to show three better ways to score a passage by t
 2. **TF-IDF** (3.4): weight each word by how rare it is in the corpus.
 3. **BM25** (3.5): as TF-IDF, but repeats count for less and less, and long passages are marked down.
 
-All three methods begin with the same step: splitting text into words, with typographic marks removed as well as ordinary punctuation (3.2). BM25 is then checked against a published library (3.7), and all three end with the same step: they are measured on the 32 definition questions in the question bank (3.8).
+All three methods begin with the same step: splitting text into words, with typographic marks removed as well as ordinary punctuation (3.2). BM25 is then checked against a published library (3.7), and all three end with the same step: they are measured on the 32 definition questions in the question bank (3.8). The measure is the number of questions with a **gold passage** (one that states all or part of the expected answer) in the top three.
 
-| Method | Definition questions with a correct passage in the top three |
+| Method | Definition questions with a gold passage in the top three |
 | --- | --- |
 | Chapter 2: shared *topic words* | 25 of 32 |
 | Word counts | 27 of 32 |
@@ -123,7 +123,7 @@ def count_score(question_words, passage_words):
 ### 3.3.3 Annotations
 
 - `set(question_words)` keeps each question word once, so a question that repeats a word does not count it twice.
-- Score: 27 of 32 questions now have a correct passage in the top three, up from 25 (3.8).
+- Score: 27 of 32 questions now have a gold passage in the top three, up from 25 (3.8).
 
 ## 3.4 TF-IDF: rare words count for more
 
@@ -397,7 +397,7 @@ def bm25s_rank(passages, question, how_many=3):
 
 ### 3.8.1 Principles
 
-Each definition question (class Q2) in the question bank lists its **gold passages**: the passages containing the facts of the expected answer. The measure, as in Chapter 2, is the number of questions for which at least one gold passage is in the top three. As a share of all questions, it is called "the hit rate at three".
+Each definition question (class Q2) in the question bank lists its gold passages (Chapter 2, on a minimal RAG pipeline). The measure, as in Chapter 2, is the number of questions for which at least one gold passage is in the top three. As a share of all questions, it is called "the hit rate at three".
 
 | Method | Questions with a gold passage in the top three | Questions missed (no gold passage in the top three) |
 | --- | --- | --- |
@@ -509,13 +509,13 @@ The output (no language model is used in this chapter, so it is the same on ever
 
 3.7  Hand-built BM25 and bm25s agree on the top three: True
 
-3.8  Questions with a correct passage in the top three (of 32)
+3.8  Questions with a gold passage in the top three (of 32)
      counts  27
      tfidf   29
      bm25    30
 ```
 
-For the GDP deflator question, the correct passage (una14-ch1-deflator) and bea-ch4-chained both score 5 with word counts; the correct one comes first only because it is earlier in the corpus file. The second and third passages do not contain "deflator": they use "GDP" five and four times. With TF-IDF, esa10-10.47 comes first, because it contains the rare word "deflator" three times. With BM25, repeats count for less and long passages are marked down (esa10-10.47 has 105 words, una14-ch1-deflator 80), so the passage about the GDP deflator is first again.
+For the GDP deflator question, the gold passage (una14-ch1-deflator) and bea-ch4-chained both score 5 with word counts; the gold passage comes first only because it is earlier in the corpus file. The second and third passages do not contain "deflator": they use "GDP" five and four times. With TF-IDF, esa10-10.47 comes first, because it contains the rare word "deflator" three times. With BM25, repeats count for less and long passages are marked down (esa10-10.47 has 105 words, una14-ch1-deflator 80), so the passage about the GDP deflator is first again.
 
 ## 3.10 Tests, glossary and links
 
