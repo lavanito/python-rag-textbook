@@ -143,6 +143,17 @@ def test_curly_marks_are_changed_before_the_question_is_read():
     assert json.loads(out) == [straight for _, straight in pairs]
 
 
+@NEEDS_NODE
+def test_tell_us_is_not_the_united_states():
+    """The "us" in "tell us" was read as the United States, for the route and for the figures."""
+    asked = ["Can you tell us what Japan's GDP per head was in 2020?", "Show US GDP per head in 2020.",
+             "us gdp per head in 2020"]
+    replies = run([(q, "non-commercial") for q in asked])
+    assert [r["readAs"].split(" · ")[0] for r in replies] == [
+        "Read as: Japan", "Read as: The United States", "Read as: The United States"]
+    assert "United States" not in replies[0]["text"].split("What the measures mean")[0]
+
+
 def test_the_page_changes_the_marks_when_a_question_is_typed():
     page = (ROOT / "app" / "page.html").read_text(encoding="utf-8")
     assert page.count('straightMarks($("typed").value.trim())') == 1

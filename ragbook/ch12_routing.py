@@ -510,6 +510,10 @@ VINTAGE_FOURTH = VINTAGE + ["revision"]                                         
 MEASUREMENT = ["affected by", "unmeasured"]                                       # u-15
 REVISION_DATE = re.compile(r"\brevised\b[^?.]*?\bin ((?:19|20)[0-9]{2})\b")       # f-06
 
+# In "Can you tell us...?", "us" is not the United States. It is left out, in
+# small letters only, after these words.
+US_PRONOUN = re.compile(r"\b((?:[Tt]ell|[Gg]ive|[Ss]how|[Ll]et|[Hh]elp)s?)\s+us\b")
+
 
 def load_economies(folder=GRAPH_FOLDER):
     """
@@ -542,8 +546,10 @@ def economies_in(question, names):
     Example:
         economies_in("Is the USA richer than the euroarea?", load_economies()["names"])
         returns ["USA", "EA21"]
+        economies_in("Can you tell us Japan's GDP?", load_economies()["names"])
+        returns ["JPN"]
     """
-    text = " " + " ".join(split_into_words(question)) + " "
+    text = " " + " ".join(split_into_words(US_PRONOUN.sub(r"\1", question))) + " "
     return [code for code, economy_names in names.items()
             if any(" " + name + " " in text for name in economy_names)]
 

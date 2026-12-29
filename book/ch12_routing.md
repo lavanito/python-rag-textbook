@@ -718,13 +718,14 @@ The names of economies were kept in four places, and they were not the same:
 
 In the fourth round, the names are kept in one place: the knowledge graph. The label and aliases of each economy in `data/knowledge_graph/entities.csv` are its names. Ireland is an economy with one triple, `ireland member_of euro_area`, which replaces the list of member names. `DATA_CODES` gives the code in the data for each economy in the graph.
 
-There are five more changes. Each was made for one question:
+There are six more changes:
 
 - **"States of the USA"** is an economy that is not in the data, so the question on the 50 US states is escalated (t-01).
 - **"Better economy"** can be read in more than one way. As explained in 12.1, "better" is a thick concept: it describes and judges at once. Therefore, for "Is the USA a better economy than China?", the user is now offered sharper questions, on living standards, growth or productivity (u-16).
 - **"Revision"** is now one of the words for a revision, so the figure for "What was the largest revision to USA real GDP in the sample?" is calculated using code (route R2) (f-04).
 - **"Affected by" and "unmeasured"** are signs of a question on measurement. If an economy is mentioned too, the question goes to the passages (route R4), even if there are two economies (u-15).
 - **A year after "revised … in"** is the date of a revision, not a year of data (f-06).
+- **The word "us"** is one of the names of the United States, but it is also an ordinary word. With the earlier rules, "Can you tell *us* what Japan's GDP was in 2020?" was routed as a comparison of the United States and Japan. Now, *us* in small letters is ignored after words such as "tell", "give" and "show". It is still read as the United States in "us gdp in 2020".
 
 One fault remains in the code of this chapter, which is kept simple. Phones often type a curly apostrophe (’). With it, "What was Japan’s GNI per head in 2019?" is routed as a definition question, because "Japan" is not found. In the demonstration version, curly marks are changed to straight ones before the question is routed.
 
@@ -745,6 +746,10 @@ VAGUE_FOURTH = VAGUE + ["better economy"]                                       
 VINTAGE_FOURTH = VINTAGE + ["revision"]                                           # f-04
 MEASUREMENT = ["affected by", "unmeasured"]                                       # u-15
 REVISION_DATE = re.compile(r"\brevised\b[^?.]*?\bin ((?:19|20)[0-9]{2})\b")       # f-06
+
+# In "Can you tell us...?", "us" is not the United States. It is left out, in
+# small letters only, after these words.
+US_PRONOUN = re.compile(r"\b((?:[Tt]ell|[Gg]ive|[Ss]how|[Ll]et|[Hh]elp)s?)\s+us\b")
 ```
 
 ```python
@@ -780,8 +785,10 @@ def economies_in(question, names):
     Example:
         economies_in("Is the USA richer than the euroarea?", load_economies()["names"])
         returns ["USA", "EA21"]
+        economies_in("Can you tell us Japan's GDP?", load_economies()["names"])
+        returns ["JPN"]
     """
-    text = " " + " ".join(split_into_words(question)) + " "
+    text = " " + " ".join(split_into_words(US_PRONOUN.sub(r"\1", question))) + " "
     return [code for code, economy_names in names.items()
             if any(" " + name + " " in text for name in economy_names)]
 ```
@@ -883,7 +890,7 @@ All the scores in the last row are training scores, because the rules were chang
 
 ### 12.6.1 Tests
 
-The file `tests/test_ch12_routing.py` has 33 tests. They can be run without the language model: in six of them, its saved replies are read. Run them with `python -m pytest tests/test_ch12_routing.py -v`.
+The file `tests/test_ch12_routing.py` has 34 tests. They can be run without the language model: in six of them, its saved replies are read. Run them with `python -m pytest tests/test_ch12_routing.py -v`.
 
 | Test | What is checked |
 | --- | --- |
@@ -916,8 +923,9 @@ The file `tests/test_ch12_routing.py` has 33 tests. They can be run without the 
 | Scores of the third-round rules | The scores are 56 of 56, 26 of 32 and 9 of 16. |
 | Saved replies, second test set | There are 16 replies. 6 of 16 are correct with the language model alone, and 6 of 16 with the rules first. |
 | Economies from the graph | The names of Japan are "japan" and "japanese", and Ireland is a member of the euro area. "USA" and "euroarea" are found. |
+| "Tell us" | In "Can you tell us what Japan's GDP was in 2020?", "us" is not read as the United States. In "us gdp in 2020", it is. |
 | Date of a revision | In "revised by in 2023", 2023 is not counted as a year of data. |
-| Fourth-round rules | The five changes in 12.5.7 work as described. A question on Japan to 2025 is still escalated. |
+| Fourth-round rules | The other changes in 12.5.7 work as described. A question on Japan to 2025 is still escalated. |
 | Scores of the fourth-round rules | The scores are 56 of 56, 25 of 32, 12 of 16 and 10 of 10. |
 | Known faults | "What was GDP in Chile in 2020?" goes to the passages, and with a curly apostrophe "Japan" is not found, as described in 12.5.4 and 12.5.7. If a fault is corrected, this test fails, so that the text is changed too. |
 
@@ -931,5 +939,5 @@ Terms are defined in the [glossary](appB_glossary.md). Cached answer and fall-ba
 - [Ollama API: chat](https://github.com/ollama/ollama/blob/main/docs/api.md#generate-a-chat-completion): the request sent to the language model in 12.4
 - Bernard Williams, *Ethics and the Limits of Philosophy* (Harvard University Press, 1985): the term "thick concept"
 - Diane Coyle, *The Measure of Progress: Counting What Really Matters* (Princeton University Press, 2025), chapter 9, p. 261: economic measures, GDP included, as thick concepts
-- Anna Alexandrova and Mark Fabian, ["Democratising Measurement: Or Why Thick Concepts Call for Coproduction"](https://doi.org/10.1007/s13194-021-00437-7), *European Journal for Philosophy of Science* 12, 7 (2022)
+- Anna Alexandrova and Mark Fabian, ["Democratising Measurement: Or Why Thick Concepts Call for Coproduction"](https://link.springer.com/article/10.1007/s13194-021-00437-7), *European Journal for Philosophy of Science* 12, 7 (2022)
 - Chapter 11 (settings and saving replies); Chapter 14 (checking answers); front matter, "Lessons for a production version" (fine-tuning a router)
