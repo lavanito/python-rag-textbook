@@ -1,6 +1,6 @@
 # Chapter 1 — The Python you need
 
-## 1.1 What this chapter builds
+## 1.1 The purpose of this chapter
 
 This chapter builds eight small functions for handling text. Later chapters use them: to clean passages taken from PDFs, to split text into words for keyword search, to keep each passage together with its source, and to lay passages out for the prompt sent to a language model. If you already read Python, run the example in 1.8 and go to Chapter 2 (on a minimal RAG pipeline).
 

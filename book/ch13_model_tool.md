@@ -1,6 +1,6 @@
 # Chapter 13 — Calling the NNI model instead of writing numbers
 
-## 13.1 What this chapter builds
+## 13.1 The purpose of this chapter
 
 The router (Chapter 12) gives each question a class and a route. Route R2 sends Q1, Q3, Q4 and Q5 questions, and the figure half of Q6, to code instead of a language model.
 

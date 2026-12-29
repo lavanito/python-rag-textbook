@@ -2,7 +2,7 @@
 
 Status: Signed off (24 October 2026). Code file `ragbook/ch06_chunking.py`.
 
-## 6.1 What this chapter builds
+## 6.1 The purpose of this chapter
 
 The purpose of this chapter is to show how a whole document is cut into pieces of text small enough to embed and search, and to compare five ways of cutting it. In Chapters 2 to 5, the search used 57 passages that were cut by hand, each under 200 words. Whole documents are too long for that, so they are cut with code. The pieces are called **chunks**. The example is a 34-page PDF.
 

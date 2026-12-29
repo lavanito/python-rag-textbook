@@ -54,7 +54,7 @@
    ],
    "book": [
     {
-     "section": "2.1 What this chapter builds",
+     "section": "2.1 The purpose of this chapter",
      "file": "ch02_minimal_pipeline.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch02_minimal_pipeline.md"
     },
@@ -141,7 +141,7 @@
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/front_matter.md"
     },
     {
-     "section": "14.1 What this chapter builds",
+     "section": "14.1 The purpose of this chapter",
      "file": "ch14_answer_checks.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch14_answer_checks.md"
     }
@@ -848,7 +848,7 @@
    ],
    "book": [
     {
-     "section": "12.1 What this chapter builds",
+     "section": "12.1 The purpose of this chapter",
      "file": "ch12_routing.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch12_routing.md"
     }
@@ -1151,7 +1151,7 @@
    ],
    "book": [
     {
-     "section": "10.1 What this chapter builds",
+     "section": "10.1 The purpose of this chapter",
      "file": "ch10_evaluation.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch10_evaluation.md"
     },

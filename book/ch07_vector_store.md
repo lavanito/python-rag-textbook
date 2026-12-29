@@ -1,6 +1,6 @@
 # Chapter 7 — Vector databases
 
-## 7.1 What this chapter builds
+## 7.1 The purpose of this chapter
 
 The purpose of this chapter is to show how a vector database works, and when one is needed. In Chapter 4 (on semantic search), each question was compared with every passage. This is **exact nearest-neighbour search**: the closest passages are always found, but ten times as many passages take about ten times as long. In a **vector database**, each embedding is stored with its text and metadata (facts such as its source and edition), and close embeddings can be found without comparing every one.
 

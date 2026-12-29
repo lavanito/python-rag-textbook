@@ -154,7 +154,7 @@ Fine-tuning is not used in this book, the demonstration version or the full-scal
 
 Every chapter has the same sections.
 
-1. **N.1 What this chapter builds** — one paragraph: what the reader will have at the end, the code file it produces, and the earlier chapters it uses.
+1. **N.1 The purpose of this chapter** — one paragraph: what the reader will have at the end, the code file it produces, and the earlier chapters it uses.
 2. **N.2, N.3 … one section per idea**, each in three parts:
     1. **Principles** — the idea in plain words, with any formula, before any code.
     2. **Code** — the file name and function name above a code block copied from the tested file.

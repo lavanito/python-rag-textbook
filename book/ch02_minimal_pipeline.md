@@ -1,6 +1,6 @@
 # Chapter 2 — A minimal RAG pipeline
 
-## 2.1 What this chapter builds
+## 2.1 The purpose of this chapter
 
 The purpose of this chapter is to demonstrate a minimal RAG pipeline, so that any reader can follow the steps. A question about national accounts is answered from quoted passages, in five steps. Each step is one function; in later chapters, steps are replaced one at a time with better ones.
 

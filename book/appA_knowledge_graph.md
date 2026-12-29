@@ -1,6 +1,6 @@
 # Appendix — From controlled vocabulary to knowledge graph including vector database retrieval
 
-## A.1 What this appendix builds
+## A.1 The purpose of this appendix
 
 In Chapter 5, the passages were searched with a knowledge graph of 68 entities and 136 triples. This appendix shows the same graph built in the six stages of Talisman's ontology pipeline (Talisman, 2026), then stores the passages in a second vector database, Weaviate.
 

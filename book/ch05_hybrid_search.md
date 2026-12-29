@@ -1,6 +1,6 @@
 # Chapter 5 — Hybrid search and the knowledge graph
 
-## 5.1 What this chapter builds
+## 5.1 The purpose of this chapter
 
 The purpose of this chapter is to show how to combine keyword search and semantic search, and then to add aliases from a knowledge graph. Keyword search finds passages that use the question's own words. Semantic search can also find passages that say the same thing in other words, but may rank a passage with the exact term lower. Combining them uses both kinds of match. The knowledge graph adds the other names of a concept (aliases), because manuals can differ: "consumption of fixed capital" in the 2008 SNA is "depreciation" in the 2025 SNA.
 
