@@ -2202,28 +2202,41 @@ book/ch11_prompts.md,11.6.1,table 1,19,32,1
 book/ch11_prompts.md,11.6.1,table 1,20,400,1
 book/ch11_prompts.md,11.6.1,table 1,21,449,1
 book/ch11_prompts.md,11.6.1,table 1,22,529,1
-book/ch12_routing.md,12.1,prose,0,1,1
-book/ch12_routing.md,12.1,prose,0,11,1
+book/ch12_routing.md,12.1,prose,0,1,3
+book/ch12_routing.md,12.1,prose,0,11,2
+book/ch12_routing.md,12.1,prose,0,12.2,1
 book/ch12_routing.md,12.1,prose,0,12.3,1
 book/ch12_routing.md,12.1,prose,0,12.4,1
-book/ch12_routing.md,12.1,prose,0,12.5,1
+book/ch12_routing.md,12.1,prose,0,12.5.1,1
+book/ch12_routing.md,12.1,prose,0,12.5.3,1
+book/ch12_routing.md,12.1,prose,0,12.5.4,1
+book/ch12_routing.md,12.1,prose,0,12.5.7,1
+book/ch12_routing.md,12.1,prose,0,14,1
+book/ch12_routing.md,12.1,prose,0,15,1
+book/ch12_routing.md,12.1,prose,0,16,1
+book/ch12_routing.md,12.1,prose,0,19,1
 book/ch12_routing.md,12.1,prose,0,1985,1
-book/ch12_routing.md,12.1,prose,0,2,1
-book/ch12_routing.md,12.1,prose,0,2025,2
-book/ch12_routing.md,12.1,prose,0,2026,1
+book/ch12_routing.md,12.1,prose,0,2,3
+book/ch12_routing.md,12.1,prose,0,2025,1
 book/ch12_routing.md,12.1,prose,0,261,1
-book/ch12_routing.md,12.1,prose,0,3,1
-book/ch12_routing.md,12.1,prose,0,6,1
+book/ch12_routing.md,12.1,prose,0,3,3
+book/ch12_routing.md,12.1,prose,0,32,3
+book/ch12_routing.md,12.1,prose,0,4,1
+book/ch12_routing.md,12.1,prose,0,5,2
 book/ch12_routing.md,12.2.1,table 1,1,3,1
 book/ch12_routing.md,12.2.1,table 1,2,11,1
 book/ch12_routing.md,12.2.2,prose,0,11,1
 book/ch12_routing.md,12.2.2,prose,0,12.3,1
+book/ch12_routing.md,12.2.2,prose,0,12.5.6,1
+book/ch12_routing.md,12.2.2,prose,0,19,1
+book/ch12_routing.md,12.2.2,prose,0,2,1
 book/ch12_routing.md,12.2.2,prose,0,2026,2
 book/ch12_routing.md,12.2.2,prose,0,23,1
-book/ch12_routing.md,12.2.2,prose,0,3,3
-book/ch12_routing.md,12.2.2,prose,0,32,1
-book/ch12_routing.md,12.2.2,prose,0,33,1
+book/ch12_routing.md,12.2.2,prose,0,3,2
+book/ch12_routing.md,12.2.2,prose,0,32,3
+book/ch12_routing.md,12.2.2,prose,0,33,2
 book/ch12_routing.md,12.2.2,prose,0,56,1
+book/ch12_routing.md,12.2.2,prose,0,6,1
 book/ch12_routing.md,12.2.2,table 1,1,3,1
 book/ch12_routing.md,12.2.2,table 1,2,2,1
 book/ch12_routing.md,12.2.2,table 1,3,33,1
@@ -2246,15 +2259,10 @@ book/ch12_routing.md,12.2.2,table 1,19,4,1
 book/ch12_routing.md,12.2.2,table 1,20,5,1
 book/ch12_routing.md,12.3.1,prose,0,2030,1
 book/ch12_routing.md,12.3.3,prose,0,17,1
-book/ch12_routing.md,12.3.4,prose,0,12.5.6,1
 book/ch12_routing.md,12.3.4,prose,0,13,1
 book/ch12_routing.md,12.3.4,prose,0,19,1
-book/ch12_routing.md,12.3.4,prose,0,2022,1
-book/ch12_routing.md,12.3.4,prose,0,2024,1
-book/ch12_routing.md,12.3.4,prose,0,2026,2
 book/ch12_routing.md,12.3.4,prose,0,32,1
-book/ch12_routing.md,12.3.4,prose,0,56,2
-book/ch12_routing.md,12.3.4,prose,0,6,1
+book/ch12_routing.md,12.3.4,prose,0,56,1
 book/ch12_routing.md,12.3.4,table 1,1,56,1
 book/ch12_routing.md,12.3.4,table 1,2,56,1
 book/ch12_routing.md,12.3.4,table 1,3,56,1
@@ -2263,6 +2271,12 @@ book/ch12_routing.md,12.3.4,table 1,5,32,1
 book/ch12_routing.md,12.3.4,table 1,6,19,1
 book/ch12_routing.md,12.3.4,table 1,7,20,1
 book/ch12_routing.md,12.3.4,table 1,8,19,1
+book/ch12_routing.md,12.3.4,table 2,1,2026,1
+book/ch12_routing.md,12.3.4,table 2,2,2008,1
+book/ch12_routing.md,12.3.4,table 2,3,2022,1
+book/ch12_routing.md,12.3.4,table 2,4,2024,1
+book/ch12_routing.md,12.3.4,table 2,5,2022,1
+book/ch12_routing.md,12.3.4,table 2,6,2024,1
 book/ch12_routing.md,12.4.1,prose,0,0,1
 book/ch12_routing.md,12.4.1,prose,0,11,1
 book/ch12_routing.md,12.4.1,prose,0,14.6,1
@@ -2272,20 +2286,25 @@ book/ch12_routing.md,12.4.1,prose,0,2000,1
 book/ch12_routing.md,12.4.1,prose,0,2025,1
 book/ch12_routing.md,12.4.1,prose,0,21,1
 book/ch12_routing.md,12.4.3,prose,0,77,1
-book/ch12_routing.md,12.4.4,prose,0,10,1
+book/ch12_routing.md,12.4.4,prose,0,0.45,1
+book/ch12_routing.md,12.4.4,prose,0,1,1
+book/ch12_routing.md,12.4.4,prose,0,10,2
+book/ch12_routing.md,12.4.4,prose,0,12.3.4,1
+book/ch12_routing.md,12.4.4,prose,0,12.5.4,1
 book/ch12_routing.md,12.4.4,prose,0,15,1
 book/ch12_routing.md,12.4.4,prose,0,16,2
 book/ch12_routing.md,12.4.4,prose,0,19,1
 book/ch12_routing.md,12.4.4,prose,0,2.6,1
-book/ch12_routing.md,12.4.4,prose,0,2026,2
+book/ch12_routing.md,12.4.4,prose,0,2026,3
 book/ch12_routing.md,12.4.4,prose,0,25,1
+book/ch12_routing.md,12.4.4,prose,0,3,1
 book/ch12_routing.md,12.4.4,prose,0,3.3,1
-book/ch12_routing.md,12.4.4,prose,0,32,1
+book/ch12_routing.md,12.4.4,prose,0,32,3
+book/ch12_routing.md,12.4.4,prose,0,4,1
 book/ch12_routing.md,12.4.4,prose,0,45,1
-book/ch12_routing.md,12.4.4,prose,0,5,1
-book/ch12_routing.md,12.4.4,prose,0,6,4
+book/ch12_routing.md,12.4.4,prose,0,5,3
+book/ch12_routing.md,12.4.4,prose,0,6,3
 book/ch12_routing.md,12.4.4,prose,0,7,1
-book/ch12_routing.md,12.4.4,prose,0,72,1
 book/ch12_routing.md,12.4.4,prose,0,77,1
 book/ch12_routing.md,12.4.4,table 1,1,45,1
 book/ch12_routing.md,12.4.4,table 1,2,39,1
@@ -2296,77 +2315,96 @@ book/ch12_routing.md,12.4.4,table 1,6,17,1
 book/ch12_routing.md,12.4.4,table 1,7,17,1
 book/ch12_routing.md,12.4.4,table 1,8,15,1
 book/ch12_routing.md,12.4.4,table 1,9,16,1
-book/ch12_routing.md,12.4.4,table 1,10,6,1
+book/ch12_routing.md,12.4.4,table 1,10,12.5.4,1
 book/ch12_routing.md,12.4.4,table 1,11,7,1
 book/ch12_routing.md,12.4.4,table 1,12,7,1
 book/ch12_routing.md,12.4.4,table 1,13,6,1
-book/ch12_routing.md,12.5.1,prose,0,2026,1
-book/ch12_routing.md,12.5.1,prose,0,5,1
+book/ch12_routing.md,12.5.3,prose,0,12,1
 book/ch12_routing.md,12.5.3,prose,0,15,1
+book/ch12_routing.md,12.5.3,prose,0,16,1
+book/ch12_routing.md,12.5.3,prose,0,17,1
+book/ch12_routing.md,12.5.3,prose,0,19,1
+book/ch12_routing.md,12.5.3,prose,0,20,2
 book/ch12_routing.md,12.5.3,prose,0,21,1
-book/ch12_routing.md,12.5.3,prose,0,32,2
+book/ch12_routing.md,12.5.3,prose,0,32,3
+book/ch12_routing.md,12.5.3,prose,0,4,1
+book/ch12_routing.md,12.5.3,prose,0,7,1
 book/ch12_routing.md,12.5.3,table 1,1,32,1
 book/ch12_routing.md,12.5.3,table 1,2,19,1
 book/ch12_routing.md,12.5.3,table 1,3,15,1
 book/ch12_routing.md,12.5.3,table 1,4,16,1
-book/ch12_routing.md,12.5.4,prose,0,12.5.6,1
-book/ch12_routing.md,12.5.4,prose,0,16,4
-book/ch12_routing.md,12.5.4,prose,0,17,1
-book/ch12_routing.md,12.5.4,prose,0,18,1
-book/ch12_routing.md,12.5.4,prose,0,2022,1
-book/ch12_routing.md,12.5.4,prose,0,2025,4
-book/ch12_routing.md,12.5.4,prose,0,2026,3
+book/ch12_routing.md,12.5.4,prose,0,1,1
+book/ch12_routing.md,12.5.4,prose,0,12.3.4,3
+book/ch12_routing.md,12.5.4,prose,0,12.5.7,1
+book/ch12_routing.md,12.5.4,prose,0,13,1
+book/ch12_routing.md,12.5.4,prose,0,16,5
+book/ch12_routing.md,12.5.4,prose,0,2,1
+book/ch12_routing.md,12.5.4,prose,0,2020,1
+book/ch12_routing.md,12.5.4,prose,0,2025,2
+book/ch12_routing.md,12.5.4,prose,0,2026,1
 book/ch12_routing.md,12.5.4,prose,0,26,1
+book/ch12_routing.md,12.5.4,prose,0,3,1
 book/ch12_routing.md,12.5.4,prose,0,32,1
+book/ch12_routing.md,12.5.4,prose,0,4,1
 book/ch12_routing.md,12.5.4,prose,0,5,1
-book/ch12_routing.md,12.5.4,prose,0,56,1
-book/ch12_routing.md,12.5.4,prose,0,6,3
+book/ch12_routing.md,12.5.4,prose,0,56,3
+book/ch12_routing.md,12.5.4,prose,0,6,4
 book/ch12_routing.md,12.5.4,table 1,1,56,1
 book/ch12_routing.md,12.5.4,table 1,2,32,1
 book/ch12_routing.md,12.5.4,table 1,3,56,1
 book/ch12_routing.md,12.5.4,table 1,4,19,1
 book/ch12_routing.md,12.5.4,table 1,5,56,1
 book/ch12_routing.md,12.5.4,table 1,6,26,1
-book/ch12_routing.md,12.5.5,prose,0,17,1
-book/ch12_routing.md,12.5.5,prose,0,2025,3
-book/ch12_routing.md,12.5.5,prose,0,2026,1
-book/ch12_routing.md,12.5.5,prose,0,6,1
+book/ch12_routing.md,12.5.5,prose,0,13.3.2,1
+book/ch12_routing.md,12.5.5,prose,0,2024,2
+book/ch12_routing.md,12.5.6,prose,0,10,1
+book/ch12_routing.md,12.5.6,prose,0,12.5.7,1
 book/ch12_routing.md,12.5.6,prose,0,13,1
+book/ch12_routing.md,12.5.6,prose,0,14,1
 book/ch12_routing.md,12.5.6,prose,0,16,2
 book/ch12_routing.md,12.5.6,prose,0,19,1
 book/ch12_routing.md,12.5.6,prose,0,2010,1
-book/ch12_routing.md,12.5.6,prose,0,2021,2
-book/ch12_routing.md,12.5.6,prose,0,2022,3
+book/ch12_routing.md,12.5.6,prose,0,2018,1
+book/ch12_routing.md,12.5.6,prose,0,2021,1
+book/ch12_routing.md,12.5.6,prose,0,2022,2
 book/ch12_routing.md,12.5.6,prose,0,2023,1
-book/ch12_routing.md,12.5.6,prose,0,2024,3
-book/ch12_routing.md,12.5.6,prose,0,2025,6
-book/ch12_routing.md,12.5.6,prose,0,2026,4
+book/ch12_routing.md,12.5.6,prose,0,2024,1
+book/ch12_routing.md,12.5.6,prose,0,2025,5
+book/ch12_routing.md,12.5.6,prose,0,2026,2
 book/ch12_routing.md,12.5.6,prose,0,32,1
-book/ch12_routing.md,12.5.6,prose,0,6,5
-book/ch12_routing.md,12.5.6,table 1,1,56,1
-book/ch12_routing.md,12.5.6,table 1,2,32,1
-book/ch12_routing.md,12.5.6,table 1,3,16,1
-book/ch12_routing.md,12.5.6,table 1,4,12.3,1
-book/ch12_routing.md,12.5.6,table 1,5,56,1
-book/ch12_routing.md,12.5.6,table 1,6,19,1
-book/ch12_routing.md,12.5.6,table 1,7,6,1
-book/ch12_routing.md,12.5.6,table 1,8,12.5.4,1
-book/ch12_routing.md,12.5.6,table 1,9,56,1
-book/ch12_routing.md,12.5.6,table 1,10,26,1
-book/ch12_routing.md,12.5.6,table 1,11,6,1
-book/ch12_routing.md,12.5.6,table 1,12,12.5.6,1
-book/ch12_routing.md,12.5.6,table 1,13,56,1
-book/ch12_routing.md,12.5.6,table 1,14,26,1
-book/ch12_routing.md,12.5.6,table 1,15,9,1
+book/ch12_routing.md,12.5.6,prose,0,4,1
+book/ch12_routing.md,12.5.6,prose,0,6,3
+book/ch12_routing.md,12.5.6,table 1,1,2024,1
+book/ch12_routing.md,12.5.6,table 1,2,2024,1
+book/ch12_routing.md,12.5.6,table 1,3,2022,1
+book/ch12_routing.md,12.5.6,table 1,4,2025,1
+book/ch12_routing.md,12.5.6,table 1,5,2022,1
+book/ch12_routing.md,12.5.6,table 1,6,2025,1
+book/ch12_routing.md,12.5.6,table 2,1,56,1
+book/ch12_routing.md,12.5.6,table 2,2,32,1
+book/ch12_routing.md,12.5.6,table 2,3,16,1
+book/ch12_routing.md,12.5.6,table 2,4,12.3,1
+book/ch12_routing.md,12.5.6,table 2,5,56,1
+book/ch12_routing.md,12.5.6,table 2,6,19,1
+book/ch12_routing.md,12.5.6,table 2,7,6,1
+book/ch12_routing.md,12.5.6,table 2,8,12.5.4,1
+book/ch12_routing.md,12.5.6,table 2,9,56,1
+book/ch12_routing.md,12.5.6,table 2,10,26,1
+book/ch12_routing.md,12.5.6,table 2,11,6,1
+book/ch12_routing.md,12.5.6,table 2,12,12.5.6,1
+book/ch12_routing.md,12.5.6,table 2,13,56,1
+book/ch12_routing.md,12.5.6,table 2,14,26,1
+book/ch12_routing.md,12.5.6,table 2,15,9,1
 book/ch12_routing.md,12.5.7,prose,0,10,1
-book/ch12_routing.md,12.5.7,prose,0,14,1
-book/ch12_routing.md,12.5.7,prose,0,15,1
-book/ch12_routing.md,12.5.7,prose,0,17,2
+book/ch12_routing.md,12.5.7,prose,0,14,2
+book/ch12_routing.md,12.5.7,prose,0,2019,1
 book/ch12_routing.md,12.5.7,prose,0,2020,1
 book/ch12_routing.md,12.5.7,prose,0,2022,1
 book/ch12_routing.md,12.5.7,prose,0,2023,2
-book/ch12_routing.md,12.5.7,prose,0,2026,2
-book/ch12_routing.md,12.5.7,prose,0,6,1
+book/ch12_routing.md,12.5.7,prose,0,25,1
+book/ch12_routing.md,12.5.7,prose,0,26,1
+book/ch12_routing.md,12.5.7,prose,0,4,2
+book/ch12_routing.md,12.5.7,prose,0,50,2
 book/ch12_routing.md,12.5.7,table 1,1,12.3,1
 book/ch12_routing.md,12.5.7,table 1,2,12.5.6,1
 book/ch12_routing.md,12.5.7,table 1,3,12.5.4,1
@@ -2386,61 +2424,76 @@ book/ch12_routing.md,12.5.7,table 2,12,56,1
 book/ch12_routing.md,12.5.7,table 2,13,25,1
 book/ch12_routing.md,12.5.7,table 2,14,12,1
 book/ch12_routing.md,12.5.7,table 2,15,10,1
-book/ch12_routing.md,12.6.1,prose,0,29,1
+book/ch12_routing.md,12.6.1,prose,0,32,1
 book/ch12_routing.md,12.6.1,table 1,1,17,1
 book/ch12_routing.md,12.6.1,table 1,2,56,1
-book/ch12_routing.md,12.6.1,table 1,3,56,1
-book/ch12_routing.md,12.6.1,table 1,4,32,1
-book/ch12_routing.md,12.6.1,table 1,5,5,1
-book/ch12_routing.md,12.6.1,table 1,6,19,1
-book/ch12_routing.md,12.6.1,table 1,7,32,1
+book/ch12_routing.md,12.6.1,table 1,3,32,1
+book/ch12_routing.md,12.6.1,table 1,4,5,1
+book/ch12_routing.md,12.6.1,table 1,5,19,1
+book/ch12_routing.md,12.6.1,table 1,6,32,1
+book/ch12_routing.md,12.6.1,table 1,7,12.2.1,1
 book/ch12_routing.md,12.6.1,table 1,8,11,1
 book/ch12_routing.md,12.6.1,table 1,9,0,1
 book/ch12_routing.md,12.6.1,table 1,10,20,1
 book/ch12_routing.md,12.6.1,table 1,11,42,1
 book/ch12_routing.md,12.6.1,table 1,12,77,1
 book/ch12_routing.md,12.6.1,table 1,13,12.4.4,1
-book/ch12_routing.md,12.6.1,table 1,14,21,1
-book/ch12_routing.md,12.6.1,table 1,15,16,1
-book/ch12_routing.md,12.6.1,table 1,16,32,1
-book/ch12_routing.md,12.6.1,table 1,17,2025,1
-book/ch12_routing.md,12.6.1,table 1,18,56,1
-book/ch12_routing.md,12.6.1,table 1,19,56,1
-book/ch12_routing.md,12.6.1,table 1,20,26,1
-book/ch12_routing.md,12.6.1,table 1,21,32,1
-book/ch12_routing.md,12.6.1,table 1,22,2025,1
-book/ch12_routing.md,12.6.1,table 1,23,16,1
-book/ch12_routing.md,12.6.1,table 1,24,6,1
-book/ch12_routing.md,12.6.1,table 1,25,16,1
-book/ch12_routing.md,12.6.1,table 1,26,2024,1
-book/ch12_routing.md,12.6.1,table 1,27,2025,1
-book/ch12_routing.md,12.6.1,table 1,28,2022,1
-book/ch12_routing.md,12.6.1,table 1,29,2025,1
-book/ch12_routing.md,12.6.1,table 1,30,2025,1
-book/ch12_routing.md,12.6.1,table 1,31,56,1
-book/ch12_routing.md,12.6.1,table 1,32,56,1
-book/ch12_routing.md,12.6.1,table 1,33,26,1
-book/ch12_routing.md,12.6.1,table 1,34,32,1
-book/ch12_routing.md,12.6.1,table 1,35,9,1
-book/ch12_routing.md,12.6.1,table 1,36,16,1
-book/ch12_routing.md,12.6.1,table 1,37,2023,1
-book/ch12_routing.md,12.6.1,table 1,38,2023,1
-book/ch12_routing.md,12.6.1,table 1,39,2025,1
-book/ch12_routing.md,12.6.1,table 1,40,56,1
-book/ch12_routing.md,12.6.1,table 1,41,56,1
-book/ch12_routing.md,12.6.1,table 1,42,25,1
-book/ch12_routing.md,12.6.1,table 1,43,32,1
-book/ch12_routing.md,12.6.1,table 1,44,12,1
-book/ch12_routing.md,12.6.1,table 1,45,16,1
-book/ch12_routing.md,12.6.1,table 1,46,10,1
-book/ch12_routing.md,12.6.1,table 1,47,10,1
-book/ch12_routing.md,12.6.1,table 1,48,14,1
+book/ch12_routing.md,12.6.1,table 1,14,10,1
+book/ch12_routing.md,12.6.1,table 1,15,6,1
+book/ch12_routing.md,12.6.1,table 1,16,0.45,1
+book/ch12_routing.md,12.6.1,table 1,17,12.4.4,1
+book/ch12_routing.md,12.6.1,table 1,18,21,1
+book/ch12_routing.md,12.6.1,table 1,19,16,1
+book/ch12_routing.md,12.6.1,table 1,20,32,1
+book/ch12_routing.md,12.6.1,table 1,21,12.5.3,1
+book/ch12_routing.md,12.6.1,table 1,22,12,1
+book/ch12_routing.md,12.6.1,table 1,23,17,1
+book/ch12_routing.md,12.6.1,table 1,24,20,1
+book/ch12_routing.md,12.6.1,table 1,25,32,1
+book/ch12_routing.md,12.6.1,table 1,26,2025,1
+book/ch12_routing.md,12.6.1,table 1,27,56,1
+book/ch12_routing.md,12.6.1,table 1,28,56,1
+book/ch12_routing.md,12.6.1,table 1,29,26,1
+book/ch12_routing.md,12.6.1,table 1,30,32,1
+book/ch12_routing.md,12.6.1,table 1,31,12.5.4,1
+book/ch12_routing.md,12.6.1,table 1,32,16,1
+book/ch12_routing.md,12.6.1,table 1,33,6,1
+book/ch12_routing.md,12.6.1,table 1,34,2024,1
+book/ch12_routing.md,12.6.1,table 1,35,2025,1
+book/ch12_routing.md,12.6.1,table 1,36,2022,1
+book/ch12_routing.md,12.6.1,table 1,37,2025,1
+book/ch12_routing.md,12.6.1,table 1,38,56,1
+book/ch12_routing.md,12.6.1,table 1,39,56,1
+book/ch12_routing.md,12.6.1,table 1,40,26,1
+book/ch12_routing.md,12.6.1,table 1,41,32,1
+book/ch12_routing.md,12.6.1,table 1,42,9,1
+book/ch12_routing.md,12.6.1,table 1,43,16,1
+book/ch12_routing.md,12.6.1,table 1,44,16,1
+book/ch12_routing.md,12.6.1,table 1,45,6,1
+book/ch12_routing.md,12.6.1,table 1,46,16,1
+book/ch12_routing.md,12.6.1,table 1,47,6,1
+book/ch12_routing.md,12.6.1,table 1,48,16,1
+book/ch12_routing.md,12.6.1,table 1,49,2023,1
+book/ch12_routing.md,12.6.1,table 1,50,2023,1
+book/ch12_routing.md,12.6.1,table 1,51,12.5.7,1
+book/ch12_routing.md,12.6.1,table 1,52,2025,1
+book/ch12_routing.md,12.6.1,table 1,53,56,1
+book/ch12_routing.md,12.6.1,table 1,54,56,1
+book/ch12_routing.md,12.6.1,table 1,55,25,1
+book/ch12_routing.md,12.6.1,table 1,56,32,1
+book/ch12_routing.md,12.6.1,table 1,57,12,1
+book/ch12_routing.md,12.6.1,table 1,58,16,1
+book/ch12_routing.md,12.6.1,table 1,59,10,1
+book/ch12_routing.md,12.6.1,table 1,60,10,1
+book/ch12_routing.md,12.6.1,table 1,61,2020,1
+book/ch12_routing.md,12.6.1,table 1,62,12.5.4,1
+book/ch12_routing.md,12.6.1,table 1,63,12.5.7,1
 book/ch12_routing.md,12.6.3,prose,0,11,1
 book/ch12_routing.md,12.6.3,prose,0,12,1
+book/ch12_routing.md,12.6.3,prose,0,12.4,1
 book/ch12_routing.md,12.6.3,prose,0,14,1
 book/ch12_routing.md,12.6.3,prose,0,17,1
 book/ch12_routing.md,12.6.3,prose,0,1985,1
-book/ch12_routing.md,12.6.3,prose,0,20.2,1
 book/ch12_routing.md,12.6.3,prose,0,2022,1
 book/ch12_routing.md,12.6.3,prose,0,2025,1
 book/ch12_routing.md,12.6.3,prose,0,261,1

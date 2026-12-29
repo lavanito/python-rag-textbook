@@ -1077,7 +1077,7 @@
    ],
    "book": [
     {
-     "section": "12.5.5 What an escalated question gets",
+     "section": "12.5.5 What the user sees when a question is escalated",
      "file": "ch12_routing.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch12_routing.md"
     },
@@ -1766,7 +1766,7 @@
    ],
    "book": [
     {
-     "section": "12.2 Classes and routes",
+     "section": "12.2 Question types and routes",
      "file": "ch12_routing.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch12_routing.md"
     }
