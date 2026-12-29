@@ -4,12 +4,12 @@
 
 The purpose of this chapter is to show how the passages, the instructions and the settings are chosen before a question is sent to the language model, and how the replies can be checked with simple counts. In Chapters 3 to 10, passages were found and the searches were measured. Here, the passages are used to answer the questions.
 
-**Why this chapter is about questions and passages only.** The answers in this book are made from two kinds of source: passages, and figures with their metadata (such as the unit, source, edition and data quality rating). They are handled differently:
+**Why this chapter is only about questions and passages.** The answers in this book are made from two kinds of source: passages, and figures with their metadata (such as the unit, source, edition and data quality rating). They are handled differently:
 
 - **Passages** are put in the prompt, and the answer is written by the language model. Therefore, the choice of passages, instructions and settings affects the answer. This is the subject of this chapter.
 - **Figures and their metadata** are supplied with fixed rules in code and shown to the user directly, so that they cannot be changed by the language model. They are also put in the prompt, but only so that they can be explained. This is a key feature of the Governed RAG (retrieval-augmented generation). How the figures are supplied is the subject of Chapter 13 (on figures from the NNI model); how they are shown directly, with a checked explanation, is the subject of Chapter 14 (on checking answers).
 
-The simpler case comes first. All 32 questions used here are definition questions, which can be answered from passages alone. Until Chapter 14, this is plain RAG: the language model's output is the answer, and it is not checked before it is shown.
+The simpler case comes first. All 32 questions used here are definition questions, which can be answered from passages alone. Until we get to Chapter 14, what we are demonstrating is plain RAG: the language model's output is the answer, and it is not checked before it is shown.
 
 The main sections of this chapter are:
 
@@ -384,7 +384,12 @@ Four types of error are counted with code:
 - **Sentence without a citation:** the rule is one after each sentence.
 - **Country or organisation not mentioned:** a passage on the practice of one country, or of Eurostat and the OECD, is cited, but the country or organisation is not mentioned in the answer.
 
-These counts do not show whether an answer is correct. A citation can be in the correct form, but the sentence before it can still be wrong. For example, in the full reply to "What is consumption of fixed capital?" (question q2-01), depreciation is said to include the depletion of natural resources, and a paragraph of the 2025 SNA is cited (id sna25-A4.59). But in that paragraph, depreciation and depletion are two separate items. How to find errors like this is explained in Chapter 14 (on checking answers).
+These checks work in the same way as data quality rules: each one is a rule, and the measure is how often it is broken. In data quality, rules are grouped by dimension; the dimensions and rules used for the figures are explained in Chapter 13 (on the NNI model). Two dimensions are measured here:
+
+- **Completeness:** is everything that is required there? This covers a missing citation, a sentence without a citation, and a country or organisation that is not mentioned.
+- **Validity:** is each id one of those allowed, that is, one of the three sent?
+
+A third dimension, **accuracy**, is not measured here: whether what is stated in the answer is correct. A citation can be in the correct form, but the sentence before it can still be wrong. For example, in the full reply to "What is consumption of fixed capital?" (question q2-01), depreciation is said to include the depletion of natural resources, and a paragraph of the 2025 SNA is cited (id sna25-A4.59). But in that paragraph, depreciation and depletion are two separate items. The detection of errors of this type is explained in Chapter 14 (on checking answers).
 
 ### 11.5.2 Code
 
@@ -600,7 +605,7 @@ On the author's laptop, the 64 replies took 53 minutes. On average, a prompt had
 | Average time (seconds) | 69.3 | 30.2 |
 
 - **There is at least one citation in every reply, and only one id is wrong.** In the full reply to "What is the best measure of labour input for comparing productivity?" (question q2-31), [esa10-11.27] is written as [esa10-11.2.7].
-- **About half of the sentences in the full replies have no citation: 119 of 252.** Sometimes there is only one citation, at the end of a paragraph. But in some of these sentences, there is a statement that is not in the passages. For example, the reply to "What is the difference between GDP and GNI?" (question q2-04) begins with a definition of GDP ("the total value of all final goods and services…"), but GDP is not defined in any of the three passages sent. The definition probably comes from the training of the language model. How to find such sentences is explained in Chapter 14.
+- **About half of the sentences in the full replies have no citation: 119 of 252.** Sometimes there is only one citation, at the end of a paragraph. But in some of these sentences, there is a statement that is not in the passages. For example, the reply to "What is the difference between GDP and GNI?" (question q2-04) begins with a definition of GDP ("the total value of all final goods and services…"), but GDP is not defined in any of the three passages sent. The definition probably comes from the training of the language model. The detection of such sentences is explained in Chapter 14.
 - **The rule on length was followed in all the short replies:** 10 have one sentence and 22 have two. On average, a short reply took 30 seconds and a full reply 69.
 - **Six of the full replies were cut off at 400 tokens** (questions q2-08, q2-12, q2-16, q2-18, q2-24 and q2-25). When the full replies were repeated with a limit of 800 tokens, all six were complete, with 449 to 529 tokens each, and took 85 to 137 seconds. The other results were almost the same: for example, 122 of 262 sentences had no citation. The disadvantage is time: the average for a full reply rises from 69 to 75 seconds. The replies with the limit of 800 are used in the demonstration version (`data/answers/ch11_answers_800.jsonl`).
 - **The rule on scope was not followed in four replies.** In both replies on how PPPs for government services are calculated (question q2-12), the method is presented without mentioning that it is the practice of Eurostat and the OECD. In the full reply to question q2-20 and the short reply to question q2-23, a passage from the Irish statistics office is cited (id cso-gnistar-2), but Ireland is not mentioned. A reader could take these as rules for all countries.
@@ -647,4 +652,5 @@ Terms are defined in the [glossary](appB_glossary.md). Context, system message, 
 - [Ollama: chat API](https://docs.ollama.com/api/chat)
 - [Amazon Bedrock: inference parameters](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html)
 - [Qwen3-4B-Instruct-2507 model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)
+- [UK government: Meet the data quality dimensions](https://www.gov.uk/government/news/meet-the-data-quality-dimensions)
 - [Python: the re module](https://docs.python.org/3/library/re.html)
