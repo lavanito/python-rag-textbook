@@ -6,6 +6,8 @@ The router (Chapter 12) gives each question a class and a route. Route R2 sends 
 
 This chapter writes that code. One function, `call_model`, asks the NNI model for one value and returns it with its unit, source, data edition, flags and data quality rating (DQR).
 
+**Why data quality matters in this chapter.** The Governed RAG differs from plain RAG in two related ways: figures are supplied from data, and they are governed, that is, supplied and checked with written rules. Both depend on data quality. In a well-written answer, a poor figure looks the same as a good one. A user who is not told the difference can make two mistakes: rely on a figure that is not good enough for the purpose, or spend time checking one that is. Therefore, every figure is shown with a data quality rating and the reason for it. The dimensions and rules behind the rating are explained in 13.3.2.
+
 - **The language model only reports the number.** A language model's output is produced one token at a time; a figure in it is a guess unless it is copied from the prompt. Code works out every value and every rating.
 - **The NNI model is installed, not copied.** It lives in its own repository. `requirements.txt` installs it from GitHub at one fixed commit, so the textbook and the demonstrator run the same code on the same data.
 
