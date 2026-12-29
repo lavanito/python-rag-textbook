@@ -7,8 +7,9 @@ and messages appear where they should.
 """
 import json
 import math
+from collections import Counter
 
-from nni_model import dqr
+from nni_model import contracts, dqr
 from nni_model.data import EURO_MEMBERS, Snapshot
 from nni_model.decomposition import NNIDecomposition
 
@@ -391,3 +392,23 @@ def test_the_saved_replies_check_as_reported():
               for r in load_answers(REPLIES_FILE)}
     assert [i for i, c in checks.items() if c["invented"]] == ["q4-01"]      # "increased by 140"
     assert sum(c["escalation_right"] for c in checks.values()) == 7
+
+
+def test_the_ratings_counted_in_the_book_are_those_of_the_model():
+    ratings = [rating for purposes in dqr.RATINGS.values()
+               for economies in purposes.values() for rating in economies.values()]
+    assert Counter(dqr.NAMES[band] for band, _ in ratings) == {"High": 41, "Medium": 30, "Low": 13}
+    lowered = Counter((reason.split("(")[1].split(":")[0], dqr.NAMES[band])
+                      for band, reason in ratings if band < dqr.HIGH)
+    assert lowered == {("Lineage", "Medium"): 24, ("Lineage", "Low"): 8,
+                       ("Accuracy", "Medium"): 5, ("Consistency", "Medium"): 1,
+                       ("Consistency", "Low"): 5}
+    example = dqr.rate("P3", ["IND", "CHN"])
+    assert example.name == "Low"
+    assert example.reason.startswith("IND real_gdp: C-time (Consistency: Temporal Consistency)")
+
+
+def test_every_series_passes_the_checks_when_the_data_are_loaded():
+    assert len(contracts.CONTRACT_LIST) == 13
+    assert contracts.blocked(contracts.check()) == []
+    assert contracts.units_problems() == []

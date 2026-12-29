@@ -400,6 +400,38 @@
    "approved": "2026-11-29"
   },
   {
+   "id": "data-quality-dimension",
+   "term": "Data quality dimension",
+   "preferred_label": "Data quality dimension",
+   "alternative_labels": [],
+   "definition": "One aspect of the quality of data, such as completeness, validity or accuracy. Used to group data quality rules, so that it is clear which aspects are checked and which are not.",
+   "in_this_book": "In Chapter 13, eleven dimensions are used for the figures; in Chapter 11, two are measured for the replies.",
+   "cite": "",
+   "link_forms": [
+    "Data quality dimension",
+    "data quality dimensions"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-29"
+  },
+  {
+   "id": "data-quality-rule",
+   "term": "Data quality rule",
+   "preferred_label": "Data quality rule",
+   "alternative_labels": [],
+   "definition": "A test for one data quality dimension, written down before the data are used: for example, that there is a value for every economy and every year that is required. The result is a pass or a fail, so it can be counted.",
+   "in_this_book": "",
+   "cite": "",
+   "link_forms": [
+    "Data quality rule",
+    "data quality rules"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-29"
+  },
+  {
    "id": "data-warehouse",
    "term": "Data warehouse",
    "preferred_label": "Data warehouse",
