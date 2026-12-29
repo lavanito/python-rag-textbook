@@ -4,7 +4,7 @@
 
 The purpose of this chapter is to show how to combine keyword search and semantic search, and then to add aliases from a knowledge graph. Keyword search finds passages that use the question's own words. Semantic search can also find passages that say the same thing in other words, but may rank a passage with the exact term lower. Combining them uses both kinds of match. The knowledge graph adds the other names of a concept (aliases), because manuals can differ: "consumption of fixed capital" in the 2008 SNA is "depreciation" in the 2025 SNA.
 
-The main sections are:
+The main sections of this chapter are:
 
 1. **Reciprocal rank fusion** (5.2): the two rankings are combined into one, using each passage's place in each ranking (first, second, third and so on, as in an Olympic race) instead of its score.
 2. **The knowledge graph** (5.3): the concepts named in a question are found with the knowledge graph built for this book.

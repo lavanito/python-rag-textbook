@@ -41,7 +41,7 @@ def test_time_exact_search_returns_one_time_per_size():
     assert all(milliseconds > 0 for _, milliseconds in results)
 
 
-# 7.3 Near-neighbour graphs
+# 7.3 Vector indexes: two graphs
 
 def test_nearest_neighbour_graph_excludes_the_row_itself():
     vectors = random_embeddings(50)
@@ -80,6 +80,17 @@ def test_graph_built_as_rows_arrive_finds_neighbours_the_other_misses():
     assert islands[0][1] < 0.02
     assert navigable[0][1] > 0.98 and navigable[0][2] < 300
     assert navigable[1][1] == 1.0 and navigable[1][2] < 350
+
+
+def test_recall_falls_with_questions_from_other_groups():
+    # Another seed gives other group centres, so these questions are far
+    # from every stored embedding (7.3.3).
+    vectors = random_embeddings(5_100)[:5_000]
+    questions = random_embeddings(100, seed=1)
+    short, long = measure_graph_search(navigable_graph(vectors), vectors, questions, (10, 100))
+    assert short[1] == pytest.approx(0.52, abs=0.01)
+    assert long[1] == pytest.approx(0.87, abs=0.01)
+    assert round(long[2]) == 659
 
 
 # 7.5 and 7.6 Chroma

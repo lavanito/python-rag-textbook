@@ -2,16 +2,20 @@
 
 ## 7.1 What this chapter builds
 
-The purpose of this chapter is to show how a vector database works, and when one is needed. In Chapter 4 (on semantic search), each question was compared with every passage. This is **exact nearest-neighbour search**: the closest passages are always found, but ten times as many passages take about ten times as long. In a **vector database**, each embedding is stored with its text and metadata (facts such as its source and edition), and close embeddings can be found without comparing every one. The main sections are:
+The purpose of this chapter is to show how a vector database works, and when one is needed. In Chapter 4 (on semantic search), each question was compared with every passage. This is **exact nearest-neighbour search**: the closest passages are always found, but ten times as many passages take about ten times as long. In a **vector database**, each embedding is stored with its text and metadata (facts such as its source and edition), and close embeddings can be found without comparing every one.
+
+The main sections of this chapter are:
 
 1. **Exact nearest-neighbour search and the time it takes** (7.2): the time per search is measured with 1,000 to 100,000 embeddings.
-2. **Two vector indexes** (7.3): a **vector index** is the structure used to find the closest embeddings. Here it is a graph, but not a knowledge graph: each point is an embedding, and a **link** from one embedding to another means only that a search can go from the first to the second. Two are built with simple code. The difference is in which links are stored. In the first, each embedding has links to the 16 closest to it. All these links stay inside one group of similar embeddings, so a search cannot move to another group. About 1% of the closest embeddings are found. In the second, embeddings are added one at a time, and each has links to the 16 closest among those already added. The early links join different groups, so a search can move between them. About 99% of the closest embeddings are found, with about 6% of the comparisons made in exact nearest-neighbour search.
-3. **Hierarchical navigable small world (HNSW)** (7.4): a method used in many vector databases. It is the second graph with layers added. Its settings are explained.
+2. **Two vector indexes** (7.3): a **vector index** is the structure used to find the closest embeddings. A graph is one type of vector index; it is not the same as a knowledge graph. Each point is an embedding, and a **link** from one embedding to another means only that a search can go from the first to the second. Two graphs are compared:
+    - **Nearest neighbours only:** each embedding has links to the 16 closest to it. A search cannot leave the group of similar embeddings in which it starts, so about 1% of the closest embeddings are found.
+    - **Built as points arrive:** embeddings are added one at a time, each with links to the 16 closest already added. A search can move between groups, so about 99% of the closest embeddings are found, with about 6% of the comparisons made in exact nearest-neighbour search.
+3. **Hierarchical navigable small world (HNSW)** (7.4): a method used in many vector databases. It builds on the second graph in the previous section but adds layers. Its settings are explained.
 4. **Storing the corpus in Chroma** (7.5): Chroma is a free, open-source vector database. It runs on the reader's own computer as part of the Python program, with no server. The 57 passages are stored in it with their embeddings, source, edition, scope and licence.
 5. **Checking the results** (7.6): each of the 32 definition questions is searched twice, once in Chroma and once with the exact nearest-neighbour search of Chapter 4. The top three passages are the same, in the same order, for every question.
 6. **Searching a whole document** (7.7): the 57 passages were cut by hand. Here, the text is cut with code. The document is the one used in Chapter 6 (on chunking) to compare five ways of cutting a text into chunks: Paul McCarthy's "Extrapolating PPPs and Comparing ICP Benchmark Results", Chapter 18 of the World Bank book *Measuring the Real Size of the World Economy* (2013). It explains why a country's growth in its own national accounts differs from the change implied by two sets of purchasing power parities (PPPs). The 278 chunks made with the last of the five ways, recursive chunking (6.7), are stored in Chroma and searched with three questions, so the reader can compare each question with the chunks found.
 
-With the 57 passages in this demonstration version, exact nearest-neighbour search is fast enough (7.2). A full-scale production version would most likely need a vector database. A vector database also has two other advantages, whatever the size. The text, embeddings and metadata of each passage are saved together in one place. More importantly, passages can be filtered by their metadata before the search (Chapter 8, on filters), so a passage that should not be used, because of its licence or because it is from an old edition, never reaches the language model.
+With the 57 passages in this demonstration version, exact nearest-neighbour search is fast enough (7.2). A full-scale production version would most likely need a vector database. A vector database also has two other advantages, whatever the size. The text, embeddings and metadata of each passage are saved together in one place. More importantly, passages can be filtered by their metadata before the search (Chapter 8, on filters), so a passage that should not be used, because of its licence or because it is from an old edition, does not reach the language model.
 
 **Code file:** `ragbook/ch07_vector_store.py`
 
@@ -118,22 +122,32 @@ Ten times as many embeddings take about ten times as long. The seven manuals of 
 
 ### 7.3.1 Principles
 
-Not every embedding has to be compared if a **vector index** is stored. The one used here is a **graph**: each embedding is a point, and a **link** from one point to another means only that a search can go from the first to the second. This is not a knowledge graph, as in Chapter 5 (on hybrid search and the knowledge graph), where a relation states a fact. A search starts at one point and follows links towards the question, so the question is compared only with the points on the way.
+Several terms in this section have similar names. They are all in the glossary (vector index and graph are under "Vector database"):
 
-During the search there is a list of the closest points found so far. Its length is fixed; in HNSW (7.4) it is called **ef**. The steps are:
+| Term | What it is |
+| --- | --- |
+| Embedding | A fixed-length list of numbers that stands for a text (Chapter 4). Such a list is also called a vector, which is why the next two terms start with "vector". |
+| Vector database | A database management system built for embeddings. Each embedding is stored with its text and metadata. |
+| **Vector index** | The part of a vector database used to find the closest embeddings without comparing every one. There are several types. |
+| **Graph** | One type of vector index, and the only type used in this chapter. Each embedding is a point. A **link** from one point to another means only that a search can go from the first to the second. |
+| Knowledge graph | Not a vector index, although the name is similar. It contains facts about entities, stored as triples (Chapter 5, on hybrid search and the knowledge graph). It is not used in this chapter. |
 
-1. Take the closest point on the list whose links have not been followed yet.
-2. Compare the question with the points it has links to.
-3. Add each of these points to the list if the list is not full, or if it is closer than the last point on the list, which it then replaces.
-4. Repeat. Stop when following more links cannot improve the list.
+The advantage of a graph is that not every embedding has to be compared with the question. A search starts at one embedding and follows links towards the question, so the question is compared only with the embeddings on the way.
 
-With a longer list, more of the closest points are found, but more comparisons are made.
+As the search continues, a list of the closest embeddings found so far is updated. Closeness is measured by cosine similarity, as in Chapter 4: the higher the similarity to the question, the closer the embedding. The list has a fixed length; in HNSW (7.4), this length is called **ef**. The steps are:
 
-The result is an **approximate** answer: some of the closest points may be missed. It is measured by **recall**: of the ten points that are truly the closest (found by exact nearest-neighbour search), the share that is also found by following links. The best result is 1. In Chapter 10 (on measuring how good a search is), recall means something else: the share of the gold passages that are found.
+1. Take the closest embedding on the list whose links have not been followed yet.
+2. Compare the question with the embeddings it has links to.
+3. Add each of these embeddings to the list if the list is not full, or if it is closer than the least close embedding on the list, which it then replaces.
+4. Repeat. Stop when the links of every embedding on the list have been followed.
+
+With a longer list, more of the closest embeddings are found, but more comparisons are made.
+
+The result is an **approximate** answer: some of the closest embeddings may be missed. The answer is evaluated by its **recall**: of the ten embeddings that are truly the closest (found by exact nearest-neighbour search), the share that is also found by following links. The best result is 1. In Chapter 10 (on measuring how good a search is), recall means something else: the share of the gold passages that are found.
 
 How many of the closest embeddings are found depends on which links are stored. To show this, two graphs are compared. In both, 16 links are made for each point.
 
-- **Nearest neighbours only.** Each point has links to its 16 closest points. When points form groups, every link stays inside its group: the graph is in separate parts, and a search that starts in one part never reaches another.
+- **Nearest neighbours only.** Each point has links to its 16 closest points. When points form groups, every link stays inside its group: the graph is in separate parts, and a search that starts in one part cannot reach another.
 - **Built as points arrive.** Each new point has links to the 16 closest points among those already added, and they have links back to it, so a point has 32 links on average. The first points arrive when there are few others, so their closest points are often in other groups: their links cross between groups. Later points add links inside groups. This is a **navigable small world (NSW)**: a search can cross the collection in a few steps and end among close points.
 
 ### 7.3.2 Code
@@ -147,7 +161,7 @@ def nearest_neighbour_graph(vectors, neighbours=16):
 
     This looks like a suitable graph, but when the rows form groups, every
     link stays inside its group: the graph is in separate parts, and a
-    search that starts in one part never reaches another (7.3).
+    search that starts in one part cannot reach another (7.3).
 
     Example:
         nearest_neighbour_graph(vectors)[0]
@@ -276,7 +290,7 @@ def measure_graph_search(graph, vectors, queries, candidate_lengths=(10, 20, 50,
 ### 7.3.3 Annotations
 
 - The test embeddings have length 1, so `vectors @ vectors[row]` gives every row's cosine similarity with one row in a single step.
-- `similarities[row] = -np.inf` sets a row's similarity with itself to minus infinity, so it is never its own neighbour.
+- `similarities[row] = -np.inf` sets a row's similarity with itself to minus infinity, so that a row is not counted as its own neighbour.
 - In `navigable_graph`, `vectors[:row]` contains only the rows added before this one. This is why the early links often join different groups.
 - `graph_search` keeps pairs (similarity, row). `max` and `min` compare pairs by their first number, so `max(to_explore)` is the closest unexplored row and `min(best)` the worst row on the list.
 - `visited` is a **set**: Python can check at once whether a row is in it. It is used so that no row is compared twice.
@@ -295,7 +309,9 @@ On 5,000 test embeddings, with 100 test questions and the ten true nearest rows 
 
 With the graph of nearest neighbours only, recall is about 1%. The graph is in 50 separate parts, as many as there are groups, and a search cannot leave the part in which it starts. Adding more links does not solve this: with 32 links for each point, recall is still 1%. With the graph built as points arrive, recall is 99% with 278 comparisons, about 6% of the 5,000 made in exact nearest-neighbour search. The figures are the same on the author's laptop, because the seed fixes the test embeddings.
 
-This works only if the questions are on the same subjects as the stored embeddings. In a first version of this test, the questions came from other groups, and recall was low for both graphs: a question far from every group has no clear nearest neighbours.
+Note that the choice of questions matters. These test questions are on the same subjects as the stored embeddings, which makes the test easy. When the test was repeated with questions from other groups, recall with a list length of 10 fell from 0.99 to 0.52. With a list length of 100 it was 0.87, but with 659 comparisons per search instead of 278.
+
+There is a balance to find. If a test has only questions close to the stored embeddings, the search looks better than it may be in use; if it has only unrelated questions, the search looks worse. A full-scale production version should be tested with questions like those of its likely users, and the list length should be chosen from the result.
 
 ## 7.4 HNSW: layers and settings
 
@@ -591,18 +607,19 @@ This was an easy test. The three questions use almost the same words as the sect
 
 ### 7.8.1 Tests
 
-The file `tests/test_ch07_vector_store.py` has 12 tests. The Chroma tests build their database in a temporary folder, so they never touch `chroma_db/`. None needs the embedding model. Run them with `python -m pytest tests/test_ch07_vector_store.py -v`.
+The file `tests/test_ch07_vector_store.py` has 13 tests. The Chroma tests build their database in a temporary folder, so they do not change `chroma_db/`. The embedding model is not needed. Run them with `python -m pytest tests/test_ch07_vector_store.py -v`.
 
 | Test | What is checked |
 | --- | --- |
 | Test embeddings | Each test embedding has length 1. The same seed gives the same embeddings, and another seed gives different ones. |
 | Exact nearest-neighbour search, example | In an example with three embeddings, the two closest to the question are returned, the closest first. |
 | Timing | One time is reported for each number of embeddings, and each time is above zero. The times themselves are not checked, because they depend on the computer. |
-| Graph of nearest neighbours only | In a small example with 5 links per embedding, each embedding has links to its 5 closest others, never to itself. |
+| Graph of nearest neighbours only | In a small example with 5 links per embedding, each embedding has links to its 5 closest others, not to itself. |
 | Graph built as points arrive | Every link runs both ways: if one point has a link to another, the other has a link back to it. |
 | Search on a simple graph | Eight points are placed in a row, each with links to the points next to it. A search that starts at one end reaches the other end, and each point is compared with the question once. |
 | Recall | If two of the three closest embeddings are found, recall is 2/3. |
 | The two graphs compared | The test uses 5,000 test embeddings (7.3.3). With a list length of 10, recall is under 0.02 for the graph of nearest neighbours only. For the graph built as points arrive, it is over 0.98, with fewer than 300 comparisons per search. With a list length of 50, it is 1. |
+| Questions from other groups | With questions far from the stored embeddings, recall for the graph built as points arrive is 0.52 with a list length of 10, and 0.87 with a list length of 100 (7.3.3). |
 | Corpus in Chroma | All 57 passages are stored. The metadata of one passage is checked: every field is there. |
 | Search example | For the question "What is consumption of fixed capital?", the three passages shown in 7.5.3 are found, in that order. The similarity of the first is 0.816. |
 | Chroma against exact nearest-neighbour search | For all 32 definition questions, the top three passages are the same, in the same order (7.6). |

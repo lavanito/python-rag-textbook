@@ -6,7 +6,7 @@ Status: Signed off (24 October 2026). Code file `ragbook/ch06_chunking.py`.
 
 The purpose of this chapter is to show how a whole document is cut into pieces of text small enough to embed and search, and to compare five ways of cutting it. In Chapters 2 to 5, the search used 57 passages that were cut by hand, each under 200 words. Whole documents are too long for that, so they are cut with code. The pieces are called **chunks**. The example is a 34-page PDF.
 
-The main sections are:
+The main sections of this chapter are:
 
 1. **Getting text out of a PDF** (6.2): pypdf reads the text of each page.
 2. **Cleaning the text** (6.3): the page numbers, running headers and the first page's footer are removed, and fourteen repair rules are applied. The code counts how many times it applies each rule. Two of the rules mark where paragraphs end.

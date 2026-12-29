@@ -2368,7 +2368,7 @@
    "term": "Vector database",
    "preferred_label": "Vector database",
    "alternative_labels": [],
-   "definition": "A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. The structure used for finding them is called a vector index. Used for semantic search over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus.",
+   "definition": "A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. The structure used for finding them is called a vector index. One type of vector index is a graph, in which each embedding is a point with links to other points; it is not a knowledge graph. Used for semantic search over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -2377,7 +2377,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-27"
+   "approved": "2026-12-29"
   },
   {
    "id": "vertical-domain-expert",

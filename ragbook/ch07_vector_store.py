@@ -123,7 +123,7 @@ def nearest_neighbour_graph(vectors, neighbours=16):
 
     This looks like a suitable graph, but when the rows form groups, every
     link stays inside its group: the graph is in separate parts, and a
-    search that starts in one part never reaches another (7.3).
+    search that starts in one part cannot reach another (7.3).
 
     Example:
         nearest_neighbour_graph(vectors)[0]
