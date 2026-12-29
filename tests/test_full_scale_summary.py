@@ -42,7 +42,8 @@ def test_questions_and_failures():
     assert f"{questions} questions written; {len(numbers)} failures" in built()["questions"]
 
 
-def test_passages_found():
-    book = (ROOT / "book/ch15_token_cost.md").read_text(encoding="utf-8")
-    assert "gold passage in the top three, filtered search | 31 of 32 | Training |" in book
-    assert "31 of 32" in built()["knowledge"]
+def test_facts_have_evidence():
+    with open(ROOT / "data/knowledge_graph/abox_facts.csv", encoding="utf-8", newline="") as file:
+        facts = list(csv.DictReader(file))
+    assert all(fact["evidence"].strip() for fact in facts)
+    assert f"{len(facts)} facts, each with its evidence recorded" in built()["knowledge"]
