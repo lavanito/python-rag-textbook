@@ -2,7 +2,7 @@
 
 ## 3.1 What this chapter builds
 
-The purpose of this chapter is to show three better ways to score a passage by the words it shares with the question. In Chapter 2, passages were found by counting how many of the question's words they contain. Here that step is replaced with each of three scores in turn. Each is built by hand and measured on the same 32 questions.
+The purpose of this chapter is to show three better ways to score a passage by the words it shares with the question. In Chapter 2 (on a minimal RAG pipeline), passages were found by counting how many of the question's words they contain. Here that step is replaced with each of three scores in turn. Each is built by hand and measured on the same 32 questions.
 
 1. **Word counts** (3.3): add up how often the question's words appear.
 2. **TF-IDF** (3.4): weight each word by how rare it is in the corpus.
@@ -243,7 +243,7 @@ def bm25_score(question_words, passage_words, frequencies, number_of_passages,
 
 ### 3.5.3 Annotations
 
-- `k1=1.5, b=0.75` are default values (Chapter 2, 2.2.3), the same as bm25s's defaults. Elasticsearch uses k1 = 1.2 with the same b. Chapter 10 tests whether other settings work better on this corpus.
+- `k1=1.5, b=0.75` are default values (Chapter 2, 2.2.3), the same as bm25s's defaults. Elasticsearch uses k1 = 1.2 with the same b. Whether other settings work better on this corpus is tested in Chapter 10 (on measuring how good a search is).
 - `length_ratio` is above 1 for a passage longer than average, which makes the bottom of the fraction larger and the score smaller.
 - Score: 30 of 32 (3.8).
 
@@ -414,7 +414,7 @@ With each score, a fault named earlier is corrected, but with word counts two qu
 
 The two questions BM25 still misses show the limit of matching words:
 
-- **What is the difference between GDP and GNI? (q2-04).** Neither gold passage contains the letters "GNI": esa10-8.94 writes "gross national income" in full, and bea-ch2-gnp is about gross national product (GNP). BM25 ranks them 29th and 19th. Asked with "gross national income" in place of "GNI", esa10-8.94 comes second. GNI is an alias of gross national income, but when only words are matched, the two are different. In Chapter 5, aliases from the knowledge graph are added to the question.
+- **What is the difference between GDP and GNI? (q2-04).** Neither gold passage contains the letters "GNI": esa10-8.94 writes "gross national income" in full, and bea-ch2-gnp is about gross national product (GNP). BM25 ranks them 29th and 19th. Asked with "gross national income" in place of "GNI", esa10-8.94 comes second. GNI is an alias of gross national income, but when only words are matched, the two are different. In Chapter 5 (on hybrid search and the knowledge graph), aliases from the knowledge graph are added to the question.
 - **Why can real GDP growth and comparisons at PPP tell different stories about two economies? (q2-30).** The question is long, and five of the eleven words searched ("tell", "different", "stories", "about", "two") are not about national accounts. The answer depends on links between ideas (the terms of trade, and how PPPs are carried forward between benchmark years), not on shared words.
 
 Three points about this measure. It checks only the top three, not whether the answer is correct. The gold passages were judged by the author. And 32 questions are few: one question is about three percentage points. Stricter measures are added in Chapter 10.

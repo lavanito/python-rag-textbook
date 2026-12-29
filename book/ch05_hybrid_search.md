@@ -15,9 +15,9 @@ Each method is tested on the 32 definition questions in this book. What matters 
 
 - **Questions with a gold passage in the top three.** This matters most here, because the first three passages are given to the language model (Chapters 2 and 11). If no gold passage is among them, the language model does not have the facts it needs.
 - **Questions with a gold passage in first place.** This shows how often the best-ranked passage is a gold one.
-- **Questions with a gold passage in the top ten.** This matters when the first ten passages are ranked again by a second method (Chapter 9). A passage outside them cannot be moved up.
+- **Questions with a gold passage in the top ten.** This matters when the first ten passages are ranked again by a second method (Chapter 9, on reranking). A passage outside them cannot be moved up.
 
-A difference of one or two questions is small: with 32 questions it could be chance (Chapter 10).
+A difference of one or two questions is small: with 32 questions it could be chance (Chapter 10, on measuring how good a search is).
 
 | Method | Gold passage in first place | Gold passage in the top three | Gold passage in the top ten |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ A difference of one or two questions is small: with 32 questions it could be cha
 | Hybrid search | 27 | 30 | 32 |
 | Hybrid search with query expansion | 24 | 31 | 32 |
 
-No method is best on all three measures. Semantic search puts a gold passage in the top three for all 32 questions, but in first place for only 18. Hybrid search puts one in first place for 27 questions, the most of any method, but in the top three for only 30. Hybrid search with query expansion is between the two on both measures: 31 questions in the top three and 24 in first place. It is the method used in Chapter 8. The questions behind these differences are discussed in 5.6.
+No method is best on all three measures. Semantic search puts a gold passage in the top three for all 32 questions, but in first place for only 18. Hybrid search puts one in first place for 27 questions, the most of any method, but in the top three for only 30. Hybrid search with query expansion is between the two on both measures: 31 questions in the top three and 24 in first place. It is the method used in Chapter 8 (on filters). The questions behind these differences are discussed in 5.6.
 
 All four methods do well in this test: each puts a gold passage in the top three for at least 30 of the 32 questions. But 32 questions and 57 passages are too few to show which method would be best for new questions at full scale. Moreover, the best method may be domain specific, and the costs of different types of errors might matter. For example, a wrong answer can lead to a wrong decision, while a question left unanswered takes an expert's time.
 
@@ -398,7 +398,7 @@ Two examples show what traversal adds:
 - **Consumption of fixed capital.** The 2025 SNA renames it depreciation. With the question "What is consumption of fixed capital?", keyword search does not find sna25-3.145, which writes only "depreciation", and semantic search ranks it thirteenth. In the knowledge graph this passage is recorded under the concept, with the relation `discussed_in`, so it is found directly.
 - **GDI.** BEA's gross domestic income is GDP measured from incomes. Real gross domestic income in the SNA is a different measure: it adds the trading gain. The letters are the same. The `differs_from` relation leads to the ESA 2010 passage on real income and the terms of trade, with a note, so the answer can say which GDI it means.
 
-Only what is recorded in the knowledge graph can be found by traversal. A passage that is in no triple is missed, so traversal is used with search, not in its place. The `defined_in` relations are used again in Chapter 14, to choose the passages for an explanation.
+Only what is recorded in the knowledge graph can be found by traversal. A passage that is in no triple is missed, so traversal is used with search, not in its place. The `defined_in` relations are used again in Chapter 14 (on checking answers), to choose the passages for an explanation.
 
 ### 5.5.2 Code
 

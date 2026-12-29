@@ -15,14 +15,14 @@ The main sections are:
 5. **Header chunks** (6.6): a chunk is one section, cut at its heading.
 6. **Recursive chunking** (6.7): cut at headings, then paragraphs, then sentences, until every chunk fits a size limit.
 
-The five methods are compared on the same text in 6.8. With a good method, each chunk fits within the 256 word pieces that the embedding model all-MiniLM-L6-v2 can use (Chapter 4, 4.4.1), each chunk is about one subject, and few words are stored twice. The comparison in this chapter does not show with which method the correct chunk is found most often. For a full-scale production version, this should be measured, with questions and gold passages for the organisation's own documents.
+The five methods are compared on the same text in 6.8. With a good method, each chunk fits within the 256 word pieces that the embedding model all-MiniLM-L6-v2 can use (4.4.1 in Chapter 4, on semantic search), each chunk is about one subject, and few words are stored twice. The comparison in this chapter does not show with which method the correct chunk is found most often. For a full-scale production version, this should be measured, with questions and gold passages for the organisation's own documents.
 
 ### 6.1.1 The example text
 
 The example is Paul McCarthy, "Extrapolating PPPs and Comparing ICP Benchmark Results", Chapter 18 of World Bank (2013), *Measuring the Real Size of the World Economy* (6.9.3). It is stored in full as `data/sources/mccarthy_2013_ch18.pdf`.
 
 - **Licence.** The book is published under Creative Commons Attribution 3.0 (CC BY 3.0), which allows the whole chapter to be stored, cut and shown with attribution. Four of the seven manuals in the corpus may be quoted only in short extracts; copying more needs the publisher's permission. Therefore, no chunks of the manuals are stored here.
-- **Subject.** The chapter explains why a country's growth measured by its own national accounts differs from the change implied by two sets of purchasing power parities (PPPs). The same kind of question is answered in the demonstration version (Chapter 12).
+- **Subject.** The chapter explains why a country's growth measured by its own national accounts differs from the change implied by two sets of purchasing power parities (PPPs). The same kind of question is answered in the demonstration version (Chapter 12, on routing questions).
 - **Layout.** As with most PDFs, the page is laid out for people to read, not for a search. There is a page number and running header on every page, a footer on the first page, and tables, equations and notes printed away from the sentences they explain. People pass over these easily, but in the extracted text they are mixed with the sentences. Section 6.2 shows each one.
 
 The same code can cut the manuals on the reader's own computer, from copies the reader has. Section 6.8 reports the counts for the manuals, not their text.
@@ -651,7 +651,7 @@ Two faults:
 
 Every chunk fits the limit of 90 words. A sentence is cut only if it is longer than a whole chunk, or if the end of a paragraph is marked in the wrong place (6.5.3).
 
-Each chunk also starts with its section's heading. A chunk from the middle of "The Balassa-Samuelson Effect" then names its subject, so a question that names the subject can match it. Three questions are tried on these chunks in Chapter 7 (7.7). Whether repeating the heading raises the number of correct chunks found is not measured in this book. The heading's words count towards the 90.
+Each chunk also starts with its section's heading. A chunk from the middle of "The Balassa-Samuelson Effect" then names its subject, so a question that names the subject can match it. Three questions are tried on these chunks in Chapter 7 (on vector databases, 7.7). Whether repeating the heading raises the number of correct chunks found is not measured in this book. The heading's words count towards the 90.
 
 The sentence rule is rough: a sentence ends at a full stop, question mark or exclamation mark followed by a space and a capital letter, an opening bracket or an opening quotation mark. "e.g., the" is not cut; "U.S. Census" would be. For chunking a wrong cut costs little, because the pieces are packed back together.
 

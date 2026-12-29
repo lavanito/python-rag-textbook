@@ -2,7 +2,7 @@
 
 ## 1.1 What this chapter builds
 
-This chapter builds eight small functions for handling text. Later chapters use them: to clean passages taken from PDFs, to split text into words for keyword search, to keep each passage together with its source, and to lay passages out for the prompt sent to a language model. If you already read Python, run the example in 1.8 and go to Chapter 2.
+This chapter builds eight small functions for handling text. Later chapters use them: to clean passages taken from PDFs, to split text into words for keyword search, to keep each passage together with its source, and to lay passages out for the prompt sent to a language model. If you already read Python, run the example in 1.8 and go to Chapter 2 (on a minimal RAG pipeline).
 
 **Code file:** `ragbook/ch01_python_basics.py`
 
@@ -168,7 +168,7 @@ def make_passage(passage_id, source, reference, text):
 
 The simplest possible search goes through every passage in turn and keeps those that contain a given word. It needs two ideas already met in 1.3: a **loop**, to visit each passage, and a **condition**, to decide whether to keep it.
 
-This search matches whole words only. "income" finds "Income," but not "incomes". This is a weakness, and it is dealt with in Chapters 3 to 5. Keyword search in Chapter 3 starts from the same idea.
+This search matches whole words only. "income" finds "Income," but not "incomes". This is a weakness, and it is dealt with in Chapters 3 to 5 (on keyword search, semantic search and hybrid search). Keyword search in Chapter 3 starts from the same idea.
 
 ### 1.5.2 Code
 

@@ -47,7 +47,7 @@ CHROMA_FOLDER = Path(__file__).parent.parent / "chroma_db"
 
 
 # ---------------------------------------------------------------------------
-# 7.2  Exact search and what it costs
+# 7.2  Exact nearest-neighbour search and the time it takes
 # ---------------------------------------------------------------------------
 
 def random_embeddings(how_many, dimensions=384, groups=50, spread=0.6, seed=42):
@@ -77,8 +77,8 @@ def exact_search(vectors, query, how_many=10):
     Return the rows of `vectors` most similar to `query`, most similar first.
 
     Every row is compared with the query (Chapter 4's cosine_similarities),
-    so the answer is always right, and the work grows with the number of
-    rows.
+    so the closest rows are always found, and the work grows with the
+    number of rows.
 
     Example:
         exact_search(np.array([[1, 0], [0, 1], [0.8, 0.6]]), np.array([1, 0]), 2)
@@ -114,17 +114,16 @@ def time_exact_search(sizes, dimensions=384, queries=20):
 
 
 # ---------------------------------------------------------------------------
-# 7.3  A near-neighbour graph, searched by hand
+# 7.3  Vector indexes: two graphs compared
 # ---------------------------------------------------------------------------
 
 def nearest_neighbour_graph(vectors, neighbours=16):
     """
     Link each row to the `neighbours` other rows most similar to it.
 
-    This looks like the right graph for a near-neighbour search, but when
-    the rows form groups, every link stays inside its group: the graph
-    falls apart into islands, and a search that starts in one island never
-    reaches another (7.3).
+    This looks like a suitable graph, but when the rows form groups, every
+    link stays inside its group: the graph is in separate parts, and a
+    search that starts in one part never reaches another (7.3).
 
     Example:
         nearest_neighbour_graph(vectors)[0]
@@ -266,7 +265,8 @@ def open_store(folder=CHROMA_FOLDER):
     return chromadb.PersistentClient(path=str(folder), settings=Settings(anonymized_telemetry=False))
 
 
-# The facts stored beside each passage; Chapter 8 filters on them.
+# The metadata stored with each passage. The fields that the filters use
+# are added in Chapter 8 (8.6).
 METADATA_FIELDS = ["source", "source_code", "reference", "edition", "scope", "licence"]
 
 
@@ -328,7 +328,7 @@ def search_store(collection, question_vector, how_many=3):
 
 
 # ---------------------------------------------------------------------------
-# 7.6  Does Chroma agree with exact search?
+# 7.6  Checking Chroma against exact nearest-neighbour search
 # ---------------------------------------------------------------------------
 
 def compare_with_exact(collection, semantic_index, questions, how_many=3):
@@ -373,7 +373,7 @@ def build_corpus_store(client):
 
 
 # ---------------------------------------------------------------------------
-# 7.7  Chapter 6's chunks in Chroma
+# 7.7  Searching a whole document in Chroma
 # ---------------------------------------------------------------------------
 
 def store_chunks(client, chunks, model, name="mccarthy_ch18"):
