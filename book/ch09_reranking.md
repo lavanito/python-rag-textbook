@@ -2,15 +2,17 @@
 
 ## 9.1 What this chapter builds
 
-**Reranking** is a second, slower look at a short list. The first stage, Chapter 8's filtered hybrid search, ranks every passage quickly and passes a **pool** of the best few to a **reranker**, which reads the question and each passage together and sorts the pool again.
+The purpose of this chapter is to show how the results of a search can be put in a better order, and how to test whether this is worth the extra time. This is done with **reranking**. First, all the passages are ranked with a quick search, here the filtered hybrid search of Chapter 8 (on filters). Then the best few, called the **pool**, are sorted again with a slower and more careful **reranking model**. On the 32 definition questions, no clear improvement was found.
 
-1. **Two stages** (9.2): why a quick first stage and a slower second stage are combined, and why the pool sets a limit the reranker cannot pass.
-2. **The cross-encoder** (9.3): the reranking model that takes a question and a passage as one text and returns one score.
-3. **Saving the scores** (9.4): the reranking model scores every pair of definition question and passage once, on the laptop; the chapter and the tests read the saved file.
-4. **Reranking the pool** (9.5): sort the pool by score; equal scores keep their first-stage order.
-5. **Measuring** (9.6): hit rate at 1, 3 and 10 (number of questions) on the 32 definition questions, against Chapter 8's 25, 31 and 32, for pools of 5, 10 and 20.
-6. **What it costs** (9.7): time per pair on the target laptop, and per question for each pool size.
-7. **Late interaction** (9.8): ColBERT, a third design between the two, described but not built.
+The main sections of this chapter are:
+
+1. **Two stages** (9.2): why a quick search and a slower reranking model are combined, and why a passage outside the pool cannot be found.
+2. **The cross-encoder** (9.3): the type of reranking model used here. The question and one passage are its input, as one text, and one score is its output.
+3. **Saving the scores** (9.4): every pair of definition question and passage is scored once, on the author's laptop, and the scores are saved. The rest of the chapter and the tests use the saved file.
+4. **Reranking the pool** (9.5): the pool is sorted by score. Passages with equal scores stay in the order of the first search.
+5. **Results** (9.6): for how many of the 32 definition questions a gold passage is in first place, in the top three and in the top ten, before and after reranking, with pools of 5, 10 and 20 passages.
+6. **Time** (9.7): how long reranking takes for each question, on the author's laptop.
+7. **Late interaction** (9.8): ColBERT, a design between the embedding model of Chapter 4 (on semantic search) and the cross-encoder. It is described but not built.
 
 **Code file:** `ragbook/ch09_reranking.py`
 
@@ -20,16 +22,16 @@
 
 ### 9.2.1 Principles
 
-Chapter 4's embedding model turns the question and each passage into an embedding **separately**. The passage embeddings are worked out once and saved, so a search compares one new embedding with 57 saved ones. That is quick, but the embedding model never has the question and the passage in one input: a passage that mentions every word of the question, in the wrong relation, can score as high as one that answers it.
+With the embedding model of Chapter 4 (on semantic search), the question and each passage are turned into embeddings **separately**. The embeddings of the passages are made once and saved, so for each search one new embedding is compared with 57 saved ones. This is quick. But the question and the passage are not in the same input. Therefore, a passage with the same words as the question, but with a different meaning, can have as high a score as a passage that answers it.
 
-A **cross-encoder** reads the question and one passage as a single text and returns one number: how well the passage answers the question. Each word of the question can be compared with each word of the passage, so word order and relations count. Nothing can be worked out in advance, because every score needs the question. Scoring every passage for every question grows with the collection: a million passages means a million runs of the reranking model for each question.
+With a **cross-encoder**, the question and one passage are one input, and the output is one number: an estimate of how relevant the passage is to the question. Each word of the question can be compared with each word of the passage, so the order of the words has an effect on the score. But no score can be calculated before the question is asked. If every passage were scored, the time would grow with the number of passages: with a million passages, the reranking model would have to score a million pairs for each question.
 
 The two are combined:
 
-1. **First stage:** Chapter 8's filtered hybrid search ranks every passage the filters allow and keeps the best few, the **pool**.
-2. **Second stage:** the cross-encoder scores each passage in the pool against the question, and the pool is sorted by that score.
+1. **First stage:** all the passages that are kept by the filters are ranked with the hybrid search of Chapter 8, and the best few are the **pool**.
+2. **Second stage:** each passage in the pool is scored with the cross-encoder, and the pool is sorted by that score.
 
-The reranker only reorders the pool. A gold passage the first stage left outside the pool cannot be found, so the number of questions with a gold passage somewhere in the pool is the most the reranker can reach (the **ceiling**). A larger pool raises the ceiling and costs more time (9.7). The reranker also cannot see a passage the filters withheld, because withheld passages never enter the pool.
+Reranking changes only the order of the pool. If a gold passage is not in the pool, it cannot be found. Therefore, the number of questions with a gold passage in the pool is the highest result that is possible after reranking (the **ceiling**). With a larger pool, the ceiling may be higher, but more time is taken (9.7). A passage that is withheld by the filters is not in the pool, so it cannot be returned.
 
 ## 9.3 The cross-encoder
 
@@ -40,17 +42,17 @@ The reranking model is `cross-encoder/ms-marco-MiniLM-L6-v2`:
 | Property | Value |
 | --- | --- |
 | Size | About 23 million parameters (all-MiniLM-L6-v2 in Chapter 4 has about the same) |
-| Input limit | 512 word pieces for the question and passage together; the longest corpus passage, 180 words, fits |
+| Input limit | 512 word pieces for the question and passage together. The longest passage in the corpus has 180 words, which is 228 word pieces, so no passage is cut off. |
 | Output | One number per pair; larger means more relevant |
-| Trained on | MS MARCO: English web-search questions paired with web passages a person judged relevant |
+| Trained on | MS MARCO, a Microsoft collection of questions typed into a web search, each with web passages that a person judged relevant |
 | Licence | Apache 2.0 (the reranking model) |
 
 Two points about the training data matter here.
 
 - **Subject.** MS MARCO questions are web searches, not national accounts. The reranking model was not trained on manuals like the SNA, so whether it helps is measured, not assumed (9.6).
-- **Terms.** Microsoft states that the MS MARCO data is for non-commercial research. The reranking model's own licence is Apache 2.0. This book is non-commercial; anyone using the reranker commercially checks whether the training data's terms affect them. That is a note, not legal advice.
+- **Terms.** The licence of the reranking model is Apache 2.0, which allows commercial use. But according to Microsoft, the MS MARCO data is only for non-commercial research. Anyone who plans to use the reranking model commercially should check whether the terms of the training data affect them. This is not legal advice.
 
-The reranking model's raw output is kept: any number, positive or negative. sentence-transformers can turn it into a number between 0 and 1; that does not change the order, so the chapter does not use it.
+The output of the reranking model can be any number, positive or negative. With sentence-transformers it can be turned into a number between 0 and 1. This does not change the order of the passages, so it is not done here.
 
 ### 9.3.2 Code
 
@@ -66,8 +68,9 @@ def load_reranker(model_name=RERANKER_NAME):
     """
     Load the cross-encoder on the computer's main processor (CPU).
 
-    The first call downloads the model from Hugging Face and keeps a copy;
-    later calls use the copy and need no internet connection.
+    The first call downloads the reranking model from Hugging Face and keeps
+    a copy; later calls use the copy and can be made without an internet
+    connection.
 
     Example:
         reranker = load_reranker()
@@ -81,11 +84,11 @@ def load_reranker(model_name=RERANKER_NAME):
 def model_scorer(reranker):
     """
     A function that scores a list of passages against one question with the
-    model.
+    reranking model.
 
-    Each score is the model's raw output for the pair: any number, positive
-    or negative; the larger, the more relevant the model judges the passage.
-    Only the order of the scores matters.
+    Each score is the reranking model's raw output for the pair: any number,
+    positive or negative; the larger, the more relevant the passage is,
+    according to the reranking model. Only the order of the scores matters.
 
     Example:
         score_passages = model_scorer(load_reranker())
@@ -107,18 +110,18 @@ def model_scorer(reranker):
 
 ### 9.3.3 Annotations
 
-- `CrossEncoder` is imported inside `load_reranker`, so the rest of the file runs without sentence-transformers or the reranking model, as in Chapter 4.
-- `model_scorer` returns a function. The search code calls that function in the same way whether it runs the reranking model or reads saved scores (9.4). Chapter 5's `saved_question_embedder` does the same for embeddings.
-- `activation_fn=torch.nn.Identity()` asks for the raw output, unchanged.
-- One call to `predict` scores the whole list of pairs, which is quicker than one call per pair.
+- `CrossEncoder` is imported inside `load_reranker`, so that the rest of the file can be run without sentence-transformers or the reranking model, as in Chapter 4.
+- The result of `model_scorer` is a function. It is called in the same way as the function that reads the saved scores (9.4), so the search code is the same in both cases. The same is done for embeddings with `saved_question_embedder` in Chapter 5 (on hybrid search and the knowledge graph).
+- With `activation_fn=torch.nn.Identity()`, the output of the reranking model is not changed.
+- The whole list of pairs is scored with one call to `predict`, which is quicker than one call for each pair.
 
-## 9.4 Saving the scores, so the reranking model runs once
+## 9.4 Saving the scores
 
 ### 9.4.1 Principles
 
-Each score depends on both the question and the passage, so the reranking model is run on every pair of the 32 definition questions and the 57 passages: 1,824 pairs. The scores are saved in one numpy file with the ids of its rows and columns, the reranking model name and the time the scoring took. The laptop ran the reranking model once; the rest of the chapter and the tests read the file and need no reranking model and no internet.
+Each score depends on both the question and the passage. Therefore, every pair of the 32 definition questions and the 57 passages is scored: 1,824 pairs. The scores are saved in one numpy file, with the ids of the questions and passages, the name of the reranking model and the time taken. This was done once, on the author's laptop. The rest of the chapter and the tests use the saved file, so they can be run without the reranking model or the internet.
 
-Saving every pair, not just each first-stage pool, means the pool size can change without running the reranking model again.
+Because every pair is saved, and not only the pairs in one pool, the size of the pool can be changed without scoring again.
 
 ### 9.4.2 Code
 
@@ -148,8 +151,8 @@ def score_everything(score_passages, questions, passages):
 ```python
 def save_scores(file_path, question_ids, passage_ids, scores, seconds, model_name=RERANKER_NAME):
     """
-    Save the table of scores, the ids of its rows and columns, the model name
-    and the seconds the scoring took, in one numpy file.
+    Save the table of scores, the ids of its rows and columns, the name of the
+    reranking model and the seconds the scoring took, in one numpy file.
 
     Example:
         save_scores(SCORE_FILE, ["q2-01"], ["sna08-2.144"], [[3.2]], 0.05)
@@ -195,7 +198,7 @@ def scoring_time(file_path=SCORE_FILE):
 def saved_scorer(questions, scores):
     """
     A function that returns the saved scores of a question in the question bank, so the chapter
-    runs without the model. Questions outside the bank are refused.
+    runs without the reranking model. A question outside the bank gives an error message.
 
     Example:
         score_passages = saved_scorer(load_questions(), load_scores())
@@ -208,7 +211,7 @@ def saved_scorer(questions, scores):
 
     def score_passages(question, passages):
         if question not in ids_by_text:
-            raise KeyError(f"No saved scores for: {question} (load the model as in 9.3)")
+            raise KeyError(f"No saved scores for: {question} (load the reranking model as in 9.3)")
         row = scores[ids_by_text[question]]
         found = []
         for passage in passages:
@@ -222,13 +225,13 @@ def saved_scorer(questions, scores):
 
 - `score_everything` times the whole run with `time.perf_counter`, Python's clock for measuring short intervals. The time is saved with the scores and used in 9.7.
 - The saved table has one row per question and one column per passage. `load_scores` turns it into a dictionary of dictionaries, so a score is found by two ids: `scores["q2-01"]["sna08-2.144"]`.
-- `saved_scorer` refuses a question that is not in the bank, rather than guessing. A new question needs the reranking model.
+- If a question is not in the question bank, there are no saved scores for it, and `saved_scorer` stops with an error message. To score a new question, load the reranking model as in 9.3.
 
 ## 9.5 Reranking the pool
 
 ### 9.5.1 Principles
 
-The reranker sorts the pool by score, highest first. Two passages with the same score keep the order the first stage gave them, so the result never depends on chance.
+The pool is sorted by score, highest first. If two passages have the same score, they stay in the order of the first stage. Therefore, the same scores always give the same order.
 
 ### 9.5.2 Code
 
@@ -237,8 +240,8 @@ The reranker sorts the pool by score, highest first. Two passages with the same 
 ```python
 def rerank(question, pool, score_passages, how_many=3):
     """
-    Sort a pool of passages by the reranker's score, highest first, and keep
-    the first `how_many`.
+    Sort a pool of passages by the reranking model's score, highest first, and
+    keep the first `how_many`.
 
     Passages with equal scores keep their order in the pool.
 
@@ -262,11 +265,10 @@ def rerank(question, pool, score_passages, how_many=3):
 ```python
 class RerankedSearch:
     """
-    Chapter 8's filtered hybrid search, then the reranker on its pool.
+    Chapter 8's filtered hybrid search, then the reranking model on its pool.
 
-    pool_size is how many passages the first stage passes to the reranker.
-    The reranker can only reorder the pool: a gold passage outside it cannot
-    be found.
+    pool_size is the number of passages in the pool. Reranking changes only
+    the order of the pool: a gold passage outside it cannot be found.
 
     Example:
         search = RerankedSearch(load_corpus(), load_embeddings(), embed_question, score_passages)
@@ -284,15 +286,15 @@ class RerankedSearch:
 
 ### 9.5.3 Annotations
 
-- `rerank` builds a list of triples: the score with its sign reversed, the place in the pool, and the passage. Sorting the triples puts the highest score first; for equal scores, the earlier place wins.
-- `RerankedSearch` uses a Chapter 8 `FilteredSearch` as its first stage, so the licence and edition filters run before the reranker receives any passage.
-- `pool_size` sets how many passages the first stage passes on; `how_many` sets how many the reranker returns.
+- In `rerank`, a list is made with three items for each passage: the score with its sign reversed, the place in the pool, and the passage. When the list is sorted, the highest score comes first. If two scores are equal, the passage with the earlier place comes first.
+- The first stage of `RerankedSearch` is the `FilteredSearch` of Chapter 8, so the licence and edition filters are applied before any passage is reranked.
+- `pool_size` is the number of passages in the pool; `how_many` is the number returned after reranking.
 
 ### 9.5.4 An example
 
-q2-01, "What is consumption of fixed capital?", has two gold passages: esa10-3.139 and sna25-A4.59. The first stage's pool of 10, with the reranker's scores:
+q2-01, "What is consumption of fixed capital?", has two gold passages: esa10-3.139 and sna25-A4.59. The first stage's pool of 10, with the scores of the reranking model:
 
-| Passage | First-stage place | Reranker score | Reranked place | Gold |
+| Passage | Place before reranking | Score | Place after reranking | Gold passage |
 | --- | --- | --- | --- | --- |
 | esa10-3.139 | 1 | 10.03 | 1 | Yes |
 | sna25-A4.10 | 2 | 2.88 | 3 |  |
@@ -305,133 +307,122 @@ q2-01, "What is consumption of fixed capital?", has two gold passages: esa10-3.1
 | esa10-8.89 | 9 | −6.93 | 7 |  |
 | bea-ch4-chained | 10 | −10.29 | 9 |  |
 
-The reranker puts the same passage first and gives it a score far above the rest. It moves the second gold passage, sna25-A4.59, which names depreciation and its 2008 SNA name, from third place to second. The scores run from 10.03 to −11.18; only their order is used.
+After reranking, the same passage is first, and its score is far above the others. The second gold passage, sna25-A4.59, moves from third place to second. In it, consumption of fixed capital is mentioned both by its new name, depreciation, and by its name in the 2008 SNA. The scores are between 10.03 and −11.18, but only their order is used.
 
-## 9.6 Measuring
+## 9.6 Results
 
-### 9.6.1 Results
+### 9.6.1 Before and after reranking
 
-On this corpus the reranker gives a mixed result. It puts a gold passage first for 26 of the 32 definition questions, one more than the first stage's 25, but finds one in the top three for 30, one fewer.
+If reranking works well, a gold passage is in first place, or in the top three, for more questions than before. Here there is almost no change: with a pool of 10, a gold passage is in first place for 26 of the 32 definition questions (25 before), and in the top three for 30 (31 before). A difference of one question is too small to say that the search is better or worse. The result is for this small corpus and this reranking model; it could be different at full scale or in another domain.
 
-Hit rate at 1, 3 and 10 (number of questions), non-commercial use:
+Number of questions with a gold passage in each place, non-commercial use. Higher is better.
 
-| Search | First place | Top three | Top ten | Ceiling |
+| Search | Gold passage in first place | Gold passage in the top three | Gold passage in the top ten | Ceiling (gold passage in the pool) |
 | --- | --- | --- | --- | --- |
-| First stage only (Chapter 8) | 25 | 31 | 32 |  |
-| Reranked, pool of 5 | 26 | 31 | 32 | 32 |
-| Reranked, pool of 10 | 26 | 30 | 32 | 32 |
-| Reranked, pool of 20 | 26 | 30 | 32 | 32 |
+| Before reranking (Chapter 8) | 25 (78%) | 31 (97%) | 32 (100%) |  |
+| After reranking, pool of 5 | 26 (81%) | 31 (97%) | 32 (100%) | 32 (100%) |
+| After reranking, pool of 10 | 26 (81%) | 30 (94%) | 32 (100%) | 32 (100%) |
+| After reranking, pool of 20 | 26 (81%) | 30 (94%) | 32 (100%) | 32 (100%) |
 
-Even a pool of 5 contains a gold passage for every question. The pool is therefore not what limits the reranker; its scores are.
+Even with a pool of 5, there is a gold passage in the pool for every question. Therefore, the results are not limited by the size of the pool. They depend on the scores.
 
 ### 9.6.2 What changed
 
-With a pool of 10, the reranker changes the first passage for five questions:
+With a pool of 10, the first passage is different after reranking for nine questions. For four of them the count does not change. For the other five, a gold passage is gained or lost in first place:
 
 - **Gained, q2-06** ("What are the terms of trade?"): the SNA definition, sna08-15.187, moves from second to first, above the ESA passage on real income.
-- **Gained, q2-24** ("Is net domestic product a better measure than GDP?"): bea-ch2-ndp-gni, the BEA definition of NDP, moves from third to first.
-- **Gained, q2-30** ("Why can real GDP growth and comparisons at PPP tell different stories about two economies?"): McCarthy's passage on comparisons across countries and across time (wb13-mccarthy-space-time) moves from fourth to first.
+- **Gained, q2-24** ("Is net domestic product a better measure than GDP?"): bea-ch2-ndp-gni, the BEA definition of NDP, moves from third place to first. It is a supporting passage: it states part of the expected answer, but does not answer the question by itself.
+- **Gained, q2-30** ("Why can real GDP growth and comparisons at PPP tell different stories about two economies?"): a passage from Paul McCarthy's chapter on extrapolating PPPs (World Bank, 2013; wb13-mccarthy-space-time) moves from fourth place to first. It explains why comparisons across countries and across time cannot both be kept consistent.
 - **Lost, q2-25** ("What is real gross domestic income, and how does it lead to real national income?"): esa10-8.94, the definition of national income, moves above the gold passage esa10-10.47, which explains how the terms of trade affect real income.
-- **Lost, q2-03** ("What does the depletion of natural resources in the national accounts include?"): sna25-A4.59, which says the 2025 SNA records depletion as a cost of production, moves above the gold passage sna25-11.238, which says what depletion covers.
+- **Lost, q2-03** ("What does the depletion of natural resources in the national accounts include?"): sna25-A4.59, on how depletion is recorded in the 2025 SNA (as a cost of production), moves above the gold passage sna25-11.238, on which resources are subject to depletion.
 
-The top three loses two questions and gains one. q2-30 gains, through the move above. q2-04 and q2-29 lose their gold passage from it; for q2-29, ppp23-ov.13, eighth before reranking, moves above the gold passage ppp23-ov.12.
+In the top three, one question is gained and two are lost. q2-30 is gained, because of the move above. For q2-04 ("What is the difference between GDP and GNI?"), the gold passage bea-ch2-gnp falls from third place to seventh. For q2-29 ("What does nominal GNI divided by the consumer price index measure, and can it compare countries?"), the gold passage ppp23-ov.12 falls from second place to fourth, because bea-ch2-ndp-gni and ppp23-ov.13 move above it.
 
 ### 9.6.3 Why
 
-- **The first stage is already strong.** It misses first place on 7 questions and the top three on 1, so there is something to gain and something to lose.
-- **The reranking model was trained on web searches.** Its scores appear to favour a passage that shares the question's terms and reads like an answer. Several passages in the corpus do both without being the definition the question asks for, such as esa10-8.94 for q2-25.
-- **Its first choices exposed gaps in the gold lists.** On the first measurement, four of the reranker's first choices answered part of their question but were not in its gold list, among them esa10-10.22, on the drawback of chaining, for q2-15. They were added on 26 October 2026. On 27 and 28 October every passage was judged against every question: 12 passages left the gold lists and 3 joined, and three of the four additions stayed only as supporting passages, which state part of an expected answer (Chapter 10, 10.7). All figures in Chapters 2 to 9 use the lists of 28 October. The reranker's first places against the first stage's: 24 against 25 on the lists before 26 October, 28 against 27 on those of 26 October, 26 against 25 on those of 28 October, and 22 against 23 counting gold passages only. A count can only be as good as the gold lists; Chapter 10 returns to this (10.7).
+- **For most questions, a gold passage is already in first place before reranking:** for 25 of 32 questions, and in the top three for 31. Therefore, there is little to gain.
+- **The reranking model was trained on web searches,** and this may be why some scores are wrong for this corpus. For example, esa10-8.94 defines national income. It answers q2-04, but has the lowest score in the pool. It does not answer q2-25, but has the highest.
+- **The result depends on the gold lists.** If a passage answers a question but is not on its gold list, it counts as wrong. The difference between the two searches in first place is one question, and which one is ahead changes with the gold lists used. If supporting passages are not counted, the result is 22 after reranking against 23 before. The gold lists are compared in Chapter 10 (on measuring how good a search is, 10.7).
 
-The reranker is measured, not assumed to help. On 57 short passages with a strong first stage it adds time (9.7), moves one question up at first place, and moves one out of the top three.
+### 9.6.4 When reranking is useful
 
-### 9.6.4 When rerankers do not help
+Reranking is most useful in two conditions: the correct passage is often in the pool but low in the order, and the reranking model was trained on similar questions and texts. Neither is true here. The table lists the reasons why reranking may not improve a search, and whether each applies in this chapter.
 
-A reranker pays off when a crude first stage leaves the right passage low in a pool, and the reranker's training matches the questions. Most of the conditions that prevent this are true for the corpus in this book.
-
-| Condition | Why the reranker cannot help | In this chapter |
+| Reason | Why the results may not improve | Does it apply here? |
 | --- | --- | --- |
-| The first stage is near the ceiling | The reranker can only reorder; if the right passage is already first, it can only lose | Partly true: the first stage misses first place on 7 of 32 questions and the top three on 1 |
-| The pool lacks the gold passage | No reordering finds a passage outside the pool | Not true: every pool from 5 to 20 contains a gold passage for all 32 questions |
-| The reranking model was trained on other text | It learned what relevant means from web searches, not from statistical manuals | True: MS MARCO; esa10-8.94 beat the gold passage for q2-25 |
-| The candidates are close | Several passages on one concept, in similar words, get scores a small margin apart | Likely: SNA, ESA 2010 and BEA passages cover the same concepts |
-| The gold lists are incomplete | A correct passage that is not listed counts as a miss | Held at first: four first choices were missing from the gold lists, added on 26 October 2026. With each revision the gain at first place changed: −1, +1, +1, or −1 counting gold passages only (10.7) |
-| The answer needs several passages | The reranker scores each passage alone; it cannot see that two together answer the question | Likely for comparisons: q2-04 ("What is the difference between GDP and GNI?") lost its top-three place |
-| Passages are cut or too long | Text past the input limit is dropped before scoring | Not true: the longest passage, 180 words, fits |
-| The question is short or vague | Few words give the reranking model little to compare | Not tested: definition questions are specific |
-| The collection is small | A small collection lets the first stage use careful methods, leaving little for a second stage | True: 57 passages, searched with BM25, embeddings, fusion and query expansion |
+| For most questions, a gold passage is already in first place | If the correct passage is already first, its place can only get worse | Yes: a gold passage is in first place for 25 of 32 questions, and in the top three for 31 |
+| There is no gold passage in the pool | A passage outside the pool cannot be found | No: there is one for all 32 questions, even with a pool of 5 |
+| The reranking model was trained on other texts | Its scores are based on web searches, not statistical manuals | Yes (9.6.3) |
+| Several passages are on the same topic | Their scores can be very close | Yes: for q2-25, the four highest scores are between 3.49 and 2.22 |
+| The gold lists are incomplete | A correct passage that is not listed counts as wrong | It did at first; the lists were then corrected (10.7) |
+| The answer is spread over several passages | Each passage is scored alone, so two passages that answer the question only together may both have low scores | Not tested |
+| Passages are too long | Text over the input limit is cut off before scoring | No (9.3.1) |
+| The question is very short, or can be read in more than one way | There are few words to compare | Not tested |
+| The collection is small | Slower and more careful methods can be used in the first stage | Yes: 57 passages, with hybrid search and query expansion |
 
-A reranker would be worth measuring again with a reranking model trained on statistical text, or with a larger collection searched by a cruder first stage.
+In a full-scale production version, reranking should be tested again. The collection is much larger, so the first stage may have to be simpler, and a reranking model trained on similar texts may be available.
 
-**Decision (the horizontal domain expert, 26 October 2026):** the demonstrator app shows the first-stage ranking. The reranker stays in the book as a measured step that did not pay off on this corpus.
+For these reasons, reranking is not used in the demonstration version: the passages are shown in the order of the first stage.
 
-## 9.7 What it costs
+## 9.7 Time
 
-On the target laptop (Intel Core i7-6820HQ, processor only) the reranking model scored 1,824 pairs in 65.3 seconds: 36 milliseconds a pair. The time excludes loading the reranking model and the one-off download of about 90 MB.
+On the author's laptop (Intel Core i7-6820HQ; the graphics processor was not used), 1,824 pairs were scored in 65.3 seconds, or 36 milliseconds a pair. This does not include the time to load the reranking model or to download it once (about 90 MB). The times in the table are estimates: 36 milliseconds multiplied by the number of pairs.
 
-| Pool | Pairs per question | Reranker time per question |
-| --- | --- | --- |
-| 5 | 5 | 0.18 s |
-| 10 | 10 | 0.36 s |
-| 20 | 20 | 0.72 s |
+| Passages in the pool | Estimated time for each question (seconds) |
+| --- | --- |
+| 5 | 0.18 |
+| 10 | 0.36 |
+| 20 | 0.72 |
 
-The first stage, at 57 passages, takes a few milliseconds (Chapter 8), so the reranker is most of the time a search takes. The time grows with the pool, not the collection.
+With 57 passages, the first stage takes a few milliseconds, if the question's embedding is already saved. Therefore, most of the time is taken by reranking. This time depends on the size of the pool, not on the size of the collection.
 
-Scoring every passage instead, as 9.2 explains, grows with the collection: at 36 milliseconds a pair, a million passages would take about 10 hours for one question. That is why the reranker scores only the pool.
+If every passage were scored instead, the time would grow with the collection. At 36 milliseconds a pair, a million passages would take about 10 hours for one question. This is why only the pool is scored.
 
 ## 9.8 Late interaction: ColBERT
 
 ### 9.8.1 Principles
 
-The embedding model and the cross-encoder are two ends of a range.
+ColBERT is a design between the embedding model and the cross-encoder, in both speed and detail.
 
-| Design | What is worked out in advance | What a search does | Speed and quality |
+| Design | What is calculated before the search | What a search does | Speed and quality |
 | --- | --- | --- | --- |
-| Embedding model (Chapter 4) | One embedding per passage | Compares one question embedding with each saved one | Fastest; question and passage never meet |
+| Embedding model (Chapter 4) | One embedding per passage | Compares one question embedding with each saved one | Fastest; the question and the passage are compared only as two embeddings |
 | ColBERT | One embedding per word piece of each passage | Compares each word piece of the question with each word piece of the passage | Between the two |
-| Cross-encoder (this chapter) | Nothing | Runs the reranking model on each pair | Slowest; reads the pair as one text |
+| Cross-encoder (this chapter) | Nothing | Runs the reranking model on each pair | Slowest; the question and the passage are one input |
 
-**ColBERT** keeps an embedding for every word piece of every passage. For each word piece of the question it finds the closest word piece in the passage, and adds up those best matches. The comparison of single words happens at search time, after the model has run: hence the name **late interaction**. The passage side is still worked out in advance, so ColBERT can search a large collection directly, and it keeps word-level matches that one embedding for the whole passage loses.
+In **ColBERT**, an embedding is saved for every word piece of every passage. For each word piece of the question, the closest word piece in the passage is found, and these best matches are added up to give the score of the passage. The word pieces are compared only at the end, after the embeddings have been made; this is why the method is called **late interaction**. Because the embeddings of the passages are made before the search, ColBERT can be used to search a large collection. It also uses matches between single words, which can be lost when a whole passage has only one embedding.
 
-The cost is storage: a passage of 100 word pieces needs 100 embeddings instead of one. The book does not build it; at 57 passages the cross-encoder on a pool is quick enough.
+The disadvantage is storage: a passage of 100 word pieces has 100 embeddings instead of one. ColBERT is not built in this book, because with 57 passages a cross-encoder is quick enough.
 
 ## 9.9 Tests, glossary and links
 
 ### 9.9.1 Tests
 
-The file `tests/test_ch09_reranking.py` has 15 tests. None needs the reranking model. Run them with `python -m pytest tests/test_ch09_reranking.py -v`.
+The file `tests/test_ch09_reranking.py` has 15 tests. They can be run without the reranking model. Run them with `python -m pytest tests/test_ch09_reranking.py -v`.
 
-| Test | What it proves |
+| Test | What is checked |
 | --- | --- |
-| Sorting | The pool is sorted by score, highest first |
-| Equal scores | Passages with equal scores keep their pool order |
-| Negative scores | Negative scores sort correctly; `how_many` cuts the list |
-| Scoring everything | One row of scores per question, one column per passage |
-| Saved scores | Scores and timing round-trip through the file exactly |
-| Unknown question | A question outside the bank is refused |
-| Pool and filters | Reranked results are the pool, reordered; nothing withheld appears, in both use modes |
-| Ceiling | Hits at the pool's depth are the same before and after reranking |
-| First places | Questions gained and lost at first place are listed correctly |
-| Saved file | Covers every definition question and every passage |
-| Results | First stage 25, 31, 32; reranked 26, 31, 32 (pool of 5), 26, 30, 32 (10) and 26, 30, 32 (20) |
-| Gained and lost | Pool of 10: q2-06, q2-24 and q2-30 gained first place; q2-03 and q2-25 lost it |
-| Pool of ten | Contains a gold passage for all 32 questions |
-| Timing | The saved time covers 1,824 pairs |
-| Top three | Pool of 10: q2-04 and q2-29 leave the top three; q2-30 enters it |
+| Sorting | The pool is sorted by score, highest first. |
+| Equal scores | Passages with equal scores stay in the order of the pool. |
+| Negative scores | Negative scores are sorted correctly, and only the number of passages asked for is returned. |
+| Scoring every pair | The table of scores has one row for each question and one column for each passage. |
+| Saved scores | The scores and the time are the same after they are saved and read back. |
+| Question outside the question bank | If there are no saved scores for a question, the result is an error message. |
+| Pool and filters | In both use modes, the reranked passages are the same passages as in the pool, and the same passages are withheld. |
+| Ceiling | The number of questions with a gold passage in the pool is the same before and after reranking. |
+| Changes in first place | The questions gained and lost in first place are listed correctly, in a small made-up example. |
+| Saved file | There is a score for every pair of definition question and passage. |
+| Results | The counts in the table in 9.6.1 are correct, before reranking and with pools of 5, 10 and 20. |
+| Gained and lost in first place | With a pool of 10, q2-06, q2-24 and q2-30 are gained, and q2-03 and q2-25 are lost (9.6.2). |
+| Pool of 10 | There is a gold passage in the pool for all 32 questions. |
+| Time | The saved time is for 1,824 pairs. |
+| Gained and lost in the top three | With a pool of 10, q2-30 is gained, and q2-04 and q2-29 are lost (9.6.2). |
 
-The pool and ceiling tests use a stand-in score file built from the saved embeddings, so they check the code, not the reranking model. The last five check the results of 9.6 and 9.7.
+For the tests on the pool and the ceiling, the scores are made from the saved embeddings, so these tests check the code, not the reranking model. The last five check the results in 9.6 and 9.7.
 
-### 9.9.2 Glossary additions
+### 9.9.2 Glossary
 
-| Term | Meaning |
-| --- | --- |
-| Reranking | Sorting a short list from a first search again, with a slower and more careful scorer |
-| Pool | The passages the first stage passes to the reranker |
-| Reranker | The model or rule that sorts the pool again |
-| Cross-encoder | A model that takes a question and a passage as one text and returns one relevance score |
-| Ceiling | The number of questions with a gold passage somewhere in the pool: the most a reranker can reach |
-| MS MARCO | A Microsoft collection of web-search questions and passages judged relevant, used to train rerankers |
-| ColBERT | A search model that keeps one embedding per word piece and matches word pieces at search time |
-| Late interaction | Comparing question and passage word by word after the model has run, as ColBERT does |
+Terms are defined in the [glossary](appB_glossary.md). Cross-encoder, ceiling, MS MARCO, ColBERT and late interaction are explained where they are first used.
 
 ### 9.9.3 Links
 
