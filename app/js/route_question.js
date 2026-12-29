@@ -43,8 +43,10 @@ function pattern(routing, name, flags = "") {
   return new RegExp(routing.patterns[name], flags);
 }
 
+// In "Can you tell us...?", "us" is not the United States, so it is left out.
 function economiesIn(routing, question) {
-  const text = " " + splitIntoWords(question).join(" ") + " ";
+  const asked = question.replace(pattern(routing, "US_PRONOUN", "g"), "$1");
+  const text = " " + splitIntoWords(asked).join(" ") + " ";
   return routing.economies.filter(([, names]) => names.some((n) => text.includes(" " + n + " "))).map(([code]) => code);
 }
 

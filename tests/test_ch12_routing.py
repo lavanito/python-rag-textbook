@@ -268,6 +268,15 @@ def test_economies_come_from_the_graph():
     assert economies_in("Why is this so, because of prices?", economies["names"]) == []
 
 
+def test_tell_us_is_not_the_united_states():
+    from ragbook.ch12_routing import economies_in, load_economies
+    names = load_economies()["names"]
+    assert economies_in("Can you tell us what Japan's GDP was in 2020?", names) == ["JPN"]
+    assert economies_in("Give us the UK's population in 2019.", names) == ["GBR"]
+    assert economies_in("Show US GDP in 2020.", names) == ["USA"]
+    assert economies_in("us gdp in 2020", names) == ["USA"]
+
+
 def test_revision_date_is_not_a_data_year():
     from ragbook.ch12_routing import data_years
     assert data_years("How much was Japanese GDP in 2020 revised by in 2023?") == [2020]

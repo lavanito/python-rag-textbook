@@ -647,6 +647,10 @@ VAGUE_FOURTH = VAGUE + ["better economy"]                                       
 VINTAGE_FOURTH = VINTAGE + ["revision"]                                           # f-04
 MEASUREMENT = ["affected by", "unmeasured"]                                       # u-15
 REVISION_DATE = re.compile(r"\brevised\b[^?.]*?\bin ((?:19|20)[0-9]{2})\b")       # f-06
+
+# In "Can you tell us...?", "us" is not the United States. It is left out, in
+# small letters only, after these words.
+US_PRONOUN = re.compile(r"\b((?:[Tt]ell|[Gg]ive|[Ss]how|[Ll]et|[Hh]elp)s?)\s+us\b")
 ```
 
 ```python
@@ -682,8 +686,10 @@ def economies_in(question, names):
     Example:
         economies_in("Is the USA richer than the euroarea?", load_economies()["names"])
         returns ["USA", "EA21"]
+        economies_in("Can you tell us Japan's GDP?", load_economies()["names"])
+        returns ["JPN"]
     """
-    text = " " + " ".join(split_into_words(question)) + " "
+    text = " " + " ".join(split_into_words(US_PRONOUN.sub(r"\1", question))) + " "
     return [code for code, economy_names in names.items()
             if any(" " + name + " " in text for name in economy_names)]
 ```
@@ -781,7 +787,7 @@ def route_question_graph(question, known_words, titles, last_years, economies):
 
 ### 12.6.1 Tests
 
-The file `tests/test_ch12_routing.py` has 29 tests. None needs the language model; three read the saved replies from the two laptop runs. Run them with `python -m pytest tests/test_ch12_routing.py -v`.
+The file `tests/test_ch12_routing.py` has 30 tests. None needs the language model; three read the saved replies from the two laptop runs. Run them with `python -m pytest tests/test_ch12_routing.py -v`.
 
 | Test | What it proves |
 | --- | --- |
@@ -810,6 +816,7 @@ The file `tests/test_ch12_routing.py` has 29 tests. None needs the language mode
 | Ragged edge | Japan to 2025 is past the edge, the UK to 2025 is not; a revision question about Ireland is checked against the archive; the message names the economy and year |
 | Ragged-edge scores | 56 of 56; 26 of 32; 9 of 16 |
 | Economies from the graph | Japan's names are "japan" and "japanese"; Ireland is a member of the euro area; "USA" and "euroarea" are found, "because" is not |
+| "Tell us" | In "Can you tell us what Japan's GDP was in 2020?", "us" is not read as the United States; in "us gdp in 2020", it is |
 | Revision date | "revised by in 2023" leaves 2023 out of the years of data |
 | Fourth-round rules | t-01's wording escalates; u-16's wording is vague; u-15's wording goes to passages; "revision" is an edition word; Japan to 2025 is still past the edge |
 | Fourth-round scores | 56 of 56; 25 of 32 (t-01 escalated, label kept); 12 of 16; 10 of 10 on the Chapter 14 fair questions |

@@ -30,7 +30,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from ragbook.ch12_routing import NOT_IN_DATA_FOURTH, REVISION_WORDS, load_economies  # noqa: E402
+from ragbook.ch12_routing import (NOT_IN_DATA_FOURTH, REVISION_WORDS, US_PRONOUN,           # noqa: E402
+                                  load_economies)
 from ragbook.ch13_model_tool import FIRST_YEAR, GAPS, MEASURES                      # noqa: E402
 
 OUT = REPO / "app" / "data" / "reading.json"
@@ -111,7 +112,7 @@ def build():
             last_years[f"{row['economy']}|{row['edition']}"] = int(row["last_year"]) if row["last_year"] else None
     return {"note": "Written by tools/build_reading_data.py; do not edit by hand.",
             "economies": economies["names"], "members": economies["members"],
-            "not_in_data": NOT_IN_DATA_FOURTH,
+            "not_in_data": NOT_IN_DATA_FOURTH, "us_pronoun": US_PRONOUN.pattern,
             "measures": measures, "other_concepts": other_concepts(measures),
             "revision_words": REVISION_WORDS, "first_year": FIRST_YEAR, "last_years": last_years,
             "browser_model": BROWSER_MODEL,

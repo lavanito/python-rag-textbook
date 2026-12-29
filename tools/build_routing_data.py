@@ -23,7 +23,7 @@ from ragbook.ch02_minimal_pipeline import COMMON_WORDS         # noqa: E402
 from ragbook.ch02_minimal_pipeline import load_corpus          # noqa: E402
 
 OUT = REPO / "app" / "data" / "routing.json"
-PATTERNS = ["FORECAST", "ADVICE", "CONDITIONAL", "ANY_CODE", "YEAR", "REVISION_DATE"]
+PATTERNS = ["FORECAST", "ADVICE", "CONDITIONAL", "ANY_CODE", "YEAR", "REVISION_DATE", "US_PRONOUN"]
 WORD_LISTS = ["JUDGEMENT", "SCENARIO", "VAGUE_FOURTH", "VINTAGE_FOURTH", "MEASUREMENT", "DRIVERS", "WHY",
               "NOT_IN_DATA_FOURTH", "REVISION_WORDS"]
 
