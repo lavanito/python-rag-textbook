@@ -824,7 +824,7 @@
     {
      "term": "Question type",
      "definition": "The kind of question, such as a lookup question, a definition question or a what-if question (scenario). It decides which route answers the question.",
-     "in_this_book": "One of Q1 to Q8, AMB (too vague to answer as asked) or OUT (outside what the demonstration version answers). For example, Q7 is a what-if question (scenario)."
+     "in_this_book": "One of Q1 to Q8, AMB (it can be read in more than one way) or OUT (outside what the demonstration version answers). For example, Q7 is a what-if question (scenario)."
     }
    ],
    "example": {
@@ -1737,7 +1737,7 @@
     {
      "term": "Question type",
      "definition": "The kind of question, such as a lookup question, a definition question or a what-if question (scenario). It decides which route answers the question.",
-     "in_this_book": "One of Q1 to Q8, AMB (too vague to answer as asked) or OUT (outside what the demonstration version answers). For example, Q7 is a what-if question (scenario)."
+     "in_this_book": "One of Q1 to Q8, AMB (it can be read in more than one way) or OUT (outside what the demonstration version answers). For example, Q7 is a what-if question (scenario)."
     },
     {
      "term": "NNI model",

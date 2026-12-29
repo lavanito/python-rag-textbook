@@ -325,7 +325,8 @@ def test_the_two_routers_compared():
     rules = {r["id"]: r for r in route_bank(load_passages(TEST_FILE), WORDS, TITLES)}
     only_rules = [r["id"] for r in model if is_correct(rules[r["id"]]) and not is_correct(r)]
     only_model = [r["id"] for r in model if is_correct(r) and not is_correct(rules[r["id"]])]
-    assert (len(only_rules), len(only_model)) == (10, 6)
+    both = [r["id"] for r in model if is_correct(r) and is_correct(rules[r["id"]])]
+    assert (len(both), len(only_rules), len(only_model)) == (9, 10, 6)
     assert round(sign_test(10, 6), 2) == 0.45
     escalated = [r for r in model if r["found_route"] == "escalate"]
     assert (len(escalated), sum(r["route"] != "escalate" for r in escalated)) == (7, 4)
@@ -334,6 +335,25 @@ def test_the_two_routers_compared():
     out = [r for r in model if r["class"] == "OUT"]
     assert (len(out), sum(r["found_route"] == "escalate" for r in out)) == (5, 3)
     assert sum(rules[r["id"]]["found_route"] == "escalate" for r in out) == 1
+
+
+def test_the_two_methods_on_the_second_set():
+    # The counts in 12.4.4, and the example of a side effect in 12.5.4.
+    import pytest
+    from ragbook.ch12_routing import SECOND_ROUTER_FILE, SECOND_TEST_FILE
+    if not SECOND_ROUTER_FILE.exists():
+        pytest.skip("no saved replies for the second test set yet")
+    from ragbook.ch11_prompts import load_answers
+    second = load_passages(SECOND_TEST_FILE)
+    assert sum(q["class"] == "Q2" for q in second) == 5
+    rules = {r["id"]: is_correct(r) for r in route_bank(second, WORDS, TITLES)}
+    model = {r["id"]: is_correct(r) for r in load_answers(SECOND_ROUTER_FILE)}
+    assert [i for i in rules if rules[i] and model[i]] == ["u-01", "u-08", "u-11", "u-12"]
+    assert [i for i in rules if rules[i] and not model[i]] == ["u-09", "u-15"]
+    assert [i for i in rules if model[i] and not rules[i]] == ["u-02", "u-07"]
+    assert sum(not rules[i] and not model[i] for i in rules) == 8
+    revised = {r["id"]: r for r in route_bank_revised(second, WORDS, TITLES)}
+    assert (revised["u-01"]["found_class"], revised["u-01"]["rule"]) == ("Q7", "scenario (if ... had)")
 
 
 def test_other_counts_for_the_combined_router():

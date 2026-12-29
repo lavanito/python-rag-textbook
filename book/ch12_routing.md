@@ -19,9 +19,9 @@ The main sections of this chapter are:
 
 Each question is routed alone. In the demonstration version, earlier questions are not kept, so a follow-up such as "what does that mean?" cannot be answered, and a question cannot be narrowed in steps. In a full-scale production version, the earlier questions of a conversation could be kept.
 
-There is one exception, the route "clarify". If a question can be read in more than one way, the user is offered three sharper questions, each complete in itself, and picks one.
+There is one important exception, the route "clarify". If a question can be read in more than one way, the user is offered three sharper questions, each complete in itself, and picks one.
 
-Some questions contain a judgement that no single measure can settle. An example is "Is the UK doing better than Japan?". "Better" is a **thick concept**: it describes and judges at once (Williams 1985; Coyle 2025, p. 261).
+Note that some questions could contain a judgement that no single measure can settle. An example in this context is "Is the UK doing better than Japan?". "Better" is a **thick concept**: it describes and judges at once (Williams 1985; Coyle 2025, p. 261).
 
 **Why this matters for the Governed RAG.** Its purpose is that every figure can be traced and checked. But a figure can be correct and still answer a different question from the one the user had in mind. If a language model is asked which economy is doing better, it may choose a meaning, such as faster growth, without saying so. The figure is then correct, and the judgement behind it is hidden.
 
@@ -39,6 +39,8 @@ The same happens in business. "Is our Asia unit doing better than Europe?" can b
 
 The routes are ordered from the cheapest to the most costly. This order is called a **cascade**. Each question is given the cheapest route that can answer it. This keeps the cost low, and there are fewer steps in which an error by a language model is possible.
 
+The table shows the nine routes, and what each costs in the use of a language model.
+
 | Route | How the question is answered | Cost of the language model |
 | --- | --- | --- |
 | R1 | No AI: the published title of a series is copied from a list | None |
@@ -51,11 +53,11 @@ The routes are ordered from the cheapest to the most costly. This order is calle
 | clarify | Three sharper questions are offered: living standards, growth or productivity | None |
 | escalate | The question is not answered, and the reason is given | None |
 
-This is only the cost of the language model. An escalated question also takes a person's time: in a full-scale production version, it is sent to a vertical domain expert.
+This is only the cost of the language model. But an escalated question also requires a person's attention: in a full-scale production version, it is sent to a vertical domain expert.
 
-In the demonstration version, the inputs for R5 are read using code, and R6 is not built. R3 is used for answers that were built in advance, so no question is labelled R3.
+In the demonstration version, when a question is about changing an input (route R5), the inputs are read using code. The agent loop (route R6) is not built. Cached answers (route R3) are used only for answers that were built in advance, so no question is labelled R3.
 
-In some products, search results are shown without a written answer ("discovery without generation"). This is R4 without its last step. It is not R1, because search results are ranked, and the ranking can be wrong.
+In some products, search results are shown without a written answer ("discovery without generation"). This is the same as finding passages (route R4), but without the last step. It is not the same as copying a title from a list (route R1), because search results are ranked, and the ranking can be wrong.
 
 Each question type has a usual route:
 
@@ -72,12 +74,16 @@ Each question type has a usual route:
 | AMB | Can be read in more than one way: no measure or year | clarify |
 | OUT | Out of scope: judgement, policy advice, forecast, or outside the data | escalate |
 
+Most question types have one usual route. For revisions and comparisons, passages are added if the user asks why.
+
 ### 12.2.2 The two sets of questions
 
 - **The question bank: 56 questions.** 33 are definition questions and 23 are of other types. The searches in Chapters 3 to 11 are measured on 32 of the 33. The other one, "Why does a country's growth measured at PPP differ from its official real growth?" (question q5-04; ids are explained in Chapter 2), was first labelled as a comparison. It was left out of those measures, so that the results in all chapters are for the same 32 questions. The rules in 12.3 were written after reading the question bank.
 - **The first test set: 32 questions.** The author wrote them on 3 November 2026, after the AI coding assistant had written the rules, and without reading the rules. The author also chose their question types. The routes follow from the types, except for a few that the author set. The questions are in `data/question_bank/routing_test_5_november.jsonl`. They are not edited to suit a router. The dates in two of them were corrected on 6 November 2026 (12.5.6), which did not change the score of 19.
 
-| Question type | Question bank | First test set |
+The table shows how many questions of each type there are in the two sets.
+
+| Question type | Question bank (out of 56) | First test set (out of 32) |
 | --- | --- | --- |
 | Q1 Lookup question | 3 | 2 |
 | Q2 Definition question | 33 | 15 |
@@ -90,17 +96,19 @@ Each question type has a usual route:
 | AMB Can be read in more than one way | 3 | 1 |
 | OUT Out of scope | 4 | 5 |
 
+About half of the questions in the first test set are definition questions. Five are out of scope, so that we can also see whether questions that should not be answered are escalated.
+
 A question is routed correctly if both its question type and its route are the same as its labels.
 
 ## 12.3 Keyword rules
 
 ### 12.3.1 Principles
 
-A **keyword rule** is a test of the question's text for a word, a phrase or a pattern, such as "will" followed by a year from 2030 on. The rules are tried in a fixed order, and the first that matches is used. The rules for forecasts, policy advice and judgements come first, so that such a question is escalated before a figure is looked for. If no rule matches, it is treated as a definition question (Q2) and goes to the passages (R4), unless most of its words are not in the corpus.
+A **keyword rule** is a test of the question's text for a word, a phrase or a pattern, such as "will" followed by a year from 2030 on, which was in the future when the rule was written. The rules are tried in a fixed order, and the first that matches is used. The rules for forecasts, policy advice and judgements come first, so that such a question is escalated before a figure is looked for. If no rule matches, it is treated as a definition question (Q2) and goes to the passages (route R4), unless most of its words are not in the corpus.
 
 Most rules have two parts. For example, a question is routed as a calculation if it has the word "explains" and the name of an economy. The exact word matters: with "could explain", the same question is routed as a lookup question.
 
-Keyword rules are free to run, give the same answer every time, and can be read and questioned one by one. Yet a question is routed correctly only if its wording was expected when the rules were written.
+With keyword rules, there is no charge for a language model, and the rules can be read and questioned one by one. They also give the same answer every time. This is not always true of a language model, as discussed in 11.4.4. It is also why fixed rules are used to supply the figures (11.1). Yet, a question is routed correctly only if its wording was expected when the rules were written.
 
 ### 12.3.2 Code
 
@@ -203,22 +211,24 @@ def route_question(question, known_words, titles):
 
 ### 12.3.3 Annotations
 
-- **The order matters.** The check for words outside the corpus is the last rule. When it was tried first, three questions in the question bank were escalated by mistake, because their words are mostly codes or names of economies (questions amb-03, q6-01 and q1-03).
+- **The order matters.** For example, why is the check for words outside the corpus the last rule? When it was put first, three questions in the question bank were escalated by mistake, because their words are mostly codes or names of economies (questions amb-03, q6-01 and q1-03).
 - **"Should" is not enough for policy advice.** "Should annual price and volume indices be chained?" is a definition question, so for policy advice there must also be a policy word, such as "taxes".
 - **The title of a series is given (route R1) only for a known code.** The code must be one of the 17 World Bank codes in `data/series/wdi_titles.csv`. Their titles were copied from the World Bank's own data service.
 
 ### 12.3.4 Results
 
-| Questions | Question type correct | Route correct | Both correct |
-| --- | --- | --- | --- |
-| Question bank (56) | 56 | 56 | 56 |
-| First test set (32) | 19 | 20 | 19 |
+The table shows how many questions are routed correctly with the keyword rules. The last column is the one that counts: a question is routed correctly only if both labels are correct.
 
-All 56 questions in the question bank are routed correctly. This looks like a perfect result, but it is not a surprise: the rules were written after reading those same questions. A score of this kind is called a **training score**. It shows that the rules do what their author wanted. It does not show how well they work on questions that the author has not seen.
+| Set of questions | Question type correct | Route correct | Both correct |
+| --- | --- | --- | --- |
+| Question bank | 56 out of 56 | 56 out of 56 | 56 out of 56 |
+| First test set | 19 out of 32 | 20 out of 32 | 19 out of 32 |
+
+All 56 questions in the question bank are routed correctly. This looks like a perfect result, but it should not be a surprise: the rules were written after reading those same questions. A score of this kind is called a **training score**. It shows that the rules do what their author wanted. It does not show how well they work on questions that the author has not seen.
 
 The test set is for that. Its 32 questions were written after the rules were fixed, and 19 of them are routed correctly. This is called a **fair score**, and it is a better guide to how the rules work on new questions.
 
-The table shows the 13 questions that were not routed correctly. Long questions are shortened.
+The next table shows the 13 questions that were not routed correctly, and why. Long questions are shortened.
 
 | Question | Label | Result with the rules | Reason |
 | --- | --- | --- | --- |
@@ -236,6 +246,8 @@ The table shows the 13 questions that were not routed correctly. Long questions 
 | What explains the change in NNI from 2022 to 2024 in the euro area? (t-31) | Several steps (Q8) | Calculation (Q3) | The word "explains" and an economy are in the question, so the rule for a calculation is used. |
 | https://data.worldbank.org/indicator/NY.GDP.MKTP.CD (t-32) | Lookup question, series name (Q1, R1) | Out of scope (OUT) | The rule for a series name works only if the word "name" is in the question. |
 
+In most of them, a name or a phrase in the question was not expected when the rules were written.
+
 ## 12.4 A small language model as router
 
 ### 12.4.1 Principles
@@ -246,8 +258,8 @@ The prompt comprises four parts:
 
 - **The labels:** each question type and route, in one line.
 - **The limits of the data:** six economies and the 21 euro area members; the years 2000 to 2025; and no exports, imports or spending components other than household consumption.
-- **The 17 series codes,** for R1.
-- **Eleven examples:** one question from the question bank for each question type, and one more for R1. They are given as earlier turns of the conversation. They are not in the test set, and are not counted in the score on the question bank.
+- **The 17 series codes,** for copying the title of a series (route R1).
+- **Eleven examples:** one question from the question bank for each question type, and one more for the title of a series (route R1). They are given as earlier turns of the conversation. They are not in the test set, and are not counted in the score on the question bank.
 
 The settings are those of Chapter 11 (on prompts and settings), with a temperature of 0 and a limit of 20 tokens. The replies can still differ from one run to the next (14.6).
 
@@ -331,31 +343,50 @@ def route_with_model(questions, examples, titles, ask=ask_model_with_details, te
 ### 12.4.3 Annotations
 
 - **The reply is checked.** `read_router_reply` looks for a question type followed by a route. If they are not found, the reply is counted as wrong. They were found in all 77 replies.
-- **The two labels do not always belong together.** For example, "Q2 clarify" was the reply once and "Q2 R4+R2" four times, but the route for a definition question (Q2) is the passages (R4).
+- **The two labels do not always belong together.** For example, "Q2 clarify" was the reply once and "Q2 R4+R2" four times, but the route for a definition question (Q2) is the passages (route R4).
 
 ### 12.4.4 Results
 
 The author ran the language model on a laptop on 5 November 2026. There were 77 replies, to 45 questions from the question bank and the 32 test questions. It took 3.3 minutes, or 2.6 seconds a question.
 
-| Questions | Question type correct | Route correct | Both correct |
-| --- | --- | --- | --- |
-| Question bank, without the examples (45) | 39 | 39 | 37 |
-| First test set (32) | 17 | 17 | 15 |
-| Second test set (16; see 12.5.4) | 7 | 7 | 6 |
+The table shows how many questions are routed correctly with the language model. The second test set has 16 more questions, which are explained below.
 
-- **The language model is correct on 15 of the 32 test questions, and the rules on 19.** With so few questions, this does not show that the rules are better: only the rules are correct on 10, only the language model on 6 (sign test, p = 0.45; Chapter 10, on measuring how good a search is). But the rules are free, give the same result each time and can be read, so there is no reason here to use the language model instead.
-- **They are wrong on different questions.** At least one of them is correct on 25 of the 32.
-- **Seven questions are not routed correctly by either method** (t-02, t-03, t-21, t-26, t-28, t-31 and t-32; see the table in 12.3.4). For three of them, it is necessary to know what is in the data. Switzerland, Singapore and Australia are not in the data (t-03), but Ireland is (t-21), and so is the World Bank series in the link (t-32).
+| Set of questions | Question type correct | Route correct | Both correct |
+| --- | --- | --- | --- |
+| Question bank, without the examples | 39 out of 45 | 39 out of 45 | 37 out of 45 |
+| First test set | 17 out of 32 | 17 out of 32 | 15 out of 32 |
+| Second test set | 7 out of 16 | 7 out of 16 | 6 out of 16 |
+
+On new questions, fewer than half are routed correctly. The main points are:
+
+- **The language model is correct on 15 of the 32 test questions, and the rules on 19.** With so few questions, this does not show that the rules are better: only the rules are correct on 10, only the language model on 6 (sign test, p = 0.45; Chapter 10, on measuring how good a search is). But with the rules, there is no charge for a language model and no wait of about three seconds for each question. The same question always gets the same result, and anyone can read the rules to see why. Therefore, there is no reason here to use the language model instead.
+- **The two methods are often wrong on different questions.** Both are correct on 9 of the 32 questions, only the rules on 10, only the language model on 6, and neither on 7. Therefore, if we could always choose the better of the two, 25 questions would be routed correctly, instead of 19 with the rules alone. This is why the two methods are combined in 12.5.
+- **Seven questions are not routed correctly by either method** (t-02, t-03, t-21, t-26, t-28, t-31 and t-32; see the table in 12.3.4). Three of them show different reasons:
+    - **The data are not complete for this user.** The question compares the UK with Switzerland, Singapore and Australia, which are not in our data (t-03). The user could not know this. It should have been escalated, with a message on what the data include (12.5.5). Completeness is one of the data quality dimensions explained in 13.3.2.
+    - **An economy is written in another form.** "What is Irish GNI in 2008 and how do I get the full series?" (t-21). "Irish" was not in the list used by the rules. With the language model, the question type was correct, but the route was the title of the series (route R1) instead of the figure (route R2).
+    - **There is no question, only a link** to a World Bank series (t-32). The series is in our data, so its title should have been given (route R1).
 - **Too many questions are escalated.** Of the 7 escalated, 4 should have had another route, according to their labels; two of these are definition questions.
 - **Some definition questions are read as calculations.** There were three, for example "How do you calculate the exact percentage increase in a specific country's GDP per capita…?" (question t-14).
 - **More of the out-of-scope questions are escalated with the language model:** 3 of 5, against 1 of 5 with the rules. For example, a question about a 2026 opinion poll (question t-04) was escalated with the language model. With the rules, it was routed as a lookup question, because it has an economy and a year.
-- **On the second test set, the score is the same: 6 of 16 each.** These 16 questions are explained in 12.5.4. The language model was run on them on 6 November 2026.
+
+**On a second set of 16 new questions, each method was correct on 6.** The author wrote these questions later, to test revised rules (12.5.4). They are harder for both methods, because fewer of them are simple definition questions: 5 of 16, against 15 of 32 in the first set.
+
+Both methods are correct on the same four, all definition questions, such as "What is average hours worked?". Each is correct on two more. For example, only the language model is correct on "Is real NNI per hour worked higher in the United States than the euroarea?", because "euroarea", in one word, was not in the list of names used by the rules. Both are wrong on eight. Three of these ask about years after the end of the data.
+
+Therefore, the result is the same as before: the two methods are good at different questions, and neither is enough alone.
 
 ## 12.5 Rules first, the language model for the rest
 
 ### 12.5.1 Principles
 
-The purpose of this section is to show whether the two routers are better together. The cascade suggests an order: the cheaper router first, and the language model only if no specific rule matches. This is the case for two rules, called **fall-back rules** here: the default (a definition question, answered from passages) and "outside the corpus". This choice was made before the combined score was calculated.
+The purpose of this section is to show whether the two methods are better together. The cascade suggests an order: the cheaper method first, and the language model only when the rules give no clear reason for a route.
+
+There are 14 keyword rules. Twelve of them look for something specific in the question, such as the names of two economies. If one matches, its route is used. The last two are used when nothing specific is found, and are called **fall-back rules** here:
+
+- If most of the words are not in the corpus, the question is escalated.
+- Otherwise, it is treated as a definition question and goes to the passages. This is the default.
+
+Only for these questions is the language model's route used instead. This choice was made before the combined score was calculated.
 
 ### 12.5.2 Code
 
@@ -390,23 +421,27 @@ def combine(rule_records, model_records):
 
 ### 12.5.3 Results
 
-| Router | First test set, both correct (of 32) |
+The table shows how many questions in the first test set are routed correctly with each method.
+
+| Method | Routed correctly (out of 32) |
 | --- | --- |
 | Keyword rules | 19 |
 | Small language model | 15 |
 | Rules first, then the language model | 16 |
 
-- **The score is lower when they are combined.** The language model's reply was used for 21 of the 32 questions.
+The rules alone have the best score.
+
+- **The score is lower when the methods are combined.** The language model's reply was used for 21 of the 32 questions.
 - **The default was often correct.** 15 of the 32 test questions are definition questions, so the default was correct for 12 of the 17 questions that no rule matched. With the language model, seven correct results were lost and four were gained: 19 − 7 + 4 = 16.
-- **Another way of combining them gives 20 of 32,** one more than the rules alone: the language model is run on every question, but its route is used only if its reply is OUT. This idea came from reading the results, so 20 is a training score.
+- **Another way of combining the methods gives 20 of 32,** one more than the rules alone: the language model is run on every question, but its route is used only if its reply is OUT. This idea came from reading the results, so 20 is a training score.
 
 ### 12.5.4 Second round: revised rules
 
-The purpose of this section is to show what happens when rules are improved by reading their errors. The 13 questions that were not routed correctly (12.3.4) were read, and six new rules were written. They are tried before the first ones.
+The purpose of this section is to show what happens when rules are improved by reading their errors. The author read the 13 questions that were not routed correctly (12.3.4). Six new rules were then written. They are tried before the first ones.
 
 Each new rule was written for a question in the table of 12.3.4:
 
-1. **A World Bank series code, even inside a link.** If the series is in the data, its title is given (R1). If not, the question is escalated. (t-32)
+1. **A World Bank series code, even inside a link.** If the series is in the data, its title is given (route R1). If not, the question is escalated. (t-32)
 2. **An economy that is not in the data,** such as Switzerland. The question is escalated. (t-03 and t-09)
 3. **"If", followed by "had".** It is a what-if question. (t-02)
 4. **A year after 2025,** the last year in the data. The question is escalated. (t-04)
@@ -463,17 +498,21 @@ def route_question_revised(question, known_words, titles):
     return route_question(question, known_words, titles)
 ```
 
-| Router | Question bank, both correct (of 56) | First test set, both correct (of 32) |
+The table shows how many questions are routed correctly before and after the six rules were added.
+
+| Rules | Question bank (out of 56) | First test set (out of 32) |
 | --- | --- | --- |
-| First rules | 56 | 19 |
-| Revised rules | 56 | 26 (a training score) |
+| First rules | 56 (training) | 19 (fair) |
+| Revised rules | 56 (training) | 26 (training) |
+
+Seven more questions in the first test set are routed correctly. But this does not show that the revised rules are better on new questions. The main points are:
 
 - **26 of 32 is a training score.** The six rules were written after reading these questions, so a high score was expected. To find out how well the rules work, the author wrote 16 new questions; the result is given below.
-- **The score on the question bank is still 56 of 56.** A new rule can correct one question and give the wrong route to another. But this did not happen here: three of the 56 questions are now routed by a new rule, and all three keep the correct route.
+- **Thankfully, the new rules did no harm on the question bank.** Adding a rule has a risk, because it is applied to every question, not only to the one it was written for. For example, the rule on "if" and "had" was written for a what-if question. But the same two words are in "If we compare the average income per head of two different geographies, and we had to use aggregate data, should we use real GDP per capita or real NNI PPP per capita?" (question u-01). This is a definition question. It was routed correctly with the first rules, and wrongly with the new one. Therefore, the question bank was scored again after the new rules were added. All 56 questions are still routed correctly.
 - **Six questions are still not routed correctly:** t-05, t-08, t-17, t-19, t-28 and t-31, for the same reasons as in the table of 12.3.4.
 - **The list of other economies is short.** It has 16 economies and two phrases for the US states. For "What was GDP in Chile in 2020?", passages are given and the user is not told that Chile is not in the data. This is also true of the final rules (12.5.7). A full-scale production version should have a complete list of economies.
 
-**The fair score is 6 of 16.** On 6 November 2026, the author wrote 16 more questions, after the revised rules and without reading them (`data/question_bank/routing_test_6_november.jsonl`). The score was 6 of 16, the same as with the first rules. With the six new rules, the score is higher only on questions that had already been read.
+**The fair score is 6 of 16.** On 6 November 2026, the author wrote 16 more questions, after the revised rules and without reading them (`data/question_bank/routing_test_6_november.jsonl`). The score was 6 of 16, the same as with the first rules. With the six new rules, the score is higher only on questions that the author had already read.
 
 The main reasons are:
 
@@ -650,19 +689,23 @@ def beyond_the_edge_message(edge):
 
 **Three questions were changed on 6 November 2026.** Two were about years after the end of the data, which was not intended: the US spending components (question t-26, first "2022 to 2025") and NNI in the euro area (question t-31, first "2022 to 2026"). The author changed the last year in both to 2024 and kept their labels. The third, on Japan from 2010 to 2025 (question u-04), kept its wording, but its label was changed to out of scope. The first version of each is kept in the question's note. The language model's saved replies are to the first wording of t-26 and t-31.
 
-| Router | Question bank (56) | First test set (32) | Second test set (16) |
-| --- | --- | --- | --- |
-| First rules (12.3) | 56 | 19 | 6 |
-| Revised rules (12.5.4) | 56 | 26 | 6 |
-| Third-round rules (12.5.6) | 56 | 26 | 9 |
+The table shows how many questions are routed correctly after each round. A fair score is on questions written after the rules; a training score is on questions that were read before the rules were written.
 
-- **There are three fair scores here:** 19 of 32 and 6 of 16 for the first rules, and 6 of 16 for the revised rules. In each case, the questions were written after the rules, and scored once. All the other scores in the table are training scores.
+| Rules | Question bank (out of 56) | First test set (out of 32) | Second test set (out of 16) |
+| --- | --- | --- | --- |
+| First rules (12.3) | 56 (training) | 19 (fair) | 6 (fair) |
+| Revised rules (12.5.4) | 56 (training) | 26 (training) | 6 (fair) |
+| Third-round rules (12.5.6) | 56 (training) | 26 (training) | 9 (training) |
+
+Only the training scores rise. The fair score of the revised rules on the second test set is the same as that of the first rules, 6 of 16.
+
+- **There are three fair scores here:** 19 of 32 and 6 of 16 for the first rules, and 6 of 16 for the revised rules. In each case, the questions were written after the rules, and scored once.
 - **Three more questions are correct in the second test set.** They are the three about years after the end of the data (questions u-03, u-04 and u-13).
 - **A fair score for the third-round rules came later,** from the ten new questions of Chapter 14: 4 of 10 (12.5.7).
 
 ### 12.5.7 Fourth round: names of economies from the knowledge graph
 
-In Chapter 14 (on checking answers), ten new questions were written. With the third-round rules, six of them were not routed correctly. In five, the name of an economy was not in the list ("USA", "Euroarea", "Chinese", "Japanese"), so they were sent to the passages (R4). The sixth was "How much was Japanese GDP in 2020 revised by in 2023?" (question f-06). The year 2023 was read as a year of data, and the archive edition ends in 2022, so the question was escalated.
+In Chapter 14 (on checking answers), ten new questions were written. With the third-round rules, six of them were not routed correctly. In five, the name of an economy was not in the list ("USA", "Euroarea", "Chinese", "Japanese"), so they were sent to the passages (route R4). The sixth was "How much was Japanese GDP in 2020 revised by in 2023?" (question f-06). The year 2023 was read as a year of data, and the archive edition ends in 2022, so the question was escalated.
 
 The names of economies were kept in four places, and they were not the same:
 
@@ -678,9 +721,9 @@ In the fourth round, the names are kept in one place: the knowledge graph. The l
 There are five more changes. Each was made for one question:
 
 - **"States of the USA"** is an economy that is not in the data, so the question on the 50 US states is escalated (t-01).
-- **"Better economy"** can be read in more than one way, so for "Is the USA a better economy than China?" the user is offered sharper questions (u-16).
-- **"Revision"** is now one of the words for a revision, so the figure for "What was the largest revision to USA real GDP in the sample?" is calculated using code (R2) (f-04).
-- **"Affected by" and "unmeasured"** are signs of a question on measurement. If an economy is mentioned too, the question goes to the passages (R4), even if there are two economies (u-15).
+- **"Better economy"** can be read in more than one way. As explained in 12.1, "better" is a thick concept: it describes and judges at once. Therefore, for "Is the USA a better economy than China?", the user is now offered sharper questions, on living standards, growth or productivity (u-16).
+- **"Revision"** is now one of the words for a revision, so the figure for "What was the largest revision to USA real GDP in the sample?" is calculated using code (route R2) (f-04).
+- **"Affected by" and "unmeasured"** are signs of a question on measurement. If an economy is mentioned too, the question goes to the passages (route R4), even if there are two economies (u-15).
 - **A year after "revised … in"** is the date of a revision, not a year of data (f-06).
 
 One fault remains in the code of this chapter, which is kept simple. Phones often type a curly apostrophe (’). With it, "What was Japan’s GNI per head in 2019?" is routed as a definition question, because "Japan" is not found. In the demonstration version, curly marks are changed to straight ones before the question is routed.
@@ -823,29 +866,31 @@ def route_question_graph(question, known_words, titles, last_years, economies):
     return "Q2", "R4", "definition (default)"
 ```
 
-| Router | Question bank (56) | First test set (32) | Second test set (16) | Chapter 14 questions (10) |
+The table shows how many questions are routed correctly before and after the fourth round.
+
+| Rules | Question bank (out of 56) | First test set (out of 32) | Second test set (out of 16) | Chapter 14 questions (out of 10) |
 | --- | --- | --- | --- | --- |
-| Third-round rules (12.5.6) | 56 | 26 | 9 | 4 |
-| Fourth-round rules (12.5.7) | 56 | 25 | 12 | 10 |
+| Third-round rules (12.5.6) | 56 (training) | 26 (training) | 9 (training) | 4 (fair) |
+| Fourth-round rules (12.5.7) | 56 (training) | 25 (training) | 12 (training) | 10 (training) |
 
-All the scores in the last row are training scores, because the rules were changed after every question in the table was read. The last fair score is 4 of 10, for the third-round rules on the questions of Chapter 14. So we do not know how well the final rules work on new questions. A full-scale production version should be tested regularly on new questions from each type of likely user, and the questions routed incorrectly should be read.
+All the scores in the last row are training scores, because the rules were changed after every question in the table was read. The last fair score is 4 of 10, for the third-round rules on the questions of Chapter 14. So we do not know how well the final rules work on new questions. This is to be expected with a demonstration version. A full-scale production version should be tested regularly on new questions from each type of likely user, and the questions routed incorrectly should be read.
 
-- **The first test set has one correct question fewer (25, not 26).** The question on the 50 US states (t-01) is now escalated on purpose, because the data have no figures for US states. Its label (R4) is kept, so that the earlier scores stay the same. Therefore, it is counted as not correct.
+- **The first test set has one correct question fewer (25, not 26).** The question on the 50 US states (t-01) is now escalated on purpose, because the data have no figures for US states. Its label (route R4) is kept, so that the earlier scores stay the same. Therefore, it is counted as not correct.
 - **Three more questions are correct in the second test set** (u-05, u-07 and u-16).
-- **One question has the correct route but not the correct type.** For "What has been the trend in the employment rate in the UK, the USA, China, India and the euroarea in the last 4 years?" (question u-06), the route is correct (R2), but the question type is a comparison (Q5) instead of a calculation (Q3), because more than one economy is mentioned.
+- **One question has the correct route but not the correct type.** For "What has been the trend in the employment rate in the UK, the USA, China, India and the euroarea in the last 4 years?" (question u-06), the route is correct (route R2), but the question type is a comparison (Q5) instead of a calculation (Q3), because more than one economy is mentioned.
 
 ## 12.6 Tests, glossary and links
 
 ### 12.6.1 Tests
 
-The file `tests/test_ch12_routing.py` has 32 tests. They can be run without the language model: in five of them, its saved replies are read. Run them with `python -m pytest tests/test_ch12_routing.py -v`.
+The file `tests/test_ch12_routing.py` has 33 tests. They can be run without the language model: in six of them, its saved replies are read. Run them with `python -m pytest tests/test_ch12_routing.py -v`.
 
 | Test | What is checked |
 | --- | --- |
 | Titles | There are 17 titles of series. One is compared word for word with the published title. |
 | Names of economies | The names of economies are matched as whole words: "India" is not found in "Indiana". |
 | Escalated first | Questions that ask for a forecast, policy advice or a judgement are escalated. For example, "Should the Bank of England cut interest rates?" is escalated. But "Should annual price and volume indices be chained?" is not, because it asks about a method, not a policy. |
-| Name of a series | If the user asks for the name of a series, its title is given (R1) only if the code is in the list. |
+| Name of a series | If the user asks for the name of a series, its title is given (route R1) only if the code is in the list. |
 | More than one reading | For "Is the UK falling behind?", the user is offered sharper questions (clarify). With a year in the question, it is a comparison (Q5). |
 | Outside the corpus | "What is the best restaurant in Dublin?" is escalated, because no other rule matches and most of its words are not in the corpus. |
 | Score on the question bank | With the first rules, all 56 questions are routed correctly. |
@@ -858,10 +903,11 @@ The file `tests/test_ch12_routing.py` has 32 tests. They can be run without the 
 | Settings | The temperature is 0, the limit is 20 tokens and the seed is 42. |
 | Without the language model | If a function that always replies "Q2 R4" takes the place of the language model, each question is given those labels. |
 | Saved replies | There are 77 replies. The scores in 12.4.4 are correct, and so is the list of seven questions that are not routed correctly by either method. |
-| The two routers compared | Only the rules are correct on 10 questions and only the language model on 6 (p = 0.45). The counts of escalated questions in 12.4.4 are correct. |
-| Both routers combined | The language model's reply is used for 21 questions, and 16 of 32 are routed correctly. |
-| Other counts in 12.5.3 | The default is correct for 12 of 17 questions, seven results are lost and four gained. The other way of combining the routers gives 20 of 32. |
-| Revised rules | If the question has a link with a World Bank series code, the title of the series is given (R1). An unknown code, another economy or a year after 2025 is escalated. "Irish" with a year is a lookup question. |
+| The two methods compared | Both are correct on 9 questions, only the rules on 10, only the language model on 6, and neither on 7 (sign test, p = 0.45). The counts of escalated questions in 12.4.4 are correct. |
+| The two methods, second test set | Both are correct on 4 questions, each on 2 more, and neither on 8. Question u-01 is routed correctly with the first rules and wrongly with the revised ones. |
+| Both methods combined | The language model's reply is used for 21 questions, and 16 of 32 are routed correctly. |
+| Other counts in 12.5.3 | The default is correct for 12 of 17 questions, seven results are lost and four gained. The other way of combining the methods gives 20 of 32. |
+| Revised rules | If the question has a link with a World Bank series code, the title of the series is given (route R1). An unknown code, another economy or a year after 2025 is escalated. "Irish" with a year is a lookup question. |
 | Scores of the revised rules | The scores are 56 of 56 and 26 of 32, and the six questions not routed correctly are those listed in 12.5.4. |
 | Messages to the user | Every rule that escalates a question has a reason and a message. |
 | Second test set | There are 16 questions. With the first rules and with the revised rules, 6 are routed correctly. |
