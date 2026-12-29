@@ -2,7 +2,7 @@
 
 ## 9.1 What this chapter builds
 
-The purpose of this chapter is to show how the results of a search can be put in a better order, and how to test whether this is worth the extra time. This is done with **reranking**. First, all the passages are ranked with a quick search, here the filtered hybrid search of Chapter 8 (on filters). Then the best few, called the **pool**, are sorted again with a slower and more careful **reranking model**. On the 32 definition questions, no clear improvement was found.
+The purpose of this chapter is to show how the results of a search can be put in a better order, and how to test whether this is worth the extra time and cost. This is done with **reranking**. First, all the passages are ranked with a quick search, here the filtered hybrid search of Chapter 8 (on filters). Then the best few, called the **pool**, are sorted again with a slower and more careful **reranking model**. On the 32 definition questions, no clear improvement was found.
 
 The main sections of this chapter are:
 
@@ -11,20 +11,24 @@ The main sections of this chapter are:
 3. **Saving the scores** (9.4): every pair of definition question and passage is scored once, on the author's laptop, and the scores are saved. The rest of the chapter and the tests use the saved file.
 4. **Reranking the pool** (9.5): the pool is sorted by score. Passages with equal scores stay in the order of the first search.
 5. **Results** (9.6): for how many of the 32 definition questions a gold passage is in first place, in the top three and in the top ten, before and after reranking, with pools of 5, 10 and 20 passages.
-6. **Time** (9.7): how long reranking takes for each question, on the author's laptop.
+6. **Time and cost** (9.7): how long reranking takes for each question, on the author's laptop, and how it is paid for in a full-scale production version.
 7. **Late interaction** (9.8): ColBERT, a design between the embedding model of Chapter 4 (on semantic search) and the cross-encoder. It is described but not built.
 
 **Code file:** `ragbook/ch09_reranking.py`
 
 **Uses:** sentence-transformers 6.1.0 (Chapter 4) and its `CrossEncoder` class; Python's `sys` and `time` modules. From earlier chapters: `load_corpus` (Chapter 2), `load_questions` (Chapter 3), `load_embeddings` (Chapter 4), `hits_at` and `saved_question_embedder` (Chapter 5), `FilteredSearch` (Chapter 8).
 
-## 9.2 Two stages: a pool, then a closer look
+## 9.2 Two stages: a quick search, then reranking
 
 ### 9.2.1 Principles
 
 With the embedding model of Chapter 4 (on semantic search), the question and each passage are turned into embeddings **separately**. The embeddings of the passages are made once and saved, so for each search one new embedding is compared with 57 saved ones. This is quick. But the question and the passage are not in the same input. Therefore, a passage with the same words as the question, but with a different meaning, can have as high a score as a passage that answers it.
 
-With a **cross-encoder**, the question and one passage are one input, and the output is one number: an estimate of how relevant the passage is to the question. Each word of the question can be compared with each word of the passage, so the order of the words has an effect on the score. But no score can be calculated before the question is asked. If every passage were scored, the time would grow with the number of passages: with a million passages, the reranking model would have to score a million pairs for each question.
+An embedding is a summary: 384 numbers for the whole passage, calculated before the question is known (Chapter 4). A detail that is important for one question may be lost in it. With a **cross-encoder**, the question and one passage are one input, so each word of the question can be compared with each word of the passage, in its context. The output is one number: an estimate of how relevant the passage is to that question.
+
+For example, for "Is net domestic product a better measure than GDP?" (q2-24), two passages have almost the same similarity to the question when embeddings are compared (0.61): the BEA definition of net domestic product, and an ESA 2010 passage on the terms of trade, in which net domestic product is not mentioned. With the cross-encoder, their scores are far apart: 7.16 and −1.37.
+
+The disadvantage is time. No score can be calculated before the question is asked. If every passage were scored, the time would grow with the number of passages: with a million passages, the reranking model would have to score a million pairs for each question.
 
 The two are combined:
 
@@ -346,9 +350,9 @@ In the top three, one question is gained and two are lost. q2-30 is gained, beca
 
 ### 9.6.4 When reranking is useful
 
-Reranking is most useful in two conditions: the correct passage is often in the pool but low in the order, and the reranking model was trained on similar questions and texts. Neither is true here. The table lists the reasons why reranking may not improve a search, and whether each applies in this chapter.
+Reranking is most useful in two conditions: the correct passage is often in the pool but low in the order, and the reranking model was trained on similar questions and texts. Neither is true in the demonstration version, but both can apply in other applications. The table lists the reasons why reranking may not improve a search, and whether each applies in the demonstration version.
 
-| Reason | Why the results may not improve | Does it apply here? |
+| Reason | Why the results may not improve | Does it apply in the demonstration version? |
 | --- | --- | --- |
 | For most questions, a gold passage is already in first place | If the correct passage is already first, its place can only get worse | Yes: a gold passage is in first place for 25 of 32 questions, and in the top three for 31 |
 | There is no gold passage in the pool | A passage outside the pool cannot be found | No: there is one for all 32 questions, even with a pool of 5 |
@@ -364,7 +368,7 @@ In a full-scale production version, reranking should be tested again. The collec
 
 For these reasons, reranking is not used in the demonstration version: the passages are shown in the order of the first stage.
 
-## 9.7 Time
+## 9.7 Time and cost
 
 On the author's laptop (Intel Core i7-6820HQ; the graphics processor was not used), 1,824 pairs were scored in 65.3 seconds, or 36 milliseconds a pair. This does not include the time to load the reranking model or to download it once (about 90 MB). The times in the table are estimates: 36 milliseconds multiplied by the number of pairs.
 
@@ -377,6 +381,8 @@ On the author's laptop (Intel Core i7-6820HQ; the graphics processor was not use
 With 57 passages, the first stage takes a few milliseconds, if the question's embedding is already saved. Therefore, most of the time is taken by reranking. This time depends on the size of the pool, not on the size of the collection.
 
 If every passage were scored instead, the time would grow with the collection. At 36 milliseconds a pair, a million passages would take about 10 hours for one question. This is why only the pool is scored.
+
+In this chapter, the reranking model is run on a laptop, so the only cost is time. In a full-scale production version, a hosted reranking model may be used. This is often paid for by the token, and the cost also grows with the size of the pool. Token cost is covered in Chapter 15.
 
 ## 9.8 Late interaction: ColBERT
 
