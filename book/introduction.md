@@ -1,4 +1,4 @@
-# Introduction — Why do data businesses need a Governed RAG?
+# Introduction — What do data businesses need to do differently?
 
 The question that clients ask me most often about data products, by far, is "Where does this data come from?"
 
@@ -8,9 +8,9 @@ Investors ask a different question about businesses with proprietary data at the
 
 For data to be a moat, figures should come from an internal calculation model, even if that is as simple as transforming a raw input. The choices of inputs into that model are defended by expertise that is hard to reproduce. When a business says that its data are proprietary, this is often what it means: the choices behind the figures are its own and no one else can easily solve that problem. But however much you might trust the expert to know their stuff, if every time you have a problem you have to go back to the same expert, the expert becomes a bottleneck, and the business will fail to scale. The extent to which data that lives in someone's head counts as proprietary is now an open question.
 
-If AI cannot help us get a useful answer to an important question more quickly and cheaply, what value will it add to a business?
+Many hope that AI will magically solve these problems. If AI cannot help us get a useful answer to an important question more quickly and cheaply, what value does it add?
 
-The Governed RAG solves this problem by putting AI in its place and human experts in theirs. (RAG is retrieval-augmented generation: a search finds passages, and a language model uses them to answer.) The figures come from the calculation model. The language model is used only to explain them, and every figure is shown with where it comes from. It is not perfect, nothing is when humans interact, but it is a substantial improvement on plain RAG.
+The solution that is fully explained in this book, the Governed RAG, solves these problems by putting AI in its place and human experts in theirs. (RAG is retrieval-augmented generation: a search finds passages, and a language model uses them to answer.) The figures come from the calculation model. The language model is used only to explain them, and every figure is shown with where it comes from. It is not perfect, nothing is when humans interact, but it is a substantial improvement on plain RAG.
 
 There are four reasons, and together they lead to a better commercial outcome.
 
