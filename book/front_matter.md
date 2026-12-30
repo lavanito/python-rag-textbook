@@ -172,7 +172,7 @@ Every chapter has the same sections.
 
 ## Contents
 
-Fifteen chapters in four parts, then two appendices.
+An [introduction](introduction.md), fifteen chapters in four parts, then two appendices.
 
 | Ch. | Title | Part | Code file |
 | --- | --- | --- | --- |
