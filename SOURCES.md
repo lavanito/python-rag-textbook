@@ -37,7 +37,7 @@ Results of the demonstration version on 29 December 2026. `tests/test_full_scale
 | 29 failures found and recorded | [FAILURES.md](FAILURES.md) |
 | Over 600 automated tests | `tests/`, run on every change |
 | 125 facts in the knowledge graph, each with its evidence recorded | `data/knowledge_graph/abox_facts.csv`; `tests/test_boxes_rdf.py` also tests that a fact without evidence is caught |
-| The passage search on a separate database server (Weaviate) | Appendix, A.8: nine tests, run on 17 December 2026 |
+| The passage search on a separate database server (Weaviate) | Chapter 16 (16.8): nine tests, run on 17 December 2026 |
 
 ## What it takes to add a measure or a country
 

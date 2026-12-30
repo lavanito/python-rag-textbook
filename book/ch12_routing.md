@@ -25,7 +25,7 @@ Note that some questions could contain a judgement that no single measure can se
 
 **Why this matters for the Governed RAG.** Its purpose is that every figure can be traced and checked. But a figure can be correct and still answer a different question from the one the user had in mind. If a language model is asked which economy is doing better, it may choose a meaning, such as faster growth, without saying so. The figure is then correct, and the judgement behind it is hidden.
 
-With the route clarify, the user picks one of three thinner concepts, which have less judgement in them and can be measured: living standards, growth or productivity. They are in the controlled vocabulary, in the concept scheme "vague comparison choices" (Appendix). Each has its own measures. Therefore, the judgement is made explicit before any figure is given, and it is the user who chooses.
+With the route clarify, the user picks one of three thinner concepts, which have less judgement in them and can be measured: living standards, growth or productivity. They are in the controlled vocabulary, in the concept scheme "vague comparison choices" (Chapter 16). Each has its own measures. Therefore, the judgement is made explicit before any figure is given, and it is the user who chooses.
 
 The same happens in business. "Is our Asia unit doing better than Europe?" can be about sales growth, profit or market share, and each may give a different answer. "Is the business in good financial health?" is another example. In a full-scale production version, the vertical domain expert would write the list of choices for such questions, each with its own measure.
 

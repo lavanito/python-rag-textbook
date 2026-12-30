@@ -18,7 +18,7 @@ Glossary tab of the review Sheet: 144 on 27 November 2026; on 28 November,
 five added, "Document estate" removed and "routing" added to "Router" (148);
 on 30 November, Fact, Property graph and Database management system added,
 and Vector database, Graph database and Data warehouse reworded (151).
-On 1 December, for the Appendix: Facet, Top concept, Container, Collection and
+On 1 December, for Chapter 16 (then the Appendix): Facet, Top concept, Container, Collection and
 Exact nearest-neighbour search added; SHACL (shapes), Fact (reification) and
 Reasoner reworded (156).
 On 20 December: a definition gives the general meaning only, and what is true of

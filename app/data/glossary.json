@@ -272,7 +272,7 @@
    "term": "Collection",
    "preferred_label": "Collection",
    "alternative_labels": [],
-   "definition": "In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Appendix) both use the term; in the Appendix the collections are Passage and Concept.",
+   "definition": "In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Chapter 16) both use the term; in Chapter 16 the collections are Passage and Concept.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [],
@@ -675,7 +675,7 @@
     "exact search",
     "brute-force search"
    ],
-   "definition": "Semantic search in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in A.8.",
+   "definition": "Semantic search in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in 16.8.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [

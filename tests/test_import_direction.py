@@ -16,9 +16,8 @@ How it works
     3. List every import that points at another ragbook file.
     4. Compare chapter numbers and record any import that goes the wrong way.
 
-Appendix files (named like appA_weaviate.py) may import any chapter,
-because appendices come after all chapters. No chapter may import an
-appendix.
+Each chapter has one code file, except Chapter 16, which has two: one of
+them can be used only with a Weaviate server.
 
 Chapter: front matter (repository rules). Runs on every change.
 """
@@ -35,8 +34,8 @@ CODE_FOLDER = Path(__file__).parent.parent / "ragbook"
 # The two digits after "ch" are the chapter number.
 CHAPTER_NAME = re.compile(r"^ch(\d\d)_")
 
-# Appendix files look like "appA_weaviate.py".
-APPENDIX_NAME = re.compile(r"^app[A-Z]_")
+# Chapter 16 has two code files; every other chapter has one.
+CHAPTERS_WITH_TWO_FILES = {16}
 
 
 def chapter_number(module_name):
@@ -45,7 +44,7 @@ def chapter_number(module_name):
 
     Example:
         chapter_number("ch03_keyword_search")  ->  3
-        chapter_number("appA_weaviate")        ->  None
+        chapter_number("ch16_weaviate")        ->  16
         chapter_number("helpers")              ->  None
     """
     match = CHAPTER_NAME.match(module_name)
@@ -101,15 +100,11 @@ def find_wrong_way_imports(folder):
         this_name = file_path.stem
         this_chapter = chapter_number(this_name)
 
-        # Only chapter files are restricted. Appendices may import any chapter.
+        # Only chapter files are restricted.
         if this_chapter is None:
             continue
 
         for imported_name in ragbook_imports(file_path):
-            if APPENDIX_NAME.match(imported_name):
-                wrong_way.append(f"{this_name} imports appendix {imported_name}")
-                continue
-
             imported_chapter = chapter_number(imported_name)
             if imported_chapter is None:
                 continue  # not a chapter file, for example __init__
@@ -120,7 +115,7 @@ def find_wrong_way_imports(folder):
 
 
 def test_chapters_import_only_earlier_chapters():
-    """Fail if any chapter imports from itself, a later chapter or an appendix."""
+    """Fail if any chapter imports from itself or a later chapter."""
     wrong_way = find_wrong_way_imports(CODE_FOLDER)
     assert wrong_way == [], "Imports that go the wrong way:\n" + "\n".join(wrong_way)
 
@@ -129,14 +124,13 @@ def test_the_check_catches_a_backward_import(tmp_path):
     """
     Check the checker: build a small fake folder and confirm it is caught.
 
-    ch03 importing ch01 is allowed; ch03 importing ch05 is not;
-    ch03 importing an appendix is not.
+    ch03 importing ch01 is allowed; ch03 importing ch05 or ch16 is not.
     """
     (tmp_path / "ch01_basics.py").write_text("x = 1\n")
     (tmp_path / "ch03_search.py").write_text(
         "from ragbook.ch01_basics import x\n"
         "from ragbook.ch05_hybrid import y\n"
-        "import ragbook.appA_weaviate\n"
+        "import ragbook.ch16_weaviate\n"
     )
     (tmp_path / "ch05_hybrid.py").write_text("from ragbook.ch03_search import z\n")
 
@@ -144,7 +138,7 @@ def test_the_check_catches_a_backward_import(tmp_path):
 
     assert found == [
         "ch03_search imports ch05_hybrid",
-        "ch03_search imports appendix appA_weaviate",
+        "ch03_search imports ch16_weaviate",
     ]
 
 
@@ -156,7 +150,7 @@ def test_chapter_numbers_are_not_repeated():
         number = chapter_number(file_path.stem)
         if number is None:
             continue
-        if number in seen:
+        if number in seen and number not in CHAPTERS_WITH_TWO_FILES:
             repeated.append(f"chapter {number}: {seen[number]} and {file_path.stem}")
         else:
             seen[number] = file_path.stem

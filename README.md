@@ -57,7 +57,7 @@ The chapters use Python, pytest, Ollama and Qwen3 (the local language model), se
 
 ## Status
 
-Version 0.9.0. Chapters 1 to 15 and both appendices are signed off; a last edit of the text for readability is still to come, and version 1.0.0 will follow it. A test checks that every code block in `book/` is an exact copy of the tested code.
+Version 0.9.0. Chapters 1 to 16 and the glossary are signed off; a last edit of the text for readability is still to come, and version 1.0.0 will follow it. A test checks that every code block in `book/` is an exact copy of the tested code.
 
 ## How to cite
 
