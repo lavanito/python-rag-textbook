@@ -2,7 +2,7 @@
 
 ## 14.1 The purpose of this chapter
 
-The purpose of this chapter is to show how an answer is checked before the user sees it. With this step, a question can be followed from start to finish in the demonstration version of the Governed RAG. The controlled vocabulary and the knowledge graph behind it are built in Chapter 16. A full-scale production version would have much more.
+The purpose of this chapter is to show how an answer is checked before the user sees it. With this step, a question can be followed from start to finish in the demonstration version of the Governed RAG. The controlled vocabulary and the knowledge graph behind it are explained in Chapter 16. A full-scale production version would extend the principles here (see the table in `data/at_full_scale.csv`).
 
 In plain RAG (retrieval-augmented generation), the language model's output is the answer, and it is not checked. Here, a reply has two parts:
 
@@ -16,9 +16,9 @@ The data quality rating is in the template part. Therefore, it cannot be changed
 | Template part | In code | Figures, comparisons, definition lines, corrections of a wrong assumption, source, edition, DQR, flags, escalation | A test fails before the code is used |
 | Explanation | By the language model | Reasons, with a passage cited for each sentence | It is tried once more, and then dropped |
 
-In Chapter 13 (on figures from the NNI model), the whole reply was written by the language model, from figures that were correct. There were still errors. In a data business, this is a task for **issue management**, which has four steps: diagnose, formulate options, resolve and track (DAMA International, 2017, pp. 484–486). We follow them here.
+In Chapter 13 (on figures from the NNI model), the whole reply was written by the language model, from figures that were correct. There were still errors. In a data business, this is a task for **issue management**, which has four steps: diagnose, formulate options, resolve and track (DAMA International, 2017, pp. 484–486). These steps are followed here.
 
-**Diagnose.** We cannot see inside a language model, but the replies suggest why the errors were made:
+**Diagnose.** It is not possible to see inside a language model, but the replies suggest why the errors were made:
 
 - **A wrong sign.** A change was calculated, although the instructions said not to.
 - **Two editions exchanged.** The user asked why the figures fell, and the reply agreed with the question instead of the figures.
@@ -28,7 +28,7 @@ All three have the same cause: an instruction in a prompt makes the correct outp
 
 **Formulate options.** Better instructions can help, but errors remain (13.4). Every reply could be read by an expert, but this is slow and costly. Or the language model can be given less to do, and its output checked in code.
 
-**Resolve.** We choose the last option. What can be decided with a rule, such as a change, a flag or an escalation, is written in code and tested before it is used. It is only as good as its rules, and one of ours was wrong (14.2.4). What is left is the explanation, which no rule can write. It is checked each time, before the user sees it. Some errors will still get through, but they cannot change a figure.
+**Resolve.** The last option is chosen here. What can be decided with a rule, such as a change, a flag or an escalation, is written in code and tested before it is used. It is only as good as its rules, and one of them was wrong (14.2.4). What is left is the explanation, which no rule can write. It is checked each time, before the user sees it. Some errors will still get through, but they cannot change a figure.
 
 **Track.** Every attempt and every failed check is recorded (Chapter 15, on token cost), so that the checks can be improved.
 
@@ -39,11 +39,16 @@ To remind the reader, a key feature of the Governed RAG is that the passages are
 
 These are **closed-world checks**: a statement that cannot be matched to the template part or to a passage is counted as false, even if it may be true. This is strict on purpose.
 
-A check can make two kinds of error. A **miss** is a wrong explanation that is shown. A **false alarm** is a correct explanation that is dropped. With a stricter check there are usually fewer misses and more false alarms (13.1 and the glossary, "False alarm"). Which is worse depends on the use case. In many business applications, a wrong answer with no sign that it may be wrong costs far more than no answer: it can lead to a wrong decision, while a question left unanswered takes an expert's time. This is why the checks here are strict. In other uses, such as a search through documents under investigation, what is not shown may be just as costly. A product team should decide this for each use.
+The errors made by a check can be categorised as follows:
+
+- A **miss** is a wrong explanation that is shown.
+- A **false alarm** is a correct explanation that is dropped.
+
+With a stricter check there are usually fewer misses and more false alarms (13.1 and the glossary, "False alarm"). Where to set the trade-off depends on the use case. In many business applications, a wrong answer with no sign that it may be wrong costs far more than no answer: it can lead to a wrong decision, while a question left unanswered takes an expert's time. This is why the checks here are strict. In other uses, such as a search through documents under investigation, what is not shown may be just as costly. A product team should decide this for each use.
 
 The rules in this chapter were decided by the author, from proposals and examples by the AI coding assistant.
 
-**What we found.** We tested this with 24 questions.
+**The main results.** The checks were tested with 24 questions.
 
 **The figures.** These are in the template part, the part of the reply that is written in code. For 19 of the 24 questions, the user got the figures in this way. The other five could not be answered with a figure from the data. An example is "Why do we adjust for depletion of natural resources in national account measures of output?" (question f-07).
 
@@ -53,9 +58,9 @@ So in this test, most users would get correct figures, but very few would get an
 
 **Would a larger language model help?** Probably, with the explanations. The one used here is small enough to run on a laptop, and many of its errors are simple ones, such as a missing citation. A larger one may follow the instructions better. This was not tested with the checks in this chapter.
 
-This led us to a wider question: if a language model is strong and has good data, are written rules still needed? Six large language models, each from a different company, were asked five times how much of the growth in Japan's real net national income per head from 2000 to 2023 is due to growth in real GDP per head. They all had the same data. In 10 of the 30 answers there was no figure, and in the other 20 it was between 14% and 151%. With our written rules, it was about 223% in 29 of the 30. The rules did not help everywhere: on two other questions, the answers were no closer to each other. The results are in `data/outcome_test/round-3/RESULTS.md`.
+This led to a wider question: if a language model is very capable and has good data, are written rules still needed? Six large language models, each from a different company, were asked five times how much of the growth in Japan's real net national income per head from 2000 to 2023 is due to growth in real GDP per head. They all had the same data. In 10 of the 30 answers there was no figure, and in the other 20 it was between 14% and 151%. With the author's written rules, it was about 223% in 29 of the 30. The rules did not help everywhere: on two other questions, the answers were no closer to each other. The results are in `data/outcome_test/round-3/RESULTS.md`.
 
-The reason is that without agreement on a rule, more than one answer can be valid, and a better language model cannot settle which one to use. So a larger language model may write a better explanation, but the rules are still needed.
+The reason is that, without agreement on a rule, more than one answer can be valid, and a better language model cannot settle which one to use. So a larger language model may write a better explanation, but the rules are still needed.
 
 The main sections of this chapter are:
 
@@ -82,11 +87,11 @@ The template part always comes first, and it cannot be changed by the language m
 6. **What the measures mean:** a definition line for each measure.
 7. **Escalation:** shown only if the question is passed to an analyst.
 
-**Definition lines.** A user may read a correct figure and still misunderstand it. Therefore, each measure has a short text, approved by the author, on what it means and, for all but one, what it leaves out. The ids of the passages with the definition follow, if the corpus has any. For example, for 12 of the 15 measures the user is told that they leave out "unpaid work at home, such as caring, cooking and cleaning, most of it done by women" (women do 76.2 per cent of the hours of unpaid care work; ILO 2018).
+**Definition lines.** A user may read a correct figure and still misunderstand it. Therefore, each measure has a short text, approved by the author, on what it means and, for all but one, what it leaves out. The ids of the passages with the definition follow (if the corpus has any). For example, for 12 of the 15 measures the user is told that they leave out "unpaid work at home, such as caring, cooking and cleaning, most of it done by women" (women do 76.2 per cent of the hours of unpaid care work; ILO 2018).
 
 **Edition.** The date of the edition is the date of the release that was used. It is not the date when the figure was last revised. A figure in the edition of October 2026 may not have changed for ten years.
 
-**Every figure has two dates:** the year it describes, and the edition it comes from. For example, India's GNI per head at PPP for 2016 is about 5,710 international dollars in the edition of March 2024, and about 5,570 in the edition of October 2026. Data stored with both dates are called **bitemporal**. Without the second date, we could not say what was known when a decision was made, or why an answer has changed.
+**Every figure has two dates:** the year it describes, and the edition it comes from. For example, India's GNI per head at PPP for 2016 is about 5,710 international dollars in the edition of March 2024, and about 5,570 in the edition of October 2026. Data stored with both dates are called **bitemporal**. Without the second date, it would not be possible to say what was known when a decision was made, or why an answer has changed.
 
 In the demonstration version, there are only two editions and one figure a year. In a full-scale production version, time is one of the most complex parts of the design:
 
@@ -98,7 +103,7 @@ In the demonstration version, there are only two editions and one figure a year.
 
 **How large is a change?**
 
-**The question.** A user wants to know if a change is large. If it is no larger than a usual revision, it may be only noise in the data. So each change is compared with past revisions.
+**The question.** A user wants to know if a change is large. If it is no larger than a usual revision, it may be only noise in the data. So each change is compared with past revisions to help give an answer.
 
 **The data.** Every figure in both editions was compared. There are 778 revisions, for five economies (the euro area is not in the older edition), and 506 of them are upward. A change below 0.005 is shown as 0.00, so it is not counted as a revision, and the reply says "unchanged".
 
@@ -121,7 +126,7 @@ In the demonstration version, there are only two editions and one figure a year.
 - "fallen behind" is compared with the comparisons between economies;
 - "fell" is compared with the changes over time and between editions.
 
-If they disagree, the reply opens with a **false-premise correction**. When only two editions can be compared, the user is also told that an earlier revision may have gone the other way, because the older of our two editions is from March 2024.
+If they disagree, the reply opens with a **false-premise correction**. When only two editions can be compared, the user is also told that an earlier revision may have gone the other way, because the older of the two editions is from March 2024.
 
 ### 14.2.2 Code
 
@@ -401,7 +406,7 @@ The table shows the second round.
 
 For example, one question was "What are the terms of trade?" (question q2-06). One sentence in the reply says that a manual on purchasing power parities does not define the terms of trade. This is true, and the passage supports it, but it does not help the reader. A citation check cannot find this kind of error, because it only compares a sentence with its passage.
 
-The table below shows the errors seen in the replies of Chapter 11, and what is done about each. As a reminder, a **gold passage** is a passage that states all or part of the expected answer to a question. The gold passages were chosen by a person for each question, so we can check if the search finds them (Chapter 10, on measuring how good a search is).
+The table below shows the errors seen in the replies of Chapter 11, and what is done about each. As a reminder, a **gold passage** is a passage that states all or part of the expected answer to a question. The gold passages were chosen by a person for each question, so that it is possible to check if the search finds them (Chapter 10, on measuring how good a search is).
 
 | Error | Example | What is done |
 | --- | --- | --- |
@@ -547,7 +552,7 @@ There is only one retry. Each further call would take more time and tokens (Chap
 
 A question is not escalated because a check has failed. Escalation is decided only by the escalation rule, from the data. Every attempt is recorded, so that the failures can be read later (Chapter 15).
 
-Why is the whole explanation dropped, and not only the sentence that failed? The other sentences often depend on it ("This method…"), and the user would not know that something had been cut.
+Why is the whole explanation dropped, and not only the sentence that fails? The other sentences often depend on that sentence ("This method…"), and the user does not know that something is missing.
 
 ### 14.6.2 Code
 
