@@ -1,4 +1,4 @@
-# Introduction — When the figures come from a calculation model
+# Introduction — Why do data businesses need a Governed RAG?
 
 The question that clients ask me most often about data products, by far, is "Where does this data come from?"
 
