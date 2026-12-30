@@ -511,14 +511,17 @@
    "approved": "2026-11-28"
   },
   {
-   "id": "demonstrator-note",
-   "term": "Demonstrator note",
-   "preferred_label": "Demonstrator note",
-   "alternative_labels": [],
+   "id": "demonstration-version-note",
+   "term": "Demonstration version note",
+   "preferred_label": "Demonstration version note",
+   "alternative_labels": [
+    "Demonstrator note"
+   ],
    "definition": "An italic line saying what this demonstration version lacks and what a full-scale production version would do. It stops readers taking the demonstration version for a production version.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
+    "Demonstration version note",
     "Demonstrator note"
    ],
    "written_by": "vertical domain expert",

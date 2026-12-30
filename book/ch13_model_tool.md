@@ -17,6 +17,8 @@ With one function, `call_model`, we ask the NNI model for one figure, and get it
 
 If a new figure is written in the reply, it is found by the number check (13.6). But the reply may be only "Economy A was the most stable, and economy B the least". It has no new figure, so the error is not found by the number check, or by the check on direction words in Chapter 14 (on checking answers). Yet the language model has still calculated an answer.
 
+This is maths in words. Direction words are another example. In "Economy A is catching up with economy B" there is no number, but the reader is told that a ratio has risen. If the language model got this wrong, no number would show it. The check on direction words is explained in Chapter 14.
+
 The most common statistics and rankings can be prepared in code. For the rest, there is a trade-off. If only the questions that are recognised are answered, there are fewer wrong answers, but some questions are refused that could have been answered. If more are answered, the opposite is true. In the Governed RAG, a product team can set this balance and tell the user what it is. It can also read the replies regularly, to find new cases.
 
 In the demonstration version, a user can type a question or choose one from the question bank. For a typed question, no text is written by a language model, so this error cannot occur. A question from the question bank may have a short explanation that was written earlier by the language model, and there it can.

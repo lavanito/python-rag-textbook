@@ -8,7 +8,7 @@ What this checks
     miscitation), the evidence code chooses, and the retry and fall-back.
     A stand-in replaces the language model, so no Ollama is needed.
 
-Chapter: 14. Decisions: the horizontal domain expert, 13 November 2026.
+Chapter: 14.
 """
 import csv
 from pathlib import Path
@@ -18,13 +18,13 @@ from nni_model import dqr
 
 from ragbook.ch01_python_basics import load_passages
 from ragbook.ch02_minimal_pipeline import load_corpus
-from ragbook.ch11_prompts import ANSWERS_800_FILE, load_answers
+from ragbook.ch11_prompts import ANSWERS_800_FILE, cited_ids, load_answers, sentences
 from ragbook.ch12_routing import load_last_years
 from ragbook.ch13_model_tool import MEASURES, PARAMETER_FILE, ToolResult, bank_model_questions
 from ragbook.ch14_answer_checks import (
     CODE_WORDS, DEMONSTRATOR_WITHHELD, EXPLAIN_SETTINGS, DIRECTION_WORDS, EXPLANATION_HEADING, NO_EXPLANATION,
     EARLIER_REVISION, SIZE_CUTS, WITHHELD, between, check_explanation, check_sentences, comparisons,
-    concepts_named, defining_passages, definition_line, direction, evidence_for, explain,
+    concepts_named, defining_passages, definition_line, direction, evidence_for, explain, fair_questions,
     invented_numbers, load_definitions, load_graph, load_judgements, locked_block, overlap,
     passed, premise_line, problems_in_words, recheck_passage_answers, reply_page, revision,
     support_agreement, words_found, explanation_sentences, size, size_note, sized)
@@ -106,7 +106,7 @@ def test_direction_counts_any_visible_change():
 
 def test_size_bands_are_equal_thirds_of_the_revisions():
     # The cuts are the 16.5th, 33rd, 67th and 83.5th percentiles of the
-    # non-zero revisions in data/series/revisions.csv (the horizontal domain expert, 16 November 2026).
+    # non-zero revisions in data/series/revisions.csv.
     rows = list(csv.DictReader(open(REPO / "data" / "series" / "revisions.csv", encoding="utf-8")))
     non_zero = sorted(float(r["revision"]) for r in rows if abs(float(r["revision"])) >= 0.005)
     counts = {"small": 0, "medium": 0, "large": 0}
@@ -116,6 +116,20 @@ def test_size_bands_are_equal_thirds_of_the_revisions():
         assert abs(count / len(non_zero) - 1 / 3) < 0.02
     assert SIZE_CUTS == sorted(SIZE_CUTS)
     assert size(-2.48) == "large" and size(0.3) == "small"
+
+
+def test_figures_on_revisions_in_14_2_1():
+    rows = list(csv.DictReader(open(REPO / "data" / "series" / "revisions.csv", encoding="utf-8")))
+    revised = [(r["measure"], r["economy"], float(r["revision"])) for r in rows if abs(float(r["revision"])) >= 0.005]
+    assert len(revised) == 778
+    assert sum(change > 0 for _, _, change in revised) == 506
+    assert len({economy for _, economy, _ in revised}) == 5
+
+    def share_large(measure):
+        sizes = [size(change) for name, _, change in revised if name == measure]
+        return round(100 * sizes.count("large") / len(sizes))
+    assert share_large("real_gdp_growth") == 4
+    assert share_large("real_nni_per_head_ppp") == 63
 
 
 def test_sized_wording_names_how_often():
@@ -190,6 +204,14 @@ def test_locked_block_for_q5_02_gives_the_size(bank, expected, definitions):
     assert "Figures (calculated from the data)" in locked["text"]
 
 
+def test_new_questions_on_a_near_measure_say_so(definitions):
+    questions = {q["id"]: q for q in fair_questions()}
+    assert {i for i, q in questions.items() if q.get("nearest")} == {"f-03", "f-04", "f-06"}
+    for i in ("f-03", "f-04", "f-06"):
+        locked = locked_block(questions[i]["question"], questions[i], load_last_years(), definitions)
+        assert locked["text"].startswith("The exact measure asked for is not in the data.")
+
+
 def test_ids_before_sentences_belong_to_the_sentence_after():
     # f-08 retry: every id before its sentence, and "i.e." inside a sentence.
     text = ("[sna08-2.144] By deducting the consumption of fixed capital from GNI, NNI is obtained. "
@@ -226,8 +248,12 @@ def test_direction_words_are_found():
 
 
 def test_known_misses_and_false_alarms_of_the_word_list():
-    # Misses: comparisons without the listed words (14.4 lists them).
+    # Misses: comparisons and rankings without the listed words (14.4.3 has them).
     assert words_found(DIRECTION_WORDS, "Income is more than in 2010 and above the trend.") == []
+    ranking = "The US ranks first and Japan last."
+    assert words_found(DIRECTION_WORDS, ranking) == [] and invented_numbers(ranking, "") == []
+    # "Reduces" is not in the list either (14.4.4).
+    assert words_found(DIRECTION_WORDS, "which reduces the estimated GDP per head") == []
     # False alarm: a negation still contains the word.
     assert words_found(DIRECTION_WORDS, "Neither fell.") == ["fell"]
 
@@ -283,6 +309,35 @@ def test_chapter_11_answers_rechecked_without_a_model(corpus):
     assert len(found) == 32
     assert any("esa10-11.2.7" in p for p in found["q2-31"])
     assert found["q2-10"] == []                  # every sentence cited and supported
+
+
+def test_citations_in_the_chapter_11_answers():
+    counts = []
+    for record in load_answers(ANSWERS_800_FILE):
+        pieces = sentences(record["answer"])
+        counts.append((sum(not cited_ids(piece) for piece in pieces), len(pieces)))
+    assert (sum(none for none, _ in counts), sum(total for _, total in counts)) == (122, 262)
+    assert sum(none == 0 for none, _ in counts) == 3
+
+
+def test_the_three_runs_are_as_printed_in_14_7_and_14_8():
+    folder = REPO / "data" / "answers"
+    shown = {}
+    for name in ("ch14_explanations", "ch14_explanations_review", "a5_explanations"):
+        records = load_answers(folder / f"{name}.jsonl")
+        assert len(records) == 24
+        table = {}
+        for fair in (False, True):
+            statuses = [r["status"] for r in records if r["id"].startswith("f-") == fair]
+            table[fair] = [statuses.count(s) for s in ("lookup", "passed", "passed on retry", "dropped")]
+        shown[name] = {r["id"] for r in records if r["status"].startswith("passed")
+                       and r["attempts"][-1]["reply"].strip() != NO_EXPLANATION}
+        if name == "ch14_explanations":
+            assert table == {False: [2, 2, 0, 10], True: [1, 4, 1, 4]}
+        if name == "ch14_explanations_review":
+            assert table == {False: [2, 3, 2, 7], True: [1, 5, 2, 2]}
+    assert shown == {"ch14_explanations": set(), "ch14_explanations_review": {"f-07", "f-08"},
+                     "a5_explanations": {"f-08", "f-09"}}
 
 
 def test_domain_experts_judgements_are_kept_and_scored(corpus):
