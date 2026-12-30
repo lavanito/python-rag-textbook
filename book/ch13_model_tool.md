@@ -195,6 +195,8 @@ For example, the rating for the question "Is productivity higher in India or Chi
 
 IND is India, and MoSPI is India's statistics ministry. The words after the colon in the brackets are Myers's term for the part of the dimension that is tested.
 
+A single rating is a simplification. One word next to a figure is easy to read, but data quality has many dimensions, and there is no correct way to add them up. How much each one counts is a judgement, and it depends on the purpose. Therefore, no average is taken here. The lowest rating is used, and the user is shown the dimension and the reason behind it. The user is not shown how the figure does on the other dimensions: it may be timely and complete, for example. In a full-scale production version, a rating could be shown for each dimension, so that users can make their own trade-offs.
+
 The language model is not used in any of these steps. The rules are in the repository of the NNI model: the checks in step 1 in `nni_model/contracts.py`, and the ratings in `nni_model/dqr.py`.
 
 ### 13.3.3 Code
@@ -588,6 +590,8 @@ The purpose of this section is to show what the user is told when a figure is no
 | nowcast | NNI is not yet published for the year. It is filled in: GNI for that year, times the last published ratio of NNI to GNI. | Lineage: the value is filled in, not measured | Medium |
 | break | The source or the base year of a series changes, such as India's GDP in 2022. | Consistency: the series changes over time | Low |
 | proxy | The figure is close to the one asked for, but not the same. | Accuracy: the measure is not the one in the question | Low |
+
+These three flags are enough for the demonstration version. In a full-scale production version there would be more, such as a flag for a provisional or an unusual value. One figure could then have several flags, for different dimensions.
 
 Users will always ask for figures that are not in the data. A plain "no" is better than a wrong figure, but a good analyst would do more. Therefore, there are three possible answers:
 
