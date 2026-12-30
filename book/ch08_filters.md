@@ -1,6 +1,6 @@
 # Chapter 8 — Filters: which passages may be used
 
-## 8.1 What this chapter builds
+## 8.1 The purpose of this chapter
 
 The purpose of this chapter is to show how to choose which passages may be used to answer a question. The choice is made before the search, with **filters**: rules by which some passages are kept and the others are withheld. A withheld passage is not searched, so it does not reach the language model. There are two filters: one for the licence of each passage, and one for the edition of the *System of National Accounts* (SNA).
 

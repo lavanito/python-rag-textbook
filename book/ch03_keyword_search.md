@@ -1,6 +1,6 @@
 # Chapter 3 — Keyword search: word counts, TF-IDF and BM25
 
-## 3.1 What this chapter builds
+## 3.1 The purpose of this chapter
 
 The purpose of this chapter is to show three better ways to score a passage by the words it shares with the question. In Chapter 2 (on a minimal RAG pipeline), passages were found by counting how many of the question's words they contain. Here that step is replaced with each of three scores in turn. Each is built by hand and measured on the same 32 questions.
 

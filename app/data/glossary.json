@@ -400,6 +400,22 @@
    "approved": "2026-11-29"
   },
   {
+   "id": "data-contract",
+   "term": "Data contract",
+   "preferred_label": "Data contract",
+   "alternative_labels": [],
+   "definition": "A written agreement between those who produce data and those who use them, on what the data must contain, such as the source, the units and the values that are allowed. Used so that data that do not meet it can be stopped before they are used.",
+   "in_this_book": "Each data series in the NNI model has one. If a series fails a test, it cannot be used until it is corrected (Chapter 13). A full-scale production version may also include the price, the level of service, support, and who is responsible.",
+   "cite": "",
+   "link_forms": [
+    "Data contract",
+    "data contracts"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-30"
+  },
+  {
    "id": "data-quality-dimension",
    "term": "Data quality dimension",
    "preferred_label": "Data quality dimension",
@@ -1673,7 +1689,7 @@
     "question class"
    ],
    "definition": "The kind of question, such as a lookup question, a definition question or a what-if question (scenario). It decides which route answers the question.",
-   "in_this_book": "One of Q1 to Q8, AMB (too vague to answer as asked) or OUT (outside what the demonstration version answers). For example, Q7 is a what-if question (scenario).",
+   "in_this_book": "One of Q1 to Q8, AMB (it can be read in more than one way) or OUT (outside what the demonstration version answers). For example, Q7 is a what-if question (scenario).",
    "cite": "",
    "link_forms": [
     "Question type",
@@ -1682,7 +1698,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-12-20"
+   "approved": "2026-12-29"
   },
   {
    "id": "rag-retrieval-augmented-generation",
@@ -1924,8 +1940,8 @@
    "alternative_labels": [
     "routing"
    ],
-   "definition": "The step, done with code, in which a question is given a class and a route before it is answered, so that each question goes the cheapest way that can answer it.",
-   "in_this_book": "",
+   "definition": "The step in which a question is given a question type and a route before it is answered, so that each question goes the cheapest way that can answer it.",
+   "in_this_book": "In the demonstration version, this is done with keyword rules in code.",
    "cite": "",
    "link_forms": [
     "Router",
@@ -1933,7 +1949,7 @@
    ],
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
-   "approved": "2026-11-28"
+   "approved": "2026-12-29"
   },
   {
    "id": "routing-accuracy",
@@ -2252,6 +2268,21 @@
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
    "approved": "2026-12-27"
+  },
+  {
+   "id": "tool",
+   "term": "Tool",
+   "preferred_label": "Tool",
+   "alternative_labels": [],
+   "definition": "A function that can be called by a program or by a language model, with fixed inputs and outputs. Used so that a figure is calculated in code, instead of being written by the language model.",
+   "in_this_book": "The function `call_model` in Chapter 13.",
+   "cite": "",
+   "link_forms": [
+    "Tool"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-30"
   },
   {
    "id": "top-concept",

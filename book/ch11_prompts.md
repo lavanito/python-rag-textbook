@@ -1,6 +1,6 @@
 # Chapter 11 — Prompts, context and language model settings
 
-## 11.1 What this chapter builds
+## 11.1 The purpose of this chapter
 
 The purpose of this chapter is to show how the passages, the instructions and the settings are chosen before a question is sent to the language model, and how the replies can be checked with simple counts. In Chapters 3 to 10, passages were found and the searches were measured. Here, the passages are used to answer the questions.
 

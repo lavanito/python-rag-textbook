@@ -63,7 +63,7 @@ CURRENT_TOTALS = [
     ("book/ch07_vector_store.md", r"the collection contains (\d+) passages", "passages"),
     ("book/ch08_filters.md", r"All (\d+) passages are kept", "passages"),
     ("book/ch08_filters.md", r"For commercial use, 41 of the (\d+) passages", "passages"),
-    ("book/ch12_routing.md", r"The bank: (\d+) questions", "bank questions"),
+    ("book/ch12_routing.md", r"The question bank: (\d+) questions", "bank questions"),
     ("book/ch05_hybrid_search.md", r"`entities\.csv` lists (\d+) entities", "entities"),
     ("book/ch05_hybrid_search.md", r"With (\d+) triples", "triples"),
     ("data/knowledge_graph/README.md", r"There are now (\d+) terms in the vocabulary", "vocabulary terms"),

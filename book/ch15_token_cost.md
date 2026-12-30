@@ -1,6 +1,6 @@
 # Chapter 15 — Monitoring token cost
 
-## 15.1 What this chapter builds
+## 15.1 The purpose of this chapter
 
 This chapter monitors token cost. Every call to a language model is paid for in tokens: on a hosted language model in money, on the laptop in time. So the chapter counts the tokens and seconds each answer uses, at each step and on each route.
 

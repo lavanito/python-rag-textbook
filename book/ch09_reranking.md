@@ -1,6 +1,6 @@
 # Chapter 9 — Reranking
 
-## 9.1 What this chapter builds
+## 9.1 The purpose of this chapter
 
 The purpose of this chapter is to show how the results of a search can be put in a better order, and how to test whether this is worth the extra time and cost. This is done with **reranking**. First, all the passages are ranked with a quick search, here the filtered hybrid search of Chapter 8 (on filters). Then the best few, called the **pool**, are sorted again with a slower and more careful **reranking model**. On the 32 definition questions, no clear improvement was found.
 

@@ -1,6 +1,6 @@
 # Chapter 4 — Embeddings and semantic search
 
-## 4.1 What this chapter builds
+## 4.1 The purpose of this chapter
 
 The purpose of this chapter is to show how a passage can be found when it has the same meaning as the question but uses different words. In Chapter 3 (on keyword search), passages were found by the words they share with the question. Here they are found by semantic search.
 

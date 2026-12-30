@@ -1,14 +1,5 @@
 file,term,found,replaced_by,decision
-book/ch12_routing.md,demonstrator,demonstrator,demonstration version,27 Dec
-book/ch12_routing.md,demonstrator,demonstrator,demonstration version,27 Dec
-book/ch12_routing.md,the system,the system,the Governed RAG,"9o, 16 Dec"
-book/ch12_routing.md,vague,Vague,a question that can be read in more than one way,"9o, 14 Dec"
-book/ch12_routing.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
-book/ch12_routing.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
-book/ch12_routing.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
-book/ch12_routing.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
-book/ch12_routing.md,vague,vague,a question that can be read in more than one way,"9o, 14 Dec"
-book/ch13_model_tool.md,demonstrator,demonstrator,demonstration version,27 Dec
+book/ch13_model_tool.md,a product,a product,a full-scale production version,27 Dec
 book/ch14_answer_checks.md,a product,A product,a full-scale production version,27 Dec
 book/ch14_answer_checks.md,a product,A product,a full-scale production version,27 Dec
 book/ch14_answer_checks.md,a product,A product,a full-scale production version,27 Dec
@@ -31,3 +22,4 @@ book/ch15_token_cost.md,demonstrator,demonstrator,demonstration version,27 Dec
 book/ch15_token_cost.md,demonstrator,demonstrator,demonstration version,27 Dec
 book/ch15_token_cost.md,the system,the system,the Governed RAG,"9o, 16 Dec"
 book/ch15_token_cost.md,the system,the system,the Governed RAG,"9o, 16 Dec"
+book/introduction.md,a product,A product,a full-scale production version,27 Dec

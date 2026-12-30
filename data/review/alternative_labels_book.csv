@@ -24,13 +24,15 @@ book/ch11_prompts.md,Irish,ireland,Ireland
 book/ch11_prompts.md,Irish,ireland,Ireland
 book/ch11_prompts.md,depletion,depletion,depletion of natural resources
 book/ch11_prompts.md,real GDI,real_gdi,real gross domestic income (SNA)
-book/ch12_routing.md,Japanese,japan,Japan
+book/ch12_routing.md,British,united_kingdom,United Kingdom
+book/ch12_routing.md,Irish,ireland,Ireland
+book/ch12_routing.md,economic growth,real_gdp_growth,growth in real GDP at constant local currency prices
 book/ch12_routing.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,GDP per hour worked,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
 book/ch13_model_tool.md,GDP per hour worked,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
-book/ch13_model_tool.md,GDP per hour worked,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
 book/ch13_model_tool.md,USA,united_states,United States
-book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
+book/ch13_model_tool.md,depletion,depletion,depletion of natural resources
+book/ch13_model_tool.md,depletion,depletion,depletion of natural resources
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
@@ -38,9 +40,14 @@ book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,estimated,flag_nowcast,nowcast
 book/ch13_model_tool.md,growth in real GDP,real_gdp_growth,growth in real GDP at constant local currency prices
-book/ch13_model_tool.md,household consumption share,spending_components,GDP by spending component (stand-in: household consumption share)
+book/ch13_model_tool.md,income per head,gni_per_head_ppp,GNI per head at purchasing power parities
+book/ch13_model_tool.md,national income,gni,gross national income
+book/ch13_model_tool.md,output per hour,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
 book/ch13_model_tool.md,public services,hard_to_measure_services,hard-to-measure services output
+book/ch13_model_tool.md,real growth,real_gdp_growth,growth in real GDP at constant local currency prices
 book/ch14_answer_checks.md,depletion,depletion,depletion of natural resources
 book/ch14_answer_checks.md,depletion,depletion,depletion of natural resources
 book/front_matter.md,income per head,gni_per_head_ppp,GNI per head at purchasing power parities
 book/front_matter.md,real net national income per head,real_nni_per_head_ppp,real NNI per head at constant 2021 household-consumption PPPs
+book/introduction.md,growth in real GDP,real_gdp_growth,growth in real GDP at constant local currency prices
+book/introduction.md,residents,population,population for national accounts

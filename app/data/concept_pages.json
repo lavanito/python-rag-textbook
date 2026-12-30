@@ -54,7 +54,7 @@
    ],
    "book": [
     {
-     "section": "2.1 What this chapter builds",
+     "section": "2.1 The purpose of this chapter",
      "file": "ch02_minimal_pipeline.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch02_minimal_pipeline.md"
     },
@@ -141,7 +141,7 @@
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/front_matter.md"
     },
     {
-     "section": "14.1 What this chapter builds",
+     "section": "14.1 The purpose of this chapter",
      "file": "ch14_answer_checks.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch14_answer_checks.md"
     }
@@ -824,7 +824,7 @@
     {
      "term": "Question type",
      "definition": "The kind of question, such as a lookup question, a definition question or a what-if question (scenario). It decides which route answers the question.",
-     "in_this_book": "One of Q1 to Q8, AMB (too vague to answer as asked) or OUT (outside what the demonstration version answers). For example, Q7 is a what-if question (scenario)."
+     "in_this_book": "One of Q1 to Q8, AMB (it can be read in more than one way) or OUT (outside what the demonstration version answers). For example, Q7 is a what-if question (scenario)."
     }
    ],
    "example": {
@@ -848,7 +848,7 @@
    ],
    "book": [
     {
-     "section": "12.1 What this chapter builds",
+     "section": "12.1 The purpose of this chapter",
      "file": "ch12_routing.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch12_routing.md"
     }
@@ -1077,7 +1077,7 @@
    ],
    "book": [
     {
-     "section": "12.5.5 What an escalated question gets",
+     "section": "12.5.5 What the user sees when a question is escalated",
      "file": "ch12_routing.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch12_routing.md"
     },
@@ -1151,7 +1151,7 @@
    ],
    "book": [
     {
-     "section": "10.1 What this chapter builds",
+     "section": "10.1 The purpose of this chapter",
      "file": "ch10_evaluation.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch10_evaluation.md"
     },
@@ -1377,6 +1377,16 @@
      "in_this_build": "One figure for each measure, economy, year and edition; a series with a duplicate row is blocked by a test.",
      "at_full_scale": "The grain of each table stated, and tested on every load; a change of grain recorded as a new version.",
      "agreed": "2026-12-20"
+    },
+    {
+     "in_this_build": "13 data contracts, one for each data series: the source, the units, the economies and years required, and the range of values allowed.",
+     "at_full_scale": "A data contract agreed between each data producer and its users, which can also include the price, the level of service, support and the people responsible.",
+     "agreed": "2026-12-30"
+    },
+    {
+     "in_this_build": "One data quality rating for each figure: the lowest that applies, with the dimension and the reason behind it; three flags.",
+     "at_full_scale": "A rating for each data quality dimension, so that users can make their own trade-offs between them; more flags, such as for a provisional or an unusual value.",
+     "agreed": "2026-12-30"
     }
    ],
    "summary": [
@@ -1629,7 +1639,7 @@
    ],
    "book": [
     {
-     "section": "13.2 A tool's contract",
+     "section": "13.2 The tool contract",
      "file": "ch13_model_tool.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch13_model_tool.md"
     },
@@ -1737,7 +1747,7 @@
     {
      "term": "Question type",
      "definition": "The kind of question, such as a lookup question, a definition question or a what-if question (scenario). It decides which route answers the question.",
-     "in_this_book": "One of Q1 to Q8, AMB (too vague to answer as asked) or OUT (outside what the demonstration version answers). For example, Q7 is a what-if question (scenario)."
+     "in_this_book": "One of Q1 to Q8, AMB (it can be read in more than one way) or OUT (outside what the demonstration version answers). For example, Q7 is a what-if question (scenario)."
     },
     {
      "term": "NNI model",
@@ -1766,7 +1776,7 @@
    ],
    "book": [
     {
-     "section": "12.2 Classes and routes",
+     "section": "12.2 Question types and routes",
      "file": "ch12_routing.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch12_routing.md"
     }

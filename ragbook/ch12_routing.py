@@ -296,10 +296,9 @@ def route_bank_revised(questions, known_words, titles):
     return records
 
 
-# The reason a user is given for each rule that escalates. "Beyond the data"
-# and "economy not in the data" were added by the horizontal domain expert on 6 November 2026:
-# both are gaps in this data set (completeness), not questions the system
-# refuses on principle, so the message says what is missing and what the data contain.
+# The reason a user is given for each rule that escalates. The last three are
+# gaps in the data (completeness), so their messages say what is missing and
+# what the data include.
 ESCALATION_REASONS = {
     "forecast": "forecast",
     "policy advice": "policy advice",
@@ -345,8 +344,8 @@ def escalation_message(rule, titles):
 # 12.5.6  Third round: the ragged edge
 # ---------------------------------------------------------------------------
 
-# The last year of real NNI per head differs by economy and by WDI edition
-# (the horizontal domain expert, 6 November 2026). Written by tools/build_last_year.py from
+# The last year of real NNI per head differs by economy and by WDI edition.
+# Written by tools/build_last_year.py from
 # the nni-model code; a blank last year means the economy is not in that edition.
 LAST_YEAR_FILE = Path(__file__).parent.parent / "data" / "series" / "last_year.csv"
 

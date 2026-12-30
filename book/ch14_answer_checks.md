@@ -1,6 +1,6 @@
 # Chapter 14 — Checking answers
 
-## 14.1 What this chapter builds
+## 14.1 The purpose of this chapter
 
 Every reply now has two parts. Python functions produce the first part, the **template part** (called `locked_block` in the code), from the figures with fixed templates: the figures, the differences and directions between them, what each measure means and leaves out, the source, edition, DQR, flags and escalation. The template is a bit like a mathematical formula or a function. The language model's output is the second, the **explanation**, and the user who asked the question sees that explanation only if it passes every check in this chapter.
 

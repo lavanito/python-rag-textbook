@@ -43,7 +43,7 @@ def test_appendix_c_equals_the_rebuilt_file():
 
 def test_every_term_is_approved_written_and_checked():
     rows = glossary.load()
-    assert len(rows) == 157            # eight unused terms removed, three merged, six added at B3c (27 to 29 Dec 2026)
+    assert len(rows) == 159            # eight unused terms removed, three merged, eight added at B3c (27 to 30 Dec 2026)
     for row in rows:
         assert row["approved"], row["term"]
         assert row["written_by"] == "vertical domain expert", row["term"]

@@ -1,12 +1,13 @@
 """
-Chapter 13 — Calling the NNI model instead of writing numbers
+Chapter 13 — Calling figures from a calculation model instead of having the
+language model write them
 
 What this file does
     Calls the NNI model (github.com/lavanito/nni-model, installed from
     requirements.txt) as a tool. Each call names an economy, a year, a
     measure and a data edition; the reply gives the value with its unit,
-    source, edition, input flags and data quality rating (DQR). Code works
-    out every number and rating; a language model only reports them.
+    source, edition, flags and data quality rating (DQR). Every number and
+    rating is worked out in code, not by a language model.
 
 Inputs
     economy: a name ("United Kingdom") or a code ("GBR"); euro area members
@@ -20,7 +21,7 @@ Outputs
     message says what is missing and what the data contain.
 
 Used by
-    Chapter 14 (checking answers) and the demonstrator's route R2.
+    Chapter 14 (checking answers) and the demonstration version's route R2.
 
 Uses
     Chapter 1 (load_passages, split_into_words); Chapter 2 (MODEL,
@@ -293,13 +294,12 @@ def economy_code(economy):
     return None
 
 
-# S3 rates only the six economies. A euro area member is given the euro area's
-# rating: the members' statistical offices follow one standard, ESA 2010.
-# Assumption agreed by the horizontal domain expert, 6 November 2026.
+# Only the six economies have ratings of their own. A euro area member is given
+# the euro area's rating. This is an assumption: the members' statistical
+# offices follow one standard, ESA 2010.
 MEMBER_ASSUMPTION = ("Assumption: rated as the euro area, because its members "
                      "follow one standard (ESA 2010)")
-# One exception, from S3's statement per series: Ireland's GNI and NNI are Low
-# (the vertical domain expert, 21 November 2026; applied here 20 December 2026).
+# One exception: Ireland's GNI and NNI are rated Low.
 MEMBER_EXCEPTIONS = {("IRL", "gni_nni"): (dqr.LOW, dqr.why(
     "C-concept", "Agree with Real-world",
     "unadjusted Irish GNI includes multinational companies' profits; "
@@ -309,15 +309,15 @@ MEMBER_EXCEPTIONS = {("IRL", "gni_nni"): (dqr.LOW, dqr.why(
 def rating(measure, code, flags=(), chk=None):
     """The DQR band and the reason that set it.
 
-    A measure with more than one purpose takes the weakest rating. A proxy
-    is rated at most Low (the horizontal domain expert, 7 November 2026).
+    A measure with more than one purpose has the lowest of its ratings. A
+    proxy is rated at most Low.
     """
     rated_as = "EA21" if code in EURO_MEMBERS else code
     words = [flag.split(":")[0] for flag in flags]
     m = MEASURES[measure]
     results = [dqr.rate(purpose, rated_as, flags=words, chk=chk, inputs=inputs)
                for purpose, inputs in [(m["purpose"], m["inputs"])] + m.get("also", [])]
-    result = min(results, key=lambda r: r.band)          # weakest; first listed wins ties
+    result = min(results, key=lambda r: r.band)          # lowest; the first listed if equal
     band, reason = result.band, result.reason
     if "proxy" in m:
         band, reason = dqr.LOW, f"proxy, rated at most Low; also {reason}"
@@ -331,11 +331,11 @@ def rating(measure, code, flags=(), chk=None):
 
 
 # Rates (log points, per cent) get one more decimal place than levels:
-# High 2, Medium 1, Low "about" and 1 (the horizontal domain expert, 7 November 2026).
+# High 2, Medium 1, Low "about" and 1.
 RATE_DECIMALS = {dqr.HIGH: 2, dqr.MEDIUM: 1, dqr.LOW: 1}
 
 # A figure for one of the last two years in the latest edition is rated at most
-# Medium, population apart (Lavan, 20 December 2026). Two years is our choice.
+# Medium, except population. The author chose two years.
 RECENT_YEARS = (2024, 2025)
 RECENT_REASON = "recent year: later releases may revise it"
 
@@ -347,8 +347,7 @@ def is_rate(unit):
 
 def show(value, band, count=False, rate=False):
     """The value as the page shows it. Counts, such as population, have no
-    decimal places (the horizontal domain expert, 7 November 2026); rates have one more decimal
-    place than levels; other values follow the digits rule by band. A Low
+    decimal places; rates have one more decimal place than levels; other values follow the digits rule by band. A Low
     band always says "about".
 
     Example:
@@ -407,8 +406,7 @@ def real_nni_per_head_ppp(s, code, y, base=2021):
 
     In 2021: NNI in local currency / the 2021 household PPP / population.
     Other years: the 2021 level moved by the model's own real NNI per head,
-    so growth matches the decomposition exactly (method approved by the vertical domain expert,
-    7 November 2026).
+    so growth matches the decomposition exactly.
     """
     model = NNIDecomposition(s, code)
     at_base, now = model.levels(base), model.levels(y)
@@ -938,8 +936,7 @@ def plan_calls(parameters, last_years):
         if not years:
             continue
         for measure in measures:
-            # A span fetches every year in it (the horizontal domain expert, 7 November 2026). Growth in
-            # a year is growth from the year before, so for nni_growth a span
+            # A span fetches every year in it. Growth in a year is growth from the year before, so for nni_growth a span
             # from 2004 to 2024 is the growth of 2005 to 2024: 20 years.
             start = years[0] + 1 if measure in SPLITS else years[0]
             span = range(start, years[-1] + 1) if len(years) > 1 else years

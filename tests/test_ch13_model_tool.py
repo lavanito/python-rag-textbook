@@ -412,3 +412,61 @@ def test_every_series_passes_the_checks_when_the_data_are_loaded():
     assert len(contracts.CONTRACT_LIST) == 13
     assert contracts.blocked(contracts.check()) == []
     assert contracts.units_problems() == []
+
+
+# The figures and lists printed in the chapter.
+def test_the_figures_in_the_chapters_tables_are_those_of_the_code():
+    for economy, year, measure, edition, shown, band in [
+            ("GBR", 2024, "gni_per_head_ppp", "latest", "62220", "Medium"),
+            ("IND", 2022, "population", "latest", "1425423212", "Medium"),
+            ("JPN", 2024, "nni_growth", "latest", "1.1", "Medium"),
+            ("USA", 2023, "gdp_per_hour", "latest", "84", "Medium"),
+            ("EA21", 2023, "gdp_per_hour", "latest", "75", "Medium"),
+            ("USA", 2024, "real_gdp_growth", "latest", "2.8", "Medium"),
+            ("CHN", 2016, "gdp_per_head_ppp", "latest", "about 14157", "Low"),
+            ("CHN", 2016, "gdp_per_head_ppp", "archive", "about 13483", "Low"),
+            ("IRL", 2008, "gni", "latest", "about 238433636292", "Low"),
+            ("CHN", 2021, "average_hours", "latest", "about 2292", "Low"),
+            ("JPN", 2024, "real_nni_per_head_ppp", "latest", "31756", "Medium"),
+            ("USA", 2023, "real_nni_per_hour", "latest", "68", "Medium"),
+            ("GBR", 2023, "employment_rate", "latest", "about 49.0", "Low"),
+            ("GBR", 2025, "trend_gap", "latest", "about -23.3", "Low"),
+            ("IND", 2016, "gni_per_head_ppp", "latest", "about 5570", "Low"),
+            ("IND", 2016, "gni_per_head_ppp", "archive", "about 5710", "Low"),
+            ("IRL", 2024, "gni_per_head_ppp", "latest", "about 105767", "Low"),
+            ("EA21", 2024, "gni_per_head_ppp", "latest", "65935", "Medium")]:
+        reply = call_model(economy, year, measure, edition)
+        assert (reply.shown, reply.dqr_band) == (shown, band), (economy, year, measure)
+
+
+def test_the_seven_questions_the_rules_do_not_read_correctly():
+    records = score_parameters(model_questions(), EXPECTED, lambda q: read_with_rules(q["question"]))
+    wrong = {r["id"] for r in records if not r["all_right"]}
+    assert wrong == {"q5-02", "u-05", "u-14", "t-25", "q5-05", "q7-01", "t-02"}
+
+
+def test_the_language_models_errors_are_mostly_in_the_measure():
+    replies = {r["id"]: r for r in load_answers(PARAMETER_REPLIES)}
+    wrong = {i for i, row in EXPECTED.items()
+             if not all(fields_right(read_model_reply(replies[i]["reply"]), row).values())}
+    measure = {i for i in wrong
+               if not fields_right(read_model_reply(replies[i]["reply"]), EXPECTED[i])["measures"]}
+    assert (len(wrong), len(measure)) == (16, 13)
+    by_rules = score_parameters(model_questions(), EXPECTED, lambda q: read_with_rules(q["question"]))
+    assert {r["id"] for r in by_rules if not r["all_right"]} <= wrong    # its 12 are among the rules' 21
+
+
+def test_the_fourteen_errors_on_the_new_questions():
+    from ragbook.ch13_model_tool import NEW_QUESTION_FILE, SECOND_REPLIES
+    key = {row["id"]: row for row in load_passages(NEW_QUESTION_FILE)}
+    replies = {r["id"]: r for r in load_answers(SECOND_REPLIES) if r["version"] == "second"}
+    wrong = {int(i[2:]) for i, row in key.items()
+             if not all(fields_right(read_model_reply(replies[i]["reply"]), row).values())}
+    assert wrong == {1, 2, 3, 4, 9, 18, 6, 13, 14, 16, 5, 7, 8, 20}
+
+
+def test_eight_saved_replies_end_with_the_escalation():
+    from ragbook.ch13_model_tool import REPLIES_FILE
+    ended = [r for r in load_answers(REPLIES_FILE) if "Passed to an analyst" in r["reply"]]
+    assert len(ended) == 8
+    assert sum(not r["facts"]["escalate"] for r in ended) == 7

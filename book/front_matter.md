@@ -123,6 +123,7 @@ This is who does what in a full-scale production version.
 | Write and test the code | AI coding assistant (and the software team) |
 | Direct and review the code | Horizontal domain expert |
 | Collect questions from users for the question bank | Horizontal domain expert |
+| Say what the figures are used for, and what is good enough | Users and the product team |
 | Write the fair-test questions | Vertical domain expert |
 | Judge whether a cited sentence is supported | Vertical domain expert |
 | Score routing, retrieval and checks | Horizontal domain expert |
@@ -154,7 +155,7 @@ Fine-tuning is not used in this book, the demonstration version or the full-scal
 
 Every chapter has the same sections.
 
-1. **N.1 What this chapter builds** — one paragraph: what the reader will have at the end, the code file it produces, and the earlier chapters it uses.
+1. **N.1 The purpose of this chapter** — one paragraph: what the reader will have at the end, the code file it produces, and the earlier chapters it uses.
 2. **N.2, N.3 … one section per idea**, each in three parts:
     1. **Principles** — the idea in plain words, with any formula, before any code.
     2. **Code** — the file name and function name above a code block copied from the tested file.
@@ -172,7 +173,7 @@ Every chapter has the same sections.
 
 ## Contents
 
-Fifteen chapters in four parts, then two appendices.
+An [introduction](introduction.md), fifteen chapters in four parts, then two appendices.
 
 | Ch. | Title | Part | Code file |
 | --- | --- | --- | --- |
@@ -188,7 +189,7 @@ Fifteen chapters in four parts, then two appendices.
 | 10 | [Measuring how good a search is](ch10_evaluation.md) | Measuring retrieval | `ch10_evaluation.py` |
 | 11 | [Prompts, context and language model settings](ch11_prompts.md) | Generating answers | `ch11_prompts.py` |
 | 12 | [Routing questions](ch12_routing.md) | Generating answers | `ch12_routing.py` |
-| 13 | [Calling the NNI model instead of writing numbers](ch13_model_tool.md) | Generating answers | `ch13_model_tool.py` |
+| 13 | [Calling figures from a calculation model instead of having the language model write them](ch13_model_tool.md) | Generating answers | `ch13_model_tool.py` |
 | 14 | [Checking answers](ch14_answer_checks.md) | Generating answers | `ch14_answer_checks.py` |
 | 15 | [Monitoring token cost](ch15_token_cost.md) | Generating answers | `ch15_token_cost.py` |
 | Appendix | [From controlled vocabulary to knowledge graph including vector database retrieval](appA_knowledge_graph.md) | Appendix | `appA_competency_questions.py`, `appA_weaviate.py` |

@@ -32,6 +32,7 @@ def test_economies_are_whole_words():
     assert economies_named("Is China catching up with the United States?") == ["United States", "China"]
     assert economies_named("Can US and euro area growth be compared?") == ["United States", "euro area"]
     assert economies_named("Why is this so, because of prices?") == []
+    assert economies_named("What is GDP in Indiana?") == []
 
 
 def test_refusals_come_first():
@@ -312,3 +313,81 @@ def test_fourth_round_scores():
     assert (t01["found_route"], t01["route"]) == ("escalate", "R4")   # label kept; see 12.5.7
     assert score(load_passages(QUESTION_FILE.parent / "routing_test_6_november.jsonl")) == 12
     assert score(load_passages(QUESTION_FILE.parent / "ch14_fair_test.jsonl")) == 10
+
+
+def saved_test_replies():
+    import pytest
+    if not ROUTER_FILE.exists():
+        pytest.skip("no saved router replies yet")
+    from ragbook.ch11_prompts import load_answers
+    return [r for r in load_answers(ROUTER_FILE) if r["test_set"] == "test"]
+
+
+def is_correct(record):
+    return record["class_right"] and record["route_right"]
+
+
+def test_the_two_routers_compared():
+    # The counts in 12.4.4: too few questions to show that the rules are better.
+    from ragbook.ch10_evaluation import sign_test
+    model = saved_test_replies()
+    rules = {r["id"]: r for r in route_bank(load_passages(TEST_FILE), WORDS, TITLES)}
+    only_rules = [r["id"] for r in model if is_correct(rules[r["id"]]) and not is_correct(r)]
+    only_model = [r["id"] for r in model if is_correct(r) and not is_correct(rules[r["id"]])]
+    both = [r["id"] for r in model if is_correct(r) and is_correct(rules[r["id"]])]
+    assert (len(both), len(only_rules), len(only_model)) == (9, 10, 6)
+    assert round(sign_test(10, 6), 2) == 0.45
+    escalated = [r for r in model if r["found_route"] == "escalate"]
+    assert (len(escalated), sum(r["route"] != "escalate" for r in escalated)) == (7, 4)
+    assert sum(r["route"] != "escalate" and r["class"] == "Q2" for r in escalated) == 2
+    assert sum(r["class"] == "Q2" and r["found_class"] == "Q3" for r in model) == 3
+    out = [r for r in model if r["class"] == "OUT"]
+    assert (len(out), sum(r["found_route"] == "escalate" for r in out)) == (5, 3)
+    assert sum(rules[r["id"]]["found_route"] == "escalate" for r in out) == 1
+
+
+def test_the_two_methods_on_the_second_set():
+    # The counts in 12.4.4, and the example of a side effect in 12.5.4.
+    import pytest
+    from ragbook.ch12_routing import SECOND_ROUTER_FILE, SECOND_TEST_FILE
+    if not SECOND_ROUTER_FILE.exists():
+        pytest.skip("no saved replies for the second test set yet")
+    from ragbook.ch11_prompts import load_answers
+    second = load_passages(SECOND_TEST_FILE)
+    assert sum(q["class"] == "Q2" for q in second) == 5
+    rules = {r["id"]: is_correct(r) for r in route_bank(second, WORDS, TITLES)}
+    model = {r["id"]: is_correct(r) for r in load_answers(SECOND_ROUTER_FILE)}
+    assert [i for i in rules if rules[i] and model[i]] == ["u-01", "u-08", "u-11", "u-12"]
+    assert [i for i in rules if rules[i] and not model[i]] == ["u-09", "u-15"]
+    assert [i for i in rules if model[i] and not rules[i]] == ["u-02", "u-07"]
+    assert sum(not rules[i] and not model[i] for i in rules) == 8
+    revised = {r["id"]: r for r in route_bank_revised(second, WORDS, TITLES)}
+    assert (revised["u-01"]["found_class"], revised["u-01"]["rule"]) == ("Q7", "scenario (if ... had)")
+
+
+def test_other_counts_for_the_combined_router():
+    # The counts in 12.5.3.
+    model = saved_test_replies()
+    rules = route_bank(load_passages(TEST_FILE), WORDS, TITLES)
+    default = [r for r in rules if r["rule"] == "definition (default)"]
+    assert (len(default), sum(is_correct(r) for r in default)) == (17, 12)
+    combined = combine(rules, model)
+    assert sum(is_correct(a) and not is_correct(b) for a, b in zip(rules, combined)) == 7
+    assert sum(is_correct(b) and not is_correct(a) for a, b in zip(rules, combined)) == 4
+    # The language model's route is used for any question if its reply is OUT: 20 of 32.
+    replies = {r["id"]: r for r in model}
+    chosen = [replies[r["id"]] if replies[r["id"]]["found_class"] == "OUT" else r for r in rules]
+    assert sum(is_correct(r) for r in chosen) == 20
+
+
+def test_known_faults():
+    # Two faults described in 12.5.4 and 12.5.7. If one is corrected, change the text too.
+    from ragbook.ch12_routing import load_economies, route_question_graph
+    economies = load_economies()
+
+    def graph_route(question):
+        return route_question_graph(question, WORDS, TITLES, LAST_YEARS, economies)[:2]
+
+    assert graph_route("What was GDP in Chile in 2020?") == ("Q2", "R4")
+    assert graph_route("What was Japan's GNI per head in 2019?") == ("Q1", "R2")
+    assert graph_route("What was Japan\u2019s GNI per head in 2019?") == ("Q2", "R4")
