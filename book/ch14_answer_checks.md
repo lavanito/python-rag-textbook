@@ -2,7 +2,7 @@
 
 ## 14.1 The purpose of this chapter
 
-The purpose of this chapter is to show how an answer is checked before the user sees it. With this step, a question can be followed from start to finish in the demonstration version of the Governed RAG. The controlled vocabulary and the knowledge graph behind it are explained in Chapter 16. A full-scale production version would extend the principles here (see the table in `data/at_full_scale.csv`).
+The purpose of this chapter is to show how an answer is checked before the user sees it. With this step, a question can be followed from start to finish in the demonstration version of the Governed RAG. The controlled vocabulary and the knowledge graph behind it are explained in Chapter 16. A full-scale production version would extend the principles here (see the tables in Chapter 17).
 
 In plain RAG (retrieval-augmented generation), the language model's output is the answer, and it is not checked. Here, a reply has two parts:
 

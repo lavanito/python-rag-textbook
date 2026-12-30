@@ -60,6 +60,8 @@ def blocks_missing_from_code(book_folder, code_folder):
     several = set(book_folder.glob(SEVERAL_FILES))
     for chapter_file in sorted(set(book_folder.glob("ch*.md")) - several):
         code_file = code_folder / (chapter_file.stem + ".py")
+        if not code_file.exists() and not python_blocks(chapter_file.read_text(encoding="utf-8")):
+            continue                              # Chapter 17 has no code
         if not code_file.exists():
             problems.append(f"{chapter_file.name}: no code file {code_file.name}")
             continue

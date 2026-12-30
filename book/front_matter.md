@@ -165,7 +165,7 @@ Every chapter has the same sections.
 
 **Numbering.** Sections are numbered chapter.section.part, for example 3.2.1. Cross-references use those numbers: "see 4.3.2".
 
-**Code files.** One file per chapter, named by chapter: `ch03_keyword_search.py`. Chapter 16 has two, because one of them can be used only with a separate database server.
+**Code files.** One file per chapter, named by chapter: `ch03_keyword_search.py`. Chapter 16 has two, because one of them can be used only with a separate database server. Chapter 17 has none.
 
 **Code reuse runs forward only.** A chapter's file may import functions from earlier chapters, never from later ones. Chapter 5 may use Chapter 3's `bm25_rank`; Chapter 3 never uses anything from Chapter 5. A test in the repository checks every import and fails if the rule is broken. For this reason, it is easiest to read them in order.
 
@@ -173,7 +173,7 @@ Every chapter has the same sections.
 
 ## Contents
 
-An [introduction](introduction.md), sixteen chapters in five parts, then the glossary.
+An [introduction](introduction.md), seventeen chapters in six parts, then the glossary.
 
 | Ch. | Title | Part | Code file |
 | --- | --- | --- | --- |
@@ -192,7 +192,8 @@ An [introduction](introduction.md), sixteen chapters in five parts, then the glo
 | 13 | [Calling figures from a calculation model instead of having the language model write them](ch13_model_tool.md) | Generating answers | `ch13_model_tool.py` |
 | 14 | [Checking answers](ch14_answer_checks.md) | Generating answers | `ch14_answer_checks.py` |
 | 15 | [Monitoring token cost](ch15_token_cost.md) | Generating answers | `ch15_token_cost.py` |
-| 16 | [The controlled vocabulary and the knowledge graph](ch16_knowledge_graph.md) | Knowledge graph | `ch16_competency_questions.py`, `ch16_weaviate.py` |
+| 16 | [The controlled vocabulary and the knowledge graph](ch16_knowledge_graph.md) | The ontology | `ch16_competency_questions.py`, `ch16_weaviate.py` |
+| 17 | [From the demonstration version to a full-scale production version](ch17_full_scale.md) | Full scale | — |
 | Glossary | [Glossary](appB_glossary.md) | Glossary | — |
 
 

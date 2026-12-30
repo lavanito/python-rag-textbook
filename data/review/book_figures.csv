@@ -2646,6 +2646,7 @@ book/ch14_answer_checks.md,14.1,prose,0,14.8,2
 book/ch14_answer_checks.md,14.1,prose,0,15,2
 book/ch14_answer_checks.md,14.1,prose,0,151%,1
 book/ch14_answer_checks.md,14.1,prose,0,16,1
+book/ch14_answer_checks.md,14.1,prose,0,17,1
 book/ch14_answer_checks.md,14.1,prose,0,19,1
 book/ch14_answer_checks.md,14.1,prose,0,2,2
 book/ch14_answer_checks.md,14.1,prose,0,20,1
@@ -3402,6 +3403,23 @@ book/ch16_knowledge_graph.md,16.9.2,table 1,16,250,1
 book/ch16_knowledge_graph.md,16.9.2,table 1,17,10,1
 book/ch16_knowledge_graph.md,16.9.3,prose,0,1.1,3
 book/ch16_knowledge_graph.md,16.9.3,prose,0,2026,1
+book/ch17_full_scale.md,17.1,prose,0,1,1
+book/ch17_full_scale.md,17.1,prose,0,12,1
+book/ch17_full_scale.md,17.1,prose,0,13,2
+book/ch17_full_scale.md,17.1,prose,0,14,1
+book/ch17_full_scale.md,17.1,prose,0,15,1
+book/ch17_full_scale.md,17.1,prose,0,16,1
+book/ch17_full_scale.md,17.1,prose,0,2,1
+book/ch17_full_scale.md,17.1,prose,0,3,1
+book/ch17_full_scale.md,17.1,prose,0,4,1
+book/ch17_full_scale.md,17.2,table 1,1,18,1
+book/ch17_full_scale.md,17.2,table 1,2,13,1
+book/ch17_full_scale.md,17.4,table 1,1,68,1
+book/ch17_full_scale.md,17.4,table 1,2,136,1
+book/ch17_full_scale.md,17.5,table 1,1,57,1
+book/ch17_full_scale.md,17.5,table 1,2,10,1
+book/ch17_full_scale.md,17.6,table 1,1,56,1
+book/ch17_full_scale.md,17.6,table 1,2,56,1
 book/front_matter.md,About this book,prose,0,13,1
 book/front_matter.md,About this book,prose,0,2026,1
 book/front_matter.md,About this book,prose,0,57,1
@@ -3409,6 +3427,7 @@ book/front_matter.md,About this book,prose,0,8,1
 book/front_matter.md,"Building, maintaining and monitoring the Governed RAG",prose,0,15,1
 book/front_matter.md,Chapter template,prose,0,1,2
 book/front_matter.md,Chapter template,prose,0,16,1
+book/front_matter.md,Chapter template,prose,0,17,1
 book/front_matter.md,Chapter template,prose,0,2,2
 book/front_matter.md,Chapter template,prose,0,3,4
 book/front_matter.md,Chapter template,prose,0,3.2.1,1
@@ -3431,6 +3450,7 @@ book/front_matter.md,Contents,table 1,13,13,1
 book/front_matter.md,Contents,table 1,14,14,1
 book/front_matter.md,Contents,table 1,15,15,1
 book/front_matter.md,Contents,table 1,16,16,1
+book/front_matter.md,Contents,table 1,17,17,1
 book/front_matter.md,Every figure has its lineage,prose,0,15,1
 book/front_matter.md,Four ways to answer a question,prose,0,2024,1
 book/front_matter.md,Governed RAG,table 1,1,12,1
