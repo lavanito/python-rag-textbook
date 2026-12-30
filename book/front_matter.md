@@ -123,6 +123,7 @@ This is who does what in a full-scale production version.
 | Write and test the code | AI coding assistant (and the software team) |
 | Direct and review the code | Horizontal domain expert |
 | Collect questions from users for the question bank | Horizontal domain expert |
+| Say what the figures are used for, and what is good enough | Users and the product team |
 | Write the fair-test questions | Vertical domain expert |
 | Judge whether a cited sentence is supported | Vertical domain expert |
 | Score routing, retrieval and checks | Horizontal domain expert |
