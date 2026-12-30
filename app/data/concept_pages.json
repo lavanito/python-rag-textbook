@@ -1377,6 +1377,11 @@
      "in_this_build": "One figure for each measure, economy, year and edition; a series with a duplicate row is blocked by a test.",
      "at_full_scale": "The grain of each table stated, and tested on every load; a change of grain recorded as a new version.",
      "agreed": "2026-12-20"
+    },
+    {
+     "in_this_build": "13 data contracts, one for each data series: the source, the units, the economies and years required, and the range of values allowed.",
+     "at_full_scale": "A data contract agreed between each data producer and its users, which can also include the price, the level of service, support and the people responsible.",
+     "agreed": "2026-12-30"
     }
    ],
    "summary": [
@@ -1629,7 +1634,7 @@
    ],
    "book": [
     {
-     "section": "13.2 A tool's contract",
+     "section": "13.2 The tool contract",
      "file": "ch13_model_tool.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch13_model_tool.md"
     },

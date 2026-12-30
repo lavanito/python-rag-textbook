@@ -146,6 +146,10 @@
     {
      "in_this_build": "One figure for each measure, economy, year and edition; a series with a duplicate row is blocked by a test.",
      "at_full_scale": "The grain of each table stated, and tested on every load; a change of grain recorded as a new version."
+    },
+    {
+     "in_this_build": "13 data contracts, one for each data series: the source, the units, the economies and years required, and the range of values allowed.",
+     "at_full_scale": "A data contract agreed between each data producer and its users, which can also include the price, the level of service, support and the people responsible."
     }
    ],
    "approved": "2026-11-24"

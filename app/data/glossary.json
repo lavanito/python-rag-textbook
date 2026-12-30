@@ -400,6 +400,22 @@
    "approved": "2026-11-29"
   },
   {
+   "id": "data-contract",
+   "term": "Data contract",
+   "preferred_label": "Data contract",
+   "alternative_labels": [],
+   "definition": "A written agreement between those who produce data and those who use them, on what the data must contain, such as the source, the units and the values that are allowed. Used so that data that do not meet it can be stopped before they are used.",
+   "in_this_book": "Each data series in the NNI model has one. If a series fails a test, it cannot be used until it is corrected (Chapter 13). A full-scale production version may also include the price, the level of service, support, and who is responsible.",
+   "cite": "",
+   "link_forms": [
+    "Data contract",
+    "data contracts"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-30"
+  },
+  {
    "id": "data-quality-dimension",
    "term": "Data quality dimension",
    "preferred_label": "Data quality dimension",
@@ -2252,6 +2268,21 @@
    "written_by": "vertical domain expert",
    "checked_by": "horizontal domain expert",
    "approved": "2026-12-27"
+  },
+  {
+   "id": "tool",
+   "term": "Tool",
+   "preferred_label": "Tool",
+   "alternative_labels": [],
+   "definition": "A function that can be called by a program or by a language model, with fixed inputs and outputs. Used so that a figure is calculated in code, instead of being written by the language model.",
+   "in_this_book": "The function `call_model` in Chapter 13.",
+   "cite": "",
+   "link_forms": [
+    "Tool"
+   ],
+   "written_by": "vertical domain expert",
+   "checked_by": "horizontal domain expert",
+   "approved": "2026-12-30"
   },
   {
    "id": "top-concept",

@@ -188,7 +188,7 @@ Fifteen chapters in four parts, then two appendices.
 | 10 | [Measuring how good a search is](ch10_evaluation.md) | Measuring retrieval | `ch10_evaluation.py` |
 | 11 | [Prompts, context and language model settings](ch11_prompts.md) | Generating answers | `ch11_prompts.py` |
 | 12 | [Routing questions](ch12_routing.md) | Generating answers | `ch12_routing.py` |
-| 13 | [Calling the NNI model instead of writing numbers](ch13_model_tool.md) | Generating answers | `ch13_model_tool.py` |
+| 13 | [Calling figures from a calculation model instead of having the language model write them](ch13_model_tool.md) | Generating answers | `ch13_model_tool.py` |
 | 14 | [Checking answers](ch14_answer_checks.md) | Generating answers | `ch14_answer_checks.py` |
 | 15 | [Monitoring token cost](ch15_token_cost.md) | Generating answers | `ch15_token_cost.py` |
 | Appendix | [From controlled vocabulary to knowledge graph including vector database retrieval](appA_knowledge_graph.md) | Appendix | `appA_competency_questions.py`, `appA_weaviate.py` |

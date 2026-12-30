@@ -87,7 +87,8 @@ MEANS_AS_ACTOR = re.compile(
     r"(?:then |also |only |never |must |can |cannot |should |will |does not |did not )?(" + ACTION_VERBS + r")\b",
     re.I)
 # Matches where the subject is something else.
-NOT_AN_ACTOR = ["steps that call the language model use tokens"]
+NOT_AN_ACTOR = ["steps that call the language model use tokens",
+                "instead of having the language model write them"]     # the title of Chapter 13
 PAGE_TEXT_FILES = ["method_and_caveats", "coverage_grid", "change_log", "faq", "lessons", "at_full_scale",
                    "sources", "walkthrough", "glossary", "use_cases", "pilot_checklist", "limits"]
 

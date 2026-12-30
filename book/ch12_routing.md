@@ -55,7 +55,7 @@ The table shows the nine routes, and what each costs in the use of a language mo
 
 This is only the cost of the language model. But an escalated question also requires a person's attention: in a full-scale production version, it is sent to a vertical domain expert.
 
-In the demonstration version, when a question is about changing an input (route R5), the inputs are read using code. The agent loop (route R6) is not built. Cached answers (route R3) are used only for answers that were built in advance, so no question is labelled R3.
+In the demonstration version, when a question is about changing an input (route R5), the inputs are read using code. The change itself is not calculated, so the reply gives no figure for it. In a full-scale production version, a what-if question would open a separate window, where the user sets the inputs and names the scenario (see the Introduction). The agent loop (route R6) is not built. Cached answers (route R3) are used only for answers that were built in advance, so no question is labelled R3.
 
 In some products, search results are shown without a written answer ("discovery without generation"). This is the same as finding passages (route R4), but without the last step. It is not the same as copying a title from a list (route R1), because search results are ranked, and the ranking can be wrong.
 
