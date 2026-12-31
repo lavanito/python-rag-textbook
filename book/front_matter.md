@@ -13,7 +13,7 @@ The purpose of this book is to demonstrate how I implemented retrieval-augmented
 - a corpus of 57 short passages on GDP statistics, quoted from published manuals and statistical offices, each with its paragraph reference;
 - a controlled vocabulary of 65 terms and a knowledge graph, built with an ontology pipeline (Chapter 16);
 - a bank of test questions, each with the passages that should answer it;
-- a Python model that splits growth in real net national income per head into five parts (the NNI decomposition), used from Chapter 13. It is documented in [the data product](data_product.md).
+- a Python model that splits growth in real net national income per head into five parts (the NNI decomposition), used from Chapter 13. It is documented in [the part on the data product](data_product.md).
 
 The same corpus, questions and NNI model are used in the demonstration version, a page that opens in a browser (`app/index.html` in the repository).
 
