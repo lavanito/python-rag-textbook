@@ -147,7 +147,7 @@ Some will see this choice as controversial. It is likely to fundamentally change
 
 ## Lessons for a production version
 
-What worked and what a production version needs are listed once, at the end of Chapter 15 (15.7), and on the demonstration version's page.
+What the demonstration version was useful for is at the end of Chapter 14 (14.8.4). How to move to a full-scale production version, step by step, is at the end of Chapter 17 (17.8).
 
 Fine-tuning is not used in this book, the demonstration version or the full-scale production version. My view is that it could suit a narrow task, such as the router of Chapter 12. It would not suit the answer step, because what a language model was trained on cannot be cited or checked against the licence filter.
 

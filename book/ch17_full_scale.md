@@ -11,7 +11,7 @@ The book began with a question that clients often ask about data products: "Wher
 3. **The quality of the data is explained.** Each rating has a dimension and a reason (Chapter 13).
 4. **The expert's knowledge is written down.** The agreed terms, the ontology and the facts are in files that people can read, and each step is tested (Chapter 16).
 
-These principles do not depend on the size of the business or on the subject. What changes at full scale is the amount of data, the technology and the number of people. The tables below compare the two versions, one subject at a time.
+These principles do not depend on the size of the business or on the subject. What changes at full scale is the amount of data, the technology and the number of people. The tables below compare the two versions, one subject at a time. The last section (17.8) shows an order in which to move from one to the other.
 
 ## 17.2 The figures
 
@@ -76,3 +76,17 @@ Each explanation is checked and each step is recorded in both versions. At full 
 | --- | --- |
 | Explanations checked by word overlap; an explanation that fails the checks is dropped. | The false-alarm rate and the miss rate of each check measured; dropped explanations read by the vertical domain expert, by rule or by sample, who corrects each one read or records the fault. |
 | Tokens and seconds for each route, from saved runs. | A trace of every question, and a limit on tokens and time for each route. |
+
+## 17.8 How to move to full scale
+
+The tables show what is different at full scale. This table shows an order in which to do it, and the finding behind each step.
+
+| Step | What was found here | What to do | Ready for the next step when |
+| --- | --- | --- | --- |
+| 1. Start with one subject and real questions | Only 32 of 78 new questions were read fully correctly (15.6.2) | Collect users' questions, and agree with users what is good enough | The questions cover what users ask most |
+| 2. Write the terms down | The measure was the part most often read wrongly: it was correct for 39 of the 78 questions | Add the users' words to the controlled vocabulary (Chapter 16) | A fair score meets the agreed level |
+| 3. Connect the calculation model | Figures from code can be tested and traced (Chapter 13) | Agree data contracts and ratings with the data producers | Each figure has a source, an edition and a rating |
+| 4. Improve the explanations | Only 2 of 21 explanations gave reasons and were shown (14.8.3) | Try a larger language model, add a check that the explanation answers the question, and have an expert read a sample | The share of wrong explanations is below the agreed limit |
+| 5. Monitor, then add the next subject | The cost of each route is known (15.2.4) | Set limits on tokens and time, and monitor data quality first (15.5.4) | The results are stable |
+
+Each step is useful by itself. A business can stop after step 3 and already have figures that a client can trace.

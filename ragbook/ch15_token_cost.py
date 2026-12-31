@@ -3,8 +3,8 @@ Chapter 15 — Monitoring token cost
 
 What this file does
     Counts the tokens and seconds each answer uses, at each step and on
-    each route. Every call to a language model is paid for in tokens: on a
-    hosted model in money, on the laptop in time. The functions here read
+    each route. If a language model runs on the provider's computers, its
+    tokens are paid for in money; on a laptop, in time. The functions here read
     the saved model runs of Chapters 11 to 14, add up tokens in, tokens out
     and seconds by route, write one line to a file for each step of each
     question, and list every failed check, retry and dropped explanation
@@ -23,8 +23,7 @@ Outputs
     fair.
 
 Used by
-    The demonstrator's "At full scale" panel and its lessons for a
-    production version.
+    The page of the demonstration version: its scores and its costs.
 
 Uses
     Chapter 1 (load_passages); Chapter 2 (load_corpus); Chapter 3
@@ -34,7 +33,7 @@ Uses
     Chapter 13 (PARAMETER_FILE, load_edition); Chapter 14 (fetch,
     locked_block, evidence_for, the checks and the saved runs). Decisions:
     the horizontal domain expert, 16 November 2026 (claude/ch15-decisions.md in the
-    project): cost in tokens and laptop seconds only, no hosted price; the
+    project): cost in tokens and laptop seconds only, with no price in money; the
     step lines are built from the saved runs, with no new laptop run.
 
 Run the worked example
@@ -63,7 +62,7 @@ TIMED_HERE = "timed when the trace is built"
 
 
 # ---------------------------------------------------------------------------
-# 15.2  Tokens and seconds per route
+# 15.2  The cost of each route
 # ---------------------------------------------------------------------------
 
 def model_calls(records):
@@ -88,7 +87,7 @@ def model_calls(records):
 
 def cost(calls, questions):
     """
-    Tokens in, tokens out and seconds for a set of model calls: the totals
+    Tokens in, tokens out and seconds for a set of calls: the totals
     and the averages per question. Questions with no call (lookups) count
     in the averages, because they are answered at no cost in tokens.
 
@@ -190,13 +189,13 @@ def retry_cost(records):
 
 
 # ---------------------------------------------------------------------------
-# 15.4  The user's two settings
+# 15.4  Two settings chosen by the user
 # ---------------------------------------------------------------------------
 
 def user_settings(use_mode="non-commercial", role="analyst"):
     """
     The two settings a user chooses, in one dictionary. The use mode
-    decides which passages may be sent to the model (Chapter 8's licence
+    decides which passages may be used (Chapter 8's licence
     filter); the role decides how long a reply from passages may be
     (Chapter 11). An unknown value raises an error rather than falling
     back to a default.
@@ -213,7 +212,7 @@ def user_settings(use_mode="non-commercial", role="analyst"):
 
 
 # ---------------------------------------------------------------------------
-# 15.3  One line per step
+# 15.3  The trace
 # ---------------------------------------------------------------------------
 
 def timed(function, *arguments, **keywords):
@@ -254,8 +253,8 @@ def failed_checks(checks):
 def trace_question(question, parameters, saved, settings, context):
     """
     The trace of one question: one line per step, in the order the reply
-    is built. The steps with no model are run again and timed here; the
-    model's attempts are copied from the saved laptop run, with their
+    is built. The steps in code are run again and timed here; the attempts
+    at an explanation are copied from the saved laptop run, with their
     tokens and seconds.
     """
     qid, text = question["id"], question["question"]
@@ -354,14 +353,14 @@ def seconds_by_step(lines):
 
 
 # ---------------------------------------------------------------------------
-# 15.5  The list for review
+# 15.5  The review list
 # ---------------------------------------------------------------------------
 
 def review_list(saved_records):
     """
-    Every problem the horizontal domain expert should see, one row each: each failed
-    check of each attempt (with the problem in words), each dropped
-    explanation and each escalation. Rows for an attempt give its tokens
+    Every problem the horizontal domain expert should see, one row each: each problem
+    found by a check, in words, for each attempt; each dropped
+    explanation; and each escalation. Rows for an attempt give its tokens
     and seconds, so a retry shows what it cost.
     """
     rows = []
@@ -401,12 +400,12 @@ def count_by_check(rows):
 
 
 # ---------------------------------------------------------------------------
-# 15.6  The scores already measured
+# 15.6  The scores
 # ---------------------------------------------------------------------------
 
-# Each score as reported in its chapter. "training" means the code or rules
-# were written or chosen while reading those questions; "fair" means the
-# questions were written before the code they score and opened once.
+# Each score as reported in its chapter. "training" means the questions were
+# read while the code or rules were written; "fair" means the questions were
+# written after the rules were fixed, and scored once.
 SCORES = [
     ("10", "Definition questions with a gold passage in the top three, filtered search",
      "31 of 32", "training"),
@@ -415,6 +414,8 @@ SCORES = [
     ("12", "Questions routed as labelled, bank, ragged-edge rules", "56 of 56", "training"),
     ("12", "Questions routed as labelled, first test set, first-round rules", "19 of 32", "fair"),
     ("12", "Questions routed as labelled, second test set, revised rules", "6 of 16", "fair"),
+    ("12", "Questions routed as labelled, Chapter 14 fair questions, third-round rules",
+     "4 of 10", "fair"),
     ("12", "Questions routed as labelled, Chapter 14 fair questions, fourth-round rules",
      "10 of 10", "training"),
     ("13", "Parameters read right (same figures), keyword rules, new questions", "2 of 20", "fair"),
@@ -494,7 +495,7 @@ def main():
     for check, count in sorted(count_by_check(rows).items()):
         print(f"      {check}: {count['problems']} problems on {count['questions']} questions")
 
-    print("15.6  Scores already measured")
+    print("15.6  The main scores")
     for row in score_table():
         print(f"      Chapter {row['chapter']}: {row['score']}: {row['result']} ({row['label']})")
 

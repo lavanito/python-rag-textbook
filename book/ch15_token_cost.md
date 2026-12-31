@@ -2,39 +2,41 @@
 
 ## 15.1 The purpose of this chapter
 
-This chapter monitors token cost. Every call to a language model is paid for in tokens: on a hosted language model in money, on the laptop in time. So the chapter counts the tokens and seconds each answer uses, at each step and on each route.
+The purpose of this chapter is to show what an answer costs, and at which step the cost arises. The work of a language model is counted in **tokens**. A token is a word or part of a word. **Tokens in** are what is sent to the language model: the instructions, the question, the template part and the passages. **Tokens out** are its reply.
 
-A **token** is a word or part of a word: the unit of a language model's input and output. **Tokens in** are what the language model is sent (instructions, question, template part, passages); **tokens out** are its output. Ollama reports both for every call, and Chapters 11 to 14 saved them with the seconds each call took.
+How tokens are paid for depends on where the language model runs. If it runs on the provider's computers, each token costs money. If it runs on a laptop, as here, the cost is time.
 
-The canvas, from the saved runs:
+**The main results,** for the 24 questions of Chapter 14 (on checking answers), in the third run:
 
-- The language model uses every token and almost all the time. For the 24 questions of Chapter 14, rerun on 22 November 2026, the language model's 36 calls took 34.9 minutes and 66,917 tokens; the steps in Python took under a tenth of a second.
-- Lookup questions, series titles, clarifying and escalation cost no tokens. They are answered by code.
-- A question with figures and an explanation (route R2) cost about 3,600 tokens in and 120 seconds on the laptop.
-- Retries were 15 of the 36 calls and 45 per cent of the tokens. They gave one more explanation that was not the fixed sentence (f-08), which the vertical domain expert judged a fault.
+- **Almost all the cost is in the explanations.** They took 34.9 minutes and 66,917 tokens. All the other steps together took less than a tenth of a second and no tokens.
+- **A question with figures and an explanation took about two minutes** on the laptop.
+- **Nearly half of the tokens (45%) were for retries.** Only one retry gave an explanation with reasons, and it was wrong.
 
-What the chapter builds:
+So one more figure costs almost nothing to supply, and one more explanation is expensive. A business can therefore decide for which questions an explanation is worth its cost.
 
-1. **Tokens and seconds per route** (15.2), from the saved runs.
-2. **One line per step** (15.3): a file with one line for each step of each question.
-3. **The user's two settings** (15.4): use mode and reply length, recorded on every line.
-4. **The list for review** (15.5): every failed check, retry, dropped explanation and escalation, with what each retry cost.
-5. **The scores already measured** (15.6), each labelled training or fair.
-6. **Lessons for a production version** (15.7).
+**What is not measured.** There are other costs: people's time, and the cost to build and run the calculation model, the ontology pipeline and the rules. They can be important, but they are not the subject of this chapter. For AI agents, one framework has 13 types of cost, and computing is only one of them (Wharton AI & Analytics and Accenture, 2026).
 
-Cost is shown in tokens and laptop seconds only, with no hosted price (the horizontal domain expert, 16 November 2026). No language model is run in this chapter: the lines of the trace are built from the saved runs (the horizontal domain expert, 16 November 2026). The Chapter 14 questions were rerun on 22 November 2026 with the current code, before the demonstrator is built (decision 20); this chapter uses that run.
+The same report found that more than 90% of tasks do not usually require the most advanced language models. In the Governed RAG (retrieval-augmented generation), most steps do not use a language model at all.
 
-Tokens and seconds measure one part of the cost: running the language model. People's time is not counted: building the system, maintaining the rules and data, reading the review list and answering escalations (see "Who does what" in the front matter).
+**Where the figures come from.** The language model is not run in this chapter. All the figures are from the replies saved in Chapters 11 to 14. The cost is given in tokens and seconds, not in money, because prices differ between providers and change often. To find the cost in money, multiply the tokens in and the tokens out by the provider's price for each.
 
-A study of agent costs in large firms counts the language model as one of 13 cost parts. It finds that most tasks can use a smaller, cheaper language model (*What Does Agentic AI Really Cost?*, Wharton AI & Analytics and Accenture, November 2026); here, most steps use no language model at all.
+The 24 questions are 14 from the question bank (ids that start with q) and ten new ones, written later as a fair test (ids that start with f). The ids are given only so that a result can be checked in the files. There is no need to look them up.
 
-## 15.2 Tokens and seconds per route
+The main sections of this chapter are:
+
+1. **The cost of each route** (15.2), in tokens and seconds.
+2. **The trace** (15.3): one line for each step of each question.
+3. **Two settings chosen by the user** (15.4): the use mode and the reply length.
+4. **The review list** (15.5): what went wrong, for a person to read, and what should be monitored.
+5. **The main scores of the book** (15.6), each marked as training or fair.
+
+**Code file:** `ragbook/ch15_token_cost.py`
+
+## 15.2 The cost of each route
 
 ### 15.2.1 Principles
 
-Each saved run records, for every language model call, `prompt_tokens` (tokens in), `reply_tokens` (tokens out) and `seconds`. A Chapter 14 record has one call per attempt: one, or two with a retry.
-
-The cost of a route is the sum over its questions, divided by the number of questions. A question that makes no call counts with zero, so a route of lookup questions costs nothing per question.
+The purpose of this section is to compare the cost of the tokens and the time for each route. Then a team can see where a cheaper method could be used. The cost of a route is the average for each question, retries included. A question that is answered without the language model counts as zero.
 
 ### 15.2.2 Code
 
@@ -62,7 +64,7 @@ def model_calls(records):
 ```python
 def cost(calls, questions):
     """
-    Tokens in, tokens out and seconds for a set of model calls: the totals
+    Tokens in, tokens out and seconds for a set of calls: the totals
     and the averages per question. Questions with no call (lookups) count
     in the averages, because they are answered at no cost in tokens.
 
@@ -110,49 +112,57 @@ def retry_cost(records):
 
 ### 15.2.3 Annotations
 
-- `model_calls` treats every saved run the same way: a record either has attempts or is one call.
-- `cost` divides by the number of questions, not calls, so retries raise the cost per question.
-- `r | {...}` makes a copy of a record with only some of its attempts.
+- For every call to the language model, three values are saved with the reply: `prompt_tokens` (tokens in), `reply_tokens` (tokens out) and `seconds`. In `model_calls`, a saved reply of Chapter 14 has one call for each attempt; in the other chapters, each saved reply is one call.
+- In `cost`, the totals are divided by the number of questions, not by the number of calls. So a retry raises the cost of the question.
+- `r | {...}` makes a copy of a saved reply with only some of its attempts.
+- The **context window** is the largest number of tokens that can be sent and written in one call. It is 4,096 in Chapters 11 to 13. In the third run of Chapter 14 it is 8,192, because the longest prompt has 4,114 tokens.
 
-### 15.2.4 Results
+### 15.2.4 What each route costs
 
-By route, on the laptop (qwen3:4b-instruct). The rows for R2, R4+R2, R5>R2 and R4 with figures are the rerun of the Chapter 14 questions (22 November 2026, 24 questions, a context of 8,192 tokens); the rows for answers from passages are Chapter 11's run (30 October 2026, 400-token limit).
+The table shows the cost of each route for one question, on average. The language model is small and runs on a laptop (qwen3:4b-instruct). Lower is better in the three columns on tokens and seconds.
 
-| Route | What answers it | Questions | Tokens in per question | Tokens out per question | Seconds per question |
+| How the question is answered (route) | Questions in the run | Tokens in, per question | Tokens out, per question | Seconds per question (on a laptop) | Run |
 | --- | --- | --- | --- | --- | --- |
-| R1 | Code copies the published series title | — | 0 | 0 | 0 |
-| R2, lookup question (question type Q1) | Code calculates the figure; no explanation | 3 | 0 | 0 | 0 |
-| R2 | Code; the language model's explanation | 11 | 3,573 | 150 | 119.7 |
-| R4+R2 | Code and passages; the language model's explanation | 6 | 3,286 | 165 | 99.1 |
-| R5>R2 | Code; the language model's explanation | 1 | 289 | 9 | 3.3 |
-| R4, Chapter 14 | Passages; the language model's explanation | 3 | 1,446 | 209 | 59.4 |
-| R4, full reply (Chapter 11) | Language model's answer from three passages | 32 | 779 | 307 | 69.3 |
-| R4, short reply (Chapter 11) | The same, at most two sentences | 32 | 772 | 80 | 30.2 |
-| clarify, escalate | Code fills in the message | — | 0 | 0 | 0 |
-| R6 | Agent loop: not built in this demonstrator | — | — | — | — |
+| Title of a series, copied from a list (R1) | — | 0 | 0 | 0 | No language model |
+| A question for the user, or a message that an expert is needed (clarify, escalate) | — | 0 | 0 | 0 | No language model |
+| Single figure, without an explanation (R2, lookup) | 3 | 0 | 0 | 0 | Chapter 14, third run |
+| Calculation with inputs read from the question, with an explanation (R5>R2) | 1 | 289 | 9 | 3.3 | Chapter 14, third run |
+| Definition from the passages, short reply (R4) | 32 | 772 | 80 | 30.2 | Chapter 11 |
+| Definition from the passages, full reply (R4) | 32 | 779 | 307 | 69.3 | Chapter 11 |
+| Question answered from the passages, with a checked explanation (R4) | 3 | 1,446 | 209 | 59.4 | Chapter 14, third run |
+| Figures and passages, with an explanation (R4+R2) | 6 | 3,286 | 165 | 99.1 | Chapter 14, third run |
+| Figures, with an explanation (R2) | 11 | 3,573 | 150 | 119.7 | Chapter 14, third run |
 
-The trials of earlier chapters, per call:
+The routes without a language model have no cost in tokens, and take less than a tenth of a second. The most expensive route is figures with an explanation: about two minutes, because the template part and up to five passages are sent each time. A short answer from passages takes less than half as much time as a full one.
 
-| Saved run | Calls | Tokens in | Tokens out | Seconds |
+In Chapters 12 and 13, a language model was also tried for routing and for reading the question. The next table shows what each call cost. Again, lower is better.
+
+| What the language model was used for | Calls | Tokens in, per call | Tokens out, per call | Seconds per call (on a laptop) |
 | --- | --- | --- | --- | --- |
-| Chapter 12: routing by language model | 77 | 838 | 5 | 2.6 |
-| Chapter 13: reading the question by language model (rounds 1 and 2) | 68 | 1,031 | 46 | 12.2 |
-| Chapter 13: whole reply from the language model | 14 | 347 | 88 | 21.7 |
+| Choosing the route (Chapter 12) | 77 | 838 | 5 | 2.6 |
+| Reading the economy, the year and the measure (Chapter 13) | 68 | 1,031 | 46 | 12.2 |
+| Writing the whole reply (Chapter 13) | 14 | 347 | 88 | 21.7 |
 
-- R2 sends the most tokens. The prompt contains the instructions, the template part and up to five passages, and a template part over a span lists every year (f-04, f-05).
-- Tokens in and tokens out both add seconds. With almost the same tokens in, the short reply's two-sentence limit cut tokens out from 307 to 80 and seconds from 69 to 30 (R4 answers). f-05's first attempt sent 4,114 tokens in and took 247 seconds for 145 tokens out. That prompt no longer fits the 4,096-token context of the earlier runs, which Ollama refuses, so the rerun uses 8,192.
-- The routing rules of Chapter 12 cost no tokens. The language model router sent 838 tokens per question to produce 5. The same study advises choosing the language model when the system is designed, because a choice made while it runs is hard to track.
-- Retries: 21 first attempts used 36,830 tokens and 27.6 minutes; 15 retries used 30,087 tokens and 7.3 minutes. A retry sends the whole first conversation again, with the reply and the problems, so it has more tokens in than the first attempt. It took less time: there were fewer tokens out, and Ollama likely reused its work on the opening text it had just read (its prompt cache).
+Reading a question with the language model takes about 12 seconds, before any figure is found. The rules take less than a thousandth of a second, but they make more errors on new questions: 2 of 20 are correct with the rules, and 9 of 20 with the language model (13.4).
 
-## 15.3 One line per step
+**A longer prompt and a longer reply both take more time.**
+
+- **The reply:** in Chapter 11, almost the same prompts were sent for full and short replies. With short replies, tokens out fell from 307 to 80, and the time from 69 to 30 seconds.
+- **The prompt:** for the question on the last revision to China's real NNI (f-05), 4,114 tokens were sent, because the figures for every year were listed. The reply had only 145 tokens, but it took 247 seconds.
+
+**Rules use no tokens, but people have to maintain them.** For routing with the language model, 838 tokens were sent to get a reply of 5. With rules, no tokens are used, but a person has to write the rules, test them and keep them up to date.
+
+**Was the retry worth its cost?** Not in this test. The 15 retries used 45% of the tokens and 21% of the time. Five explanations then passed, but four of them were only the fixed sentence ("No explanation is available from the passages"). The fifth had reasons, but its conclusion was wrong (14.8.3). In a full-scale production version, this should be measured again with a larger language model. If the result is the same, the retry should be dropped.
+
+**What will more users cost?** Multiply the cost of each route by the number of questions. For example, 1,000 questions with figures and an explanation would use about 3.7 million tokens (3,573 in and 150 out for each). So the cost of more use can be estimated before the money is spent.
+
+## 15.3 The trace
 
 ### 15.3.1 Principles
 
-A **trace** is a file with one line for each step of each question, in the order the reply is built. Each line has the question, the step, the user's settings, what the step produced, its seconds and tokens, and where the seconds were measured.
+The purpose of a **trace** is to show how each reply was made. It is a file with one line for each step of each question: what was done, the result, the time and the tokens. If a reply is wrong, the trace can be used to find the step where the error was made. This is part of "track", the last of the four steps of issue management (14.1). For an audit, it is also the evidence for an old answer.
 
-The steps for a question routed to code: route; read the question; licence filter; NNI model; `locked block` (the template part); evidence; each explanation attempt; status.
-
-The trace is built from the saved Chapter 14 run, with no new laptop run. The steps with no language model are run again and timed when the trace is built; the language model's attempts are copied from the saved run with their tokens and seconds. A step run again must give what the run gave, and the trace records whether it does. The trace is saved in `data/traces/`, not in `logs/` (Chapter 8): it is built from committed runs, so it is committed with them.
+This trace was made after the run, not during it. The steps in code were run again and timed. The explanations, with their tokens and seconds, were copied from the saved replies. For each question, the trace also shows if the steps in code still give the same result as in the run. In a full-scale production version, the trace would be written while the question is answered.
 
 ### 15.3.2 Code
 
@@ -173,8 +183,8 @@ def step_line(question_id, step, settings, outputs, seconds, timed_on,
 def trace_question(question, parameters, saved, settings, context):
     """
     The trace of one question: one line per step, in the order the reply
-    is built. The steps with no model are run again and timed here; the
-    model's attempts are copied from the saved laptop run, with their
+    is built. The steps in code are run again and timed here; the attempts
+    at an explanation are copied from the saved laptop run, with their
     tokens and seconds.
     """
     qid, text = question["id"], question["question"]
@@ -219,39 +229,44 @@ def trace_question(question, parameters, saved, settings, context):
 
 ### 15.3.3 Annotations
 
-- `timed` runs a function and returns its result and the seconds it took, measured with `time.perf_counter`.
-- The read-question step uses the labelled parameters, as the Chapter 14 run did; it records zero seconds and says so. Reading typed questions is the demonstrator's job (decision 24).
-- `same_as_saved_run` on the template part and the evidence checks that the rebuilt steps match the run.
-- The route step records the route the rules give and the route the run used.
+- `timed` runs a function, and returns its result and the seconds it took, measured with `time.perf_counter`.
+- In the trace file, the step names are those of the code. For example, `locked block` is the template part, and `evidence` is the choice of passages.
+- The questions of Chapter 14 were run with labelled parameters, so the step `read question` has zero seconds, and a note says so.
+- `same_as_saved_run` shows if a step that is run again gives the same result as in the run.
+- The step `route` has both the route given by the rules and the route used in the run. The final routing rules (12.5.7) give all 24 questions the route that was used in the run.
+- The data of the NNI model are loaded once for all the questions, in about 0.03 seconds.
+- The trace is saved in `data/traces/`, with the other results. The log of withheld passages (Chapter 8, on filters) is in `logs/`, which is not published.
 
-### 15.3.4 Results
+### 15.3.4 What a trace shows
 
-The trace of the 24 questions has 204 lines (`data/traces/ch15_traces.jsonl`). The lines for q4-01:
+Each question has seven to nine lines: seven if no explanation is asked for, eight with one attempt at an explanation, and nine with a retry. The trace of the 24 questions has 204 lines. The table shows the nine lines of one question: "How has the estimate of India's GNI per head for 2016 changed between data vintages?" (question q4-01).
 
-| Step | Output | Seconds | Tokens in | Tokens out |
+| Step | Result | Seconds | Tokens in | Tokens out |
 | --- | --- | --- | --- | --- |
-| route | Q4, R2, rule "vintage" | 0.0001 | 0 | 0 |
-| read question | India, 2016, GNI per head at PPP, latest and archive | 0 | 0 | 0 |
-| licence filter | 57 kept, none withheld | 0.0000 | 0 | 0 |
-| NNI model | 2 figures, no problems, no escalation | 0.0001 | 0 | 0 |
-| `locked block` (the template part) | same as the saved run | 0.0001 | 0 | 0 |
-| evidence | esa10-8.94, ppp23-1.13, esa10-11.05, ppp23-4.16 | 0.0004 | 0 | 0 |
-| explanation, attempt 1 | failed: directions, passage talk, citations | 93.1 | 1,706 | 128 |
-| explanation, attempt 2 | failed: passage talk, citations | 28.2 | 2,031 | 73 |
-| status | dropped | 0 | 0 | 0 |
+| 1. Choose the route | Figures, with an explanation (R2), by the rule for questions on revisions | less than 0.001 | 0 | 0 |
+| 2. Read the question | India, 2016, GNI per head at PPP, two editions (already known in the test) | 0 | 0 | 0 |
+| 3. Keep the passages with a suitable licence | 57 kept, none withheld | less than 0.001 | 0 | 0 |
+| 4. Get the figures from the NNI model | Two figures | less than 0.001 | 0 | 0 |
+| 5. Write the template part | The same as in the run | less than 0.001 | 0 | 0 |
+| 6. Choose the passages for the explanation | Four passages | less than 0.001 | 0 | 0 |
+| 7. Explanation, first attempt | Three checks failed: direction words, remarks about the passages, citations | 93.1 | 1,706 | 128 |
+| 8. Explanation, retry | Two checks failed: remarks about the passages, citations | 28.2 | 2,031 | 73 |
+| 9. Status | The explanation was dropped | 0 | 0 | 0 |
 
-- The evidence is the same as in the saved run for all 24 questions, and the template part for 23. The exception is q4-02, whose false-premise correction was reworded on 17 December 2026 (14.2.4).
-- Over the 24 questions, the steps in Python took under a tenth of a second here; the language model's 36 attempts took 2,093 seconds on the laptop. The NNI model's data load once, in about 0.03 seconds.
-- The third-round routing rules (Chapter 12) gave 6 of the vertical domain expert's 10 questions a route other than the one the run used. Five went to R4, the default for definitions, because the rules did not know "USA", "Euroarea", "Chinese" or "Japanese" as economy names (f-02 to f-05, f-10); f-06 ("revised by in 2023") was escalated as beyond the data. The Chapter 14 run used the labelled routes, so its figures are right.
-- The fourth-round rules (12.5.7) read the economy names from the knowledge graph and route all 10 as labelled, a training score. The trace uses the fourth round.
+The figures were ready in less than a thousandth of a second. The two explanations took two minutes, and both failed. The user saw the figures and the message that no explanation could be shown.
 
-## 15.4 The user's two settings
+**After a change, the trace shows which replies are different.** The passages are still the same for all 24 questions. The template part is the same for 17. For the other seven, something was corrected after the run: a data quality rating or its reason (four questions), the sentence that the measure is only the nearest one (three), or the correction of a wrong assumption (one). One question had two of these changes. This is useful in practice: a team can see the effect of a new rule before users do.
+
+## 15.4 Two settings chosen by the user
 
 ### 15.4.1 Principles
 
-A user chooses two settings. The **use mode** (non-commercial or commercial) decides which passages may be sent to the language model, through Chapter 8's licence filter. The **reply length** (full or short; called role in the code, with the values analyst and executive) decides how long an answer from passages may be, through Chapter 11's length rule. Both are kept in one dictionary, passed to each step and recorded on every line of the trace.
+The user chooses two settings, and both change what an answer costs and contains:
 
-An unknown value stops the program with an error, rather than falling back to a default the user did not choose.
+- **The use mode,** commercial or non-commercial, decides which passages may be used (Chapter 8).
+- **The reply length,** full or short, decides how long the answer is (Chapter 11, on prompts and settings).
+
+Both are recorded in every line of the trace, so that it is known how a reply was made. If a setting is not known, the program stops with an error. A default is not used, because the user would not know which setting was applied.
 
 ### 15.4.2 Code
 
@@ -259,7 +274,7 @@ An unknown value stops the program with an error, rather than falling back to a 
 def user_settings(use_mode="non-commercial", role="analyst"):
     """
     The two settings a user chooses, in one dictionary. The use mode
-    decides which passages may be sent to the model (Chapter 8's licence
+    decides which passages may be used (Chapter 8's licence
     filter); the role decides how long a reply from passages may be
     (Chapter 11). An unknown value raises an error rather than falling
     back to a default.
@@ -275,25 +290,30 @@ def user_settings(use_mode="non-commercial", role="analyst"):
     return {"use_mode": use_mode, "role": role}
 ```
 
-### 15.4.3 Results
+In the code, the reply length is called `role`, with the values `analyst` (full) and `executive` (short).
 
-- Commercial use changes the evidence for 13 of the 24 questions: the licence filter withholds the passages whose licence class allows only non-commercial use or quotation (Chapter 8), and the evidence takes the next passages.
-- The reply length changes tokens out, not tokens in: 307 tokens out and 69 seconds for full replies, 80 and 30 for short replies (Chapter 11's run). Explanations in Chapter 14 have one limit, 120 words, for both reply lengths.
+### 15.4.3 What the settings change
 
-## 15.5 The list for review
+For commercial use, different passages are sent for 13 of the 24 questions, because the licences of some passages do not allow commercial use (Chapter 8). So a commercial user can get a different explanation, or none. The figures are the same for both.
+
+A short reply takes less than half the time of a full one (15.2.4). The explanations of Chapter 14 have one limit, 120 words, for both reply lengths.
+
+## 15.5 The review list
 
 ### 15.5.1 Principles
 
-The horizontal domain expert needs every problem in one plain list: each failed check of each attempt, with the problem in words; each dropped explanation; each escalation. Each attempt's row gives its tokens and seconds, so the list shows what each retry cost. The counts per check say which check fails most.
+The purpose of the **review list** is to show a person what went wrong, in one place. It has one row for each problem that a check found, each dropped explanation and each question that was passed to an expert. For example, one row says that the first sentence of an explanation, on output per hour worked in India, has no citation. The horizontal domain expert reads the list, finds the problems that occur most often, and corrects their cause.
+
+**The list has a limit.** It has only what the checks found. In the third run, two explanations with reasons were shown, and one of them was wrong (14.8.3). It passed the checks in the end, so the list does not show that it is wrong. Therefore, in a full-scale production version, a sample of the explanations that pass should be read too.
 
 ### 15.5.2 Code
 
 ```python
 def review_list(saved_records):
     """
-    Every problem the horizontal domain expert should see, one row each: each failed
-    check of each attempt (with the problem in words), each dropped
-    explanation and each escalation. Rows for an attempt give its tokens
+    Every problem the horizontal domain expert should see, one row each: each problem
+    found by a check, in words, for each attempt; each dropped
+    explanation; and each escalation. Rows for an attempt give its tokens
     and seconds, so a retry shows what it cost.
     """
     rows = []
@@ -333,110 +353,112 @@ def count_by_check(rows):
             for check, e in counts.items()}
 ```
 
-### 15.5.3 Results
+### 15.5.3 What the list shows
 
-The rerun of 22 November 2026 gives 107 rows.
+For the third run of the test (14.8.3), the list has 107 rows. The table shows what they are, with the largest number first.
 
-| Check | Problems | Questions |
+| What was found | Rows (out of 107) | Questions (out of 24) |
 | --- | --- | --- |
-| Citations | 66 | 15 |
-| Direction words | 12 | 4 |
+| Problems with citations: none, an id that was not given, or a passage that does not support the sentence | 66 | 15 |
 | Remarks about the passages | 13 | 8 |
-| Numbers | 4 | 2 |
-| Dropped | 10 | 10 |
-| Escalated | 2 | 2 |
+| Direction words, such as "rose" | 12 | 4 |
+| Explanation dropped | 10 | 10 |
+| Numbers that were not given | 4 | 2 |
+| Question passed to an expert | 2 | 2 |
 
-- Citation problems are most of the list: a sentence with no id, an id not given, a sentence its passage does not support, or a miscitation.
-- Retries: 15 questions were retried, for 30,087 tokens and 7.3 minutes. Five passed on retry; four of them wrote only the fixed sentence ("No explanation is available from the passages."). One retry gave an explanation that was not the fixed sentence: f-08, judged a fault by the vertical domain expert.
-- The two escalations (q5-03, f-02) are written by code and cost no tokens.
+Most of the rows are about citations, so this is where to start: better instructions, or a language model that follows them better. The table counts problems, not wrong explanations: some rows are false alarms (14.7.2).
 
-## 15.6 The scores already measured
+Two questions were passed to an expert, because part of the data was missing: how public services are measured in each economy, and hours worked for 2024. This is decided by a rule, so it uses no tokens.
 
-### 15.6.1 Principles
+### 15.5.4 What should be monitored
 
-One table gathers the scores of Chapters 8 to 14. Nothing new is measured. A **training score** comes from questions the code or rules were written or chosen while reading; a **fair score** comes from questions written before the code they score and opened once.
+Cost is only one thing to monitor. The table shows what a team should measure regularly in a full-scale production version, and who acts when a figure changes. The order is by importance.
 
-The tests use data frozen as of 8 October 2026, from published editions of the World Bank WDI and the Penn World Table. They test the methods, so they are not run again when the data is revised.
-
-### 15.6.2 Results
-
-| Chapter | Score | Result | Label |
+| What is monitored | How it is measured (unit) | When to act | Who acts |
 | --- | --- | --- | --- |
-| 8 | Chroma's filtered top three equal to the hand-written filter, both use modes | 32 of 32 | Training |
-| 10 | Definition questions with a gold passage in the top three, filtered search | 31 of 32 | Training |
-| 12 | Questions routed as labelled, bank, ragged-edge rules | 56 of 56 | Training |
-| 12 | Questions routed as labelled, first test set, first-round rules | 19 of 32 | Fair |
-| 12 | Questions routed as labelled, second test set, revised rules | 6 of 16 | Fair |
-| 12 | Questions routed as labelled, Chapter 14 fair questions, fourth-round rules | 10 of 10 | Training |
-| 13 | Parameters read right (same figures), keyword rules, new questions | 2 of 20 | Fair |
-| 13 | Parameters read right (same figures), language model round 2, new questions | 9 of 20 | Fair |
-| 13 | Replies with no unsupported number (language model output used as the whole reply) | 13 of 14 | Training |
-| 14 | The vertical domain expert's sentences judged supported; the check agreed on 16 | 19 of 20 | Training |
-| 14 | Explanations shown, other than the fixed sentence, first run, new questions | 0 of 10 | Fair |
-| 14 | Explanations shown, other than the fixed sentence, after the review, the vertical domain expert's 10 | 2 of 10 | Training |
-| 14 | Explanations shown, other than the fixed sentence, rerun of 22 November 2026, the vertical domain expert's 10 | 2 of 10 | Training |
+| 1. Data quality | Figures rated Low, and series that are late or fail their data contract (% of all) | It rises | Vertical domain expert |
+| 2. Reading of questions | Readings corrected by the user (% of questions) | It rises | Horizontal domain expert |
+| 3. Explanations | Explanations dropped, and explanations judged wrong in a sample (% of each) | Either rises | Both experts |
+| 4. Questions not answered | Questions with no answer (% of questions) | It rises, or the same question returns | Vertical domain expert |
+| 5. Cost | Tokens and seconds (average per question, for each route) | Either rises | Horizontal domain expert |
 
-- The fair scores are lower than the training scores wherever both exist: routing 56 of 56 against 19 of 32; reading parameters 21 of 28 against 2 of 20 (keyword rules, Chapter 13).
-- Retrieval scores are training scores: the searches were chosen while reading the 32 definition questions.
+Data quality comes first, because an error in the data is in every answer that uses it. A rise does not always mean an error: more figures may be rated Low because a new country was added. Therefore, a person looks for the reason before anything is changed.
 
-## 15.7 Lessons for a production version
+In the demonstration version, each figure has a rating, and data that do not meet their data contract are stopped by a check. But nothing is monitored over time.
 
-### What worked
+## 15.6 The main scores of the book
 
-1. Every figure is calculated by Python from WDI and PWT data. The JavaScript version gives the same numbers for all 147 economy-years tested.
-2. The template part gave an answer to all 24 questions in the Chapter 14 run. Three of them gave a nearby measure in place of the one asked for, and one called a true premise false; all four were corrected on 17 December 2026 (13.5.1, 14.2.4).
-3. The four kinds of mistake in the language model's output in Chapter 13 (wrong sign, swapped editions, added flags, escalation not called for; F15 to F18) cannot occur in the template part: each of those lines comes from a tested function.
-4. In the run of 16 November, the checks dropped all 28 faulty explanations and showed none.
-5. The vertical domain expert judged 19 of 20 cited sentences supported; the word-overlap check agreed on 16.
-6. Routing: 56 of 56 questions in the question bank (training); 19 of 32 new questions in the first fair test.
-7. Definition questions: a correct passage in the top three for 31 of 32.
-8. The licence filter in the vector database kept the same passages as the hand-written filter on all 32 questions.
-9. Every score is labelled training or fair; fair tests were frozen in a commit before the questions were opened.
-10. After the review, two explanations passed, other than the fixed sentence (f-07, f-08), training scores. In the rerun of 22 November, the vertical domain expert judged f-09 good.
-11. Only the steps that call the language model use tokens: the explanation and, for definition questions, the answer extracted from passages. Lookup questions, series titles, clarifying and escalation are answered by code at no cost in tokens, and the steps in Python took under a tenth of a second for 24 questions.
+### 15.6.1 Training scores and fair scores
 
-### What a production version needs
+The purpose of this section is to show the main scores of the book in one place, so that it is clear where to improve first. A **training score** is on questions that were read while the rules were written, so it is too high as a guide to new questions. A **fair score** is on questions written after the rules were fixed, and scored once. It is the better guide to what a user would get.
 
-1. More accurate reading of typed questions in parts (economy, measure, year and edition). With keyword rules alone, the right figures were found for 2 of 20 new questions, and with a small language model for 9 of 20. In the page, each part is read separately, with rules and, for the measure, semantic search, and the reading is shown for the user to correct: every part was right for 32 of 78 new questions, and the measure for 39 of 78. This can be improved by many more aliases for each measure in the controlled vocabulary, written by the vertical domain expert; and by a classifier trained on thousands of real users' questions, each labelled part by part. The demonstration version has only 134 questions written by us.
-2. A larger language model, with sentence and id requested as separate fields.
-3. Counts of both kinds of check error: good replies dropped and bad replies shown.
-4. A check that a reply answers the question and that its conclusion follows from the passages. On 16 November f-09's retry did not answer the question; on 22 November the checks showed f-08, whose last sentence draws a conclusion about Ireland that no passage given supports.
-5. A named horizontal domain expert who sets and reviews the size bands, consulting the vertical domain expert.
-6. New questions from real users, scored before any rule changes.
-7. More data and passages (a passage defining PPP; the production boundary for unpaid work at home).
-8. Explanations and their cited passages in a form the vertical domain expert can review quickly.
-9. The review list in a form the horizontal domain expert can read quickly.
-10. A token and time limit for each route. On the laptop, an R2 question with an explanation took about 3,600 tokens in and 120 seconds; a retry added about 2,000 tokens and 29 seconds, and gave content only once out of 15 retries, an explanation judged a fault.
+### 15.6.2 The scores
 
-    Cost per route times the number of questions asked gives the total, so a team can price a rise in use.
+The table shows what was scored in Chapters 8 to 14, with the fair scores first. Each score is a number of correct results out of the number tested, so higher is better.
 
-## Tests
+| Chapter | What was scored | Score | Training or fair |
+| --- | --- | --- | --- |
+| 12 | Questions given the correct type and route: first test, first version of the rules | 19 of 32 | Fair |
+| 12 | The same: second test, after a revision of the rules | 6 of 16 | Fair |
+| 12 | The same: third test, the rules before the last change | 4 of 10 | Fair |
+| 13 | Questions for which the correct figures were found, read with keyword rules | 2 of 20 | Fair |
+| 13 | The same, read with the language model | 9 of 20 | Fair |
+| 14 | Explanations with reasons that were shown, first run | 0 of 10 | Fair |
+| 13 | Questions in which every part was read correctly, with the final method | 32 of 78 | New questions, written before the rules |
+| 8 | Questions for which the vector database and the filter in code gave the same top three passages | 32 of 32 | Training |
+| 10 | Definition questions with a gold passage in the top three | 31 of 32 | Training |
+| 12 | Questions in the question bank given the correct type and route | 56 of 56 | Training |
+| 12 | Questions of the third test given the correct type and route, final rules | 10 of 10 | Training |
+| 13 | Whole replies by the language model without an unsupported number | 13 of 14 | Training |
+| 14 | Cited sentences that the author judged to be supported (the check agreed with him on 16) | 19 of 20 | Training |
+| 14 | Explanations with reasons that were shown, second and third runs | 2 of 10 in each | Training |
 
-`tests/test_ch15_token_cost.py`, 19 tests; with the earlier chapters, 348 pass. No language model is called. They check:
+One score is neither fair nor training. The 78 questions were not used to write the final rules for reading a question, but they were written before those rules, not after.
 
-- tokens and seconds are counted from every saved run, retries counted apart, and the rerun of the Chapter 14 questions totals 36 calls and 34.9 minutes;
-- lookup questions cost no tokens;
-- short replies have fewer than half the tokens out of full replies;
-- unknown settings stop with an error;
-- the trace has one line per step, the steps with no language model reproduce the saved template parts and evidence, and only the language model uses tokens;
-- commercial use changes the evidence;
-- the review list counts dropped explanations, and every attempt row gives its tokens;
-- every score is labelled training or fair.
+**What do the scores show?** The lowest scores are at the start and at the end: reading and routing a new question, and writing an explanation. The search has high scores, but they are all training scores.
 
-## Glossary additions
+**So what?** The two low scores do not have the same effect on the user.
 
-- **Token cost:** the tokens a step or a route uses per question; on a hosted language model it is paid in money, on the laptop in time.
-- **Trace:** a file with one line for each step of each question, with its output, seconds and tokens.
-- **Review list:** every failed check, retry, dropped explanation and escalation, one row each, for the horizontal domain expert.
-- **Reply length:** how long an answer from passages may be: full, or at most two sentences (short). Called `role` in the code, with the values `analyst` and `executive`.
+- **If a question is read wrongly,** every later step can be correct and the answer is still to a different question. This is the more serious error. Therefore, the user is shown how the question was read, and can correct it.
+- **If an explanation fails the checks,** it is dropped. The user still gets the figures, with their sources and ratings, but without the reasons.
 
-## Links
+Hence, a full-scale production version should start with the reading of questions: more aliases in the controlled vocabulary (Chapter 16), and real questions from users. The whole order of steps is in Chapter 17 (17.8).
 
-- Code: `ragbook/ch15_token_cost.py`; tests: `tests/test_ch15_token_cost.py`
-- Trace: `data/traces/ch15_traces.jsonl`
-- Saved runs: `data/answers/ch11_answers.jsonl`, `data/answers/ch12_router_replies.jsonl`, `data/answers/ch13_parameter_replies_second.jsonl`, `data/answers/ch13_replies.jsonl`, `data/answers/ch14_explanations_review.jsonl`, `data/answers/a5_explanations.jsonl`
-- Repository: [github.com/lavanito/python-rag-textbook](https://github.com/lavanito/python-rag-textbook), branch `ch15-token-cost`
-- [Ollama API: the counts each reply returns](https://github.com/ollama/ollama/blob/main/docs/api.md)
+**Which scores can be trusted?** For routing, the rules gave the correct route for all 56 questions that were read while the rules were written, but for only 19 of 32 new ones. A training score shows that the rules do what they were written to do. Only a fair score shows how they work on new questions. So the first question to ask about any score of an AI application is: were these questions read before the rules were written?
+
+## 15.7 Tests, glossary and links
+
+### 15.7.1 Tests
+
+The file `tests/test_ch15_token_cost.py` has 21 tests. They can be run without the language model, because its saved replies are read. Run them with `python -m pytest tests/test_ch15_token_cost.py -v`. Some rows of the table are about more than one test.
+
+| Test | What is checked |
+| --- | --- |
+| Tokens and seconds | They are counted from every saved run. The third run of Chapter 14 has 36 calls and takes 34.9 minutes. |
+| Average cost | A question without a call counts as zero in the average. |
+| Single figures | A question that asks for a single figure uses no tokens. |
+| Retries | There are 21 first attempts and 15 retries, and they are counted separately. |
+| Reply length | A short reply has fewer than half the tokens of a full one. |
+| Settings | An unknown use mode or reply length stops the program with an error. |
+| Lines of the trace | There is one line for each step, and the two settings are in every line. The 24 questions have 204 lines. |
+| Steps run again | The passages are the same as in the run for all 24 questions, and the template part for 17. |
+| Tokens in the trace | Only the lines for an explanation have tokens. |
+| Commercial use | The passages are different for 13 of the 24 questions. |
+| Review list | It has 107 rows, with the counts in 15.5.3, and each row for an attempt has its tokens. |
+| Scores | Every score in the code is marked as training or fair, and is in the table in 15.6.2. |
+
+### 15.7.2 Glossary
+
+Terms are defined in the [glossary](appB_glossary.md). Token, tokens in and tokens out are explained in 15.1.
+
+### 15.7.3 Links
+
+- *What Does Agentic AI Really Cost? A Task-Level Framework for Enterprise Investment*, [Wharton AI & Analytics and Accenture, 16 November 2026](https://knowledge.wharton.upenn.edu/special-report/wharton-accenture-agentic-cost-framework/). The 13 types of cost are in the appendix of the full report.
+- [Ollama API: the counts returned with each reply](https://github.com/ollama/ollama/blob/main/docs/api.md)
 - [Python `time.perf_counter`](https://docs.python.org/3/library/time.html#time.perf_counter)
 - [JSON Lines](https://jsonlines.org/)
-- *What Does Agentic AI Really Cost? A Task-Level Framework for Enterprise Investment*, [Wharton AI & Analytics and Accenture, 16 November 2026](https://knowledge.wharton.upenn.edu/special-report/wharton-accenture-agentic-cost-framework/)
+- Code: `ragbook/ch15_token_cost.py`; tests: `tests/test_ch15_token_cost.py`
+- The trace: `data/traces/ch15_traces.jsonl`
+- The saved runs: `data/answers/ch11_answers.jsonl`, `data/answers/ch12_router_replies.jsonl`, `data/answers/ch13_parameter_replies_second.jsonl`, `data/answers/ch13_replies.jsonl` and `data/answers/a5_explanations.jsonl` (the third run of Chapter 14)
+- The reading of the 78 questions: `data/answers/a5_reading_scores_test.json`
+- Repository: [github.com/lavanito/python-rag-textbook](https://github.com/lavanito/python-rag-textbook)

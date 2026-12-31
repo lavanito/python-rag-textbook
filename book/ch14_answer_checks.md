@@ -69,7 +69,7 @@ The main sections of this chapter are:
 3. **Direction words** (14.4), such as "rose" and "fell": they are not allowed in the explanation.
 4. **Citations** (14.5): each sentence must cite a passage that supports it.
 5. **One retry** (14.6): what happens if an explanation fails.
-6. **Results** (14.7 and 14.8): three runs with the same 24 questions.
+6. **Results** (14.7 and 14.8): three runs with the same 24 questions, and what the demonstration version was useful for.
 
 **Code file:** `ragbook/ch14_answer_checks.py`
 
@@ -720,6 +720,16 @@ The command is `python -m ragbook.ch14_answer_checks --explain --review`, and th
 - if an explanation is used for an important decision, it should be read by the expert before it is shown.
 
 The figures are not affected, because they do not come from the language model.
+
+### 14.8.4 What was the demonstration version useful for?
+
+A demonstration version is useful if it shows what works, what does not and what to change, while a change is still cheap. This one did.
+
+- **It changed the design.** When the whole reply was written by the language model, there were errors in the figures' signs, editions and flags. Now the figures and flags are written in code, so those errors of the language model cannot reach them.
+- **It showed what the checks can do.** In the third run, ten explanations were dropped and one wrong explanation was shown. The figures beside it were not affected.
+- **It showed where people are needed.** Whether a conclusion follows from a passage has to be judged by an expert.
+
+These results were found with 24 questions and a small language model on a laptop. The errors were part of the value: each one is recorded with its cause and what was changed. Chapter 17 (on the full-scale production version) shows how to go on from here.
 
 ## 14.9 Tests, glossary and links
 

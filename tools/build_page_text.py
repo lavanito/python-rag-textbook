@@ -4,8 +4,9 @@ Run from the repository folder:
     python tools/build_page_text.py
 It writes, in app/data/:
 - lessons.json: "Lessons for a production version" (decision 26), read from
-  Chapter 15, section 15.7 (book/ch15_token_cost.md), so the page and the
-  book say the same thing.
+  the end of Chapter 14 (14.8.4, what the demonstration version was useful
+  for) and of Chapter 17 (17.8, how to move to full scale), so the page and
+  the book say the same thing.
 - at_full_scale.json: the "In this demonstration version / In a full-scale
   production version" table (build spec v3, component 13, agreed 17 November
   2026; rows rewritten and approved 27 November 2026), from data/at_full_scale.csv.
@@ -30,8 +31,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
 OUT = REPO / "app" / "data"
-CHAPTER_15 = REPO / "book" / "ch15_token_cost.md"
-LESSONS_HEADING = "## 15.7 Lessons for a production version"
+CHAPTER_14 = REPO / "book" / "ch14_answer_checks.md"
+CHAPTER_17 = REPO / "book" / "ch17_full_scale.md"
+USEFUL_HEADING = "### 14.8.4 What was the demonstration version useful for?"
+STEPS_HEADING = "## 17.8 How to move to full scale"
 
 # Data sources: all three are CC BY 4.0 (A2 data list, decision log section 3).
 DATA_SOURCES = {
@@ -46,33 +49,27 @@ def read_csv(path):
 
 
 # ---------------------------------------------------------------------------
-# Lessons, from Chapter 15.7
+# Lessons, from Chapters 14.8.4 and 17.8
 # ---------------------------------------------------------------------------
 
-def numbered_items(lines):
-    """Numbered list items; an indented paragraph belongs to the item above it."""
-    items = []
-    for line in lines:
-        found = re.match(r"^(\d+)\. (.*)$", line)
-        if found:
-            items.append(found.group(2))
-        elif line.startswith("    ") and line.strip() and items:
-            items[-1] += "\n\n" + line.strip()
-    return items
+def section_lines(path, heading):
+    """The lines of one section, up to the next heading."""
+    lines = path.read_text(encoding="utf-8").split(heading, 1)[1].splitlines()
+    end = next((i for i, line in enumerate(lines) if line.startswith("#")), len(lines))
+    return lines[:end]
 
 
 def lessons():
-    text = CHAPTER_15.read_text(encoding="utf-8")
-    section = text.split(LESSONS_HEADING, 1)[1].split("\n## ", 1)[0]
-    parts = {}
-    for block in section.split("\n### ")[1:]:
-        heading, body = block.split("\n", 1)
-        parts[heading.strip()] = numbered_items(body.splitlines())
-    return {"note": "Written by tools/build_page_text.py from book/ch15_token_cost.md, section 15.7; "
-                    "do not edit by hand.",
-            "source": "Chapter 15, section 15.7",
-            "what_worked": parts["What worked"],
-            "what_a_production_version_needs": parts["What a production version needs"]}
+    useful = [line[2:].replace("**", "") for line in section_lines(CHAPTER_14, USEFUL_HEADING)
+              if line.startswith("- ")]
+    rows = [[cell.strip() for cell in line.strip("|").split("|")]
+            for line in section_lines(CHAPTER_17, STEPS_HEADING) if re.match(r"\| \d", line)]
+    steps = [f"{re.sub(r'^[0-9]+[.] ', '', step)}. {what}." for step, _, what, _ in rows]
+    return {"note": "Written by tools/build_page_text.py from book/ch14_answer_checks.md, section 14.8.4, "
+                    "and book/ch17_full_scale.md, section 17.8; do not edit by hand.",
+            "source": "Chapters 14 (14.8.4) and 17 (17.8)",
+            "what_worked": useful,
+            "what_a_production_version_needs": steps}
 
 
 # ---------------------------------------------------------------------------

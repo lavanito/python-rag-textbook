@@ -1161,7 +1161,7 @@
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch14_answer_checks.md"
     },
     {
-     "section": "15.6 The scores already measured",
+     "section": "15.6 The main scores of the book",
      "file": "ch15_token_cost.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch15_token_cost.md"
     }
@@ -1208,7 +1208,7 @@
     },
     {
      "term": "Review list",
-     "definition": "Every failed check, retry, dropped explanation and escalation, one row each, for the horizontal domain expert. Used to find and fix failures that recur.",
+     "definition": "Every problem found by a check, every dropped explanation and every escalation, one row each, for the horizontal domain expert. Used to find and fix failures that recur.",
      "in_this_book": ""
     }
    ],
@@ -1226,7 +1226,7 @@
    },
    "book": [
     {
-     "section": "15.5 The list for review",
+     "section": "15.5 The review list",
      "file": "ch15_token_cost.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch15_token_cost.md"
     },
@@ -1425,7 +1425,7 @@
    ],
    "book": [
     {
-     "section": "15.7 Lessons for a production version",
+     "section": "15.7 Tests, glossary and links",
      "file": "ch15_token_cost.md",
      "url": "https://github.com/lavanito/python-rag-textbook/blob/main/book/ch15_token_cost.md"
     }

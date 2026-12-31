@@ -1911,7 +1911,7 @@
    "term": "Review list",
    "preferred_label": "Review list",
    "alternative_labels": [],
-   "definition": "Every failed check, retry, dropped explanation and escalation, one row each, for the horizontal domain expert. Used to find and fix failures that recur.",
+   "definition": "Every problem found by a check, every dropped explanation and every escalation, one row each, for the horizontal domain expert. Used to find and fix failures that recur.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [
@@ -2262,7 +2262,7 @@
    "term": "Token cost",
    "preferred_label": "Token cost",
    "alternative_labels": [],
-   "definition": "The tokens a step or a route uses per question; on a hosted language model it is paid in money, on a laptop in time.",
+   "definition": "The tokens a step or a route uses per question. If the language model runs on the provider's computers, it is paid in money; on a laptop, in time.",
    "in_this_book": "",
    "cite": "",
    "link_forms": [

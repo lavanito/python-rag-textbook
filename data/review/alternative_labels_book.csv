@@ -53,6 +53,9 @@ book/ch14_answer_checks.md,growth in real GDP,real_gdp_growth,growth in real GDP
 book/ch14_answer_checks.md,income per head,gni_per_head_ppp,GNI per head at purchasing power parities
 book/ch14_answer_checks.md,income per head,gni_per_head_ppp,GNI per head at purchasing power parities
 book/ch14_answer_checks.md,real net national income per head,real_nni_per_head_ppp,real NNI per head at constant 2021 household-consumption PPPs
+book/ch15_token_cost.md,estimated,flag_nowcast,nowcast
+book/ch15_token_cost.md,output per hour,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
+book/ch15_token_cost.md,public services,hard_to_measure_services,hard-to-measure services output
 book/ch16_knowledge_graph.md,depreciation (2025 SNA),consumption_of_fixed_capital,consumption of fixed capital
 book/ch17_full_scale.md,number of people,population_total,"population, total"
 book/front_matter.md,income per head,gni_per_head_ppp,GNI per head at purchasing power parities
