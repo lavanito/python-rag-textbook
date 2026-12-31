@@ -2387,7 +2387,7 @@ book/ch13_model_tool.md,13.2.1,table 2,5,0.6,1
 book/ch13_model_tool.md,13.2.1,table 2,6,0.2,1
 book/ch13_model_tool.md,13.2.3,prose,0,13.3.2,1
 book/ch13_model_tool.md,13.2.3,prose,0,2011,1
-book/ch13_model_tool.md,13.3.1,prose,0,1,1
+book/ch13_model_tool.md,13.3.1,prose,0,1,2
 book/ch13_model_tool.md,13.3.1,prose,0,12.5.5,1
 book/ch13_model_tool.md,13.3.1,prose,0,2,1
 book/ch13_model_tool.md,13.3.1,prose,0,3,1
@@ -3403,6 +3403,181 @@ book/ch17_full_scale.md,17.8,table 1,14,14.8.3,1
 book/ch17_full_scale.md,17.8,table 1,15,5,1
 book/ch17_full_scale.md,17.8,table 1,16,15.2.4,1
 book/ch17_full_scale.md,17.8,table 1,17,15.5.4,1
+book/data_product.md,A worked example: Japan,prose,0,0.7017,1
+book/data_product.md,A worked example: Japan,prose,0,2.17,1
+book/data_product.md,A worked example: Japan,prose,0,2.18,1
+book/data_product.md,A worked example: Japan,prose,0,2.2,1
+book/data_product.md,A worked example: Japan,prose,0,2021,1
+book/data_product.md,A worked example: Japan,prose,0,2023,1
+book/data_product.md,A worked example: Japan,prose,0,"3,835.811",1
+book/data_product.md,A worked example: Japan,prose,0,"5,466.431",1
+book/data_product.md,A worked example: Japan,table 1,1,2022,1
+book/data_product.md,A worked example: Japan,table 1,2,2023,1
+book/data_product.md,A worked example: Japan,table 1,3,584.9006,1
+book/data_product.md,A worked example: Japan,table 1,4,616.0330,1
+book/data_product.md,A worked example: Japan,table 1,5,581.4640,1
+book/data_product.md,A worked example: Japan,table 1,6,585.6551,1
+book/data_product.md,A worked example: Japan,table 1,7,319.0268,1
+book/data_product.md,A worked example: Japan,table 1,8,330.1797,1
+book/data_product.md,A worked example: Japan,table 1,9,"2,461.302",1
+book/data_product.md,A worked example: Japan,table 1,10,"2,463.368",1
+book/data_product.md,A worked example: Japan,table 1,11,619.4974,1
+book/data_product.md,A worked example: Japan,table 1,12,651.4719,1
+book/data_product.md,A worked example: Japan,table 1,13,125.1250,1
+book/data_product.md,A worked example: Japan,table 1,14,124.5167,1
+book/data_product.md,A worked example: Japan,table 1,15,67.6911,1
+book/data_product.md,A worked example: Japan,table 1,16,67.9327,1
+book/data_product.md,A worked example: Japan,table 1,17,"1,652.13",1
+book/data_product.md,A worked example: Japan,table 1,18,"1,653.90",1
+book/data_product.md,A worked example: Japan,table 2,1,2023,1
+book/data_product.md,A worked example: Japan,table 2,2,−0.15,1
+book/data_product.md,A worked example: Japan,table 2,3,1.12,1
+book/data_product.md,A worked example: Japan,table 2,4,1.21,1
+book/data_product.md,A worked example: Japan,table 2,5,0.25,1
+book/data_product.md,A worked example: Japan,table 2,6,0.11,1
+book/data_product.md,A worked example: Japan,table 2,7,0.84,1
+book/data_product.md,A worked example: Japan,table 2,8,2.17,1
+book/data_product.md,Indices,prose,0,2022,1
+book/data_product.md,Indices,table 1,1,21,1
+book/data_product.md,Indices,table 1,2,2000,1
+book/data_product.md,Indices,table 1,3,2025,1
+book/data_product.md,Indices,table 1,4,1,1
+book/data_product.md,Indices,table 1,5,8,1
+book/data_product.md,Indices,table 1,6,2026,1
+book/data_product.md,Indices,table 1,7,2024,1
+book/data_product.md,Inputs,prose,0,2006,1
+book/data_product.md,Inputs,prose,0,2025,1
+book/data_product.md,Inputs,table 1,1,2000,1
+book/data_product.md,Inputs,table 1,2,2024,1
+book/data_product.md,Inputs,table 1,3,0,1
+book/data_product.md,Inputs,table 1,4,2000,1
+book/data_product.md,Inputs,table 1,5,2024,1
+book/data_product.md,Inputs,table 1,6,0,1
+book/data_product.md,Inputs,table 1,7,2000,1
+book/data_product.md,Inputs,table 1,8,2024,1
+book/data_product.md,Inputs,table 1,9,0,1
+book/data_product.md,Inputs,table 1,10,2015,1
+book/data_product.md,Inputs,table 1,11,2000,1
+book/data_product.md,Inputs,table 1,12,2024,1
+book/data_product.md,Inputs,table 1,13,0,1
+book/data_product.md,Inputs,table 1,14,2000,1
+book/data_product.md,Inputs,table 1,15,2024,1
+book/data_product.md,Inputs,table 1,16,0,1
+book/data_product.md,Inputs,table 1,17,2000,1
+book/data_product.md,Inputs,table 1,18,2024,1
+book/data_product.md,Inputs,table 1,19,0,1
+book/data_product.md,Inputs,table 1,20,2000,1
+book/data_product.md,Inputs,table 1,21,2021,1
+book/data_product.md,Inputs,table 1,22,2018,1
+book/data_product.md,Inputs,table 1,23,0,1
+book/data_product.md,Inputs,table 1,24,2000,1
+book/data_product.md,Inputs,table 1,25,2021,1
+book/data_product.md,Inputs,table 1,26,2018,1
+book/data_product.md,Inputs,table 1,27,0,1
+book/data_product.md,Inputs,table 1,28,2000,1
+book/data_product.md,Inputs,table 1,29,2024,1
+book/data_product.md,Inputs,table 1,30,0,1
+book/data_product.md,Inputs,table 1,31,2000,1
+book/data_product.md,Inputs,table 1,32,2024,1
+book/data_product.md,Inputs,table 1,33,0,1
+book/data_product.md,Inputs,table 1,34,2000,1
+book/data_product.md,Inputs,table 1,35,2024,1
+book/data_product.md,Inputs,table 1,36,"100,000",1
+book/data_product.md,Inputs,table 1,37,2,1
+book/data_product.md,Inputs,table 1,38,11.0,1
+book/data_product.md,Inputs,table 1,39,2000,1
+book/data_product.md,Inputs,table 1,40,2023,1
+book/data_product.md,Inputs,table 1,41,"50,000",1
+book/data_product.md,Inputs,table 1,42,1,1
+book/data_product.md,Inputs,table 1,43,11.0,1
+book/data_product.md,Inputs,table 1,44,2000,1
+book/data_product.md,Inputs,table 1,45,2023,1
+book/data_product.md,Inputs,table 1,46,"1,000",1
+book/data_product.md,Inputs,table 1,47,"3,000",1
+book/data_product.md,Links,prose,0,10,1
+book/data_product.md,Links,prose,0,10.20,1
+book/data_product.md,Links,prose,0,11.0,1
+book/data_product.md,Links,prose,0,14,1
+book/data_product.md,Links,prose,0,2010,1
+book/data_product.md,Links,prose,0,2015,1
+book/data_product.md,Links,prose,0,2024,1
+book/data_product.md,Links,prose,0,2026,6
+book/data_product.md,Links,prose,0,4.0,2
+book/data_product.md,Links,prose,0,8,1
+book/data_product.md,Settings,table 1,1,2021,1
+book/data_product.md,Settings,table 1,2,1,1
+book/data_product.md,Settings,table 1,3,2021,1
+book/data_product.md,Step 1. The euro area,prose,0,2000,1
+book/data_product.md,Step 1. The euro area,prose,0,2005,1
+book/data_product.md,Step 1. The euro area,prose,0,2006,1
+book/data_product.md,Step 1. The euro area,prose,0,21,2
+book/data_product.md,Step 1. The euro area,prose,0,98%,1
+book/data_product.md,Step 1. The euro area,prose,0,99.9%,1
+book/data_product.md,Step 2. NNI in local currency,prose,0,2021,1
+book/data_product.md,Step 4. Real NNI per head at constant 2021 PPPs (identity),prose,0,2021,2
+book/data_product.md,"Step 5. Growth, and the parts that add up to it (identities)",prose,0,2023,1
+book/data_product.md,Step 6. The checks,prose,0,0.04,1
+book/data_product.md,Step 6. The checks,prose,0,1,2
+book/data_product.md,Step 6. The checks,prose,0,13,1
+book/data_product.md,Step 6. The checks,prose,0,147,1
+book/data_product.md,Step 6. The checks,prose,0,2,1
+book/data_product.md,Step 6. The checks,prose,0,2001,1
+book/data_product.md,Step 6. The checks,prose,0,2008,1
+book/data_product.md,Step 6. The checks,prose,0,2025,1
+book/data_product.md,Step 6. The checks,prose,0,3,1
+book/data_product.md,Step 6. The checks,prose,0,8.2,1
+book/data_product.md,Step 7. Flags,prose,0,13,1
+book/data_product.md,Step 7. Flags,prose,0,3,1
+book/data_product.md,Step 7. Flags,table 1,1,2022,1
+book/data_product.md,Step 7. Flags,table 1,2,2019,1
+book/data_product.md,Step 7. Flags,table 1,3,2019,1
+book/data_product.md,Step 7. Flags,table 1,4,2022,1
+book/data_product.md,Step 7. Flags,table 1,5,2022,1
+book/data_product.md,Step 7. Flags,table 1,6,2021,1
+book/data_product.md,Terms,prose,0,100,1
+book/data_product.md,The data product used to demonstrate the Governed RAG,prose,0,1,1
+book/data_product.md,The model as a class,table 1,1,1,1
+book/data_product.md,The model as a class,table 1,2,2,1
+book/data_product.md,The model as a class,table 1,3,2,1
+book/data_product.md,The model as a class,table 1,4,3,1
+book/data_product.md,The model as a class,table 1,5,5,1
+book/data_product.md,The model as a class,table 1,6,7,1
+book/data_product.md,The model as a class,table 1,7,4,1
+book/data_product.md,The model as a class,table 1,8,2021,1
+book/data_product.md,The model as a class,table 1,9,1,1
+book/data_product.md,The model as a class,table 1,10,2,1
+book/data_product.md,The model as a class,table 2,1,2023,1
+book/data_product.md,The model as a class,table 2,2,2023,1
+book/data_product.md,The model as a class,table 2,3,2023,1
+book/data_product.md,What the data product is,table 1,1,2000,1
+book/data_product.md,What the data product is,table 1,2,2025,1
+book/data_product.md,What the data product is,table 1,3,12,1
+book/data_product.md,What the data product is,table 1,4,2024,1
+book/data_product.md,What the data product is,table 1,5,2026,1
+book/data_product.md,What the data product is,table 1,6,15,1
+book/data_product.md,What the data product is,table 1,7,13,1
+book/data_product.md,What the data product is,table 1,8,13,1
+book/data_product.md,What the data product is,table 1,9,13,1
+book/data_product.md,What the data product is,table 1,10,13,1
+book/data_product.md,What the data product is,table 1,11,13,1
+book/data_product.md,What the data product is,table 1,12,15,1
+book/data_product.md,What the data product is,table 1,13,14,1
+book/data_product.md,What the data product is,table 1,14,57,1
+book/data_product.md,What the data product is,table 1,15,10,1
+book/data_product.md,What the data product is,table 1,16,2,1
+book/data_product.md,What the data product is,table 1,17,65,1
+book/data_product.md,What the data product is,table 1,18,125,1
+book/data_product.md,What the data product is,table 1,19,16,1
+book/data_product.md,Why this example,prose,0,14%,1
+book/data_product.md,Why this example,prose,0,2025,1
+book/data_product.md,Why this example,prose,0,2026,1
+book/data_product.md,Why this example,prose,0,34%,1
+book/data_product.md,Why this example,prose,0,93%,1
+book/data_product.md,Why this example,table 1,1,2022,1
+book/data_product.md,Why this example,table 1,2,"21,250",1
+book/data_product.md,Why this example,table 1,3,2024,1
+book/data_product.md,Why this example,table 1,4,"22,840",1
+book/data_product.md,Why this example,table 1,5,2026,1
 book/front_matter.md,About this book,prose,0,13,1
 book/front_matter.md,About this book,prose,0,16,1
 book/front_matter.md,About this book,prose,0,2026,1
