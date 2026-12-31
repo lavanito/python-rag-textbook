@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how the results of a search can be put in a better order, and how to test whether this is worth the extra time and cost. This is done with **reranking**. First, all the passages are ranked with a quick search, here the filtered hybrid search of Chapter 8 (on filters). Then the best few, called the **pool**, are sorted again with a slower and more careful **reranking model**. On the 32 definition questions, no clear improvement was found.
 
+The order matters, because the first passages become the sources of the answer. This chapter also shows how to test whether a method is worth its cost.
+
 The main sections of this chapter are:
 
 1. **Two stages** (9.2): why a quick search and a slower reranking model are combined, and why a passage outside the pool cannot be found.
@@ -11,7 +13,7 @@ The main sections of this chapter are:
 3. **Saving the scores** (9.4): every pair of definition question and passage is scored once, on the author's laptop, and the scores are saved. The rest of the chapter and the tests use the saved file.
 4. **Reranking the pool** (9.5): the pool is sorted by score. Passages with equal scores stay in the order of the first search.
 5. **Results** (9.6): for how many of the 32 definition questions a gold passage is in first place, in the top three and in the top ten, before and after reranking, with pools of 5, 10 and 20 passages.
-6. **Time and cost** (9.7): how long reranking takes for each question, on the author's laptop, and how it is paid for in a full-scale production version.
+6. **Time and cost** (9.7): how long reranking takes for each question, on the author's laptop, and how it is paid for in a full-scale production version (see also Chapter 17).
 7. **Late interaction** (9.8): ColBERT, a design between the embedding model of Chapter 4 (on semantic search) and the cross-encoder. It is described but not built.
 
 **Code file:** `ragbook/ch09_reranking.py`

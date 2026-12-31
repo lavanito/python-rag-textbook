@@ -108,7 +108,7 @@
      "at_full_scale": "Every document in scope, with a named role that may add or remove documents."
     },
     {
-     "in_this_build": "Hybrid search: keyword search and search by meaning, combined.",
+     "in_this_build": "Seven searches built and compared, from keyword search to hybrid search with reranking. The page uses keyword search, with other names added from the knowledge graph.",
      "at_full_scale": "Hybrid search over a vector index, with reranking within a set time limit."
     },
     {

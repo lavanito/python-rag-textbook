@@ -2,7 +2,9 @@
 
 ## 12.1 The purpose of this chapter
 
-The purpose of this chapter is to show how each question is sent to the cheapest method that can answer it. Chapters 3 to 11 are about one type of question: definition questions, which are answered from passages. The question bank also has other types: a figure for one year, the sources of growth, a comparison of two economies, or a what-if question. Each type is answered in a different way, and for some no language model is used. This is the first step from plain RAG (retrieval-augmented generation) towards the Governed RAG. The last step for a single answer, checking it, is in Chapter 14 (on checking answers).
+The purpose of this chapter is to show how each question is sent to the cheapest method that can answer it. Chapters 3 to 11 are about one type of question: definition questions, which are answered from passages. The question bank also has other types: a figure for one year, the sources of growth, a comparison of two economies, or a what-if question. How the figures are calculated is explained in [the part on the data product](data_product.md). Each type is answered in a different way, and for some no language model is used. This is the first step from plain RAG (retrieval-augmented generation) towards the Governed RAG. The last step for a single answer, checking it, is in Chapter 14 (on checking answers).
+
+So far, the answers came from passages. When the answer is a figure, it has to come from the data. This chapter shows how the two are told apart.
 
 The **router** is the step in which each question is given two labels before it is answered:
 

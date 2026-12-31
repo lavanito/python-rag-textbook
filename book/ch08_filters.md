@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how to choose which passages may be used to answer a question. The choice is made before the search, with **filters**: rules by which some passages are kept and the others are withheld. A withheld passage is not searched, so it does not reach the language model. There are two filters: one for the licence of each passage, and one for the edition of the *System of National Accounts* (SNA).
 
+It is not enough to know where a passage comes from. It must also be from the correct edition, and its licence must allow it to be used.
+
 The main sections of this chapter are:
 
 1. **The licence filter** (8.2): each passage may be used only in the ways that its licence allows. The user states how the answers will be used (the **use mode**), and only the passages with a suitable licence are kept. For commercial use, 41 of the 57 passages are kept.
@@ -12,7 +14,7 @@ The main sections of this chapter are:
 4. **Searching only the passages that are kept** (8.5): the search of Chapter 5 (on hybrid search and the knowledge graph) is repeated in each use mode. In commercial use, eight of the 32 definition questions cannot be answered, because all their gold passages are withheld.
 5. **The same filters in Chroma** (8.6): the purpose of this section is to show how, in a vector database, passages can be filtered by their metadata. With the same two filters, the top three passages in Chroma are the same as with exact nearest-neighbour search, for all 32 definition questions and in both use modes.
 
-**No access rules in this demonstration version.** It is for one user, who chooses the use mode. There is no login, so the user's identity is not checked. A full-scale production version should have access rules, called **entitlements**: the access rights of each user or customer, set by contract. They should be checked each time passages are searched, and can be added as a third filter in the same way as the two in this chapter.
+**No access rules in this demonstration version.** It is for one user, who chooses the use mode. There is no login, so the user's identity is not checked. A full-scale production version should have access rules, called **entitlements**: the access rights of each user or customer, set by contract (Chapter 17, on the full-scale production version). They should be checked each time passages are searched, and can be added as a third filter in the same way as the two in this chapter.
 
 **Code file:** `ragbook/ch08_filters.py`
 

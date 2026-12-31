@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how the figures in a reply are taken from the calculation model, instead of being written by the language model. A language model's output is produced one token at a time, so a figure in it is a guess, unless it is copied from the prompt. Why this matters to a business is explained in the Introduction. Here we see how it is done.
 
+When a user sees a figure, they want to know where it comes from. In this chapter, every figure is given its source, its edition and a data quality rating before it is shown.
+
 In Chapter 12 (on routing questions), each question was given a question type and a route. We now follow the questions that ask for a figure:
 
 - one value, such as the population of India in 2022;

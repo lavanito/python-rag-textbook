@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how to measure how good a search is, and how to judge whether one search is better than another. In Chapters 3 to 9, the number of questions with a gold passage in first place, in the top three and in the top ten was counted. This is easy to understand, but it does not show how many of the gold passages are found, or how many of the other passages are not gold. Here, five more measures are explained and used for every search built so far.
 
+Before users can rely on the passages, someone has to measure how often the correct ones are found.
+
 The main sections of this chapter are:
 
 1. **Gold passages** (10.2): for each question, the passages that a person judged to answer it, and the rule for judging.
@@ -366,7 +368,7 @@ In commercial use, the results of the filtered search are lower: precision 0.32,
 
 ### 10.6.5 What the table shows
 
-- **The most gold passages are found with hybrid search and query expansion.** It has the highest precision, recall and F1. The filtered search, which is used in the demonstration version, is close behind on all three.
+- **The most gold passages are found with hybrid search and query expansion.** It has the highest precision, recall and F1. The filtered search, which was used for the answers in Chapter 11, is close behind on all three.
 - **Which search is best depends on the measure.** Hybrid search has the highest MRR (0.90) and, with BM25, the highest MAP (0.76). But BM25 has the lowest recall. With semantic search, more gold passages are in the top three than with BM25, but fewer are in first place. Therefore, choose the measure before comparing the searches. If the first three passages are sent to a language model, recall at 3 matters most, because the model is instructed to use only those passages (Chapter 11, on prompts).
 - **Adding query expansion to BM25 alone makes the order worse.** MRR falls from 0.87 to 0.80 and MAP from 0.76 to 0.68; precision and recall hardly change. A gold passage is lost from first place for six questions (q2-01, q2-06, q2-08, q2-11, q2-17 and q2-25) and gained for two (q2-15 and q2-24).
 - **Adding query expansion to hybrid search raises recall.** Recall rises from 0.74 to 0.81, because more gold passages are found with the added words, but MRR falls from 0.90 to 0.86. The original question is still used for semantic search, so the order changes less than with BM25 alone.

@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how the meaning of data is written down: what each word means, how the concepts are related, and which facts are known. This is done with an ontology pipeline, in six stages. The result is the knowledge graph behind the Governed RAG (retrieval-augmented generation).
 
+To say where a figure comes from, people must first agree what it is called, what it means and how it relates to other figures.
+
 **Why it is needed.** The same concept can have several names. "Consumption of fixed capital" in the 2008 SNA is "depreciation" in the 2025 SNA. Two similar names can also mean different concepts: BEA's gross domestic income is not real gross domestic income.
 
 But agreed names are not enough, because many questions are about how concepts are related. Real NNI per hour worked, for example, is calculated from real NNI per head, the employment rate and average hours. An expert knows all this. A computer can use it only if it is written down.

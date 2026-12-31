@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how the passages, the instructions and the settings are chosen before a question is sent to the language model, and how the replies can be checked with simple counts. In Chapters 3 to 10, passages were found and the searches were measured. Here, the passages are used to answer the questions.
 
+Each sentence of an answer should end with its source. This chapter shows how often that rule is followed.
+
 **Why this chapter is only about questions and passages.** The answers in this book are made from two kinds of source: passages, and figures with their metadata (such as the unit, source, edition and data quality rating). They are handled differently:
 
 - **Passages** are put in the prompt, and the answer is written by the language model. Therefore, the choice of passages, instructions and settings affects the answer. This is the subject of this chapter.

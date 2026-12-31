@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how a vector database works, and when one is needed. In Chapter 4 (on semantic search), each question was compared with every passage. This is **exact nearest-neighbour search**: the closest passages are always found, but ten times as many passages take about ten times as long. In a **vector database**, each embedding is stored with its text and metadata (facts such as its source and edition), and close embeddings can be found without comparing every one.
 
+In a vector database, the source and edition are stored with each passage, so they are not lost when it is found. This matters most in a full-scale production version, with many more passages.
+
 The main sections of this chapter are:
 
 1. **Exact nearest-neighbour search and the time it takes** (7.2): the time per search is measured with 1,000 to 100,000 embeddings.
@@ -15,7 +17,7 @@ The main sections of this chapter are:
 5. **Checking the results** (7.6): each of the 32 definition questions is searched twice, once in Chroma and once with the exact nearest-neighbour search of Chapter 4. The top three passages are the same, in the same order, for every question.
 6. **Searching a whole document** (7.7): the 57 passages were cut by hand. Here, the text is cut with code. The document is the one used in Chapter 6 (on chunking) to compare five ways of cutting a text into chunks: Paul McCarthy's "Extrapolating PPPs and Comparing ICP Benchmark Results", Chapter 18 of the World Bank book *Measuring the Real Size of the World Economy* (2013). It explains why a country's growth in its own national accounts differs from the change implied by two sets of purchasing power parities (PPPs). The 278 chunks made with the last of the five ways, recursive chunking (6.7), are stored in Chroma and searched with three questions, so the reader can compare each question with the chunks found.
 
-With the 57 passages in this demonstration version, exact nearest-neighbour search is fast enough (7.2). A full-scale production version would most likely need a vector database. A vector database also has two other advantages, whatever the size. The text, embeddings and metadata of each passage are saved together in one place. More importantly, passages can be filtered by their metadata before the search (Chapter 8, on filters), so a passage that should not be used, because of its licence or because it is from an old edition, does not reach the language model.
+With the 57 passages in this demonstration version, exact nearest-neighbour search is fast enough (7.2). A full-scale production version would most likely need a vector database (Chapter 17, on the full-scale production version). In Chapter 16 (on the ontology pipeline), the passages are stored in a second one, together with the agreed terms. A vector database also has two other advantages, whatever the size. The text, embeddings and metadata of each passage are saved together in one place. More importantly, passages can be filtered by their metadata before the search (Chapter 8, on filters), so a passage that should not be used, because of its licence or because it is from an old edition, does not reach the language model.
 
 **Code file:** `ragbook/ch07_vector_store.py`
 

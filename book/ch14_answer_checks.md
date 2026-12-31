@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how an answer is checked before the user sees it. With this step, a question can be followed from start to finish in the demonstration version of the Governed RAG. The ontology pipeline behind it is explained in Chapter 16. A full-scale production version would extend the principles here (see the tables in Chapter 17).
 
+Now the user can see where the whole answer comes from: the figures from the data, and each sentence of the explanation from a passage.
+
 In plain RAG (retrieval-augmented generation), the language model's output is the answer, and it is not checked. Here, a reply has two parts:
 
 - The **template part** (called `locked_block` in the code) is written in code. It has the figures, the comparisons between them, what each measure means and leaves out, the source, the edition and the data quality rating (DQR). A **template** is a fixed sentence with blanks, such as "[economy], [measure]: [value] in [year]".

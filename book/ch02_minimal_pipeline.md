@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to demonstrate a minimal RAG pipeline, so that any reader can follow the steps. A question about national accounts is answered from quoted passages, in five steps. Each step is one function; in later chapters, steps are replaced one at a time with better ones.
 
+Every answer in this chapter shows which passages it was based on. But nothing is checked yet.
+
 **RAG** (retrieval-augmented generation) means that passages that match the question are found by a search and sent to a language model with the question. The answer is the language model's output, and should be based on those passages.
 
 1. Load the corpus: read the 57 quoted passages from file (2.2).
@@ -16,7 +18,7 @@ The purpose of this chapter is to demonstrate a minimal RAG pipeline, so that an
 
 **Uses:** Chapter 1 (`split_into_words`, `format_passages`, `load_passages`); Python's standard library; Ollama with the model `qwen3:4b-instruct`.
 
-**Data:** `data/corpus/passages.jsonl`, 57 passages quoted word for word from ten manuals, statistics offices and books, each with its source, paragraph reference, edition, licence and scope. `data/corpus/SOURCES.md` lists the sources and their terms.
+**Data:** `data/corpus/passages.jsonl`, 57 passages quoted word for word from ten manuals, statistics offices and books, each with its source, paragraph reference, edition, licence and scope. `data/corpus/SOURCES.md` lists the sources and their terms. Why national accounts are used as the example is explained in [the part on the data product](data_product.md), before Chapter 1.
 
 **Before you start:** install Ollama from ollama.com, then run `ollama pull qwen3:4b-instruct` once. The download is 2.5 GB. The language model can run on the processor; no graphics card is needed, and no internet connection once it is downloaded.
 
