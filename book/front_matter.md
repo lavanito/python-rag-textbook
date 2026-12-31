@@ -13,7 +13,7 @@ The purpose of this book is to demonstrate how I implemented retrieval-augmented
 - a corpus of 57 short passages on GDP statistics, quoted from published manuals and statistical offices, each with its paragraph reference;
 - a controlled vocabulary of 65 terms and a knowledge graph, built with an ontology pipeline (Chapter 16);
 - a bank of test questions, each with the passages that should answer it;
-- a Python model that splits growth in real net national income per head into five parts (the NNI decomposition), used from Chapter 13.
+- a Python model that splits growth in real net national income per head into five parts (the NNI decomposition), used from Chapter 13. It is documented in [the part on the data product](data_product.md).
 
 The same corpus, questions and NNI model are used in the demonstration version, a page that opens in a browser (`app/index.html` in the repository).
 
@@ -180,6 +180,7 @@ The chapters are in the order in which the Governed RAG is built. You do not hav
 | If you want to know | Read |
 | --- | --- |
 | Why this matters for a data business | Introduction, then Chapter 17 |
+| What the data product is, and how its figures are calculated | [The data product](data_product.md) |
 | How a figure can be trusted | Chapters 13 and 14 |
 | How the meaning of data is agreed and recorded | Chapter 16, then 5.3 |
 | How questions are read, and what can go wrong | Chapter 12, then the [failure log](https://github.com/lavanito/python-rag-textbook/blob/main/FAILURES.md) |
@@ -189,7 +190,7 @@ The first section of each chapter gives its purpose and main sections. It can be
 
 ## Contents
 
-An [introduction](introduction.md), seventeen chapters in six parts, then the glossary.
+An [introduction](introduction.md), [the data product used in the demonstration](data_product.md), seventeen chapters in six parts, then the glossary.
 
 | Ch. | Title | Part | Code file |
 | --- | --- | --- | --- |

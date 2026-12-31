@@ -123,7 +123,7 @@ TOOL = {
 
 ### 13.3.1 Principles
 
-The purpose of this section is to show how one figure is fetched and rated. The NNI model is a separate program in its own repository. It is installed from GitHub at one fixed commit (one saved version of its code). Therefore, the book and the demonstration version use the same code and the same data.
+The purpose of this section is to show how one figure is fetched and rated. The NNI model is a separate program in its own repository. Its formulas, inputs and checks are documented in [the part on the data product](data_product.md), before Chapter 1. It is installed from GitHub at one fixed commit (one saved version of its code). Therefore, the book and the demonstration version use the same code and the same data.
 
 The function `call_model` has four steps:
 

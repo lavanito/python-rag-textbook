@@ -62,6 +62,23 @@ book/ch16_knowledge_graph.md,household consumption share,spending_components,GDP
 book/ch16_knowledge_graph.md,output per hour,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
 book/ch17_full_scale.md,Chinese,china,China
 book/ch17_full_scale.md,number of people,population_total,"population, total"
+book/data_product.md,chain-linked,chain_linking,chain-linked volume measures
+book/data_product.md,constant prices,volume_measure,volume measures
+book/data_product.md,constant prices,volume_measure,volume measures
+book/data_product.md,depletion,depletion,depletion of natural resources
+book/data_product.md,depletion,depletion,depletion of natural resources
+book/data_product.md,growth in real GDP,real_gdp_growth,growth in real GDP at constant local currency prices
+book/data_product.md,hours per worker,average_hours,average annual hours worked per person in work
+book/data_product.md,hours per worker,average_hours,average annual hours worked per person in work
+book/data_product.md,hours per worker,average_hours,average annual hours worked per person in work
+book/data_product.md,hours per worker,average_hours,average annual hours worked per person in work
+book/data_product.md,hours per worker,average_hours,average annual hours worked per person in work
+book/data_product.md,national income,gni,gross national income
+book/data_product.md,national income,gni,gross national income
+book/data_product.md,output per hour,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
+book/data_product.md,output per hour,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
+book/data_product.md,output per hour,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
+book/data_product.md,output per hour,gdp_per_hour,real GDP per hour worked at constant 2021 PPPs
 book/front_matter.md,income per head,gni_per_head_ppp,GNI per head at purchasing power parities
 book/front_matter.md,real net national income per head,real_nni_per_head_ppp,real NNI per head at constant 2021 household-consumption PPPs
 book/introduction.md,growth in real GDP,real_gdp_growth,growth in real GDP at constant local currency prices
