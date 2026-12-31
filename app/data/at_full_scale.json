@@ -26,9 +26,9 @@
    "agreed": "2026-12-20"
   },
   {
-   "in_this_build": "Hybrid search: keyword search and search by meaning, combined.",
+   "in_this_build": "Seven searches built and compared, from keyword search to hybrid search with reranking. The page uses keyword search, with other names added from the knowledge graph.",
    "at_full_scale": "Hybrid search over a vector index, with reranking within a set time limit.",
-   "agreed": "2026-11-27"
+   "agreed": "2026-12-31"
   },
   {
    "in_this_build": "A knowledge graph of 68 entities and 136 triples.",

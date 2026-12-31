@@ -53,7 +53,7 @@ In agentic RAG, the language model's output sets which search or tool to call ne
 
 ![Governed RAG: no figure in the reply comes from the language model](images/4bab6faa-cf1c.png)
 
-In Governed RAG, figures are supplied, with their data quality ratings, by fixed rules before the language model is called. Its output is used only for an explanation. That is then checked. Vectors are used but in one step only, the semantic search.
+In Governed RAG, figures are supplied, with their data quality ratings, by fixed rules before the language model is called. Its output is used only for an explanation. That is then checked. If vectors are used, it is in one step only, the semantic search.
 
 **Governed RAG and GraphRAG.** GraphRAG is RAG in which the facts for an answer are found by following relations in a knowledge graph (Peng et al., 2024, https://arxiv.org/abs/2408.08921). The demonstration version has two elements of GraphRAG:
 

@@ -368,7 +368,7 @@ In commercial use, the results of the filtered search are lower: precision 0.32,
 
 ### 10.6.5 What the table shows
 
-- **The most gold passages are found with hybrid search and query expansion.** It has the highest precision, recall and F1. The filtered search, which is used in the demonstration version, is close behind on all three.
+- **The most gold passages are found with hybrid search and query expansion.** It has the highest precision, recall and F1. The filtered search, which was used for the answers in Chapter 11, is close behind on all three.
 - **Which search is best depends on the measure.** Hybrid search has the highest MRR (0.90) and, with BM25, the highest MAP (0.76). But BM25 has the lowest recall. With semantic search, more gold passages are in the top three than with BM25, but fewer are in first place. Therefore, choose the measure before comparing the searches. If the first three passages are sent to a language model, recall at 3 matters most, because the model is instructed to use only those passages (Chapter 11, on prompts).
 - **Adding query expansion to BM25 alone makes the order worse.** MRR falls from 0.87 to 0.80 and MAP from 0.76 to 0.68; precision and recall hardly change. A gold passage is lost from first place for six questions (q2-01, q2-06, q2-08, q2-11, q2-17 and q2-25) and gained for two (q2-15 and q2-24).
 - **Adding query expansion to hybrid search raises recall.** Recall rises from 0.74 to 0.81, because more gold passages are found with the added words, but MRR falls from 0.90 to 0.86. The original question is still used for semantic search, so the order changes less than with BM25 alone.

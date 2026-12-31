@@ -56,7 +56,7 @@ The passages are chosen and filtered by rules in both versions. At full scale th
 | In the demonstration version | In a full-scale production version |
 | --- | --- |
 | 57 passages from 10 sources. | Every document in scope, with a named role that may add or remove documents. |
-| Hybrid search: keyword search and search by meaning, combined. | Hybrid search over a vector index, with reranking within a set time limit. |
+| Seven searches built and compared, from keyword search to hybrid search with reranking. The page uses keyword search, with other names added from the knowledge graph. | Hybrid search over a vector index, with reranking within a set time limit. |
 | Two use modes, non-commercial and commercial, chosen by the user. | Entitlements: access rights set by each customer's contract, checked at retrieval. |
 
 ## 17.6 Questions
