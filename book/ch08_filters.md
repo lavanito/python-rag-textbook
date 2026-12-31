@@ -14,7 +14,7 @@ The main sections of this chapter are:
 4. **Searching only the passages that are kept** (8.5): the search of Chapter 5 (on hybrid search and the knowledge graph) is repeated in each use mode. In commercial use, eight of the 32 definition questions cannot be answered, because all their gold passages are withheld.
 5. **The same filters in Chroma** (8.6): the purpose of this section is to show how, in a vector database, passages can be filtered by their metadata. With the same two filters, the top three passages in Chroma are the same as with exact nearest-neighbour search, for all 32 definition questions and in both use modes.
 
-**No access rules in this demonstration version.** It is for one user, who chooses the use mode. There is no login, so the user's identity is not checked. A full-scale production version should have access rules, called **entitlements**: the access rights of each user or customer, set by contract. They should be checked each time passages are searched, and can be added as a third filter in the same way as the two in this chapter.
+**No access rules in this demonstration version.** It is for one user, who chooses the use mode. There is no login, so the user's identity is not checked. A full-scale production version should have access rules, called **entitlements**: the access rights of each user or customer, set by contract (Chapter 17, on the full-scale production version). They should be checked each time passages are searched, and can be added as a third filter in the same way as the two in this chapter.
 
 **Code file:** `ragbook/ch08_filters.py`
 

@@ -28,7 +28,7 @@ book/ch01_python_basics.md,1.8,prose,0,1.5,1
 book/ch01_python_basics.md,1.8,prose,0,3.12,1
 book/ch01_python_basics.md,1.9,table 1,1,1.3.3,1
 book/ch01_python_basics.md,1.9,table 1,2,1.6,1
-book/ch02_minimal_pipeline.md,2.1,prose,0,1,2
+book/ch02_minimal_pipeline.md,2.1,prose,0,1,3
 book/ch02_minimal_pipeline.md,2.1,prose,0,2,2
 book/ch02_minimal_pipeline.md,2.1,prose,0,2.2,1
 book/ch02_minimal_pipeline.md,2.1,prose,0,2.3,1
@@ -890,7 +890,8 @@ book/ch07_vector_store.md,7.1,prose,0,1%,1
 book/ch07_vector_store.md,7.1,prose,0,"1,000",1
 book/ch07_vector_store.md,7.1,prose,0,1.5.9,1
 book/ch07_vector_store.md,7.1,prose,0,"100,000",1
-book/ch07_vector_store.md,7.1,prose,0,16,2
+book/ch07_vector_store.md,7.1,prose,0,16,3
+book/ch07_vector_store.md,7.1,prose,0,17,1
 book/ch07_vector_store.md,7.1,prose,0,18,1
 book/ch07_vector_store.md,7.1,prose,0,2,2
 book/ch07_vector_store.md,7.1,prose,0,2.0,1
@@ -1071,6 +1072,7 @@ book/ch07_vector_store.md,7.8.3,prose,0,2018,1
 book/ch07_vector_store.md,7.8.3,prose,0,7,1
 book/ch08_filters.md,8.1,prose,0,1,1
 book/ch08_filters.md,8.1,prose,0,1.5.9,1
+book/ch08_filters.md,8.1,prose,0,17,1
 book/ch08_filters.md,8.1,prose,0,2,2
 book/ch08_filters.md,8.1,prose,0,2008,1
 book/ch08_filters.md,8.1,prose,0,2025,1
@@ -1173,6 +1175,7 @@ book/ch08_filters.md,8.7.3,prose,0,2310.14021,1
 book/ch08_filters.md,8.7.3,prose,0,8,1
 book/ch09_reranking.md,9.1,prose,0,1,1
 book/ch09_reranking.md,9.1,prose,0,10,1
+book/ch09_reranking.md,9.1,prose,0,17,1
 book/ch09_reranking.md,9.1,prose,0,2,2
 book/ch09_reranking.md,9.1,prose,0,20,1
 book/ch09_reranking.md,9.1,prose,0,3,2

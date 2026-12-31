@@ -13,7 +13,7 @@ The main sections of this chapter are:
 3. **Saving the scores** (9.4): every pair of definition question and passage is scored once, on the author's laptop, and the scores are saved. The rest of the chapter and the tests use the saved file.
 4. **Reranking the pool** (9.5): the pool is sorted by score. Passages with equal scores stay in the order of the first search.
 5. **Results** (9.6): for how many of the 32 definition questions a gold passage is in first place, in the top three and in the top ten, before and after reranking, with pools of 5, 10 and 20 passages.
-6. **Time and cost** (9.7): how long reranking takes for each question, on the author's laptop, and how it is paid for in a full-scale production version.
+6. **Time and cost** (9.7): how long reranking takes for each question, on the author's laptop, and how it is paid for in a full-scale production version (see also Chapter 17).
 7. **Late interaction** (9.8): ColBERT, a design between the embedding model of Chapter 4 (on semantic search) and the cross-encoder. It is described but not built.
 
 **Code file:** `ragbook/ch09_reranking.py`

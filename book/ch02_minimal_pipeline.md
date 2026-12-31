@@ -18,7 +18,7 @@ Every answer in this chapter shows which passages it was based on. But nothing i
 
 **Uses:** Chapter 1 (`split_into_words`, `format_passages`, `load_passages`); Python's standard library; Ollama with the model `qwen3:4b-instruct`.
 
-**Data:** `data/corpus/passages.jsonl`, 57 passages quoted word for word from ten manuals, statistics offices and books, each with its source, paragraph reference, edition, licence and scope. `data/corpus/SOURCES.md` lists the sources and their terms.
+**Data:** `data/corpus/passages.jsonl`, 57 passages quoted word for word from ten manuals, statistics offices and books, each with its source, paragraph reference, edition, licence and scope. `data/corpus/SOURCES.md` lists the sources and their terms. Why national accounts are used as the example is explained in [the part on the data product](data_product.md), before Chapter 1.
 
 **Before you start:** install Ollama from ollama.com, then run `ollama pull qwen3:4b-instruct` once. The download is 2.5 GB. The language model can run on the processor; no graphics card is needed, and no internet connection once it is downloaded.
 
