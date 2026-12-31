@@ -1,5 +1,5 @@
 """
-Test: the competency questions of the Appendix (sections A.6 and A.7).
+Test: the competency questions of Chapter 16 (sections 16.6 and 16.7).
 
 What this checks
     - Each of the four competency questions, asked in SPARQL of the RDF
@@ -7,7 +7,7 @@ What this checks
       files, for every concept or economy the facts name.
     - Since the A6 rerun (9 Dec 2026) the two agree everywhere: no values are
       kept for the book, and no same_as facts remain.
-    - The A.7 queries on facts the code never reads give the approved answers.
+    - The 16.7 queries on facts the code never reads give the approved answers.
 
 Why it matters
     The competency questions are what the graph must answer for the book's
@@ -15,7 +15,7 @@ Why it matters
     disagreed outside the listed values, the boxes would no longer describe
     the graph the pipeline uses.
 
-Chapter: Appendix (planned). Runs on every change.
+Chapter: 16. Runs on every change.
 """
 
 import csv
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import pytest
 
-from ragbook.appA_competency_questions import (
+from ragbook.ch16_competency_questions import (
     defining_and_discussing, framework_and_successor, load_boxes, measures_and_problems,
     members, must_not_mix, other_names, problems_with_evidence, built_from)
 from ragbook.ch02_minimal_pipeline import load_corpus

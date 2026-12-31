@@ -23,6 +23,9 @@ from pathlib import Path
 BOOK_FOLDER = Path(__file__).parent.parent / "book"
 CODE_FOLDER = Path(__file__).parent.parent / "ragbook"
 
+# Chapter 16 shows code from several files, so it has a check of its own below.
+SEVERAL_FILES = "ch16*.md"
+
 
 def python_blocks(markdown_text):
     """
@@ -54,8 +57,11 @@ def blocks_missing_from_code(book_folder, code_folder):
     Each problem is described as "<chapter file>: block <n> not found".
     """
     problems = []
-    for chapter_file in sorted(book_folder.glob("ch*.md")):
+    several = set(book_folder.glob(SEVERAL_FILES))
+    for chapter_file in sorted(set(book_folder.glob("ch*.md")) - several):
         code_file = code_folder / (chapter_file.stem + ".py")
+        if not code_file.exists() and not python_blocks(chapter_file.read_text(encoding="utf-8")):
+            continue                              # Chapter 17 has no code
         if not code_file.exists():
             problems.append(f"{chapter_file.name}: no code file {code_file.name}")
             continue
@@ -91,22 +97,22 @@ def test_the_check_catches_an_edited_block(tmp_path):
 REPOSITORY = Path(__file__).parent.parent
 
 
-def appendix_blocks_missing(book_folder, repository):
+def blocks_missing_from_named_files(book_folder, repository):
     """
-    List every Python or Turtle block in an appendix (book/app*.md) that is
+    List every Python or Turtle block in Chapter 16 (book/ch16*.md) that is
     not copied from the file named before it.
 
-    An appendix shows code from several files (code, tests, generated Turtle
+    Chapter 16 shows code from several files (code, tests, generated Turtle
     files), so each block follows a paragraph that starts with the file's
-    path in backticks, such as `ragbook/appA_weaviate.py` (a paragraph may
+    path in backticks, such as `ragbook/ch16_weaviate.py` (a paragraph may
     name several files for the blocks after it). A block may join
     several functions (or Turtle statements) from that file, so each piece,
     split at the blank lines between them, must be found in the file.
-    Each problem is described as "<appendix file>: block <n> ...".
+    Each problem is described as "<chapter file>: block <n> ...".
     """
     problems = []
-    for appendix_file in sorted(book_folder.glob("app*.md")):
-        lines = appendix_file.read_text(encoding="utf-8").splitlines()
+    for chapter_file in sorted(book_folder.glob(SEVERAL_FILES)):
+        lines = chapter_file.read_text(encoding="utf-8").splitlines()
         source = None
         block_number = 0
         language = None
@@ -123,7 +129,7 @@ def appendix_blocks_missing(book_folder, repository):
                     current_lines = []
             elif line.strip() == "```":
                 block_number = block_number + 1
-                label = f"{appendix_file.name}: block {block_number}"
+                label = f"{chapter_file.name}: block {block_number}"
                 if source is None:
                     problems.append(f"{label} has no file named before it")
                 else:
@@ -138,20 +144,20 @@ def appendix_blocks_missing(book_folder, repository):
     return problems
 
 
-def test_every_appendix_code_block_is_in_the_file_named_before_it():
-    problems = appendix_blocks_missing(BOOK_FOLDER, REPOSITORY)
+def test_every_block_of_chapter_16_is_in_the_file_named_before_it():
+    problems = blocks_missing_from_named_files(BOOK_FOLDER, REPOSITORY)
     assert problems == [], "Book and code differ:\n" + "\n".join(problems)
 
 
-def test_the_appendix_check_catches_an_edited_block(tmp_path):
+def test_the_chapter_16_check_catches_an_edited_block(tmp_path):
     """Check the checker: a changed line and a missing file name are caught."""
     book = tmp_path / "book"
     book.mkdir()
     (tmp_path / "code.py").write_text("def f():\n    return 1\n\n\ndef g():\n    return 2\n", encoding="utf-8")
-    (book / "appZ_demo.md").write_text(
+    (book / "ch16_demo.md").write_text(
         "`code.py`, the functions f and g\n\n```python\ndef f():\n    return 1\n\n\ndef g():\n    return 2\n```\n\n"
         "```python\ndef g():\n    return 3\n```\n",
         encoding="utf-8")
-    assert appendix_blocks_missing(book, tmp_path) == ["appZ_demo.md: block 2 not found in code.py"]
-    (book / "appZ_demo.md").write_text("Text\n\n```python\nx = 1\n```\n", encoding="utf-8")
-    assert appendix_blocks_missing(book, tmp_path) == ["appZ_demo.md: block 1 has no file named before it"]
+    assert blocks_missing_from_named_files(book, tmp_path) == ["ch16_demo.md: block 2 not found in code.py"]
+    (book / "ch16_demo.md").write_text("Text\n\n```python\nx = 1\n```\n", encoding="utf-8")
+    assert blocks_missing_from_named_files(book, tmp_path) == ["ch16_demo.md: block 1 has no file named before it"]

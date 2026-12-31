@@ -4,6 +4,7 @@ scores,"Chroma's filtered top three equal to the hand-written filter, both use m
 scores,"Questions routed as labelled, bank, ragged-edge rules","Questions in the question bank given the question type and route in their label, with the keyword rules for the ragged edge",2026-11-27
 scores,"Questions routed as labelled, first test set, first-round rules","First test set: questions given the question type and route in their label, with the first round of keyword rules",2026-11-27
 scores,"Questions routed as labelled, second test set, revised rules","Second test set: questions given the question type and route in their label, with the revised keyword rules",2026-11-27
+scores,"Questions routed as labelled, Chapter 14 fair questions, third-round rules","Chapter 14's ten fair-test questions given the question type and route in their label, with the third round of keyword rules",2026-12-31
 scores,"Questions routed as labelled, Chapter 14 fair questions, fourth-round rules","Chapter 14's ten fair-test questions given the question type and route in their label, with the fourth round of keyword rules",2026-11-27
 scores,"Parameters read right (same figures), keyword rules, new questions","New questions read right in every part (economy, measure, year and edition giving the same figures), with keyword rules",2026-11-27
 scores,"Parameters read right (same figures), model round 2, new questions","New questions read right in every part (economy, measure, year and edition giving the same figures), with a small language model, second round",2026-11-27

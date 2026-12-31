@@ -382,7 +382,7 @@ With 57 passages, the first stage takes a few milliseconds, if the question's em
 
 If every passage were scored instead, the time would grow with the collection. At 36 milliseconds a pair, a million passages would take about 10 hours for one question. This is why only the pool is scored.
 
-In this chapter, the reranking model is run on a laptop, so the only cost is time. In a full-scale production version, a hosted reranking model may be used. This is often paid for by the token, and the cost also grows with the size of the pool. Token cost is covered in Chapter 15.
+In this chapter, the reranking model is run on a laptop, so the only cost is time. In a full-scale production version, a reranking model that runs on the provider's computers may be used. This is often paid for by the token, and the cost also grows with the size of the pool. Token cost is covered in Chapter 15.
 
 ## 9.8 Late interaction: ColBERT
 

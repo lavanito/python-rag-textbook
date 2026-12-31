@@ -53,7 +53,7 @@ def test_every_term_is_approved_written_and_checked():
 
 def test_a_definition_is_general():
     """What is true only of the demonstration version is in in_this_book (Lavan, 20 Dec 2026)."""
-    about_it = {"Demonstration version", "Full-scale production version", "Demonstrator note", "Pilot"}
+    about_it = {"Demonstration version", "Full-scale production version", "Demonstration version note", "Pilot"}
     for row in glossary.load():
         if row["term"] not in about_it:
             assert "demonstration" not in row["definition"].lower(), row["term"]

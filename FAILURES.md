@@ -51,9 +51,9 @@ In the demonstration version, the author did the work of both domain experts, an
 
 | # | Failure | Evidence | What was done |
 |---|---|---|---|
-| 20 | The language model repeated the figures instead of explaining them | 6 of 21 explanations | Open. The explanation is dropped if it fails the checks |
+| 20 | The language model repeated the figures instead of explaining them | 8 of 21 explanations | Open. The explanation is dropped if it fails the checks |
 | 21 | The language model cited the figures as if they were a passage | 2 explanations | Open. The citation check drops them |
-| 22 | All citations were put at the end | 4 explanations | An example of where to put them was added to the instructions |
+| 22 | All citations were put at the end | 6 of 21 explanations | An example of where to put them was added to the instructions |
 | 23 | The checks dropped good explanations | "i.e." was read as the end of a sentence | Three of the checks were corrected on 16 November |
 | 24 | The AI coding assistant said that work had started when it had not | The repository had not changed | Reported to the horizontal domain expert; the test questions were not opened until the code was fixed |
 | 25 | A new threshold changed an earlier answer | A revision of 2.5 log points became "about the same" | Size bands based on past revisions |

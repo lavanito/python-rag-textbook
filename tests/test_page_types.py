@@ -94,9 +94,10 @@ def test_outcome_test_files_are_unchanged():
 def test_review_list_equals_chapter_15():
     data = saved("review_list")
     book = (ROOT / "book" / "ch15_token_cost.md").read_text(encoding="utf-8")
-    assert f"gives {data['total']} rows" in book and len(data["rows"]) == data["total"]
-    for c in data["counts"]:
-        assert f"| {c['check']} | {c['problems']} | {c['questions']} |" in book, c["check"]
+    assert f"the list has {data['total']} rows" in book and len(data["rows"]) == data["total"]
+    table = book.split("### 15.5.3")[1].split("### 15.5.4")[0]
+    printed = re.findall(r"\| (\d+) \| (\d+) \|$", table, re.M)
+    assert sorted(printed) == sorted((str(c["problems"]), str(c["questions"])) for c in data["counts"])
     assert all(r["steps"] for r in data["roles"])
 
 

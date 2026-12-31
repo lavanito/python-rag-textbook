@@ -49,7 +49,7 @@ def counts(row):
 
 def test_explanation_runs_equal_chapter_14():
     runs = {(r["chapter"], r["set"]): r for r in TRACES["explanation_runs"]}
-    for heading, chapter in [("### 14.7.2 Results", "Chapter 14.7"), ("### 14.8.2 Results", "Chapter 14.8")]:
+    for heading, chapter in [("### 14.7.2 Results", "Chapter 14.7"), ("### 14.8.2 The second run", "Chapter 14.8")]:
         printed = printed_table("ch14_answer_checks.md", heading)
         assert [int(x) for x in printed[0][1:]] == counts(runs[(chapter, "bank")])
         assert [int(x) for x in printed[1][1:]] == counts(runs[(chapter, "fair")])

@@ -4,7 +4,7 @@ Test: the page's lessons, "At full scale" table and sources match their records.
 What this checks
     tools/build_page_text.py rebuilds app/data/lessons.json,
     at_full_scale.json and sources.json; each stored file must equal the
-    rebuilt one. The lessons are Chapter 15.7's, item for item. Every count
+    rebuilt one. The lessons are those of 14.8.4 and 17.8, item for item. Every count
     in the "At full scale" table equals the count recomputed from the data
     (lesson L9). Every corpus source has a link with two dates, and every
     data edition is CC BY 4.0.
@@ -31,10 +31,10 @@ def test_stored_files_equal_the_rebuilt_files():
         assert json.loads((page.OUT / name).read_text(encoding="utf-8")) == build(), name
 
 
-def test_lessons_are_chapter_15s():
+def test_lessons_are_those_of_chapters_14_and_17():
     lessons = page.lessons()
-    assert len(lessons["what_worked"]) == 11
-    assert len(lessons["what_a_production_version_needs"]) == 10
+    assert len(lessons["what_worked"]) == 3
+    assert len(lessons["what_a_production_version_needs"]) == 5
 
 
 def test_counts_in_the_at_full_scale_table_match_the_data():
@@ -58,10 +58,10 @@ def test_every_source_has_a_link_and_two_dates():
 
 
 def test_lessons_are_written_once():
-    """15.7 is the one source of truth (Lavan, 24 Nov): the front matter points to it."""
+    """14.8.4 and 17.8 are the one source of truth: the front matter points to them."""
     front = (ROOT / "book" / "front_matter.md").read_text(encoding="utf-8")
     section = front.split("## Lessons for a production version", 1)[1].split("\n## ", 1)[0]
-    assert "15.7" in section
+    assert "14.8.4" in section and "17.8" in section
     assert "### What worked" not in section and not re.search(r"^\d+\. ", section, re.M)
 
 

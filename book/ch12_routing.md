@@ -2,7 +2,7 @@
 
 ## 12.1 The purpose of this chapter
 
-The purpose of this chapter is to show how each question is sent to the cheapest method that can answer it. Chapters 3 to 11 are about one type of question: definition questions, which are answered from passages. The question bank also has other types: a figure for one year, the sources of growth, a comparison of two economies, or a what-if question. Each type is answered in a different way, and for some no language model is used. This is the first step from plain RAG (retrieval-augmented generation) towards the Governed RAG, which is complete in Chapter 14 (on checking answers).
+The purpose of this chapter is to show how each question is sent to the cheapest method that can answer it. Chapters 3 to 11 are about one type of question: definition questions, which are answered from passages. The question bank also has other types: a figure for one year, the sources of growth, a comparison of two economies, or a what-if question. Each type is answered in a different way, and for some no language model is used. This is the first step from plain RAG (retrieval-augmented generation) towards the Governed RAG. The last step for a single answer, checking it, is in Chapter 14 (on checking answers).
 
 The **router** is the step in which each question is given two labels before it is answered:
 
@@ -25,7 +25,7 @@ Note that some questions could contain a judgement that no single measure can se
 
 **Why this matters for the Governed RAG.** Its purpose is that every figure can be traced and checked. But a figure can be correct and still answer a different question from the one the user had in mind. If a language model is asked which economy is doing better, it may choose a meaning, such as faster growth, without saying so. The figure is then correct, and the judgement behind it is hidden.
 
-With the route clarify, the user picks one of three thinner concepts, which have less judgement in them and can be measured: living standards, growth or productivity. They are in the controlled vocabulary, in the concept scheme "vague comparison choices" (Appendix). Each has its own measures. Therefore, the judgement is made explicit before any figure is given, and it is the user who chooses.
+With the route clarify, the user picks one of three thinner concepts, which have less judgement in them and can be measured: living standards, growth or productivity. They are in the controlled vocabulary, in the concept scheme "vague comparison choices" (Chapter 16). Each has its own measures. Therefore, the judgement is made explicit before any figure is given, and it is the user who chooses.
 
 The same happens in business. "Is our Asia unit doing better than Europe?" can be about sales growth, profit or market share, and each may give a different answer. "Is the business in good financial health?" is another example. In a full-scale production version, the vertical domain expert would write the list of choices for such questions, each with its own measure.
 
