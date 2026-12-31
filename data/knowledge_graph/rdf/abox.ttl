@@ -944,7 +944,7 @@ ab: rdfs:isDefinedBy cb: .
     tb:evidence "nni-model decomposition.py NNIDecomposition.year; ragbook/ch13_model_tool.py output_per_hour" ;
     tb:formula "C4a output per hour worked[e, t, r] = 100 x (ln real GDP per hour worked[e, t, r] - ln real GDP per hour worked[e, t-1, r])"@en ;
     tb:formula_kind "identity except the euro area"@en ;
-    tb:note "The part uses GDP at constant local currency prices; the measure uses GDP at constant 2021 PPPs (NY.GDP.MKTP.PP.KD). For one economy the two growth rates agree; for the euro area the reason for the difference is not yet checked"@en ;
+    tb:note "The part uses GDP at constant local currency prices; the measure uses GDP at constant 2021 PPPs (NY.GDP.MKTP.PP.KD). For one economy the two growth rates agree. For the euro area the 21 members are added with different weights: last year's GDP in euros for the part"@en ;
     tb:valid_for "six economies exactly; the euro area within 0.19 log points"@en .
 
 <https://id.lavanito.com/governed-rag/abox/fact/built-from/6/average_hours> a rdf:Statement ;

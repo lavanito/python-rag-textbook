@@ -572,7 +572,7 @@ The table shows both scores, on the known questions and on the new ones. The two
 
 - **With the keyword rules, 21 of the 28 known questions were read correctly. Of the 20 new ones, only one was.** The rules had been written for the words of the first 28, and the new questions used other words: the measure was found in only 3 of 20. This is why a training score can mislead so much.
 - **With the new instructions, 6 of the 20 new questions are read correctly, against 2 with the first ones.** Four more are correct, and no question is lost. This is a good sign, but with so few questions it could be chance (sign test, p = 0.125).
-- **No method here is good enough to be used without a check by the user.** In the demonstration version, each part is read separately, using code, and the reading is shown to the user, who can correct it. In a full-scale production version, the controlled vocabulary should have many more names for each measure, written by the vertical domain expert, and the reading should be tested on questions from real users.
+- **No method here is good enough to be used without a check by the user.** In the demonstration version, each part is read separately, using code, and the reading is shown to the user, who can correct it. In a full-scale production version, the controlled vocabulary should have many more names for each measure, written by the vertical domain expert (Chapter 16 explains how a new name is agreed), and the reading should be tested on questions from real users.
 
 The 14 errors with the new instructions have a few causes:
 

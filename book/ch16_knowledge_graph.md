@@ -1,36 +1,67 @@
-# Chapter 16 — The controlled vocabulary and the knowledge graph
+# Chapter 16 — The ontology pipeline: from agreed terms to a knowledge graph
 
 ## 16.1 The purpose of this chapter
 
-In Chapter 5, the passages were searched with a knowledge graph of 68 entities and 136 triples. This chapter shows the same graph built in the six stages of Talisman's ontology pipeline (Talisman, 2026), then stores the passages in a second vector database, Weaviate.
+The purpose of this chapter is to show how the meaning of data is written down, so that a word means the same thing to the people who use it and in the code. This is done with an ontology pipeline, in six stages. The result is the knowledge graph behind the Governed RAG (retrieval-augmented generation).
 
-The first four stages make up the CBox, the ontology is the TBox, and the facts are the ABox. Each stage uses the one before, and each is a file in `data/knowledge_graph/` with a test.
+The same concept can have several names. "Consumption of fixed capital" in the 2008 SNA is "depreciation" in the 2025 SNA. Two similar names can also mean different concepts: BEA's gross domestic income is not real gross domestic income. An expert knows this. A computer can use it only if it is written down.
 
-1. **Controlled vocabulary** (16.2): 65 terms in five concept schemes (measures 15, economies 7, input flags 7, concepts 33, vague comparison choices 3), each with one preferred label, a definition and the definition's source.
-2. **Metadata application profile** (16.3): 18 rules, one per column of the controlled vocabulary, written as a file and as SHACL shapes, with a test that every term meets them.
-3. **Taxonomy** (16.4): one top concept, national accounts aggregate, with five narrower concepts (GDP, GNI, GNP (BEA), NDP and NNI); the measures are described by four facets, not placed in the tree.
-4. **Thesaurus** (16.5): alternative labels, hidden labels and 11 related links, each with its evidence. These labels are added to the keyword search in Chapter 5's query expansion.
-5. **Ontology** (16.6): five kinds of entity and thirteen relations, written in RDFS with SHACL shapes; the four competency questions, written as SPARQL queries.
-6. **Knowledge graph** (16.7): 68 entities and 125 facts, from which the 136 triples of Chapter 5 are generated, and 72 more facts generated from the passage file and the formulas file. Relations outside the competency questions are shown with their own queries.
-7. **Passage retrieval** (16.8): the 57 passages with Chapter 4's saved embeddings and their metadata, and the 65 concepts linked to their passages.
+**The method** is Talisman's ontology pipeline (Talisman, 2026). It has six stages, and each is built on the one before. The words are agreed first, then how they are related, and only then are facts recorded.
 
-Questions about relations, such as which passages define GNI, are answered from the knowledge graph with SPARQL. In Weaviate, the vector database used for passage retrieval, passages are found by semantic search and filtered by source, edition, scope and licence, as in Chapter 8.
+**The calculation model is part of the pipeline.** Many vocabularies stop at words. Here, the logic of the calculations is written down in the same way. The rule that one measure can be built from others is in the ontology, and each formula is recorded in the knowledge graph and, where the inputs are stored, tested on the figures. So the way a figure was made can be looked up, and does not depend on a language model to explain it.
 
-In Chapter 7, the same passages were stored in Chroma, a vector database that runs inside Python. Weaviate, also a vector database, runs as a separate server, as it would in a production version; in 16.8, Weaviate's ranking for the 32 definition questions is tested against Chroma's, and the test is skipped on a computer without a Weaviate server.
+**The standards** are published and are not specific to this book. Therefore, the files can be read with other software and combined with other vocabularies.
+
+- **RDF** (Resource Description Framework): facts are written as triples of subject, relation and object. The other standards are all used with it.
+- **SKOS**: for vocabularies, taxonomies and thesauri.
+- **Dublin Core**: a standard set of fields, such as source and date.
+- **RDFS** (RDF Schema): for the kinds of entity and the relations allowed between them.
+- **SHACL** (Shapes Constraint Language): for checking that the data follow the rules.
+- **SPARQL**: for asking questions of the data, as SQL is for database tables.
+
+Dublin Core is from the Dublin Core Metadata Initiative; the others are from the W3C.
+
+**Where it is used.** Three earlier steps depend on this work:
+
+- The names of the economies, used to route a question (Chapter 12, on routing questions).
+- The other names of a concept, added to a keyword search (Chapter 5, on hybrid search and the knowledge graph).
+- The passages that define a concept, chosen for the explanation (Chapter 14, on checking answers).
+
+**The result** is a controlled vocabulary of 65 terms, and a knowledge graph of 68 entities and 125 facts. Each fact has its evidence: a passage, or a note that it is the author's own judgement. A test fails if the evidence is missing.
+
+The main sections of this chapter are:
+
+1. **Controlled vocabulary** (16.2): the agreed words.
+2. **Metadata application profile** (16.3): what must be recorded about each word.
+3. **Taxonomy** (16.4): which concepts are types of another concept.
+4. **Thesaurus** (16.5): the other names of a concept, and which concepts are related.
+5. **Ontology** (16.6): the kinds of entity, and the relations allowed between them.
+6. **Knowledge graph** (16.7): the facts, each with its evidence.
+7. **Passage retrieval** (16.8): the same passages in a second vector database.
+
+The first six sections follow the six stages. The last is not a stage.
+
+![The ontology pipeline: each stage is built on the one before](images/4443a285-25a7.png)
+
+Two methods are used, because there are two types of question. Which passages define GNI is a matter of record: the answer is looked up in the knowledge graph, and it is the same every time. Which passages are closest in meaning to a user's question is a matter of degree: they are found by semantic search and ranked.
 
 **Code files:** `ragbook/ch16_competency_questions.py` (16.6 and 16.7) and `ragbook/ch16_weaviate.py` (16.8). The RDF files are written by `tools/build_boxes_rdf.py`, and `entities.csv` and `triples.csv` by `tools/build_graph_files.py`.
 
-**Uses:** rdflib 7.6.0, a Python library for RDF files in Turtle and for SPARQL queries (BSD 3-Clause); pySHACL 0.40.1, a Python library for checking RDF against SHACL shapes (Apache 2.0); Python's `csv` module. In 16.8: the Weaviate Python client and a Weaviate server in Docker. From earlier chapters: Chapter 4's saved embeddings (`load_embeddings`), Chapter 5's knowledge graph and `expand_question`, and Chapter 8's filters.
+**Uses:** rdflib 7.6.0, a Python library for RDF files in Turtle and for SPARQL queries (BSD 3-Clause); pySHACL 0.40.1, a Python library for checking RDF against SHACL shapes (Apache 2.0); Python's `csv` module. In 16.8: the Weaviate Python client and a Weaviate server in Docker. From earlier chapters: the saved embeddings of Chapter 4 (`load_embeddings`), the knowledge graph and `expand_question` of Chapter 5, and the filters of Chapter 8.
 
 ## 16.2 Controlled vocabulary
 
 ### 16.2.1 Principles
 
-A **controlled vocabulary** gives each concept one approved name, its **preferred label**, with a definition and a stable identifier. The other names people use are recorded as **alternative labels** of the same concept.
+A **controlled vocabulary** is a list of approved names, each with a definition and a stable identifier. Here, a **term** is one entry in the controlled vocabulary: an approved name, with its other names, its definition and the source.
 
-Every name used in search, routing and the answer checks comes from one file, `data/knowledge_graph/controlled_vocabulary.csv`. A name changed there is changed everywhere, so two copies of a name cannot disagree.
+A concept can have several names. One is approved, and is called the **preferred label**: "gross national income". The others are recorded as **alternative labels**: "GNI". In Chapter 5 (on hybrid search and the knowledge graph), these are called aliases.
 
-The 65 terms are in five **concept schemes**, each a list with its own rules.
+All the names are in one file, `data/knowledge_graph/controlled_vocabulary.csv`. The names of concepts are used in search and in the answer checks, and the names of economies in routing. If a name is changed in the file and the other files are built again, it is changed in every place that uses it.
+
+Names in other languages, such as Chinese, can be entered once as aliases of the same concept. In SKOS, each name has a language tag, such as `@en` for English. In the demonstration version, all names are in English.
+
+The 65 terms are in five **concept schemes**, each a list with its own rules. The table shows what is in each list, and what is recorded in addition to the name and definition.
 
 | Concept scheme | Terms | Example | Also recorded for each term |
 | --- | --- | --- | --- |
@@ -38,12 +69,24 @@ The 65 terms are in five **concept schemes**, each a list with its own rules.
 | economies | 7 | euro area | the code used in the data, EA21 |
 | input flags | 7 | nowcast | the flag word written by the NNI model |
 | concepts | 33 | gross national income | the manual paragraph that defines it: ESA 2010, para. 8.94 |
+| vague comparison choices | 3 | living standards | the measures for each choice (relation `measured_by`, 16.7) |
 
-No name is used twice, in any of the five concept schemes. A name shared by two concepts would make a search for that name find both.
+The vague comparison choices are for questions that can be read in more than one way, such as "Is the UK doing better than Japan?". The user picks one of three meanings: living standards, growth or productivity (Chapter 12, on routing questions).
+
+No name is used twice, in any of the five concept schemes. If two concepts had the same name, a search for that name would find both.
+
+**When two teams cannot agree.** There are two cases.
+
+- **Different words, one meaning.** One team says "client" and another says "customer". This is solved with an alias: one name is approved, the other is recorded as an alias, and both teams can go on using their own word.
+- **One word, different meanings.** Sales counts a customer when the contract is signed, and finance when the first payment arrives. An alias cannot solve this, because these are two concepts. Each must have its own name.
+
+In the second case, a date is set for agreement. If there is none by then, a named person decides which meaning keeps the name. The other meaning stays, with a different name, such as "paying customer". Therefore, no team loses its measure, and no word has two meanings.
+
+In the demonstration version, the author made these decisions alone. In a full-scale production version, the named person and the date would be recorded with the term.
 
 A concept, the series that measures it and a figure are kept apart. Series codes are in the `series` column, never in a label, and no figure is stored in the vocabulary.
 
-The CSV file is converted to **SKOS**, the W3C standard for controlled vocabularies, by `tools/build_boxes_rdf.py`. The result is `data/knowledge_graph/rdf/cbox.ttl`, written in **Turtle**.
+The CSV file is easy for the domain experts to edit. It is then converted to **SKOS**, so that other software can read it without knowing how this book's files are organised. This is done with `tools/build_boxes_rdf.py`. The result is `data/knowledge_graph/rdf/cbox.ttl`, written in **Turtle**, a way of writing RDF triples as text that people can read.
 
 ### 16.2.2 Code
 
@@ -86,7 +129,7 @@ cb:gni a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
     dcterms:source "ESA 2010, para. 8.94 (passage esa10-8.94); glossary row 'GNI'" ;
     skos:altLabel "GNI"@en,
         "national income"@en ;
@@ -96,6 +139,7 @@ cb:gni a skos:Concept ;
     skos:prefLabel "gross national income"@en ;
     skos:related cb:gnp,
         cb:modified_gni ;
+    skos:scopeNote "\"National income\" is also used for net national income. Here it is read as gross national income."@en ;
     adms:status <http://purl.org/adms/status/Completed> .
 ```
 
@@ -103,9 +147,10 @@ cb:gni a skos:Concept ;
 
 - `labels` is the list of the preferred label, the alternative labels and the hidden labels of one term. In the CSV file, alternative and hidden labels are written in one cell, separated by `|`.
 - `test_no_label_is_used_twice` compares names in lower case, so "GNI" and "gni" count as one name. On a shared name, the test fails and reports the ids of both terms.
-- `known_series` is the set of series codes in the NNI model's raw data (`raw_rows` in `nni_model.contracts`). Each measure has at least one code from that set, and no term in the other three concept schemes has one.
+- `known_series` is the set of series codes in the NNI model's raw data (`raw_rows` in `nni_model.contracts`). Each measure has at least one code from that set, and no term in the other four concept schemes has one.
 - `SERIES_CODE` matches codes such as `NY.GNP.PCAP.PP.CD`; a label of that form fails the test.
 - In the Turtle, `skos:prefLabel`, `skos:altLabel` and `skos:definition` come from the CSV columns of the same names. `cb:gni` is the identifier, short for `https://id.lavanito.com/governed-rag/cbox/gni`.
+- The scope note says that "national income" is also used for net national income. The passage used as the source begins "Gross (or net) national income", so the name alone does not say which is meant.
 - The lines starting `dcterms:` and `adms:status` are the metadata of 16.3; `skos:broader` belongs to the taxonomy (16.4) and `skos:related` to the thesaurus (16.5).
 - In two more tests in the same file, the vocabulary is compared with the code: the measures' notations equal the measure names in Chapter 13, and the economies' notations equal the data codes in Chapter 12.
 
@@ -113,22 +158,26 @@ cb:gni a skos:Concept ;
 
 ### 16.3.1 Principles
 
-A **metadata application profile** is a written list of the facts each concept must have and may have, how many of each, and which values are allowed. Its purpose is a rule that a program can check, so that a term with no definition, or with a status nobody approved, is found before it is used.
+A **metadata application profile** is a list of the fields recorded for each term, with a rule for each field: whether it is required, how many times it may appear, and which values are allowed. The rules can be checked in code. Hence, a term without a definition, or one that nobody has approved, is found before it is used.
 
-Our profile, `data/knowledge_graph/metadata_profile.csv`, has 18 rules, one for each column of the controlled vocabulary. Each rule names a published standard term: SKOS for labels and definitions, **Dublin Core** terms for the source, the roles and the dates, and the W3C ADMS status vocabulary for the status.
+The profile, `data/knowledge_graph/metadata_profile.csv`, has 18 rules, one for each column of the controlled vocabulary. Published standards are used wherever possible: SKOS for labels and definitions, **Dublin Core** for the source, the roles and the dates, and ADMS (the Asset Description Metadata Schema) for the status. The table shows eight of the 18 rules.
 
-| Element | Standard term | Required | Allowed values |
+| Element | Published standard | Required | Allowed values |
 | --- | --- | --- | --- |
 | Preferred label | skos:prefLabel | yes, once | English text, never used as any other label |
 | Definition | skos:definition | yes, once | at least one full sentence |
 | Code used in the data | skos:notation | yes, once, for measures, economies and input flags | the code in the data files |
-| Broader term | skos:broader | no; at most one | another term's identifier, with no loops |
+| Broader concept | skos:broader | no; at most one | the identifier of another concept, with no loops |
 | Source of the definition | dcterms:source | yes, once | a citation or a public page |
 | Written by | dcterms:creator | yes, once | vertical domain expert |
 | Checked by | dcterms:contributor | yes, once | horizontal domain expert |
 | Status | adms:status | yes, once | approved (ADMS Completed) or draft (ADMS UnderDevelopment) |
 
-The rules are checked twice: on the CSV file by a test, and on `cbox.ttl` by **SHACL** shapes written from the profile into `data/knowledge_graph/rdf/profile.ttl`. Series codes are checked in the CSV file only, because a series belongs to the data, not to the concept.
+**The life of a term.** A new term starts as a draft. One person writes the definition with its source, and another checks it. Only then is it approved and used in answers. In the demonstration version, all 65 terms are approved.
+
+A term can also go out of use. In a full-scale production version, it would be marked as retired and not deleted, because old reports still use it. The record would give the date and the term that replaces it. A user who searches for the old name would then be taken to the new one.
+
+The rules are checked twice: on the CSV file by a test, and on `cbox.ttl` by **SHACL** shapes (rules that the data must follow) written from the profile into `data/knowledge_graph/rdf/profile.ttl`. Series codes are checked in the CSV file only, because a series belongs to the data, not to the concept.
 
 ### 16.3.2 Code
 
@@ -200,13 +249,13 @@ def test_the_shapes_catch_each_kind_of_break(name):
 - In `conforms`, an RDF graph is checked against the shapes with pySHACL. `inference="none"` means no facts are added before the check.
 - Each entry in `BREAKS` is one change to a copy of the CBox, such as removing the definition of GDP or giving GDP a second broader concept. The test passes only if each broken copy fails the shapes: eight kinds of break, eight failures.
 - In `test_every_term_follows_the_profile_in_the_csv`, in the same file, the same 18 rules are applied to the CSV file, series codes included.
-- Before the profile, the roles and status were one sentence in a `skos:editorialNote`. As three fields with standard names, each can be checked on its own.
+- The person who wrote a definition, the person who checked it and its status are three separate fields. Therefore, each can be checked on its own.
 
 ## 16.4 Taxonomy
 
 ### 16.4.1 Principles
 
-A **taxonomy** arranges concepts from broader to narrower. Each step down must pass the **is-a test**: the narrower concept is a type of the broader one.
+In a **taxonomy**, concepts are ordered from broader to narrower. Each step down must pass the **is-a test**: the narrower concept is a type of the broader one. The test matters because what is true of the broader concept is then taken as true of the narrower one. If a concept is in the wrong place, the error is repeated in everything below it.
 
 GDP, GNI, GNP (BEA), NDP and NNI are each a type of national accounts aggregate, so they are its five narrower concepts. National accounts aggregate is the top of the tree; its definition comes from the Glossary of the 1993 SNA.
 
@@ -214,7 +263,7 @@ Each concept has at most one broader concept, and no chain of broader concepts l
 
 The 15 measures fail the is-a test, so they are not placed in the tree. GNI per head at purchasing power parities is not a type of GNI: it is GNI divided by the population and converted with purchasing power parities.
 
-Instead, ten measures are described by four **facets**, each a separate property with a fixed list of values, in `data/knowledge_graph/measure_facets.csv`.
+Instead, ten measures are described by four **facets**, each a separate property with a fixed list of values, in `data/knowledge_graph/measure_facets.csv`. The table shows the four facets and their values.
 
 | Facet | Values |
 | --- | --- |
@@ -223,7 +272,9 @@ Instead, ten measures are described by four **facets**, each a separate property
 | price basis | current PPPs, constant PPPs, volume, current US dollars, current local currency prices |
 | form | level, growth, growth split into parts |
 
-For example, real NNI per head at constant 2021 household-consumption PPPs is NNI, per head, at constant PPPs, as a level. The other five measures (population, average hours and three stand-in measures) are outside the grid, because none is built from a national accounts aggregate.
+For example, real NNI per head at constant 2021 household-consumption PPPs is NNI, per head, at constant PPPs, as a level.
+
+The other five measures are outside the facets. Population and average hours are not national accounts aggregates. The employment rate, the household consumption share of GDP and the gap to trend are stand-ins for measures that are not in the data.
 
 ### 16.4.2 Code
 
@@ -270,31 +321,37 @@ def test_facets_of_the_measures():
 
 - `parents` is the list of broader concepts of one term; the first `assert` allows at most one.
 - In the `while` loop, the chain of broader concepts is followed upward to the top. `seen` is the set of concepts already passed, so a concept met twice means a loop, and the test fails.
-- The last `assert` fixes the five narrower concepts approved on 29 November 2026.
+- The last `assert` checks that the five narrower concepts are the approved ones.
 - In SKOS, a term with no broader concept is a top concept of its concept scheme, so each measure has `skos:topConceptOf` the measures scheme.
-- `facet:` is the prefix for the facet addresses, `https://id.lavanito.com/governed-rag/cbox/facet/`. With `facet:aggregate cb:nni`, the measure is linked to the concept NNI in the tree; the other three facets are text.
-- In `test_facets_of_the_measures`, ten measures have an aggregate and population has none. Real GDP growth is at volume prices, with no PPPs, as checked in the code on 29 November 2026.
+- `facet:` is the prefix for the facet addresses, `https://id.lavanito.com/governed-rag/cbox/facet/`. With `facet:aggregate cb:nni`, the measure is related to the concept NNI in the tree; the other three facets are text.
+- In `test_facets_of_the_measures`, ten measures have an aggregate and population has none. Real GDP growth is at volume prices, with no PPPs.
 - In `test_measure_facets_as_approved`, in `tests/test_graph_files.py`, every value is checked against the approved lists in the table above.
 
 ## 16.5 Thesaurus
 
 ### 16.5.1 Principles
 
-A **thesaurus** adds to a taxonomy what a tree cannot record: which concepts are related, notes on the scope of each, and mappings to concepts in other vocabularies. Related concepts are in different branches, or in no branch, and neither is a type of the other.
+In everyday use, a thesaurus is a book of synonyms. Here, a **thesaurus** is more: a taxonomy, with three additions that a tree does not have. These are which concepts are related, notes on the scope of each concept, and mappings to concepts in other vocabularies. Related concepts are in different branches, or in no branch, and neither is a type of the other.
 
-The thesaurus has 11 related links, in `data/knowledge_graph/thesaurus.csv`, each with its evidence: a passage in the corpus, or `author` for the author's own framing. For example, price level index is related to PPP, because a price level index is a PPP divided by the exchange rate (Eurostat and OECD PPP manual, Overview, para. 13).
+The thesaurus has 11 pairs of related concepts, in `data/knowledge_graph/thesaurus.csv`, each with its evidence: a passage in the corpus, or `author` for the author's own framing. For example, price level index is related to PPP, because a price level index is a PPP divided by the exchange rate (Eurostat and OECD PPP manual, Overview, para. 13).
 
-A related link goes both ways. Each link is in `thesaurus.csv` once and in the `related` column of both concepts in the controlled vocabulary.
+The relation "related" goes both ways. Each pair is in `thesaurus.csv` once and in the `related` column of both concepts in the controlled vocabulary.
 
 Alternative labels are the other names of a concept, such as PLI for price level index. In Chapter 5's query expansion, these names are added to the keyword search, so a question that says "PLI" also finds passages that say "price level index".
 
-A **hidden label** is a name that is searched but never shown. Four concepts have hidden labels: names that were removed from their alternative labels on 29 November 2026, such as "price level" for price level index, which also means consumer prices.
+A **hidden label**, also part of SKOS, is a name that is used in a search but is not shown. The usual example is a misspelling. Here it is used for names that can have another meaning. Six terms have one. For example, "price level" is a hidden label of price level index, because it can also mean consumer prices.
 
-They are kept as hidden labels so that Chapter 5's measured results stay as printed. Each hidden label has a scope note that says so, and all are to be removed at the A6 rerun.
+In the demonstration version, a search uses the hidden labels in the same way as the aliases. The difference is only what a user may be shown.
 
-With query expansion, hybrid search finds a gold passage in the top three for 31 of the 32 definition questions, against 30 without it, and in first place for 24, against 27 (Chapter 5, section 5.6). No mapping to another vocabulary is recorded yet: the `exactMatch` column is empty. Each definition is taken from the manuals' own paragraphs; mapping the concepts to an outside vocabulary is left to a production version.
+**In the demonstration version,** the added names made no clear difference to the search: 31 of 32 questions have a gold passage in the top three with them, and 30 without (Chapter 5). There are only 32 questions, and about two thirds of their words are also in the gold passages. Each concept's definition is taken from the manuals' own paragraphs.
 
-The CBox file was checked with Talisman's SKOS validator on 30 November 2026: 0 violations, 0 warnings, 0 information notes.
+The vocabulary was useful in another way. The names of the economies used to be in four separate lists, which were not the same. For this reason, five of ten new questions were routed wrongly (Chapter 12). Now there is one list. So the first benefit of a vocabulary is fewer errors from lists that disagree, not a better search.
+
+**In a full-scale production version,** the conditions are very different. There are many more passages, and the users' words are not those of the manuals. Here, the measure was read correctly in only 39 of 78 new questions (Chapter 17). Therefore, most of the work would be to collect the words that users type, and to add them as aliases or hidden labels. Each concept would also be mapped to published vocabularies, such as the code lists of SDMX (the standard for exchanging statistical data), so that data from other providers can be combined without matching names by hand. Whether the search then improves should be measured again.
+
+For a leader, this means that the vocabulary is not finished at the launch. It needs an owner, and time every month.
+
+The file was checked with Talisman's SKOS validator: no violations, warnings or notes.
 
 ### 16.5.2 Code
 
@@ -318,7 +375,7 @@ def test_hidden_labels_say_why():
     for i, term in VOCABULARY.items():
         if term["hiddenLabel"]:
             assert "search names only" in term["scopeNote"], i
-            assert re.search("A6|17 December 2026", term["scopeNote"]), i
+            assert re.search("another meaning|not its name", term["scopeNote"]), i
 ```
 
 `data/knowledge_graph/rdf/cbox.ttl`, the concept price level index (generated by `tools/build_boxes_rdf.py`)
@@ -328,7 +385,7 @@ cb:price_level_index a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
     dcterms:source "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, Overview, para. 13 (passage ppp23-ov.13)" ;
     skos:altLabel "PLI"@en ;
     skos:definition "The ratio of a PPP to the market exchange rate. Used to compare price levels between economies at one time: it shows how many units of a common currency buy the same volume of goods and services in each economy. Not a consumer price index, which compares prices in one economy over time."@en ;
@@ -337,28 +394,32 @@ cb:price_level_index a skos:Concept ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "price level index (PPP)"@en ;
     skos:related cb:ppp ;
-    skos:scopeNote "Hidden labels are search names only, never shown: kept so that Chapter 5's measured results stay as printed; to be removed at the A6 rerun (Lavan, 29 Nov 2026)."@en ;
+    skos:scopeNote "Hidden labels are search names only, never shown: the words can also have another meaning."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     adms:status <http://purl.org/adms/status/Completed> .
 ```
 
 ### 16.5.3 Annotations
 
-- In `test_thesaurus_links_and_related_column_agree`, each link is added to `pairs` in both directions. The test fails unless the `related` columns of the vocabulary hold exactly the same pairs.
-- Evidence must be a passage id in the corpus or `author`; one of the 11 links uses `author` (hard-to-measure services and comparison-resistant services).
-- In `test_hidden_labels_say_why`, every term with a hidden label must have a scope note that says the names are for search only and names the A6 rerun.
-- In the Turtle, the preferred label carries the qualifier "(PPP)", approved on 29 November 2026. The graph used by Chapter 5 has used it since the A6 rerun on 9 December 2026.
-- `skos:related cb:ppp` is the related link from `thesaurus.csv`; the same file has `skos:related cb:price_level_index` on the concept PPP.
+- In `test_thesaurus_links_and_related_column_agree`, each pair is added to `pairs` in both directions. The test fails unless exactly the same pairs are in the `related` column of the vocabulary.
+- Evidence must be a passage id in the corpus or `author`; one of the 11 pairs has `author` (hard-to-measure services and comparison-resistant services).
+- In `test_hidden_labels_say_why`, every term with a hidden label must have a scope note that says that these names are used in searches only, and why.
+- In the Turtle, the preferred label has the qualifier "(PPP)", so that it is not read as an index of consumer prices.
+- `skos:related cb:ppp` comes from `thesaurus.csv`. In `cbox.ttl`, `skos:related cb:price_level_index` is also recorded for the concept PPP.
+- The words of the 32 questions were counted without common words: 104 of 159 are also in the gold passages (65%).
+- The validator was run on 31 December 2026, on the file with 65 terms.
 
 ## 16.6 Ontology
 
 ### 16.6.1 Principles
 
-An **ontology** states the kinds of entity in a subject, the relations allowed between them, and the rules for both. Here it is the TBox: five kinds and thirteen relations in `data/knowledge_graph/schema.json`, written in **RDFS** as `rdf/tbox.ttl`.
+An **ontology** states the kinds of entity in a subject, the relations allowed between them, and the rules for both. Here it is the TBox (the rules in the diagram in 16.1): five kinds of entity and thirteen relations in `data/knowledge_graph/schema.json`, written in **RDFS** as `rdf/tbox.ttl`.
 
-The five kinds are Concept, Passage, Manual, Economy and Measure. Until the A6 rerun there was a sixth, QuestionType, for living standards, growth and productivity; it shared a name with the glossary's question type (Q1 to Q8). They are now concepts in their own concept scheme, "vague comparison choices", because each is an idea that a vague comparison is split into. Measure was called Indicator until A6; the book and the controlled vocabulary already called these measures.
+The five kinds of entity are Concept, Passage, Manual, Economy and Measure. For example, net national income is a Concept, the 2008 SNA is a Manual, and Japan is an Economy.
 
-Each relation names the kind of its subject and the kind of its object. The last column gives the published relation with the same meaning, where one was found; a relation with none is our own and is defined here only. `same_as` has no facts since the A6 rerun, and is kept for a concept named differently in a later manual. `related_to` is written in the RDF as `skos:related`, in the CBox, and as `related_to` only in Chapter 5's `triples.csv`.
+The relations are the main reason for an ontology. In a thesaurus, we can say that two concepts are related, but not how. In an ontology, we can say that one measure is built from another, or that a concept is defined in a passage. These are the statements that a question can be answered from.
+
+The table shows the thirteen relations. For each one, only one kind of entity is allowed as subject and one as object, except where two are given. For example, only an Economy can be a member of an Economy. The last column shows the published relation with the same or a similar meaning. Where none was found, the relation is defined here only.
 
 | Relation | Subject | Object | Meaning | Published equivalent |
 | --- | --- | --- | --- | --- |
@@ -366,30 +427,30 @@ Each relation names the kind of its subject and the kind of its object. The last
 | discussed_in | Concept or Measure | Passage | the passage explains or uses it without defining it | `dcterms:isReferencedBy` (Dublin Core) |
 | same_as | Concept | Concept | two names for one concept, usually in different manuals | `owl:sameAs` (OWL) |
 | differs_from | Concept | Concept | similar names for different concepts; an answer must not mix them | none found |
-| related_to | Concept | Concept | closely linked concepts that are not the same | `skos:related` (SKOS), the form used in the RDF |
+| related_to | Concept | Concept | closely related concepts that are not the same | `skos:related` (SKOS), the form used in the RDF |
 | from_manual | Passage | Manual | the passage is quoted from this manual edition | `dcterms:isPartOf` (Dublin Core) |
 | next_edition_of | Manual | Manual | the subject replaces the object as the current edition | `dcterms:replaces` (Dublin Core) |
 | based_on | Manual | Manual | the subject applies the object's framework for one region or country | `dcterms:isVersionOf` (Dublin Core) |
 | compiled_under | Economy | Manual | the economy's national accounts follow this manual | `dcterms:conformsTo` (Dublin Core) |
 | member_of | Economy | Economy | the subject is a member of a currency union whose figures include it | `org:memberOf` (W3C Organization Ontology, written for people in organisations) |
 | measured_by | Concept | Measure | the measure is one way of measuring the concept; a concept can have several measures and a measure can measure several concepts. Read the other way it is measure_of | none found |
-| built_from | Measure | Measure | the subject measure is calculated from the object measure; each fact carries its formula | `dcterms:source` (Dublin Core) |
+| built_from | Measure | Measure | the subject measure is calculated from the object measure; the formula is recorded with each fact | `dcterms:source` (Dublin Core) |
 | affected_by | Measure | Concept | a known measurement problem limits comparisons with this measure | none found |
 
-In RDFS, a wrong kind is not rejected: under the **open world assumption**, the only new fact drawn with a **reasoner** from "2008 SNA member_of euro area" would be that the 2008 SNA is an economy. So each rule is also written as a **SHACL** shape in `rdf/shapes.ttl`, and the facts are checked against the shapes as they stand, under the **closed world assumption**.
+Suppose that someone records by mistake that the 2008 SNA is a member of the euro area. In RDFS, the standard used to write the rules, this is not rejected. Instead, the conclusion is that the 2008 SNA must be an economy. This is because RDFS follows the **open world assumption**: a fact that is not found is unknown, not false. This is useful for combining data from many sources, but not for finding errors.
 
-The shapes also require evidence on every fact: a passage id, or `author` for the author's own framing.
+Therefore, each rule is also written in SHACL, the standard for checking data, in `rdf/shapes.ttl`. The facts are then checked as they stand, under the **closed world assumption** (a fact that is not found is false), and the mistake is reported. Each fact must also have its evidence: a passage id, or `author` for the author's own framing.
 
-A **competency question** is a question with a definite answer that the knowledge graph must be able to return; it sets the scope of the ontology. Ours are the four questions that the pipeline's code asks the graph, each written as a SPARQL query on the three RDF files.
+A **competency question** is a question with a definite answer that the knowledge graph must be able to return; it sets the scope of the ontology. There are four here. Each one is used in an earlier chapter, and is written as a SPARQL query.
 
-| No. | Competency question | Used in | Answer on main, for example |
+| No. | Competency question | Used in | Example of an answer |
 | --- | --- | --- | --- |
 | 1 | Which passages define a concept, and which only discuss it, in each manual? | Chapter 5 graph search; Chapter 14 answer checks | NNI: defined in SNA 2008 para. 2.144 and SNA 2025 para. 3.145; discussed in ESA 2010 para. 8.94 |
-| 2 | Which concept is the same idea under another manual's name? | Chapter 5 query expansion | none: the RDF holds no `same_as` facts (see the annotations) |
+| 2 | Which other names, in any manual, does a concept have? | Chapter 5 query expansion | Consumption of fixed capital: also "depreciation (2025 SNA)" |
 | 3 | Which concept must an answer not mix with this one? | Chapter 5 | BEA's gross domestic income differs from real gross domestic income (evidence: BEA handbook, chapter 2) |
 | 4 | Which economies are members of another economy whose figures include theirs? | Chapter 12 routing | Ireland, a member of the euro area |
 
-For each question, the SPARQL answer is tested against what the Python code of Chapters 5, 12 and 14 gets from the CSV files, for every concept or economy the facts name.
+For each question, the answer from the SPARQL query is compared with the answer from the Python code of Chapters 5, 12 and 14, for every concept and economy in the facts.
 
 ### 16.6.2 Code
 
@@ -471,24 +532,26 @@ def must_not_mix(graph, concept_id):
 - `ask` is a SPARQL query run with rdflib, with each address shortened to the id used in the CSV files, such as `sna08-2.144`.
 - In `defining_and_discussing`, `VALUES` lists the two relations, so one query finds both kinds of passage.
 - In `must_not_mix`, the fact is read as an `rdf:Statement`, so that its evidence is returned with it. With `UNION`, the relation is read both ways: "BEA's gross domestic income differs from real gross domestic income" is also the answer for real gross domestic income.
-- Question 2 returns no concept on main. The RDF follows the corrected sources: depreciation (2025 SNA) is an alternative label of consumption of fixed capital, and chained dollars is related to chain-linking. The book's files keep both `same_as` links until the A6 rerun, when the question becomes "Which other names, in any manual, does a concept have?", answered from the CBox labels.
-- `tests/test_ch16_competency_questions.py` has one test case per concept or economy named in the facts. Since the A6 rerun the RDF and the CSV files agree everywhere.
+- Question 2 is answered from the labels in the CBox: the preferred, alternative and hidden labels of the concept (function `other_names`).
+- In `tests/test_ch16_competency_questions.py`, the answers are compared with those of the Python code for every concept and economy in the facts. They agree everywhere.
+- `related_to` is written as `skos:related` in the RDF, and as `related_to` only in the file `triples.csv` of Chapter 5.
+- `same_as` is not used in the demonstration version, but it is important at full scale, where several teams may each have an entry for the same concept.
 
 ## 16.7 Knowledge graph
 
 ### 16.7.1 Principles
 
-The **knowledge graph** is the CBox and the TBox together with the facts, which is the ABox. Each fact is a triple that follows the TBox's rules, with its evidence.
+The **knowledge graph** has three parts, as in the diagram in 16.1: the agreed terms (CBox), the rules (TBox) and the facts (ABox). They are kept apart so that facts can be added without changing the rules. Each fact is a triple that follows the rules, with its evidence.
 
 The ABox has two source files. `abox_entities.csv` lists 68 entities with their kind (35 concepts, 16 measures, 10 manuals, 7 economies); `abox_facts.csv` lists 125 facts.
 
 Concepts and economies take their names from the controlled vocabulary only, so no name is written twice. The facts are written in RDF as `rdf/abox.ttl`, together with the 57 passages of the corpus.
 
-The files read in Chapter 5, `entities.csv` (68 entities) and `triples.csv` (136 triples), are generated from the three boxes by `tools/build_graph_files.py`. The 136 triples are the 125 facts and the 11 related links of the thesaurus.
+The files read in Chapter 5, `entities.csv` (68 entities) and `triples.csv` (136 triples), are generated from the three parts by `tools/build_graph_files.py`. The 136 triples are the 125 facts and the 11 pairs of the thesaurus. The table shows how many facts there are of each kind, and where they are used.
 
-| Relation | Facts | Read by the code in |
+| Relation | Facts | Used in |
 | --- | --- | --- |
-| discussed_in | 62 | Chapters 5 and 14 (competency question 1) |
+| discussed_in | 68 | Chapters 5 and 14 (competency question 1) |
 | defined_in | 21 | Chapters 5 and 14 (competency question 1) |
 | differs_from | 1 | Chapter 5 (competency question 3) |
 | member_of | 1 | Chapter 12 (competency question 4) |
@@ -500,22 +563,24 @@ The files read in Chapter 5, `entities.csv` (68 entities) and `triples.csv` (136
 | based_on | 1 | none |
 | next_edition_of | 1 | none |
 
-The related links are in the CBox as `skos:related`, and no `same_as` facts remain (16.6). The 57 `from_manual` facts are generated from the `source_code` field of `data/corpus/passages.jsonl` each time the boxes are built, so they cannot disagree with the passage file.
+The pairs of the thesaurus are in the CBox as `skos:related`, and `same_as` is not used (16.6). The 57 `from_manual` facts are generated from the `source_code` field of `data/corpus/passages.jsonl` each time the files are built, so they cannot disagree with the passage file.
 
-Facts that no code reads are outside the competency questions, so the book's results do not test them. Four queries on them are shown here, each tested against an approved answer.
+Of the 125 facts, 34 are not used in the answers of the demonstration version. Most of them (23) are about a known measurement problem. In a full-scale production version, these would be shown with each answer (see the tables in Chapter 17). Four queries show what can already be asked. Each is tested against an approved answer.
 
 - Which measurement problems limit comparisons with GNI per head at PPP, and which passage says so? Five: benchmark year, comparison-resistant services, globalisation, PPP and PPP extrapolation.
 - By which measures is growth measured, and which problems limit each? Growth in real GDP at constant local currency prices, with five problems, and NNI growth, with none recorded.
 - From which measures is real NNI per hour worked calculated, and by what formula? From real NNI per head, the employment rate and average hours: real NNI per hour worked = real NNI per head / (employment rate / 100 x average hours), an identity.
 - Which framework does ESA 2010 apply, and which edition has replaced it? The 2008 SNA, replaced by the 2025 SNA.
 
-Under the **open world assumption**, "none recorded" for NNI growth means no fact is held, not that NNI growth has no measurement problem.
+Under the **open world assumption**, "none recorded" for NNI growth means that no such fact has been recorded, not that NNI growth has no measurement problem.
 
-**Formulas in the graph.** Each `built_from` fact carries the formula by which one measure is calculated from another, in the notation measure[economy e, year t, edition r], and says whether the formula is an identity (true by definition), an identity with stated exceptions, or the publisher's definition. The formulas are kept in `data/knowledge_graph/measure_formulas.csv` and the facts are generated from it. `tests/test_measure_formulas.py` checks every identity on every stored figure, for each economy, year and edition. Growth in real NNI per head equals the change in real NNI per head, and two of its five parts equal the changes in average hours and the employment rate, to within rounding. One part, C4a, equals the change in the measure `gdp_per_hour` for six economies, but for the euro area differs by up to 0.19 log points: the reason is not yet checked. A formula that cannot be checked from the stored figures says why.
+**Formulas in the graph.** For a measure calculated from another, the formula is recorded with the fact. A user who asks how a figure was made can be given the formula, not an explanation by a language model. There are 13 formulas. Seven are tested on every stored figure, for each economy, year and edition. For the other six, the file says why this is not possible.
+
+Six of the seven are exact, to within rounding. The seventh, growth in output per hour, is exact for each economy except the euro area, where it differs by up to 0.19 log points. The euro area is the sum of 21 members, and the two measures add them in different ways: one with each member's share of last year's GDP in euros, the other at constant 2021 PPPs. Both are correct, for different uses: the first for growth, the second for comparing levels.
 
 A new kind of fact shows the difference between a graph and tables. To record that real NNI per head is deflated by the household consumption deflator, one relation, `deflated_by`, would be added to the TBox with the kinds of its subject and object, and one fact to the ABox; the queries above would stay as they are.
 
-In a relational database, the same fact would need a new table, or new columns, and changed queries. This change is described here only; the TBox is unchanged. This is the advantage of an ontology.
+In a relational database with one table for each subject, the same fact would usually need a new column or table, and some queries would have to be changed. Here, one relation and one fact are added. This matters when new kinds of fact arrive often. For figures, which have the same form every year, tables are the better choice, and the figures in this book are stored in them. (This example is only described; the TBox is unchanged.)
 
 ### 16.7.2 Code
 
@@ -563,8 +628,8 @@ def problems_with_evidence(graph, measure_id):
 def measures_and_problems(graph, concept_id):
     """
     Two steps: the measures by which a concept is measured, then the problems
-    that limit each. A measure with no problem recorded gets None: no fact is
-    held, which is not the same as no problem (open world assumption).
+    that limit each. A measure gets None if no problem has been
+    recorded, which does not mean that it has none (open world assumption).
 
     Example:
         measures_and_problems(load_boxes(), "growth")
@@ -616,7 +681,9 @@ def test_counts_in_the_abox():
 
 ### 16.7.3 Annotations
 
-- Fact 90 is row 90 of `abox_facts.csv`. As an `rdf:Statement`, it has its subject, relation and object, and also its evidence and a note, which a plain triple cannot have.
+- **Each fact has a number,** as an invoice has. Fact 89 has the number 89 in the column `row` of `abox_facts.csv`, and the same number is at the end of its address in the RDF file, `abox/fact/89`. Here it says that GNI per head at PPP is affected by the benchmark year.
+- The number is needed because we also want to say something about the fact itself: which passage is the evidence, and a note. A plain triple has only three parts, so there is no place for this. With a number, the fact can be referred to, and its evidence can be added and checked.
+- The formula is written as measure[economy e, year t, edition r]. `tb:formula_kind` says whether it is an identity (true by definition), an identity except for the euro area, or the publisher's definition. The formulas are in `data/knowledge_graph/measure_formulas.csv`, and the facts are generated from it.
 - In `problems_with_evidence`, the fact is read as a statement, so that each problem comes with its passage.
 - In `measures_and_problems`, with `OPTIONAL`, a measure is kept even if it has no `affected_by` fact, with `None` in place of a problem. Without it, NNI growth would be missing from the answer.
 - In `test_generated_files_are_identical`, the two files are rebuilt in a temporary folder and compared byte for byte with the files Chapter 5 reads.
@@ -626,23 +693,27 @@ def test_counts_in_the_abox():
 
 ### 16.8.1 Principles
 
-Questions about relations are answered from the knowledge graph (16.6, 16.7). Passages are found by semantic search in a **vector database**: in Chapter 7, Chroma, which runs inside the Python program; here, Weaviate, which runs as a separate server, as it would in a production version, with many programs connected to it.
+This section is not a stage of the ontology pipeline. The six stages end with the knowledge graph.
 
-The Weaviate server runs in a **container**, here with Docker. The Weaviate Python client used here, version 4.25.1, needs Weaviate 1.27 or later.
+The purpose of this section is to show that the vector database can be changed without changing which passages are found. In Chapter 7 (on vector databases), the passages were stored in Chroma, a **vector database** that runs inside the Python program. Here they are stored in Weaviate, which runs as a separate server, so that many programs can use it at the same time. This is closer to a full-scale production version.
+
+If this is also true at full scale, a business can choose its vector database on cost, security and support, and can change it later.
+
+The Weaviate server runs in a **container**, here with Docker. A container is a program with its own files and settings, so it runs in the same way on any computer. The Weaviate Python client used here, version 4.25.1, needs Weaviate 1.27 or later.
 
 ```
 docker run -p 8080:8080 -p 50051:50051 cr.weaviate.io/semitechnologies/weaviate:1.40.0
 ```
 
-Two **collections** are stored. `Passage` holds the 57 passages, each with Chapter 4's saved embedding, Chapter 7's metadata (source, reference, edition, scope, licence) and Chapter 8's licence class.
+Two **collections** are stored. `Passage` is the collection of the 57 passages, each with its saved embedding from Chapter 4, its metadata from Chapter 7 (source, reference, edition, scope, licence) and its licence class from Chapter 8.
 
-`Concept` is the collection of the 65 terms of the controlled vocabulary, each linked to the passages that define or discuss it, from the ABox facts. These links are Weaviate cross-references; the passages linked are the answer to competency question 1 (16.6), and this is tested.
+`Concept` is the collection of the 65 terms of the controlled vocabulary, each with cross-references to the passages that define or discuss it, from the ABox facts. (A cross-reference is Weaviate's term for a pointer from one stored item to another.) These passages are the answer to competency question 1 (16.6), and this is tested.
 
-The embeddings are given, not made by Weaviate, and similarity is cosine, as in Chapter 4. So Weaviate's ranking can be tested against Chapter 4's exact search on the 32 definition questions, as Chroma's is in Chapter 7.
+The embeddings are the ones saved in Chapter 4 (on semantic search), and similarity is cosine, as there. Therefore, Weaviate's ranking for the 32 definition questions can be compared with exact nearest-neighbour search, as was done for Chroma.
 
-Chapter 8's licence and edition filters are written as Weaviate filters and applied before the ranking. The fields that filters read are compared whole, so a filter on the licence class "quotation only" matches that value and no other.
+Chapter 8's licence and edition filters are written as Weaviate filters and applied before the ranking. The fields used by the filters are compared whole, so a filter on the licence class "quotation only" matches that value and no other.
 
-The tests that need a server are skipped on a computer that does not yet have a server. They were run again on 17 December 2026, after two measures were added, on GitHub's machines, with Weaviate 1.40.0 in a container (workflow `.github/workflows/weaviate.yml`), and all nine passed. All 57 passages and 65 concepts were stored; Weaviate's top three were the same as exact nearest-neighbour search for all 32 definition questions, and with Chapter 8's filters for all 32 in both use modes; and each concept's links gave the passages of competency question 1.
+**The result.** For all 32 definition questions, the top three passages in Weaviate are the same as with exact nearest-neighbour search. This is also true with the filters of Chapter 8 (on filters), in both use modes. With only 57 passages this is an easy test. With millions, some passages would be missed, and the share found would have to be measured (Chapter 7).
 
 ### 16.8.2 Code
 
@@ -740,68 +811,34 @@ def concept_passages(collection, concept_id):
 
 ### 16.8.3 Annotations
 
-- In the Docker command, `-p 8080:8080` opens the server's HTTP port and `-p 50051:50051` its gRPC port, the two that `connect` uses. `1.40.0` is the version used in the run of 1 December 2026.
-- In `store_passages`, any collection with the same name is deleted first, so the stored passages always match the corpus. `self_provided` means the embeddings come with the passages; Weaviate has no model of its own here.
-- `Tokenization.FIELD` is set on the fields that filters read (`passage_id`, `source_code`, `licence_class`), so each value is compared whole. With word tokenization, "quotation only" would be split into two words.
-- `object_id` is a fixed id made from each passage id, so the same passage always has the same object in Weaviate, and links to it can be written before a search.
+- In the Docker command, `-p 8080:8080` opens the server's HTTP port and `-p 50051:50051` its gRPC port, the two that `connect` uses. `1.40.0` is the version used in the run described below.
+- In `store_passages`, any collection with the same name is deleted first, so the stored passages always match the corpus. `self_provided` means the embeddings come with the passages; no embedding model is used in Weaviate here.
+- `Tokenization.FIELD` is set on the fields used by the filters (`passage_id`, `source_code`, `licence_class`), so each value is compared whole. With word tokenization, "quotation only" would be split into two words.
+- `object_id` is a fixed id made from each passage id, so the same passage always has the same object in Weaviate, and cross-references to it can be written before a search.
 - `weaviate_filter` has the same conditions as `chroma_filter` in Chapter 8: `any_of` for the licence classes a use mode allows, and `all_of` with one `not_equal` for each passage the edition filter withholds.
-- In `concept_passages`, the concept's two kinds of link are read with `QueryReference`, and only each linked passage's id is returned.
-- `tests/test_ch16_weaviate.py` has four tests that run without a server and five that run only with one: 57 passages and 65 concepts stored; the search example of Chapter 7; the same top three as exact search for all 32 questions; the same with Chapter 8's filters in both use modes; and each concept's links equal to competency question 1.
+- In `concept_passages`, the concept's two kinds of cross-reference are read with `QueryReference`, and only the id of each passage is returned.
+- The five tests that need a server are skipped on a computer without one. They were run on 17 December 2026 on GitHub's machines, with Weaviate 1.40.0 in a container (`.github/workflows/weaviate.yml`), and all nine tests in the file passed.
 
 ## 16.9 Tests, glossary and links
 
 ### 16.9.1 Tests
 
-Seven test files cover this chapter: 105 tests, of which 5 run only where a Weaviate server is running. Run them with `python -m pytest tests/test_vocabulary.py tests/test_metadata_profile.py tests/test_graph_files.py tests/test_boxes_rdf.py tests/test_knowledge_graph.py tests/test_ch16_competency_questions.py tests/test_ch16_weaviate.py -v`.
+The tests for this chapter are in eight files: 118 tests, of which 5 run only where a Weaviate server is running. Run them with `python -m pytest tests/test_vocabulary.py tests/test_metadata_profile.py tests/test_graph_files.py tests/test_boxes_rdf.py tests/test_knowledge_graph.py tests/test_ch16_competency_questions.py tests/test_measure_formulas.py tests/test_ch16_weaviate.py -v`.
 
-| Test file | Tests | Section | What the tests prove |
+| Test file | Tests | Section | What is checked |
 | --- | --- | --- | --- |
-| `test_vocabulary.py` | 7 | 16.2 | Every term has one preferred label, a definition with its source, roles and status; no name is used twice; concepts, series and figures are kept apart; the vocabulary agrees with the code of Chapters 12 and 13 |
-| `test_metadata_profile.py` | 14 | 16.3 | One rule per column; every term follows the rules in the CSV file and in the RDF; the shapes catch eight kinds of break |
-| `test_graph_files.py` | 8 | 16.4, 16.5, 16.7 | One parent per concept and no loops; facet values as approved; thesaurus links agree both ways; hidden labels say why; `entities.csv` and `triples.csv` generated byte for byte |
-| `test_boxes_rdf.py` | 8 | 16.4, 16.6, 16.7 | One record per box, in order; the ABox passes the shapes; a wrong kind and a missing evidence are caught; counts in the ABox; facets of the measures |
-| `test_knowledge_graph.py` | 8 | 16.6 | Every triple uses a declared relation, with subject and object of the right kinds and evidence that exists |
-| `test_ch16_competency_questions.py` | 51 | 16.6, 16.7 | Each competency question gives, in SPARQL, what the code of Chapters 5, 12 and 14 gets from the CSV files; the three queries outside them give the approved answers |
-| `test_ch16_weaviate.py` | 9 | 16.8 | Without a server: fields, filter conditions, concept links equal to question 1, fixed ids. With a server: 57 passages and 65 concepts stored; the same top three as exact search; the same with Chapter 8's filters; concept links equal to question 1 |
+| `test_vocabulary.py` | 8 | 16.2, 16.5 | Every term has one preferred label, a definition with its source, roles and status. No name is used twice. Concepts, series and figures are kept apart. The names are the same as in the code of Chapters 12 and 13. The share of the questions' words in the gold passages is as printed. |
+| `test_metadata_profile.py` | 14 | 16.3 | There is one rule for each column. Every term follows the rules, in the CSV file and in the RDF. Eight kinds of mistake are found by the shapes. |
+| `test_graph_files.py` | 7 | 16.4, 16.5, 16.7 | Each concept has at most one broader concept, and there are no loops. The facet values are the approved ones. The relations of the thesaurus are the same in both files. Each hidden label has a note that says why. The files read in Chapter 5 are the same, byte for byte, when they are built again. |
+| `test_boxes_rdf.py` | 9 | 16.4, 16.6, 16.7 | The three parts are built in order. The facts follow the rules, and a wrong kind of entity or missing evidence is found. The numbers of facts are as printed in 16.7. The facets of the measures are correct. |
+| `test_knowledge_graph.py` | 8 | 16.6 | Every triple has a relation from the ontology, with the correct kinds of subject and object, and evidence that exists. |
+| `test_ch16_competency_questions.py` | 53 | 16.6, 16.7 | Each competency question has the same answer in SPARQL as in the Python code of Chapters 5, 12 and 14. The other queries return the approved answers. |
+| `test_measure_formulas.py` | 10 | 16.7 | Seven of the 13 formulas are correct on every stored figure. The difference for the euro area is explained by the way its members are added. |
+| `test_ch16_weaviate.py` | 9 | 16.8 | Without a server: the fields, the filter conditions, the cross-references and the fixed ids. With a server: all 57 passages and 65 terms are stored, and the top three are the same as with exact nearest-neighbour search, with and without the filters. |
 
-### 16.9.2 Glossary additions
+### 16.9.2 Glossary
 
-The meanings are copied from the book's glossary (`data/glossary.csv`).
-
-| Term | Meaning |
-| --- | --- |
-| Controlled vocabulary | A governed list of approved terms. Each concept gets one preferred label, with a definition, a stable identifier and guidance on how to write it; the other words people use are kept as alternative labels pointing to it, and can only be changed by the owner of the list. Its purpose is that the same word is used for the same concept by people, in search and in code. The first stage of Talisman's ontology pipeline: deliberately small and pragmatic. |
-| Concept scheme | One named vocabulary or taxonomy: the container for a set of concepts (skos:ConceptScheme). Used to keep lists with different rules apart, so that each can be searched and checked on its own. The demonstration version has five concept schemes: measures (13 terms), economies (7), input flags (7), concepts (33) and vague comparison choices (3). |
-| Preferred label | The one approved name of a concept (skos:prefLabel). Used wherever the concept is shown, so that readers see one name. |
-| Alternative label | The field in a controlled vocabulary in which an alias is recorded (skos:altLabel). The alias is the name itself, such as "USA"; the alternative label is the record that ties that name to the entity it names, the United States. In our controlled vocabulary, each entry has one preferred label and any number of alternative labels, whether the entry is a concept, such as a measure, or another kind of entity, such as an economy. |
-| Hidden label | A name kept only so that searches find the concept, such as a common misspelling; never shown (skos:hiddenLabel). |
-| SKOS | The W3C standard for writing controlled vocabularies, taxonomies and thesauri in RDF, so that they can be shared and read by programs. |
-| Turtle | A way of writing RDF triples as text that people can read; files end in .ttl. |
-| Metadata application profile | A record of the metadata fields an organisation uses, how it uses each, and its rules in a given setting: whether a field is required, how many times it may appear and how it is written. Used so that every system fills the same fields in the same way. |
-| Dublin Core | A standard set of fields for describing a resource, such as title, creator, date created and identifier. Used so that records from different systems describe resources in the same fields. |
-| SHACL | The W3C standard for checking that RDF data has the expected structure. Its rules are written as shapes: each shape names the data it applies to and the conditions on that data, such as 'every concept has exactly one definition' or 'the subject of member_of is an economy'. Each piece of data that breaks a condition is reported; no facts are added. In the demonstration version, the shapes are in profile.ttl (the metadata application profile) and shapes.ttl (the TBox's rules). |
-| Taxonomy | A hierarchy of concepts in which each step down, from a broader concept to a narrower one, passes the is-a test. Usually written in SKOS. Used to browse, group and filter by kind. |
-| Is-a test | The check on a taxonomy: a narrower concept must be a type of its broader concept. GNI per head is not a type of GNI, so it fails this check. Used to keep the hierarchy true at every level. |
-| Broader and narrower | The parent and child relation between two concepts in a taxonomy (skos:broader, skos:narrower). Used to move from general to specific, and to widen or narrow a search. |
-| Facet | One property by which concepts are described, with its own fixed list of values, separate from the other facets. A concept takes one value from each facet, in place of a single place in a tree. Used where the is-a test fails, so that concepts can be grouped and filtered by each property on its own. In the demonstration version: aggregate, denominator, price basis and form, for eight measures. |
-| Top concept | A concept at the top of a hierarchy in a concept scheme, with no broader concept (skos:topConceptOf). Used as the entry point to the hierarchy. In SKOS, every concept with no broader concept is recorded as a top concept of its concept scheme, so each of the 13 measures is a top concept of the measures concept scheme. |
-| Thesaurus | A taxonomy with three extensions that cannot be recorded in a hierarchy: which concepts are related, notes on their scope, and mappings to concepts in other vocabularies, such as international standards. Used to connect concepts across branches of the taxonomy and to the vocabularies other organisations use. |
-| Ontology | A formal, explicit description of a subject: the kinds of entity in it (classes), how they may relate (properties) and the rules for both, written so that a computer can reason over it. Used to state what can be true, so that data can be checked and new facts drawn. |
-| RDFS | The basic W3C vocabulary for describing classes and properties in RDF, including domain and range. |
-| Open world assumption | The rule that a fact not found in the data is unknown, not false, because the data may exist elsewhere. Used by OWL and SKOS. |
-| Closed world assumption | The rule that a fact not found in the data is false. Used by databases and by SHACL, and by our checks on explanations. |
-| Reasoner | A program with which an ontology's rules are applied to the facts, to draw the new facts that follow from them and to flag facts that break them. Its purpose is that facts implied by the rules need not be written by hand, and that contradictions are found. For example, with the RDFS rule that the subject of member_of is an economy, the fact 'Ireland member_of euro area' gives the new fact 'Ireland is an economy'. In a full-scale production version, with rules such as 'a measure built from a revised measure is also revised', a reasoner would be used to find every published figure that changes when GNI is revised. The demonstration version does not need one: its 125 facts are written by hand, each with its evidence, and 70 more are generated from the passage file and the formulas file, and its TBox has no rule from which a new fact follows, apart from the kind of each entity, which is already written for every entity. Instead, the facts are checked against SHACL shapes (closed world assumption), and questions are answered from the facts as written, with SPARQL queries and Python code. |
-| Competency question | A question in plain language with a definite answer that the knowledge graph must be able to return; used to test the ontology. Not a business objective or a target. |
-| Knowledge graph | Facts stored as triples about entities, following an ontology. In Talisman's terms it is made of the controlled vocabularies and taxonomies (CBox), the ontology (TBox) and the facts (ABox), with a reasoner for drawing new facts. Used to answer questions about how entities are connected. This demonstration version has 68 entities, 136 triples and no reasoner. |
-| CBox | The first of the three parts of a knowledge graph, and the first built: its administrative and governance layer. It holds the controlled vocabularies, metadata application profiles, taxonomies and thesauri, usually in SKOS, made in the first four stages of the ontology pipeline. It also holds the records that govern the whole knowledge graph: its namespaces; the URI, version and licence of each vocabulary, of the ontology and of the facts; and their provenance. Built first so that terms, names and reuse rights are agreed before any class (TBox) or fact (ABox) is written with them. |
-| TBox | The second of the three parts of a knowledge graph, built after the CBox: the ontology, meaning the classes, properties and their rules, usually in RDFS or OWL, made in the ontology stage of the pipeline; the statement naming the ontology, with its URI, version and licence, is kept in the CBox. Built from the agreed terms of the CBox, so that every class and property has an agreed name before any fact (ABox) is recorded. |
-| ABox | The third and last of the three parts of a knowledge graph, built after the CBox and the TBox: the facts about individual entities, such as 'Ireland is a member of the euro area', made in the knowledge graph stage of the pipeline. Kept apart from the ontology so that facts can be added or changed without changing the rules, and written only with the classes and properties that the TBox defines. |
-| Fact | A statement taken as true. In a knowledge graph, each fact is stated as one triple in the ABox, with its evidence. The evidence is attached by reification: the triple is also written as an RDF statement (rdf:Statement), a resource of its own, so that facts about the triple, such as its evidence and a note, can be recorded. Recorded so that a question is answered from statements checked against the TBox's rules, not from a language model's memory. |
-| SPARQL | The standard language for asking questions of RDF data, as SQL (structured query language) is for database tables. The name is a recursive acronym: SPARQL Protocol and RDF Query Language. |
-| Vector database | A database management system built for embeddings: each is stored with its text and metadata, and the closest embeddings can be found without comparing every one. Used for semantic search over large collections. Open-source examples: Weaviate, Chroma, LanceDB, Qdrant and Milvus. |
-| Collection | In a vector database, a named set of stored items that share the same fields, as a table does in a relational database. Each item has its fields and, usually, an embedding. Used so that one set of items can be stored, filtered and searched on its own. Chroma (Chapter 7) and Weaviate (Chapter 16) both use the term; in Chapter 16 the collections are Passage and Concept. |
-| Exact nearest-neighbour search | Semantic search in which a question's embedding is compared with every stored embedding, so that the truly closest are always found, but the time to search grows with the number stored. Used as the reference against which a vector database's faster, approximate search is checked: Chroma in Chapter 7, Weaviate in 16.8. |
-| Container | A program run as a separate process on a computer, with its own files and settings, started from an image, which is itself a read-only package holding the program and everything it needs to run. Used so that the same server, such as Weaviate, runs in the same way on any computer without being installed by hand. Containers follow an open standard (the Open Container Initiative), so one image can be run with different software, such as Docker or Podman. Docker Desktop is free for a company of under 250 employees and under $10 million revenue. |
+Terms are defined in the [glossary](appB_glossary.md). Term, shape, SDMX and cross-reference are explained where they are first used.
 
 ### 16.9.3 Links
 

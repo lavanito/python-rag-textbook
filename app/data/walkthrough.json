@@ -150,6 +150,14 @@
     {
      "in_this_build": "13 data contracts, one for each data series: the source, the units, the economies and years required, and the range of values allowed.",
      "at_full_scale": "A data contract agreed between each data producer and its users, which can also include the price, the level of service, support and the people responsible."
+    },
+    {
+     "in_this_build": "Six terms have hidden labels, written by hand.",
+     "at_full_scale": "Hidden labels are collected from the questions of real users: misspellings, old names and words with more than one meaning. Each is approved before it is used."
+    },
+    {
+     "in_this_build": "All names are in English.",
+     "at_full_scale": "Names in the other languages that users write in, such as Chinese, entered once as aliases."
     }
    ],
    "approved": "2026-11-24"

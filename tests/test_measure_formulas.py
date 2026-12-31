@@ -127,3 +127,25 @@ def test_row_13_prices_and_volumes_add_up_and_volumes_are_real_gdp_growth():
         assert abs(parts["volumes"] - value(economy, int(year), "real_gdp_growth", edition)) < EXACT, key
         checked += 1
     assert checked > 100
+
+
+def test_row_5_the_euro_area_gap_comes_from_the_weights():
+    """The members' growth is the same in both series; only the weights used to add them differ."""
+    from nni_model.crosschecks import load_inputs
+    from nni_model.data import EURO_MEMBERS
+    inputs = load_inputs()
+
+    def growth(economy, series, year):
+        return 100 * math.log(inputs.get(economy, series, year) / inputs.get(economy, series, year - 1))
+
+    years = []
+    for economy, year, edition, found in growth_records():
+        change = log_change(economy, year, "gdp_per_hour", edition)
+        if economy != "EA21" or None in (found["parts"].get("C4a"), change):
+            continue
+        for member in EURO_MEMBERS:
+            assert abs(growth(member, "NY.GDP.MKTP.KN", year) - growth(member, "NY.GDP.MKTP.PP.KD", year)) < 1e-6
+        weights = growth(economy, "NY.GDP.MKTP.KN", year) - growth(economy, "NY.GDP.MKTP.PP.KD", year)
+        assert abs(found["parts"]["C4a"] - change - weights) < 1e-6
+        years.append(year)
+    assert years == list(range(2001, 2024))

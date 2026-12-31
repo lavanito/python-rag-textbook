@@ -2,7 +2,7 @@
 
 ## 14.1 The purpose of this chapter
 
-The purpose of this chapter is to show how an answer is checked before the user sees it. With this step, a question can be followed from start to finish in the demonstration version of the Governed RAG. The controlled vocabulary and the knowledge graph behind it are explained in Chapter 16. A full-scale production version would extend the principles here (see the tables in Chapter 17).
+The purpose of this chapter is to show how an answer is checked before the user sees it. With this step, a question can be followed from start to finish in the demonstration version of the Governed RAG. The ontology pipeline behind it is explained in Chapter 16. A full-scale production version would extend the principles here (see the tables in Chapter 17).
 
 In plain RAG (retrieval-augmented generation), the language model's output is the answer, and it is not checked. Here, a reply has two parts:
 
@@ -389,7 +389,7 @@ Each sentence of the explanation is checked in five ways:
 - **Given:** the id is one of the passages that were sent to the language model.
 - **Supported:** at least 20% of its search words (Chapter 3, on keyword search) are also in the passage. This share is the **word overlap**.
 - **Not miscited:** no other passage has a word overlap that is higher by 20 percentage points or more. In a **miscitation**, the sentence may be true, but a user who opens the passage will not find it there.
-- **Defining passage first:** for a definition question, the first sentence must cite the **defining passage**, which is the one linked to the concept in the knowledge graph by the relation `defined_in`.
+- **Defining passage first:** for a definition question, the first sentence must cite the **defining passage**, which is the one linked to the concept in the knowledge graph (Chapter 16) by the relation `defined_in`.
 
 A scope note (Chapter 11) was added for this book and is not part of the source. Therefore, it is not counted: a sentence must be supported by the text of the passage.
 

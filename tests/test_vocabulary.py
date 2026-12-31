@@ -128,3 +128,21 @@ def test_measure_definitions_match_the_definition_lines():
         if t["hiddenLabel"]:            # the note that SKOS asks for with a hidden label
             leaves_out += " " + t["scopeNote"][t["scopeNote"].index("Hidden labels are search names only"):]
         assert t["scopeNote"] == leaves_out, t["id"]
+
+
+def test_share_of_question_words_in_the_gold_passages():
+    """16.5.1: about two thirds of the words of the 32 questions are also in their gold passages."""
+    from ragbook.ch02_minimal_pipeline import load_corpus
+    from ragbook.ch03_keyword_search import search_words
+    from ragbook.ch10_evaluation import load_questions
+    texts = {passage["id"]: passage["text"] for passage in load_corpus()}
+    questions = load_questions()
+    in_question, in_gold = 0, 0
+    for question in questions:
+        words = set(search_words(question["question"]))
+        gold = set()
+        for passage_id in question["gold_passages"]:
+            gold |= set(search_words(texts[passage_id]))
+        in_question += len(words)
+        in_gold += len(words & gold)
+    assert (len(questions), in_question, in_gold) == (32, 159, 104)

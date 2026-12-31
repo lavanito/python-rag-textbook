@@ -813,7 +813,7 @@
    "terms": [
     {
      "term": "Thick concept",
-     "definition": "A concept that both describes and judges, such as wellbeing: saying an economy's wellbeing is higher states a fact and also judges the economy better. A thin concept either only describes, such as population, or only judges, such as good. Used to show when the ambiguity of a vague question comes from a judgement: the question is then split into thinner concepts, each tied to measures. Thin concepts alone are not enough, and measures have measurement errors of their own, such as weak price comparisons for government services. With Governed RAG, the judgement is not removed but made explicit before any figure is given: the user picks a thinner concept, and each figure is tied to a named measure and its definition. GDP itself is a thick concept (Coyle 2025).",
+     "definition": "A concept that both describes and judges, such as wellbeing: saying an economy's wellbeing is higher states a fact and also judges the economy better. A thin concept either only describes, such as population, or only judges, such as good. Used to show when a question can be read in more than one way because it contains a judgement: the question is then split into thinner concepts, each tied to measures. Thin concepts alone are not enough, and measures have measurement errors of their own, such as weak price comparisons for government services. With Governed RAG, the judgement is not removed but made explicit before any figure is given: the user picks a thinner concept, and each figure is tied to a named measure and its definition. GDP itself is a thick concept (Coyle 2025).",
      "in_this_book": ""
     },
     {
@@ -890,7 +890,7 @@
     {
      "term": "Controlled vocabulary",
      "definition": "A governed list of approved terms. Each concept gets one preferred label, with a definition, a stable identifier and guidance on how to write it; the other words people use are kept as alternative labels pointing to it, and can only be changed by the owner of the list. Its purpose is that the same word is used for the same concept by people, in search and in code. The first stage of Talisman's ontology pipeline: deliberately small and pragmatic. Kimball (1998) argues for building in this way: one part at a time, on a shared framework, rather than all at once or as separate parts that cannot be compared.",
-     "in_this_book": "In this demonstration project, each new economy or concept is added using the same controlled vocabulary, so that its figures can be compared with those already there."
+     "in_this_book": "In this demonstration project, each new economy or concept is added using the same controlled vocabulary, so that its figures can be compared with those already there. Here, a term is one entry in the controlled vocabulary: an approved name, with its other names, its definition and the source."
     },
     {
      "term": "Alias",
@@ -1387,6 +1387,16 @@
      "in_this_build": "One data quality rating for each figure: the lowest that applies, with the dimension and the reason behind it; three flags.",
      "at_full_scale": "A rating for each data quality dimension, so that users can make their own trade-offs between them; more flags, such as for a provisional or an unusual value.",
      "agreed": "2026-12-30"
+    },
+    {
+     "in_this_build": "Six terms have hidden labels, written by hand.",
+     "at_full_scale": "Hidden labels are collected from the questions of real users: misspellings, old names and words with more than one meaning. Each is approved before it is used.",
+     "agreed": "2026-12-31"
+    },
+    {
+     "in_this_build": "All names are in English.",
+     "at_full_scale": "Names in the other languages that users write in, such as Chinese, entered once as aliases.",
+     "agreed": "2026-12-31"
     }
    ],
    "summary": [

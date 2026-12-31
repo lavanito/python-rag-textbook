@@ -172,8 +172,8 @@ def problems_with_evidence(graph, measure_id):
 def measures_and_problems(graph, concept_id):
     """
     Two steps: the measures by which a concept is measured, then the problems
-    that limit each. A measure with no problem recorded gets None: no fact is
-    held, which is not the same as no problem (open world assumption).
+    that limit each. A measure gets None if no problem has been
+    recorded, which does not mean that it has none (open world assumption).
 
     Example:
         measures_and_problems(load_boxes(), "growth")
