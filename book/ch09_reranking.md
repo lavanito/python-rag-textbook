@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how the results of a search can be put in a better order, and how to test whether this is worth the extra time and cost. This is done with **reranking**. First, all the passages are ranked with a quick search, here the filtered hybrid search of Chapter 8 (on filters). Then the best few, called the **pool**, are sorted again with a slower and more careful **reranking model**. On the 32 definition questions, no clear improvement was found.
 
+The order matters, because the first passages become the sources of the answer. This chapter also shows how to test whether a method is worth its cost.
+
 The main sections of this chapter are:
 
 1. **Two stages** (9.2): why a quick search and a slower reranking model are combined, and why a passage outside the pool cannot be found.

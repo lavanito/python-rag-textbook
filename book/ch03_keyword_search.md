@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show three better ways to score a passage by the words it shares with the question. In Chapter 2 (on a minimal RAG pipeline), passages were found by counting how many of the question's words they contain. Here that step is replaced with each of three scores in turn. Each is built by hand and measured on the same 32 questions.
 
+An answer can be traced to its source only if the correct passage is found. This chapter and the next two are about finding it.
+
 1. **Word counts** (3.3): add up how often the question's words appear.
 2. **TF-IDF** (3.4): weight each word by how rare it is in the corpus.
 3. **BM25** (3.5): as TF-IDF, but repeats count for less and less, and long passages are marked down.

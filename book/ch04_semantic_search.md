@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how a passage can be found when it has the same meaning as the question but uses different words. In Chapter 3 (on keyword search), passages were found by the words they share with the question. Here they are found by semantic search.
 
+Users do not always use the words in the manuals. If the passage is missed for this reason, the answer has no source.
+
 1. **Embeddings** (4.2): an embedding model turns each text into a list of 384 numbers, so that texts with similar meanings get similar lists.
 2. **Cosine similarity** (4.3): a measure of how closely two lists point the same way, written by hand and then with numpy.
 3. **The embedding model** (4.4): all-MiniLM-L6-v2, run with the sentence-transformers library on the laptop's main processor.

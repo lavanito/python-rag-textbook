@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how to choose which passages may be used to answer a question. The choice is made before the search, with **filters**: rules by which some passages are kept and the others are withheld. A withheld passage is not searched, so it does not reach the language model. There are two filters: one for the licence of each passage, and one for the edition of the *System of National Accounts* (SNA).
 
+It is not enough to know where a passage comes from. It must also be from the correct edition, and its licence must allow it to be used.
+
 The main sections of this chapter are:
 
 1. **The licence filter** (8.2): each passage may be used only in the ways that its licence allows. The user states how the answers will be used (the **use mode**), and only the passages with a suitable licence are kept. For commercial use, 41 of the 57 passages are kept.

@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to demonstrate a minimal RAG pipeline, so that any reader can follow the steps. A question about national accounts is answered from quoted passages, in five steps. Each step is one function; in later chapters, steps are replaced one at a time with better ones.
 
+Every answer in this chapter shows which passages it was based on. But nothing is checked yet.
+
 **RAG** (retrieval-augmented generation) means that passages that match the question are found by a search and sent to a language model with the question. The answer is the language model's output, and should be based on those passages.
 
 1. Load the corpus: read the 57 quoted passages from file (2.2).

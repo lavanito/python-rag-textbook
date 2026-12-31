@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show what an answer costs, and at which step the cost arises. The work of a language model is counted in **tokens**. A token is a word or part of a word. **Tokens in** are what is sent to the language model: the instructions, the question, the template part and the passages. **Tokens out** are its reply.
 
+Every step is recorded, so it can also be shown afterwards how an answer was made, and what it cost.
+
 How tokens are paid for depends on where the language model runs. If it runs on the provider's computers, each token costs money. If it runs on a laptop, as here, the cost is time.
 
 **The main results,** for the 24 questions of Chapter 14 (on checking answers), in the third run:

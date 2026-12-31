@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how to measure how good a search is, and how to judge whether one search is better than another. In Chapters 3 to 9, the number of questions with a gold passage in first place, in the top three and in the top ten was counted. This is easy to understand, but it does not show how many of the gold passages are found, or how many of the other passages are not gold. Here, five more measures are explained and used for every search built so far.
 
+Before users can rely on the passages, someone has to measure how often the correct ones are found.
+
 The main sections of this chapter are:
 
 1. **Gold passages** (10.2): for each question, the passages that a person judged to answer it, and the rule for judging.

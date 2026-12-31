@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to explain the basics of Python that are used in this book, with eight small functions for handling text. They are used in later chapters: to clean passages taken from PDFs, to split text into words for keyword search, to keep each passage together with its source, and to lay passages out for the prompt sent to a language model. If you already read Python, run the example in 1.8 and go to Chapter 2 (on a minimal RAG pipeline).
 
+Clients often ask, "Where does this data come from?" The answer starts here: every passage is kept with its source.
+
 Two of these functions are also a first step in data quality, which is explained in Chapter 13 (on figures from the NNI model). With `clean_text`, every passage has the same form (consistency). With `make_passage`, every passage is kept with its source (lineage).
 
 **Code file:** `ragbook/ch01_python_basics.py`

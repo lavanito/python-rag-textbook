@@ -4,6 +4,8 @@
 
 The purpose of this chapter is to show how a vector database works, and when one is needed. In Chapter 4 (on semantic search), each question was compared with every passage. This is **exact nearest-neighbour search**: the closest passages are always found, but ten times as many passages take about ten times as long. In a **vector database**, each embedding is stored with its text and metadata (facts such as its source and edition), and close embeddings can be found without comparing every one.
 
+In a vector database, the source and edition are stored with each passage, so they are not lost when it is found. This matters most in a full-scale production version, with many more passages.
+
 The main sections of this chapter are:
 
 1. **Exact nearest-neighbour search and the time it takes** (7.2): the time per search is measured with 1,000 to 100,000 embeddings.
