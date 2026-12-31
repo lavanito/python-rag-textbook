@@ -118,14 +118,14 @@ cb:double_deflation a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
     dcterms:source "ESA 2010, paras 10.32 and 10.33 (passages esa10-10.32, esa10-10.33)" ;
     skos:definition "A method of estimating value added in volume terms: output is deflated by its own price index, and intermediate consumption (the inputs) separately by its own, so that value added in volume terms is the volume of output minus the volume of inputs. It assumes that each price index measures the price change of its own flow; where reliable price indexes are missing, compilers use a single indicator instead."@en ;
     skos:hiddenLabel "real value added"@en,
         "value added in volume terms"@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "double deflation"@en ;
-    skos:scopeNote "Hidden labels are search names only, never shown: kept so that Chapter 5's measured results stay as printed; to be removed at the A6 rerun (Lavan, 29 Nov 2026)."@en ;
+    skos:scopeNote "Hidden labels are search names only, never shown: the words can also have another meaning."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     adms:status <http://purl.org/adms/status/Completed> .
 
@@ -629,7 +629,7 @@ cb:remittances a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
     dcterms:source "ESA 2010, para. 4.129 (passage esa10-4.129)" ;
     skos:altLabel "personal remittances"@en,
         "personal transfers"@en ;
@@ -637,7 +637,7 @@ cb:remittances a skos:Concept ;
     skos:hiddenLabel "current transfers between households"@en ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "remittances"@en ;
-    skos:scopeNote "Hidden labels are search names only, never shown: kept so that Chapter 5's measured results stay as printed; to be removed at the A6 rerun (Lavan, 29 Nov 2026)."@en ;
+    skos:scopeNote "Hidden labels are search names only, never shown: the words can also have another meaning."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     adms:status <http://purl.org/adms/status/Completed> .
 
@@ -924,7 +924,7 @@ cb:price_level_index a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
     dcterms:source "Eurostat and OECD, Methodological Manual on Purchasing Power Parities, Overview, para. 13 (passage ppp23-ov.13)" ;
     skos:altLabel "PLI"@en ;
     skos:definition "The ratio of a PPP to the market exchange rate. Used to compare price levels between economies at one time: it shows how many units of a common currency buy the same volume of goods and services in each economy. Not a consumer price index, which compares prices in one economy over time."@en ;
@@ -933,7 +933,7 @@ cb:price_level_index a skos:Concept ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "price level index (PPP)"@en ;
     skos:related cb:ppp ;
-    skos:scopeNote "Hidden labels are search names only, never shown: kept so that Chapter 5's measured results stay as printed; to be removed at the A6 rerun (Lavan, 29 Nov 2026)."@en ;
+    skos:scopeNote "Hidden labels are search names only, never shown: the words can also have another meaning."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     adms:status <http://purl.org/adms/status/Completed> .
 
@@ -956,7 +956,7 @@ cb:volume_measure a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
     dcterms:source "ESA 2010, para. 10.20 (passage esa10-10.20)" ;
     skos:altLabel "constant prices"@en,
         "previous year prices"@en,
@@ -967,7 +967,7 @@ cb:volume_measure a skos:Concept ;
     skos:inScheme <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     skos:prefLabel "volume measures"@en ;
     skos:related cb:chain_linking ;
-    skos:scopeNote "Hidden labels are search names only, never shown: kept so that Chapter 5's measured results stay as printed; to be removed at the A6 rerun (Lavan, 29 Nov 2026)."@en ;
+    skos:scopeNote "Hidden labels are search names only, never shown: the words can also have another meaning."@en ;
     skos:topConceptOf <https://id.lavanito.com/governed-rag/cbox/scheme/concept> ;
     adms:status <http://purl.org/adms/status/Completed> .
 
@@ -1041,7 +1041,7 @@ cb:gni a skos:Concept ;
     dcterms:contributor <https://id.lavanito.com/governed-rag/role/horizontal-domain-expert> ;
     dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:creator <https://id.lavanito.com/governed-rag/role/vertical-domain-expert> ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
     dcterms:source "ESA 2010, para. 8.94 (passage esa10-8.94); glossary row 'GNI'" ;
     skos:altLabel "GNI"@en,
         "national income"@en ;
@@ -1051,6 +1051,7 @@ cb:gni a skos:Concept ;
     skos:prefLabel "gross national income"@en ;
     skos:related cb:gnp,
         cb:modified_gni ;
+    skos:scopeNote "\"National income\" is also used for net national income. Here it is read as gross national income."@en ;
     adms:status <http://purl.org/adms/status/Completed> .
 
 cb:nni a skos:Concept ;
@@ -1159,7 +1160,7 @@ cb: a owl:Ontology ;
 <https://id.lavanito.com/governed-rag/cbox/scheme/concept> a skos:ConceptScheme ;
     dcterms:created "2026-11-29"^^xsd:date ;
     dcterms:isPartOf cb: ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
     dcterms:publisher <https://id.lavanito.com/governed-rag/maker> ;
     dcterms:title "Governed RAG national accounts concepts"@en ;
     skos:hasTopConcept cb:bea_gdi,

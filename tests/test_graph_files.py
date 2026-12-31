@@ -93,7 +93,7 @@ def test_hidden_labels_say_why():
     for i, term in VOCABULARY.items():
         if term["hiddenLabel"]:
             assert "search names only" in term["scopeNote"], i
-            assert re.search("A6|17 December 2026", term["scopeNote"]), i
+            assert re.search("another meaning|not its name", term["scopeNote"]), i
 
 
 def test_facts_and_links_cover_every_triple_once():
