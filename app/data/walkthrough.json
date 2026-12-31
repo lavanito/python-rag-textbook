@@ -188,6 +188,10 @@
     {
      "in_this_build": "One data quality rating for each figure: the lowest that applies, with the dimension and the reason behind it; three flags.",
      "at_full_scale": "A rating for each data quality dimension, so that users can make their own trade-offs between them; more flags, such as for a provisional or an unusual value."
+    },
+    {
+     "in_this_build": "The source, edition and rating are shown with each figure, but are not copied with it.",
+     "at_full_scale": "When a figure is copied or downloaded, its source, edition and rating go with it, so that it can still be checked in a report or a spreadsheet."
     }
    ],
    "approved": "2026-11-24"

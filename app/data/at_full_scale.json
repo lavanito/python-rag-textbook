@@ -124,6 +124,11 @@
    "in_this_build": "All names are in English.",
    "at_full_scale": "Names in the other languages that users write in, such as Chinese, entered once as aliases.",
    "agreed": "2026-12-31"
+  },
+  {
+   "in_this_build": "The source, edition and rating are shown with each figure, but are not copied with it.",
+   "at_full_scale": "When a figure is copied or downloaded, its source, edition and rating go with it, so that it can still be checked in a report or a spreadsheet.",
+   "agreed": "2026-12-31"
   }
  ]
 }

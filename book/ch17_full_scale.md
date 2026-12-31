@@ -36,6 +36,7 @@ A rating is shown with each figure in both versions. At full scale there is more
 | --- | --- |
 | One data quality rating for each figure: the lowest that applies, with the dimension and the reason behind it; three flags. | A rating for each data quality dimension, so that users can make their own trade-offs between them; more flags, such as for a provisional or an unusual value. |
 | Known measurement problems of each measure recorded in the knowledge graph, each with the passage that states it, but not shown with the answer. | Its data quality metadata is shown with each answer: the data quality rating of each figure, the known measurement problems of each measure, and how closely each measure captures the concept asked about, also written in W3C's Data Quality Vocabulary (DQV). |
+| The source, edition and rating are shown with each figure, but are not copied with it. | When a figure is copied or downloaded, its source, edition and rating go with it, so that it can still be checked in a report or a spreadsheet. |
 
 ## 17.4 The ontology pipeline
 

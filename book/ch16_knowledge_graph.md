@@ -2,13 +2,15 @@
 
 ## 16.1 The purpose of this chapter
 
-The purpose of this chapter is to show how the meaning of data is written down, so that a word means the same thing to the people who use it and in the code. This is done with an ontology pipeline, in six stages. The result is the knowledge graph behind the Governed RAG (retrieval-augmented generation).
+The purpose of this chapter is to show how the meaning of data is written down: what each word means, how the concepts are related, and which facts are known. This is done with an ontology pipeline, in six stages. The result is the knowledge graph behind the Governed RAG (retrieval-augmented generation).
 
-The same concept can have several names. "Consumption of fixed capital" in the 2008 SNA is "depreciation" in the 2025 SNA. Two similar names can also mean different concepts: BEA's gross domestic income is not real gross domestic income. An expert knows this. A computer can use it only if it is written down.
+**Why it is needed.** The same concept can have several names. "Consumption of fixed capital" in the 2008 SNA is "depreciation" in the 2025 SNA. Two similar names can also mean different concepts: BEA's gross domestic income is not real gross domestic income.
+
+But agreed names are not enough, because many questions are about how concepts are related. Real NNI per hour worked, for example, is calculated from real NNI per head, the employment rate and average hours. An expert knows all this. A computer can use it only if it is written down.
 
 **The method** is Talisman's ontology pipeline (Talisman, 2026). It has six stages, and each is built on the one before. The words are agreed first, then how they are related, and only then are facts recorded.
 
-**The calculation model is part of the pipeline.** Many vocabularies stop at words. Here, the logic of the calculations is written down in the same way. The rule that one measure can be built from others is in the ontology, and each formula is recorded in the knowledge graph and, where the inputs are stored, tested on the figures. So the way a figure was made can be looked up, and does not depend on a language model to explain it.
+**The calculation model is part of the pipeline.** Many vocabularies stop at words. Where data come from a calculation model, the logic of the calculations should be written down and then some of it can become part of the ontology. In this case, the rule that one measure can be built from others is in the ontology, and each formula is recorded in the knowledge graph and, where the inputs are stored, tested on the figures. Hence, the way a figure was made can be looked up, and does not depend on either a language model or an expert to explain it.
 
 **The standards** are published and are not specific to this book. Therefore, the files can be read with other software and combined with other vocabularies.
 
@@ -37,9 +39,9 @@ The main sections of this chapter are:
 4. **Thesaurus** (16.5): the other names of a concept, and which concepts are related.
 5. **Ontology** (16.6): the kinds of entity, and the relations allowed between them.
 6. **Knowledge graph** (16.7): the facts, each with its evidence.
-7. **Passage retrieval** (16.8): the same passages in a second vector database.
+7. **Using the knowledge graph in a vector database** (16.8): the terms and the passages in one database.
 
-The first six sections follow the six stages. The last is not a stage.
+The first six sections follow the six stages. The last shows how the result can be used.
 
 ![The ontology pipeline: each stage is built on the one before](images/4443a285-25a7.png)
 
@@ -71,7 +73,7 @@ The 65 terms are in five **concept schemes**, each a list with its own rules. Th
 | concepts | 33 | gross national income | the manual paragraph that defines it: ESA 2010, para. 8.94 |
 | vague comparison choices | 3 | living standards | the measures for each choice (relation `measured_by`, 16.7) |
 
-The vague comparison choices are for questions that can be read in more than one way, such as "Is the UK doing better than Japan?". The user picks one of three meanings: living standards, growth or productivity (Chapter 12, on routing questions).
+The vague comparison choices are for questions that can be read in more than one way, such as "Is the UK doing better than Japan?". The user picks one of three meanings: living standards, growth or productivity (Chapter 12, on routing questions). "Better" is a thick concept: it describes and judges at once. This is discussed in the introduction to Chapter 12 (12.1).
 
 No name is used twice, in any of the five concept schemes. If two concepts had the same name, a search for that name would find both.
 
@@ -80,7 +82,7 @@ No name is used twice, in any of the five concept schemes. If two concepts had t
 - **Different words, one meaning.** One team says "client" and another says "customer". This is solved with an alias: one name is approved, the other is recorded as an alias, and both teams can go on using their own word.
 - **One word, different meanings.** Sales counts a customer when the contract is signed, and finance when the first payment arrives. An alias cannot solve this, because these are two concepts. Each must have its own name.
 
-In the second case, a date is set for agreement. If there is none by then, a named person decides which meaning keeps the name. The other meaning stays, with a different name, such as "paying customer". Therefore, no team loses its measure, and no word has two meanings.
+In the second case, one strategy is to set a date for agreement. If there is none by then, a named person decides which meaning keeps the name. The other meaning stays, with a different name, such as "paying customer". Therefore, no team loses its measure, and no word has two meanings.
 
 In the demonstration version, the author made these decisions alone. In a full-scale production version, the named person and the date would be recorded with the term.
 
@@ -689,15 +691,15 @@ def test_counts_in_the_abox():
 - In `test_generated_files_are_identical`, the two files are rebuilt in a temporary folder and compared byte for byte with the files Chapter 5 reads.
 - In `test_counts_in_the_abox`, 68 entities have a kind in the RDF, the same as in `entities.csv`.
 
-## 16.8 Passage retrieval
+## 16.8 Using the knowledge graph in a vector database
 
 ### 16.8.1 Principles
 
-This section is not a stage of the ontology pipeline. The six stages end with the knowledge graph.
+The six stages of the ontology pipeline end with the knowledge graph. The purpose of this section is to show how its facts can be used beside a search.
 
-The purpose of this section is to show that the vector database can be changed without changing which passages are found. In Chapter 7 (on vector databases), the passages were stored in Chroma, a **vector database** that runs inside the Python program. Here they are stored in Weaviate, which runs as a separate server, so that many programs can use it at the same time. This is closer to a full-scale production version.
+The terms of the controlled vocabulary are stored in the same **vector database** as the passages, and each term is connected to the passages that define or discuss it. Therefore, two types of question can be answered from one database: which passages define GNI, from the facts, and which passages are closest in meaning to a user's question, from semantic search.
 
-If this is also true at full scale, a business can choose its vector database on cost, security and support, and can change it later.
+The vector database is Weaviate, which runs as a separate server, so that many programs can use it at the same time. This is closer to a full-scale production version than Chroma, which runs inside the Python program (Chapter 7, on vector databases).
 
 The Weaviate server runs in a **container**, here with Docker. A container is a program with its own files and settings, so it runs in the same way on any computer. The Weaviate Python client used here, version 4.25.1, needs Weaviate 1.27 or later.
 
@@ -714,6 +716,8 @@ The embeddings are the ones saved in Chapter 4 (on semantic search), and similar
 Chapter 8's licence and edition filters are written as Weaviate filters and applied before the ranking. The fields used by the filters are compared whole, so a filter on the licence class "quotation only" matches that value and no other.
 
 **The result.** For all 32 definition questions, the top three passages in Weaviate are the same as with exact nearest-neighbour search. This is also true with the filters of Chapter 8 (on filters), in both use modes. With only 57 passages this is an easy test. With millions, some passages would be missed, and the share found would have to be measured (Chapter 7).
+
+If two vector databases also give the same passages at full scale, a business can choose between them on cost, security and support, and can change later.
 
 ### 16.8.2 Code
 
