@@ -28,7 +28,7 @@ The main sections of this chapter are:
 2. **The trace** (15.3): one line for each step of each question.
 3. **Two settings chosen by the user** (15.4): the use mode and the reply length.
 4. **The review list** (15.5): what went wrong, for a person to read, and what should be monitored.
-5. **The main scores of the book** (15.6), each marked as training or fair.
+5. **The main scores of the demonstration version** (15.6), each marked as training or fair.
 
 **Code file:** `ragbook/ch15_token_cost.py`
 
@@ -154,7 +154,7 @@ Reading a question with the language model takes about 12 seconds, before any fi
 
 **Was the retry worth its cost?** Not in this test. The 15 retries used 45% of the tokens and 21% of the time. Five explanations then passed, but four of them were only the fixed sentence ("No explanation is available from the passages"). The fifth had reasons, but its conclusion was wrong (14.8.3). In a full-scale production version, this should be measured again with a larger language model. If the result is the same, the retry should be dropped.
 
-**What will more users cost?** Multiply the cost of each route by the number of questions. For example, 1,000 questions with figures and an explanation would use about 3.7 million tokens (3,573 in and 150 out for each). So the cost of more use can be estimated before the money is spent.
+**What will more users cost?** To estimate, multiply the cost of each route by the number of questions. For example, 1,000 questions with figures and an explanation would use about 3.7 million tokens (3,573 in and 150 out for each). The point is that the cost of more use can be estimated before the money is spent.
 
 ## 15.3 The trace
 
@@ -376,21 +376,23 @@ Cost is only one thing to monitor. The table shows what a team should measure re
 
 | What is monitored | How it is measured (unit) | When to act | Who acts |
 | --- | --- | --- | --- |
-| 1. Data quality | Figures rated Low, and series that are late or fail their data contract (% of all) | It rises | Vertical domain expert |
-| 2. Reading of questions | Readings corrected by the user (% of questions) | It rises | Horizontal domain expert |
-| 3. Explanations | Explanations dropped, and explanations judged wrong in a sample (% of each) | Either rises | Both experts |
-| 4. Questions not answered | Questions with no answer (% of questions) | It rises, or the same question returns | Vertical domain expert |
-| 5. Cost | Tokens and seconds (average per question, for each route) | Either rises | Horizontal domain expert |
+| 1. Data quality | Figures rated Low, and series that are late or fail their data contract (% of all) | More figures are rated Low, or more series are late or fail their contract | Vertical domain expert |
+| 2. Reading of questions | Readings corrected by the user (% of questions) | Users correct the reading more often | Horizontal domain expert |
+| 3. Explanations | Explanations dropped, and explanations judged wrong in a sample (% of each) | More are dropped, or more in the sample are wrong | Both experts |
+| 4. Questions not answered | Questions with no answer (% of questions) | More questions have no answer, or the same question returns | Vertical domain expert |
+| 5. Cost | Tokens and seconds (average per question, for each route) | A question takes more tokens or more time than before | Horizontal domain expert |
 
-Data quality comes first, because an error in the data is in every answer that uses it. A rise does not always mean an error: more figures may be rated Low because a new country was added. Therefore, a person looks for the reason before anything is changed.
+Data quality is primary, for two reasons. An error in reading a question usually affects one answer, but an error in the data affects every answer that uses that figure. For example, if Japan's GDP is wrong, so is every comparison with Japan. It is also harder to notice: the later checks compare the explanation with the figure, and do not ask if the figure itself is correct.
 
-In the demonstration version, each figure has a rating, and data that do not meet their data contract are stopped by a check. But nothing is monitored over time.
+A change in these figures is not always a sign of an error. For example, the share of figures rated Low is higher after a new country with less detailed data is added. Nothing is wrong, but the users should know. Therefore, a person first finds the reason for the change, and only then decides what to do.
 
-## 15.6 The main scores of the book
+In the demonstration version, the data are fixed. So it is enough to check them once: each figure has a rating, and data that do not meet their data contract are stopped by a check. In a full-scale production version, new data arrive regularly and users ask new questions every day. Therefore, the same checks have to be repeated, and the results compared over time.
+
+## 15.6 The main scores of the demonstration version
 
 ### 15.6.1 Training scores and fair scores
 
-The purpose of this section is to show the main scores of the book in one place, so that it is clear where to improve first. A **training score** is on questions that were read while the rules were written, so it is too high as a guide to new questions. A **fair score** is on questions written after the rules were fixed, and scored once. It is the better guide to what a user would get.
+The purpose of this section is to show the main scores of the demonstration version in one place, so that it is clear where to improve first. A **training score** is on questions that were read while the rules were written, so it is too high as a guide to new questions. A **fair score** is on questions written after the rules were fixed, and scored once. It is the better guide to what a user would get.
 
 ### 15.6.2 The scores
 
