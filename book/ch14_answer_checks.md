@@ -671,11 +671,22 @@ The new questions also showed what is missing in the template part and in the kn
 
 *Demonstration version note: the explanations come from a small language model on a laptop, and each one that cannot be traced to a passage is dropped. In a full-scale production version, a larger language model would be used, the false alarms of the checks would be measured, and analysts would read the explanations that are dropped.*
 
-## 14.8 After the review: two more runs
+## 14.8 Correcting the checks, and what was learned
 
-### 14.8.1 What changed
+In the first run, no explanation with reasons was shown to the user. This section is about what was done next, and what was learned from it:
 
-The purpose of this section is to show how the checks were corrected without making them too weak. In the first run, 29 replies had failed. Three versions of the checks were compared on them, without running the language model again. With the corrected versions, two of the 29 could pass. The author judged both: one is good, and the other does not answer the question. The other 27 failed with every version, and are counted as wrong. A good version drops no good reply and shows no wrong one.
+1. **The checks were corrected** (14.8.1), because some of them were too strict.
+2. **The 24 questions were asked a second time** (14.8.2), to see if more good explanations would be shown.
+3. **They were asked a third time** (14.8.3), with a better example in the instructions. This run shows what the checks cannot find.
+4. **The section ends with a judgement on the demonstration version itself** (14.8.4). Its purpose is to show what works, what does not and what to change, before a full-scale production version is built. Was it useful for that purpose, although it had errors?
+
+### 14.8.1 How the checks were corrected
+
+The purpose of this part is to show how the checks were corrected without making them too weak. In the first run, 29 of the 36 replies failed a check, retries included. With so many failures, the author asked if the checks were too strict for their purpose. Ideal checks would drop no good reply and show no wrong one. In practice, there is usually a trade-off between the two.
+
+Three versions of the checks were compared on the 29 failed replies. The language model was not run again. Two of the 29 replies passed with one or both of the corrected versions. The author read both: one was good, and the other did not answer the question. The other 27 failed with every version, and were counted as wrong.
+
+The table shows the two errors that each version made. For both, 0 is best.
 
 | Version of the checks | Good replies dropped (out of 1) | Wrong replies shown (out of 28) |
 | --- | --- | --- |
@@ -683,37 +694,42 @@ The purpose of this section is to show how the checks were corrected without mak
 | 2. Corrected for ids at the start, "i.e." and capital letters | 0 | 0 |
 | 3. As version 2, and a fixed sentence at the end is removed | 0 | 1 (f-09) |
 
-The second version is the best. In the third, one more reply is shown, but it does not answer the question. With only one good reply, this is a very small test.
+The second version was the best, because it made neither error. With the third, one more reply was shown, but it did not answer the question. With only one good reply, this was a very small test.
 
-The author chose the second version, and an example was added to the instructions:
+The author chose the second version. Three rules were changed:
 
 - **Where ids go.** The id goes at the end of its sentence, before the full stop. If a reply starts with an id, every id is read as belonging to the sentence after it.
 - **"i.e." and "e.g."** do not end a sentence.
 - **Capital letters in ids do not matter:** sna25-a4.59 is the same as sna25-A4.59.
-- **Not chosen:** to remove a fixed sentence at the end, because a reply that does not answer the question would be shown; and to reject repeated figures, because this changed no result.
+
+Two other changes were considered and not made. If a fixed sentence at the end were removed, a reply that does not answer the question would be shown. To reject replies that repeat the figures changed no result.
+
+An example of a correct explanation was also added to the instructions for the language model.
 
 ### 14.8.2 The second run
 
-The same 24 questions were asked again on the laptop on 16 November 2026, which took 32.4 minutes. All the scores are now training scores, because the corrections were chosen after reading the replies to the new questions. The table has the same form as in 14.7.2.
+The purpose of the second run was to see if the corrected checks and the new example made a difference. The same 24 questions were asked on the same laptop on 16 November 2026, and the run took 32.4 minutes. All its scores are training scores, because the corrections were chosen after the replies to the new questions had been read. The table has the same form as in 14.7.2.
 
 | Questions | Number of questions | No explanation asked for | Passed | Passed on retry | Dropped | Explanations shown, other than the fixed sentence |
 | --- | --- | --- | --- | --- | --- | --- |
 | Known questions (training) | 14 | 2 | 3 | 2 | 7 | 0 |
 | The author's 10 questions (now training) | 10 | 1 | 5 | 2 | 2 | 2 |
 
-**Two explanations were shown, other than the fixed sentence.** They are for "Why do we adjust for depletion of natural resources in national account measures of output?" (question f-07) and "Why is the modified Net National Income concept important for Ireland?" (question f-08). The second is close to its passages, but says nothing about Ireland.
+**Two explanations were shown, other than the fixed sentence.** In the first run there were none. They were for "Why do we adjust for depletion of natural resources in national account measures of output?" (question f-07) and "Why is the modified Net National Income concept important for Ireland?" (question f-08). The second was close to its passages, but said nothing about Ireland.
 
-Both are for questions answered from passages. For the questions about figures, the reply was still the fixed sentence, or was dropped. A likely reason is that the passages are mostly definitions from manuals. They explain what a measure means, not why a figure rose or fell.
+Both questions are answered from passages. For the questions about figures, the reply was still the fixed sentence, or was dropped. A likely reason is that the passages are mostly definitions from manuals. They explain what a measure means, not why a figure rose or fell.
 
-**An example in a prompt can be copied.** The example in the instructions had a real id, and it was copied in two replies where that passage had not been given. It was replaced with a made-up id.
+**An example in a prompt can be copied.** The example in the instructions had a real id. It was copied in two replies, although that passage had not been given. After this run, it was replaced with a made-up id.
 
 The command is `python -m ragbook.ch14_answer_checks --explain --review`, and the replies are saved in `data/answers/ch14_explanations_review.jsonl`.
 
 ### 14.8.3 The third run, and what the checks cannot find
 
-**A third run,** with the new example, was made on 22 November 2026. The made-up id was not copied in any reply. Again, two explanations were shown, other than the fixed sentence. The author judged one good (question f-09, on why PPP matters when income per head is compared) and one wrong (question f-08): its last sentence draws a conclusion about Ireland that is not in any passage. So one wrong explanation passed every check. The checks show that a sentence uses the words of a passage, not that its conclusion follows from it.
+The purpose of the third run was to test the example with the made-up id. It was made on 22 November 2026, and the made-up id was not copied in any reply.
 
-**So what should be done?** An explanation that passes the checks is not always correct. The checks take out many wrong explanations at little cost, but a person who knows the subject still has to judge whether the conclusion is correct. Therefore, in a full-scale production version:
+**One wrong explanation passed every check.** Again, two explanations were shown, other than the fixed sentence. The author judged one to be good (question f-09, on why PPP matters when income per head is compared) and one to be wrong (question f-08). The last sentence of the wrong one had a conclusion about Ireland that was not in any passage. The checks can show that a sentence uses the words of a passage. They cannot show that its conclusion follows from the passage.
+
+**So what should be done?** An explanation that passes the checks is not always correct. Many wrong explanations are removed by the checks at little cost, but a person who knows the subject still has to judge the conclusion. Therefore, in a full-scale production version:
 
 - the vertical domain expert should read the explanations that pass, or a sample of them, and not only the ones that fail;
 - the share of wrong explanations among those that pass should be measured, and a limit agreed;
@@ -723,7 +739,7 @@ The figures are not affected, because they do not come from the language model.
 
 ### 14.8.4 What was the demonstration version useful for?
 
-A demonstration version is useful if it shows what works, what does not and what to change, while a change is still cheap. This one did.
+A demonstration version is useful if it shows what works, what does not and what to change, while a change is still cheap. On that basis, this demonstration did the following:
 
 - **It changed the design.** When the whole reply was written by the language model, there were errors in the figures' signs, editions and flags. Now the figures and flags are written in code, so those errors of the language model cannot reach them.
 - **It showed what the checks can do.** In the third run, ten explanations were dropped and one wrong explanation was shown. The figures beside it were not affected.
