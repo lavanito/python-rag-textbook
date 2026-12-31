@@ -1,5 +1,5 @@
 """
-Chapter 16, section 16.8: passage retrieval with Weaviate.
+Chapter 16, section 16.8: using the knowledge graph in a vector database (Weaviate).
 
 What this file does
     Stores the 57 passages in Weaviate, a vector database that runs as a

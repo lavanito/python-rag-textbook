@@ -133,3 +133,18 @@ def test_facets_of_the_measures():
     assert CBOX.value(tool.CB["real_gdp_growth"], tool.CB["facet/priceBasis"]) == Literal("volume", lang="en")
     assert CBOX.value(tool.CB["gdp_per_head_ppp"], aggregate) == tool.CB["gdp"]
     assert CBOX.value(tool.CB["population_total"], aggregate) is None
+
+
+def test_the_table_of_facts_in_the_book_is_correct():
+    """The number of facts of each kind printed in 16.7.1 is the number in the ABox."""
+    text = (ROOT / "book" / "ch16_knowledge_graph.md").read_text(encoding="utf-8")
+    table = text.split("| Relation | Facts | Used in |")[1].split("\n\n")[0].splitlines()[2:]
+    printed = {}
+    for line in table:
+        relation, count = [cell.strip() for cell in line.strip("|").split("|")[:2]]
+        printed[relation] = int(count)
+    counted = {}
+    for statement in ABOX.subjects(RDF.type, RDF.Statement):
+        relation = str(ABOX.value(statement, RDF.predicate)).rsplit("/", 1)[-1].rsplit("#", 1)[-1]
+        counted[relation] = counted.get(relation, 0) + 1
+    assert printed == counted

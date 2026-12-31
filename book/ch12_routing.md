@@ -716,7 +716,7 @@ The names of economies were kept in four places, and they were not the same:
 | `EURO_MEMBER_NAMES` (12.5.4) | "ireland", "irish" | The rule for euro area members |
 | The knowledge graph (Chapter 5, on hybrid search and the knowledge graph) | The label and aliases of each economy | Not used for routing |
 
-In the fourth round, the names are kept in one place: the knowledge graph. The label and aliases of each economy in `data/knowledge_graph/entities.csv` are its names. Ireland is an economy with one triple, `ireland member_of euro_area`, which replaces the list of member names. `DATA_CODES` gives the code in the data for each economy in the graph.
+In the fourth round, the names are kept in one place: the knowledge graph (built in Chapter 16, on the ontology pipeline). The label and aliases of each economy in `data/knowledge_graph/entities.csv` are its names. Ireland is an economy with one triple, `ireland member_of euro_area`, which replaces the list of member names. `DATA_CODES` gives the code in the data for each economy in the graph.
 
 There are six more changes:
 

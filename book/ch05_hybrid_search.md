@@ -110,9 +110,9 @@ def reciprocal_rank_fusion(rankings, k=60, how_many=3):
 
 ### 5.3.1 Principles
 
-The **knowledge graph** is a small, hand-built record of the ideas in the corpus and how they relate, kept in `data/knowledge_graph/`. Its design is in that folder's `README.md`; this chapter is its first use.
+The **knowledge graph** is a small, hand-built record of the ideas in the corpus and how they relate, kept in `data/knowledge_graph/`. This chapter is its first use.
 
-It has two parts: an **ontology**, the rules that say which kinds of entity exist and which relations are allowed between them, and the facts that follow those rules. Both terms are defined in the [glossary](appB_glossary.md).
+Two of its three parts are used here: an **ontology**, the rules that say which kinds of entity exist and which relations are allowed between them, and the facts that follow those rules. The third part, the agreed terms, and how all three were built are explained in Chapter 16 (on the ontology pipeline). The terms are defined in the [glossary](appB_glossary.md).
 
 - `entities.csv` lists 68 entities: concepts, manuals, economies and measures. Each has an id, a kind, a label and other names (**aliases**). For example, the concept `gni` has the label "gross national income" and the aliases "GNI" and "national income".
 - `triples.csv` contains 136 **triples**. A triple is one statement in three parts: subject, relation and object. For example, `nni, defined_in, sna08-2.144` says that paragraph 2.144 of the 2008 SNA defines net national income. Every triple records its evidence: a passage, or `author` for the author's own framing.

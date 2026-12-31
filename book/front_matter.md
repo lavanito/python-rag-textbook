@@ -11,6 +11,7 @@ The purpose of this book is to demonstrate how I implemented retrieval-augmented
 **Running example.** Every chapter uses the same material:
 
 - a corpus of 57 short passages on GDP statistics, quoted from published manuals and statistical offices, each with its paragraph reference;
+- a controlled vocabulary of 65 terms and a knowledge graph, built with an ontology pipeline (Chapter 16);
 - a bank of test questions, each with the passages that should answer it;
 - a Python model that splits growth in real net national income per head into five parts (the NNI decomposition), used from Chapter 13.
 
@@ -54,13 +55,14 @@ In agentic RAG, the language model's output sets which search or tool to call ne
 
 In Governed RAG, figures are supplied, with their data quality ratings, by fixed rules before the language model is called. Its output is used only for an explanation. That is then checked. Vectors are used but in one step only, the semantic search.
 
-**Governed RAG and GraphRAG.** GraphRAG is RAG in which the facts for an answer are found by following relations in a knowledge graph (Peng et al., 2024, https://arxiv.org/abs/2408.08921). The demonstration version has three elements of GraphRAG:
+**Governed RAG and GraphRAG.** GraphRAG is RAG in which the facts for an answer are found by following relations in a knowledge graph (Peng et al., 2024, https://arxiv.org/abs/2408.08921). The demonstration version has two elements of GraphRAG:
 
-- the alternative labels and exact matches added to a question come from the knowledge graph;
-- the passage that defines each concept is found through its defined_in relation;
-- the measures of each vague comparison choice are found through its measured_by relations, and the inputs of each measure through its built_from relations. The figures themselves are read from the NNI model's stored results.
+- the other names added to a question come from the knowledge graph;
+- the passage that defines each concept is found through its defined_in relation.
 
-The design can be extended to a full GraphRAG. Figures and the parts they are built from would then be found by following relations in a graph database: for example, every published figure affected by a revision to India's GNI.
+How each measure is built from others is also recorded, but is not yet used in an answer.
+
+A full-scale production version can extend this to a full GraphRAG without a new design, for three reasons: the relations are already defined in the ontology, each formula is already recorded as a fact, and queries that follow these relations are already tested (Chapter 16). What would be added is more facts, a graph database, and a step in which the queries are used in an answer. For example, every published figure affected by a revision to India's GNI could then be found.
 
 ### Every figure has its lineage
 
@@ -139,7 +141,7 @@ Chapter 15 counts the language model's cost in tokens and seconds. The time peop
 
 ### Who writes the definitions
 
-The controlled vocabulary is the one list of approved names and definitions that code, search and the router read. Each idea has one preferred name, and the other names people use point to it.
+The controlled vocabulary is the one list of approved names and definitions. Each idea has one preferred name, and its other names are recorded with it.
 
 The vertical domain expert writes each definition and each rating reason. The horizontal domain expert checks each one against the vocabulary rules and maintains it. The person nearest the process that produces the data knows how far its figures may be over- or under-stated. Rules work only when the teams that produce the data write and practise them (Myers, *Data Quality Techniques*, 2026).
 
@@ -171,6 +173,20 @@ Every chapter has the same sections.
 
 **Code style.** Plain loops rather than compressed one-line expressions; full variable names; one step per line; Python's standard library first; intermediate results printed so the reader can see each step.
 
+## How to use this book
+
+The chapters are in the order in which the Governed RAG is built. You do not have to read all of them.
+
+| If you want to know | Read |
+| --- | --- |
+| Why this matters for a data business | Introduction, then Chapter 17 |
+| How a figure can be trusted | Chapters 13 and 14 |
+| How the meaning of data is agreed and recorded | Chapter 16, then 5.3 |
+| How questions are read, and what can go wrong | Chapter 12, then the [failure log](https://github.com/lavanito/python-rag-textbook/blob/main/FAILURES.md) |
+| How to build it, step by step | Chapters 1 to 16, in order |
+
+The first section of each chapter gives its purpose and main sections. It can be read without the code.
+
 ## Contents
 
 An [introduction](introduction.md), seventeen chapters in six parts, then the glossary.
@@ -192,7 +208,7 @@ An [introduction](introduction.md), seventeen chapters in six parts, then the gl
 | 13 | [Calling figures from a calculation model instead of having the language model write them](ch13_model_tool.md) | Generating answers | `ch13_model_tool.py` |
 | 14 | [Checking answers](ch14_answer_checks.md) | Generating answers | `ch14_answer_checks.py` |
 | 15 | [Monitoring token cost](ch15_token_cost.md) | Generating answers | `ch15_token_cost.py` |
-| 16 | [The controlled vocabulary and the knowledge graph](ch16_knowledge_graph.md) | The ontology | `ch16_competency_questions.py`, `ch16_weaviate.py` |
+| 16 | [The ontology pipeline: from agreed terms to a knowledge graph](ch16_knowledge_graph.md) | The ontology pipeline | `ch16_competency_questions.py`, `ch16_weaviate.py` |
 | 17 | [From the demonstration version to a full-scale production version](ch17_full_scale.md) | Full scale | — |
 | Glossary | [Glossary](appB_glossary.md) | Glossary | — |
 

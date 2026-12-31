@@ -66,7 +66,7 @@ CURRENT_TOTALS = [
     ("book/ch12_routing.md", r"The question bank: (\d+) questions", "bank questions"),
     ("book/ch05_hybrid_search.md", r"`entities\.csv` lists (\d+) entities", "entities"),
     ("book/ch05_hybrid_search.md", r"With (\d+) triples", "triples"),
-    ("data/knowledge_graph/README.md", r"There are now (\d+) terms in the vocabulary", "vocabulary terms"),
+    ("data/knowledge_graph/README.md", r"(\d+) terms in five concept schemes", "vocabulary terms"),
 ]
 
 # "twelve kinds of relation" (glossary, Relation) counts relations, not kinds

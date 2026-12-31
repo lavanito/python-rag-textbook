@@ -1,5 +1,5 @@
 """
-Test: passage retrieval with Weaviate (Chapter 16, section 16.8).
+Test: the knowledge graph in a vector database, Weaviate (Chapter 16, section 16.8).
 
 What this checks
     Without a server:

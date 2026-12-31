@@ -150,6 +150,14 @@
     {
      "in_this_build": "13 data contracts, one for each data series: the source, the units, the economies and years required, and the range of values allowed.",
      "at_full_scale": "A data contract agreed between each data producer and its users, which can also include the price, the level of service, support and the people responsible."
+    },
+    {
+     "in_this_build": "Six terms have hidden labels, written by hand.",
+     "at_full_scale": "Hidden labels are collected from the questions of real users: misspellings, old names and words with more than one meaning. Each is approved before it is used."
+    },
+    {
+     "in_this_build": "All names are in English.",
+     "at_full_scale": "Names in the other languages that users write in, such as Chinese, entered once as aliases."
     }
    ],
    "approved": "2026-11-24"
@@ -180,6 +188,10 @@
     {
      "in_this_build": "One data quality rating for each figure: the lowest that applies, with the dimension and the reason behind it; three flags.",
      "at_full_scale": "A rating for each data quality dimension, so that users can make their own trade-offs between them; more flags, such as for a provisional or an unusual value."
+    },
+    {
+     "in_this_build": "The source, edition and rating are shown with each figure, but are not copied with it.",
+     "at_full_scale": "When a figure is copied or downloaded, its source, edition and rating go with it, so that it can still be checked in a report or a spreadsheet."
     }
    ],
    "approved": "2026-11-24"
